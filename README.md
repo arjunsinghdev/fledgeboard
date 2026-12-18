@@ -1,0 +1,54 @@
+# Freshroles
+
+**Every tech job, straight from the source.** Freshroles reads the careers pages of hundreds of tech companies every day and puts every open role in one fast, free search.
+
+**→ [arjunsingh-glitch.github.io/freshroles](https://arjunsingh-glitch.github.io/freshroles/)**
+
+![Freshroles](site/assets/og.png)
+
+## Why
+
+Job boards are full of reposts, expired listings and recruiter spam, and most hide the two things people filter on first: **pay** and **visa sponsorship**. But most tech companies hire through Greenhouse, Lever or Ashby, and all three publish each company's openings as public data. Freshroles reads that data directly, every day.
+
+- **Straight from the company.** Every listing links to the company's own application page.
+- **Salary.** US pay-transparency laws mean many postings now state a range. Freshroles reads it from the job board's salary field or from the posting text (`$150,000 – $190,000`, `$45/hr`, `£70k–£90k`, multi-zone ranges).
+- **Visa sponsorship.** Marked when the posting says the company sponsors, and also when it says it *can't*.
+- **Fresh first.** Sorted by posting date. Roles open for 60+ days are flagged.
+- **Remote, level, role.** Intern and new-grad roles, remote, region, and kind of role.
+- **Shareable searches.** Every filter is in the URL.
+- **Alerts without an account.** RSS feeds for new jobs (all, remote, entry level, visa sponsorship, software engineering, AI/ML).
+
+## How it works
+
+```
+companies/companies.json ──► crawl (Go, 12 boards at a time) ──► extract ──► site/data/jobs.json ──► GitHub Pages
+        ▲                       Greenhouse · Lever · Ashby         level, role, region,     site/feeds/*.xml
+   discover (finds each company's ATS)                             remote, visa, salary, tech
+```
+
+- **Go, no dependencies.** One command crawls every board, extracts the fields with tested rules, and writes a compact JSON dataset and RSS feeds.
+- **Static site.** The browser downloads the dataset once and filters it locally, so searches are instant and hosting is free.
+- **GitHub Actions** runs the tests, the crawl and the deploy every day. Yesterday's published data is the only state. It keeps the first-seen date of jobs whose board gives none, so no database is needed.
+- A board that fails for a day keeps yesterday's jobs on the site. If more than 20% of boards fail, or the job count drops below 70% of yesterday's, nothing is published and the old data stays up.
+
+## Deploy your own
+
+Fork it, then in **Settings → Pages** set **Source: GitHub Actions**. The workflow in `.github/workflows/daily.yml` tests, crawls and deploys every day. Change the URLs in the workflow and in `cmd/freshroles` to your own.
+
+## Run it
+
+```sh
+go run ./cmd/freshroles crawl        # read every board, write site/data and site/feeds
+go run ./cmd/freshroles serve        # http://127.0.0.1:8000
+go test ./...
+```
+
+To add companies, append names to `companies/candidates.txt` and run `go run ./cmd/freshroles discover`. It asks all three ATSs for each company, keeps the board with the most jobs, and skips a board if its postings never name the company.
+
+## Support
+
+Freshroles is free and stays free. If it helped you, you can tip me with [PayPal](https://paypal.me/ArjunSingh437), or with UPI from India (`arjunonline17@oksbi`). It's completely optional; sharing the link helps just as much.
+
+## License
+
+MIT. Job data belongs to the companies that posted it; Freshroles links back to every original posting.

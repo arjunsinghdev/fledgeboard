@@ -1,0 +1,5 @@
+# Generated daily by the crawl; published to Pages, never committed.
+/site/data/
+/site/feeds/
+*.exe
+/freshroles
