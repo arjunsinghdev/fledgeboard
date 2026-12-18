@@ -7,5 +7,5 @@ window.FRESHROLES = {
   upiName: "Arjun Singh",
   authorUrl: "https://arjunsingh-glitch.github.io",
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no visitor counting.
-  goatcounter: ""
+  goatcounter: "arjunsingh"
 };
