@@ -20,6 +20,15 @@
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function fmt(n) { return n.toLocaleString("en-US"); }
 
+  // ---------- visitor counter (GoatCounter: no cookies, no personal data) ----------
+  if (/^[a-z0-9-]+$/.test(CFG.goatcounter || "")) {
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter", "https://" + CFG.goatcounter + ".goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
+
   // ---------- tip / author links from config ----------
   var hasPaypal = /^https:\/\//.test(CFG.paypal || "");
   var hasUpi = /^[\w.\-]+@[\w.\-]+$/.test(CFG.upiId || "");

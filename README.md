@@ -51,4 +51,4 @@ Freshroles is free and stays free. If it helped you, you can tip me with [PayPal
 
 ## License
 
-MIT. Job data belongs to the companies that posted it; Freshroles links back to every original posting.
+MIT. Job data belongs to the companies that posted it; Freshroles links back to every original posting. Freshroles is not affiliated with any company listed, and the extracted details (salary, visa, level) can be wrong, so check the original posting. Companies can ask for removal by opening an issue.
