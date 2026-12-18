@@ -1,0 +1,269 @@
+// Freshroles: loads one JSON file of jobs and filters it in the browser.
+// Every filter lives in the URL hash, so any search can be shared.
+(function () {
+  "use strict";
+
+  var CFG = window.FRESHROLES || {};
+  var PAGE = 40;
+  var DAY = 86400;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var data = null;       // the dataset
+  var jobs = [];         // decoded rows
+  var shown = [];        // current filtered + sorted list
+  var rendered = 0;
+  var today = Math.floor(Date.now() / 1000 / DAY);
+  var saved = load("fr_saved", {});
+  var lastVisit = load("fr_last_visit", 0);
+
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function fmt(n) { return n.toLocaleString("en-US"); }
+
+  // ---------- tip / author links from config ----------
+  var hasPaypal = /^https:\/\//.test(CFG.paypal || "");
+  var hasUpi = /^[\w.\-]+@[\w.\-]+$/.test(CFG.upiId || "");
+  if (hasPaypal || hasUpi) {
+    $("support").hidden = false;
+    $("tip-top").hidden = false;
+    $("tip-bottom").hidden = false;
+  }
+  if (hasPaypal) {
+    $("support-paypal").hidden = false;
+    $("pay-paypal").href = CFG.paypal;
+  }
+  if (hasUpi) {
+    $("support-upi").hidden = false;
+    $("copy-upi").textContent = CFG.upiId;
+    $("copy-upi").addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(CFG.upiId).then(function () { toast("UPI ID copied"); });
+    });
+    // upi:// links only work on phones with a UPI app
+    if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      $("pay-upi").href = "upi://pay?pa=" + encodeURIComponent(CFG.upiId) + "&pn=" + encodeURIComponent(CFG.upiName || "") + "&cu=INR&tn=" + encodeURIComponent("Freshroles tip");
+      $("pay-upi").hidden = false;
+    }
+  }
+  if (CFG.authorUrl) $("author").href = CFG.authorUrl;
+
+  // ---------- skeleton while loading ----------
+  for (var i = 0; i < 6; i++) { var li = document.createElement("li"); li.className = "skeleton"; $("results").appendChild(li); }
+
+  fetch("data/jobs.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(init)
+    .catch(function (e) {
+      $("results").textContent = "";
+      $("count").textContent = "Could not load jobs (" + e.message + "). Refresh to try again.";
+    });
+
+  function init(d) {
+    data = d;
+    var F = {};
+    d.fields.forEach(function (f, i) { F[f] = i; });
+    jobs = d.jobs.map(function (r) {
+      var company = d.companies[r[F.company]];
+      var tags = r[F.tags].map(function (t) { return d.tags[t]; });
+      return {
+        key: d.company_keys[r[F.company]] + "#" + r[F.id],
+        company: company, title: r[F.title], location: r[F.location],
+        flags: r[F.flags], regions: r[F.regions], level: r[F.level], cat: r[F.category],
+        payMin: r[F.pay_min], payMax: r[F.pay_max], pay: r[F.pay], day: r[F.posted_day],
+        tags: tags, url: r[F.url],
+        hay: (r[F.title] + " " + company + " " + tags.join(" ") + " " + r[F.location]).toLowerCase()
+      };
+    });
+
+    fillSelect("region", d.regions.map(function (n, i) { return [String(1 << i), n]; }));
+    fillSelect("level", d.levels.map(function (n, i) { return [String(i), n]; }).slice(1));
+    fillSelect("cat", d.categories.map(function (n, i) { return [String(i), n]; }).slice(1).concat([["0", "Other"]]));
+
+    var s = d.stats;
+    $("s-jobs").textContent = fmt(s.jobs);
+    $("s-new").textContent = fmt(s.new_24h);
+    $("s-pay").textContent = fmt(s.with_pay);
+    $("s-visa").textContent = fmt(s.visa_yes);
+    $("h-companies").textContent = fmt(s.companies);
+    var hours = Math.max(0, Math.round((Date.now() / 1000 - d.generated) / 3600));
+    $("updated").textContent = "Jobs updated " + (hours < 1 ? "less than an hour" : hours + (hours === 1 ? " hour" : " hours")) + " ago.";
+
+    var feeds = [["all.xml", "Every new job"], ["entry-level.xml", "Internships & new grad"], ["remote.xml", "Remote"], ["visa-sponsorship.xml", "Sponsors visas"], ["software-engineering.xml", "Software engineering"], ["ai-ml.xml", "AI / ML"]];
+    feeds.forEach(function (f) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "feeds/" + f[0]; a.textContent = f[1]; li.appendChild(a); $("feeds").appendChild(li);
+    });
+
+    if (location.hash.indexOf("=") >= 0) readHash();
+    run();
+    // remember this visit for the "new" badges next time, once they've been seen
+    setTimeout(function () { store("fr_last_visit", today); }, 3000);
+  }
+
+  function fillSelect(id, opts) {
+    var sel = $(id);
+    opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+  }
+
+  // ---------- state <-> URL ----------
+  var controls = ["q", "region", "posted", "level", "cat", "pay", "sort"];
+  var toggles = ["remote", "visa", "fresh", "saved"];
+
+  function readHash() {
+    var p = new URLSearchParams(location.hash.slice(1));
+    controls.forEach(function (k) {
+      var v = p.get(k) || "";
+      var el = $(k);
+      if (el.tagName === "SELECT" && v && !el.querySelector('option[value="' + CSS.escape(v) + '"]')) v = "";
+      el.value = v || (k === "sort" ? "new" : "");
+    });
+    toggles.forEach(function (k) { $(k).checked = p.get(k) === "1"; });
+  }
+
+  function writeHash() {
+    if (location.hash.length > 1 && location.hash.indexOf("=") < 0) return; // leave "#how" alone
+    var p = new URLSearchParams();
+    controls.forEach(function (k) { var v = $(k).value; if (v && !(k === "sort" && v === "new")) p.set(k, v); });
+    toggles.forEach(function (k) { if ($(k).checked && k !== "saved") p.set(k, "1"); });
+    var h = p.toString();
+    history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+  }
+
+  // ---------- filtering ----------
+  function run() {
+    if (!data) return;
+    var words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
+    var region = +$("region").value || 0;
+    var posted = +$("posted").value || 0;
+    var level = $("level").value;
+    var cat = $("cat").value;
+    var pay = +$("pay").value || 0;
+    var remote = $("remote").checked, visa = $("visa").checked, fresh = $("fresh").checked, onlySaved = $("saved").checked;
+
+    shown = jobs.filter(function (j) {
+      if (remote && !(j.flags & 1)) return false;
+      if (visa && !(j.flags & 2)) return false;
+      if (region && !(j.regions & region) && !(j.regions & 128 && region !== 128)) return false;
+      if (posted && j.day < today - posted) return false;
+      if (fresh && j.day < today - 60) return false;
+      if (level !== "" && j.level !== +level) return false;
+      if (cat !== "" && j.cat !== +cat) return false;
+      if (pay === 1 && !j.payMax) return false;
+      if (pay > 1 && j.payMax < pay) return false;
+      if (onlySaved && !saved[j.key]) return false;
+      for (var i = 0; i < words.length; i++) if (j.hay.indexOf(words[i]) < 0) return false;
+      return true;
+    });
+    if ($("sort").value === "pay") shown.sort(function (a, b) { return b.payMax - a.payMax || b.day - a.day; });
+
+    ["region", "posted", "level", "cat", "pay"].forEach(function (k) { $(k).classList.toggle("is-set", $(k).value !== ""); });
+    var companies = {};
+    shown.forEach(function (j) { companies[j.company] = 1; });
+    $("count").innerHTML = "";
+    var b = document.createElement("b"); b.textContent = fmt(shown.length);
+    $("count").append(b, " jobs at " + fmt(Object.keys(companies).length) + " companies");
+    $("results").textContent = "";
+    rendered = 0;
+    $("empty").hidden = shown.length > 0;
+    renderMore();
+    writeHash();
+  }
+
+  function renderMore() {
+    var frag = document.createDocumentFragment();
+    var end = Math.min(shown.length, rendered + PAGE);
+    for (var i = rendered; i < end; i++) frag.appendChild(row(shown[i]));
+    $("results").appendChild(frag);
+    rendered = end;
+    $("more").hidden = rendered >= shown.length;
+    $("more").textContent = "Show more jobs (" + fmt(shown.length - rendered) + " left)";
+  }
+
+  // a button, not endless scrolling, so the page has a bottom to reach
+  $("more").addEventListener("click", renderMore);
+
+  // ---------- one job ----------
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+
+  function age(day) {
+    var d = today - day;
+    if (d <= 0) return "today";
+    if (d === 1) return "1 day ago";
+    if (d < 30) return d + " days ago";
+    var m = Math.round(d / 30);
+    return m + (m === 1 ? " month ago" : " months ago");
+  }
+
+  function row(j) {
+    var li = el("li", "job");
+    var logo = el("div", "job__logo", j.company.charAt(0));
+    logo.style.background = "hsl(" + hue(j.company) + " 45% 38%)";
+    logo.setAttribute("aria-hidden", "true");
+
+    var title = el("h3", "job__title");
+    var a = el("a", null, j.title);
+    a.href = /^https:\/\//.test(j.url) ? j.url : "#";
+    a.target = "_blank"; a.rel = "noopener";
+    title.appendChild(a);
+    if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "job__new", "NEW"));
+
+    var meta = el("p", "job__meta");
+    var co = el("button", "job__co", j.company);
+    co.type = "button";
+    co.title = "Show only " + j.company;
+    co.addEventListener("click", function () { $("q").value = j.company.toLowerCase(); run(); window.scrollTo({ top: 0 }); });
+    meta.append(co, j.location ? " · " + j.location : "");
+
+    var tags = el("div", "job__tags");
+    if (j.pay) tags.appendChild(el("span", "tag tag--pay", j.pay));
+    if (j.flags & 1) tags.appendChild(el("span", "tag tag--remote", "Remote"));
+    if (j.flags & 2) tags.appendChild(el("span", "tag tag--visa", "Sponsors visas"));
+    if (j.flags & 4) tags.appendChild(el("span", "tag tag--novisa", "No sponsorship"));
+    if (j.level === 1 || j.level === 2) tags.appendChild(el("span", "tag", data.levels[j.level]));
+    if (today - j.day > 60) tags.appendChild(el("span", "tag tag--stale", "Open 60+ days"));
+    j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+
+    var side = el("div", "job__side");
+    side.appendChild(el("span", "job__age", age(j.day)));
+    var star = el("button", "star", "★");
+    star.type = "button";
+    star.setAttribute("aria-pressed", saved[j.key] ? "true" : "false");
+    star.setAttribute("aria-label", "Save " + j.title + " at " + j.company);
+    star.addEventListener("click", function () {
+      if (saved[j.key]) delete saved[j.key]; else saved[j.key] = 1;
+      store("fr_saved", saved);
+      star.setAttribute("aria-pressed", saved[j.key] ? "true" : "false");
+    });
+    side.appendChild(star);
+
+    li.append(logo, title, side, meta, tags);
+    return li;
+  }
+
+  // ---------- events ----------
+  var timer;
+  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
+  controls.concat(toggles).forEach(function (k) { if (k !== "q") $(k).addEventListener("change", run); });
+  // only search links change the search; "#how" is just a jump on the page
+  window.addEventListener("hashchange", function () {
+    if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
+    readHash(); run();
+  });
+  $("reset").addEventListener("click", function () {
+    controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
+    toggles.forEach(function (k) { $(k).checked = false; });
+    run();
+  });
+  $("share").addEventListener("click", function () {
+    writeHash();
+    var url = location.href;
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+      .then(function () { toast("Link copied. Anyone who opens it sees this search."); })
+      .catch(function () { prompt("Copy this link:", url); });
+  });
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+})();

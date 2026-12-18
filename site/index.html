@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freshroles · every tech job, straight from the company</title>
+  <meta name="description" content="Search open jobs at hundreds of tech companies, read daily from their own careers pages. Filter by salary, visa sponsorship, remote and new-grad roles. Free, no signup.">
+  <meta name="theme-color" content="#0b0d0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="Freshroles: every new job" href="feeds/all.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Freshroles · every tech job, straight from the company">
+  <meta property="og:description" content="Jobs read daily from company careers pages. Salary, visa sponsorship, remote, new grad. Free, no signup.">
+  <meta property="og:image" content="https://arjunsingh-glitch.github.io/freshroles/assets/og.png">
+  <meta property="og:url" content="https://arjunsingh-glitch.github.io/freshroles/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/style.css?v=6">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Freshroles home"><span class="logo__dot"></span>freshroles</a>
+    <nav class="top__nav">
+      <a href="#how" data-scroll>How it works</a>
+      <a href="https://github.com/arjunsingh-glitch/freshroles" target="_blank" rel="noopener">GitHub</a>
+      <a class="tip tip--small" id="tip-top" href="#support" hidden>☕ Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Every job at <span id="h-companies">hundreds of</span> tech companies, <em>straight from the source.</em></h1>
+      <p class="hero__sub">Read every day from each company's own careers page. No reposts, no recruiters, no signup. Salary, visa sponsorship and remote, pulled from the posting itself.</p>
+      <ul class="stats" id="stats" aria-live="polite">
+        <li><b id="s-jobs">–</b> open roles</li>
+        <li><b id="s-new">–</b> posted since yesterday</li>
+        <li><b id="s-pay">–</b> show the salary</li>
+        <li><b id="s-visa">–</b> mention visa sponsorship</li>
+      </ul>
+    </section>
+
+    <section class="search" aria-label="Search jobs">
+      <div class="search__bar">
+        <input id="q" type="search" placeholder="Job title, company or skill: “backend go”, “stripe”, “designer”" autocomplete="off" aria-label="Search">
+        <select id="region" aria-label="Location">
+          <option value="">Anywhere</option>
+        </select>
+      </div>
+      <div class="chips" role="group" aria-label="Filters">
+        <select id="posted" class="chip" aria-label="Posted">
+          <option value="">Any date</option>
+          <option value="1">Since yesterday</option>
+          <option value="3">Last 3 days</option>
+          <option value="7">Last week</option>
+          <option value="30">Last month</option>
+        </select>
+        <select id="level" class="chip" aria-label="Level"><option value="">Any level</option></select>
+        <select id="cat" class="chip" aria-label="Role"><option value="">Any role</option></select>
+        <select id="pay" class="chip" aria-label="Salary">
+          <option value="">Any salary</option>
+          <option value="1">Salary shown</option>
+          <option value="60000">$60k+</option>
+          <option value="100000">$100k+</option>
+          <option value="150000">$150k+</option>
+          <option value="200000">$200k+</option>
+          <option value="250000">$250k+</option>
+        </select>
+        <label class="chip chip--toggle"><input type="checkbox" id="remote"> Remote</label>
+        <label class="chip chip--toggle"><input type="checkbox" id="visa"> Sponsors visas</label>
+        <label class="chip chip--toggle"><input type="checkbox" id="fresh"> Hide 60+ day old</label>
+        <label class="chip chip--toggle"><input type="checkbox" id="saved"> ★ Saved</label>
+        <button class="chip chip--ghost" id="reset" type="button">Reset</button>
+      </div>
+      <div class="bar">
+        <p id="count" class="bar__count">Loading jobs…</p>
+        <div class="bar__right">
+          <select id="sort" class="chip" aria-label="Sort">
+            <option value="new">Newest</option>
+            <option value="pay">Highest pay</option>
+          </select>
+          <button class="chip chip--solid" id="share" type="button">Copy link to this search</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Results">
+      <ol id="results" class="results"></ol>
+      <button id="more" class="more" type="button" hidden>Show more jobs</button>
+      <p id="empty" class="empty" hidden>No jobs match. Try fewer filters.</p>
+    </section>
+
+    <section class="how" id="how">
+      <h2>How it works</h2>
+      <div class="how__grid">
+        <div>
+          <h3>Straight from the company</h3>
+          <p>Most tech companies post jobs through Greenhouse, Lever or Ashby. All three publish each company's openings as public data. Freshroles reads them every day, so every listing links to the company's own application page.</p>
+        </div>
+        <div>
+          <h3>Salary</h3>
+          <p>US pay-transparency laws mean many postings now include a range. Freshroles reads the range from the posting text or the job board's salary field. Pay in other currencies is converted roughly for filtering, but shown as written.</p>
+        </div>
+        <div>
+          <h3>Visa sponsorship</h3>
+          <p>“Sponsors visas” means the posting says so. Postings that say they <em>can't</em> sponsor are marked too. Most postings say nothing either way, so always confirm with the company.</p>
+        </div>
+        <div>
+          <h3>Get new jobs automatically</h3>
+          <p>Subscribe in any RSS reader, or turn a feed into email with a free service like Blogtrottr:</p>
+          <ul class="feeds" id="feeds"></ul>
+        </div>
+      </div>
+    </section>
+    <section class="support" id="support" hidden>
+      <h2>Keep Freshroles free</h2>
+      <p class="support__lede">No ads, no paid tier, no selling your data. If Freshroles helped you, a small tip keeps it running. It's completely optional, and sharing the link helps just as much.</p>
+      <div class="support__grid">
+        <div class="support__card" id="support-paypal" hidden>
+          <h3>From anywhere</h3>
+          <p>Card or PayPal balance, any currency.</p>
+          <a class="tip" id="pay-paypal" href="#" target="_blank" rel="noopener">☕ Tip with PayPal</a>
+        </div>
+        <div class="support__card support__card--upi" id="support-upi" hidden>
+          <img src="assets/upi-qr.png" alt="UPI QR code to tip Arjun Singh" width="132" height="132" loading="lazy">
+          <div>
+            <h3>From India (UPI)</h3>
+            <p>Scan with GPay, PhonePe, Paytm or any UPI app.</p>
+            <a class="tip" id="pay-upi" href="#" hidden>Open my UPI app</a>
+            <p class="support__id">UPI ID: <button type="button" id="copy-upi"></button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Built by <a id="author" href="https://arjunsingh-glitch.github.io" target="_blank" rel="noopener">Arjun Singh</a>. Free and open source. <span id="updated"></span></p>
+    <p><a id="tip-bottom" href="#support" hidden>☕ Support Freshroles</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js?v=2"></script>
+  <script src="assets/app.js?v=5"></script>
+</body>
+</html>
