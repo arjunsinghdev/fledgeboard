@@ -809,3 +809,330 @@ Unstop
 Instahyre
 Apna | apna
 Naukri
+# India-based or India-heavy hiring
+Flipkart
+Myntra
+Paytm
+Pocket FM | pocketfm
+Kuku FM | kukufm
+Dailyhunt | dailyhunt, versemedia
+Rebel Foods | rebelfoods
+Mamaearth | mamaearth, honasa
+boAt | boat, boatlifestyle
+Pepperfry
+Practo
+PharmEasy
+Tata 1mg | tata1mg, 1mg
+Innovaccer
+Icertis
+Hevo Data | hevodata, hevo
+Fyle
+Plum | plum, plumhq
+Leena AI | leenaai, leena
+Sarvam AI | sarvam, sarvamai
+Krutrim
+Glance | glance, inmobiglance
+Simpl | simpl, getsimpl
+Navi | navi, navitechnologies
+Upstox
+Angel One | angelone
+INDmoney | indmoney
+Kissht
+KreditBee
+Rupeek
+MPL | mpl, mobilepremierleague
+WinZO | winzo
+Games24x7 | games24x7
+Nazara
+Classplus
+Teachmint
+Testbook
+Adda247
+CleverTap
+MoEngage
+WebEngage
+LambdaTest
+Postman India | postman
+Freshworks India | freshworks
+Chargebee India | chargebee
+Zoomcar
+Park+ | parkplus
+Cult.fit | cultfit, curefit
+HealthifyMe | healthifyme
+Ultrahuman
+Even Healthcare | even, evenhealthcare
+Pristyn Care | pristyncare
+Cashify
+Licious India | licious
+Country Delight | countrydelight
+Zepto India | zepto, zeptonow
+Swiggy India | swiggy
+Meesho India | meesho
+Ninjacart
+DeHaat
+Captain Fresh | captainfresh
+Jumbotail
+Vymo
+Yubi | yubi, credavenue
+Signzy
+IDfy
+Perfios India | perfios
+FamPay | fampay
+Uni Cards | uni, unicards
+OneCard | onecard, fplabs
+Slice India | sliceit
+EnKash
+Open Financial | open, openfinancial
+Khatabook India | khatabook
+Dukaan | dukaan, mydukaan
+Instamojo
+Paytm Money | paytmmoney
+Groww India | groww
+Atlan India | atlan
+Gojek
+Grab
+Sea Group | sea, seagroup
+Shopee
+Tokopedia
+Agoda
+Canva India | canva
+Deloitte | deloitte
+EY | ey
+KPMG
+PwC | pwc
+Accenture
+Mu Sigma | musigma
+Fractal Analytics | fractal, fractalanalytics
+Tiger Analytics | tigeranalytics
+LatentView Analytics | latentview
+Tredence
+Quantiphi
+Sigmoid | sigmoid, sigmoidanalytics
+MathCo | mathco, themathcompany
+Gramener
+EXL | exl, exlservice
+ZS Associates | zs, zsassociates
+Course5 Intelligence | course5i, course5
+
+# Small, young startups (many YC); fewer applicants per role
+Mintlify
+Cal.com | calcom, cal
+Infisical
+Highlight | highlight, highlightio
+Speakeasy | speakeasy, speakeasyapi
+Warp | warp, warpdotdev
+Raycast
+Zed Industries | zed, zedindustries
+Dagster Labs | dagster, dagsterlabs
+Prefect
+Coder | coder
+Tines
+Langfuse
+Helicone
+Tavus
+Cartesia
+Vapi
+Bland AI | bland, blandai
+Retell AI | retellai, retell
+Browserbase
+E2B | e2b
+Firecrawl | firecrawl, mendable
+Mem0 | mem0
+Letta
+Unstructured
+Reducto
+Extend | extend
+Hamming AI | hamming, hammingai
+Greptile
+CodeRabbit | coderabbit
+Ellipsis | ellipsis
+Magic | magic, magicdev
+Continue | continue, continuedev
+Tabby | tabbyml
+Dub | dub, dubco
+Trigger | trigger
+Plain | plain
+Campsite
+Height | height
+Cron | cron
+Arc Browser | thebrowsercompany, browsercompany
+Tldraw
+Liveblocks
+PartyKit | partykit
+Convex | convex, convex-dev
+Turso | turso, chiselstrike
+Xata
+Nhost
+Appwrite
+Hasura India | hasura
+Medusa | medusa, medusajs
+Saleor
+Strapi
+Directus
+Payload | payload, payloadcms
+Sanity | sanity, sanityio
+Storyblok
+Builder.io | builderio, builder
+Plasmic
+Hightouch Labs | hightouch
+Polar | polar, polarsh
+Lemon Squeezy | lemonsqueezy
+Paddle
+Chargebee Labs | chargebee
+Orb | orb, withorb
+Metronome
+Stigg
+Lago | lago, getlago
+Rillet
+Campfire | campfire
+Numeric | numeric
+Puzzle Financial | puzzle
+Ramp Labs | ramp
+Hebbia AI | hebbia
+Rogo AI | rogo
+Basis | basis
+Tennr
+Assort Health | assorthealth
+Freed | freed, getfreed
+Ambience | ambience
+OpenEvidence | openevidence
+Nourish | nourish
+Cofactor AI | cofactor
+Cleric
+Traversal
+Resolve AI | resolveai, resolve
+Parity | parity
+Keywords AI | keywordsai
+Spline | spline
+Rive | rive
+Jitter | jitter
+Fig | fig
+Graphite Labs | graphite
+Trunk | trunk, trunkio
+Depot | depot
+Blacksmith | blacksmith
+Namespace | namespace, namespacelabs
+Warpstream | warpstream
+Tinybird
+ClickHouse | clickhouse
+MotherDuck
+Hydra | hydra, hydradb
+ParadeDB | paradedb
+Neon Labs | neon
+Electric SQL | electricsql, electric
+Triplit
+Instant | instant, instantdb
+Zero | zero, rocicorp
+Ditto | ditto, dittolive
+Knock | knock, knocklabs
+Novu
+Courier | courier, trycourier
+Loops | loops
+Customer.io Labs | customerio
+Attio Labs | attio
+Twenty | twenty, twentycrm
+Folk | folk, folkapp
+Clay Labs | clay
+Default | default, usedefault
+Koala | koala, getkoala
+Unify GTM | unify, unifygtm
+Actively AI | activelyai, actively
+11x | 11x, elevenx
+Artisan | artisan, artisanai
+Relevance AI | relevanceai
+Gumloop
+Lindy AI | lindy
+Induced AI | induced
+Ema | ema, emaai
+Hyperbound
+Siro | siro
+Avoma
+tl;dv | tldv
+Supernormal
+Circleback
+Jamie | jamie
+Fireflies | firefliesai, fireflies
+Cluely
+Superhuman
+Shortwave
+Notion Labs | notion
+Tome AI | tome
+Pitch | pitch
+Beautiful.ai | beautifulai
+Rows | rows
+Equals | equals
+Grid | grid
+Causal Labs | causal
+Hex Technologies | hex
+Count | count
+Evidence | evidence, evidencedev
+Lightdash
+Metabase
+Preset | preset, presetio
+Cube Dev | cubedev
+Omni Analytics | omni, omnianalytics
+Sigma Computing | sigmacomputing, sigma
+Mode Analytics | mode, modeanalytics
+Julius AI | julius, juliusai
+Akkio
+Obviously AI | obviouslyai
+Hightouch Data | hightouch
+Polytomic
+Fivetran Labs | fivetran
+Estuary | estuary
+Artie | artie
+PeerDB | peerdb
+Gretel | gretel
+Tonic | tonic, tonicai
+Datafold
+Monte Carlo | montecarlodata, montecarlo
+Bigeye
+Anomalo
+Atlan Labs | atlan
+Secoda
+Select Star | selectstar
+Castor | castor, castordoc
+Euno | euno
+Stemma | stemma
+# small Indian startups
+Plane | plane, makeplane
+Appsmith India | appsmith
+ToolJet | tooljet
+Chatwoot
+Hoppscotch
+SigNoz
+Middleware | middleware, middlewarelabs
+Keploy
+Requestly
+Dyte
+100ms | 100ms
+Rocket.new | rocketnew, rocket
+Emergent | emergent, emergentlabs
+Composio
+Smallest AI | smallestai, smallest
+Gnani AI | gnani, gnaniai
+Bolna
+Atomicwork
+Spyne | spyne
+Rocketlane India | rocketlane
+Fello | fello
+Zluri
+Sprinto
+Scrut Automation | scrut
+Toplyne
+Peppertype | peppertype
+Pixis
+Plivo
+Exotel India | exotel
+Zocket
+Superjoin
+Infra.Market India | inframarket
+Clarisights
+Rattle | rattle, gorattle
+Hiver
+SpotDraft
+Dodo Payments | dodopayments, dodo
+Juspay India | juspay
+Setu India | setu
+Decentro
+Cashfree India | cashfree
