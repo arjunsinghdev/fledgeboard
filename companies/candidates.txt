@@ -1,0 +1,811 @@
+# One company per line: "Name" or "Name | board-slug, other-slug".
+# `freshroles discover` finds which ATS hosts each one and writes companies.json.
+# AI
+OpenAI
+Anthropic
+Scale AI | scaleai
+Cohere
+Mistral AI | mistral
+Perplexity | perplexity, perplexityai
+Hugging Face | huggingface
+Runway | runwayml, runway
+ElevenLabs | elevenlabs
+Character.AI | character, characterai
+Glean | gleanwork, glean
+Harvey | harvey
+Sierra | sierra
+Decagon | decagon
+Cursor | anysphere, cursor
+Anysphere
+Replit
+Codeium | codeium, windsurf
+Cognition | cognition
+Poolside | poolside
+Together AI | togetherai, together
+Fireworks AI | fireworksai
+Modal | modal
+Baseten | baseten
+Replicate
+Pinecone
+Weaviate
+Qdrant
+LangChain | langchain
+LlamaIndex | llamaindex
+Weights & Biases | wandb
+Labelbox
+Snorkel AI | snorkelai
+Writer | writer
+Jasper | jasper
+Copy.ai | copyai
+Synthesia
+Descript
+Pika | pika
+Suno | suno
+Midjourney
+Stability AI | stabilityai
+Adept | adept
+Inflection AI | inflectionai
+xAI | xai
+Figure | figureai, figure
+Physical Intelligence | physicalintelligence
+Skild AI | skildai
+Abridge | abridge
+Hebbia
+Rogo | rogo
+Hippocratic AI | hippocraticai
+Tome
+Gamma | gamma
+Lovable | lovable
+Bolt | bolt
+Hex | hex
+Clay | clay, claylabs
+Lindy | lindy
+Mem | mem
+Granola | granola
+Read AI | readai
+Otter.ai | otterai
+Fathom | fathom
+Gong
+Outreach
+Salesloft
+Apollo.io | apolloio
+Attio
+Instantly | instantly
+Unify | unify
+Rox | rox
+Common Room | commonroom
+Pylon | pylon, usepylon
+Intercom
+Ada | ada, adasupport
+Cresta
+ASAPP
+Observe.AI | observeai
+Uniphore
+Moveworks
+Writer AI | writer
+Cleanlab
+Arize AI | arizeai
+Galileo | galileo
+Humanloop
+Vellum | vellum
+Braintrust | braintrust, braintrustdata
+Scale | scale
+SambaNova | sambanovasystems
+Cerebras | cerebrassystems, cerebras
+Groq
+Lambda | lambda, lambdalabs
+CoreWeave
+Crusoe | crusoe, crusoeenergy
+Etched | etched
+Lightmatter
+d-Matrix | dmatrix
+Tenstorrent
+SiFive
+# Fintech
+Stripe
+Ramp
+Brex
+Mercury | mercury
+Plaid
+Chime
+Affirm
+Robinhood
+Coinbase
+Kraken | kraken, krakendigitalassetexchange
+Gemini | gemini
+Circle | circle
+Ripple
+Chainalysis
+Fireblocks
+Anchorage Digital | anchorage, anchoragedigital
+Paxos
+Alchemy | alchemy
+Consensys
+Uniswap Labs | uniswaplabs, uniswap
+OpenSea
+Phantom
+MoonPay
+Gusto
+Rippling
+Deel
+Remote | remote, remotecom
+Oyster | oyster, oysterhr
+Papaya Global | papayaglobal
+Justworks
+Carta
+Pilot | pilot, pilothq
+Bench
+Melio
+Bill.com | billcom, bill
+Tipalti
+Navan | navan, tripactions
+Expensify
+Airwallex
+Wise | wise, transferwise
+Revolut
+Monzo
+N26
+Klarna
+Checkout.com | checkoutcom, checkout
+Adyen
+Marqeta
+Toast
+Square | square
+Block | block
+Cash App | cashapp
+SoFi
+Upstart
+Nubank
+Dave | dave
+Current | current
+Step | step
+Acorns
+Betterment
+Wealthfront
+Public | public, publiccom
+Webull
+Alpaca | alpaca
+Modern Treasury | moderntreasury
+Increase | increase
+Unit | unit, unitfinance
+Column | column
+Lithic
+Highnote
+Synctera
+Treasury Prime | treasuryprime
+Payoneer
+Flywire
+Remitly
+Wave | wave
+Sardine | sardine
+Persona | persona, withpersona
+Alloy | alloy
+Socure
+Plaid Inc | plaid
+Pipe | pipe
+Clearco
+Capchase
+Arc | arc
+Tally | tally
+Petal
+Mission Lane | missionlane
+Imprint | imprint
+Bilt Rewards | bilt, biltrewards
+Ramp Network | rampnetwork
+Rho | rho
+Novo | novo
+Found | found
+Lili | lili
+Relay Financial | relayfinancial
+Jiko
+Puzzle | puzzle
+Digits | digits
+Mosaic | mosaic
+Runway Financial | runwayfinancial
+Causal
+Cube | cube
+Pigment
+Vena
+Abacus | abacus
+Zip | zip, ziphq
+Coupa
+Tradeshift
+Ironclad
+Juro
+LinkSquares
+# Devtools / infra
+Vercel
+Netlify
+Supabase
+PlanetScale
+Neon | neon, neondatabase
+Cockroach Labs | cockroachlabs
+MongoDB
+Elastic
+Redis | redis
+Confluent
+Databricks
+Snowflake
+dbt Labs | dbtlabsinc, dbtlabs
+Fivetran
+Airbyte
+Hightouch
+Census | census, getcensus
+Segment | segment
+Amplitude
+Mixpanel
+Heap | heap
+PostHog
+Statsig
+LaunchDarkly
+Split | split
+Optimizely
+Sentry | sentry
+Datadog
+New Relic | newrelic
+Grafana Labs | grafanalabs
+Honeycomb | honeycomb
+Chronosphere
+Observe Inc | observeinc
+Cribl
+Sumo Logic | sumologic
+PagerDuty
+incident.io | incidentio
+FireHydrant
+Rootly
+GitLab
+GitHub | github
+Atlassian
+JetBrains
+Postman
+Kong | kong
+Tailscale
+Cloudflare
+Fastly
+Akamai
+DigitalOcean
+Linode
+Render | render
+Fly.io | flyio
+Railway | railway
+Heroku
+HashiCorp
+Pulumi
+Spacelift
+env0 | env0
+Harness | harness
+CircleCI
+Buildkite
+Temporal | temporal, temporaltechnologies
+Retool
+Airplane | airplane
+Appsmith
+Zapier
+Make | make
+n8n
+Workato
+Tray.io | trayio
+Pipedream
+Inngest
+Trigger.dev | triggerdev
+Resend
+Clerk | clerk
+Auth0
+Stytch
+WorkOS
+Okta
+1Password | 1password
+Bitwarden
+Dashlane
+Snyk
+Semgrep | semgrep, r2c
+Socket | socket, socketdev
+Chainguard
+Wiz | wiz, wizinc
+Orca Security | orcasecurity
+Lacework
+Sysdig
+Aqua Security | aquasecurity
+Abnormal Security | abnormalsecurity
+Material Security | materialsecurity
+Vanta
+Drata
+Secureframe
+Huntress
+Arctic Wolf | arcticwolf
+Expel | expel
+Red Canary | redcanary
+SentinelOne
+CrowdStrike
+Rapid7
+Tanium
+Island | island
+Cyera
+Chainalysis Inc | chainalysis
+Teleport | teleport, gravitational
+Twingate
+Netskope
+Zscaler
+Illumio
+Coalition | coalition
+At-Bay | atbay
+Material | material
+Docker
+Grafana | grafana
+Sourcegraph
+Graphite | graphite, withgraphite
+Linear
+Notion
+Coda
+Airtable
+Asana
+Monday.com | mondaycom, monday
+ClickUp
+Miro
+Figma
+Canva
+Loom
+Calendly
+Zoom
+Slack
+Discord
+Dropbox
+Box | box, boxinc
+Smartsheet
+Webflow
+Framer
+Squarespace
+Wix
+Shopify
+BigCommerce
+Klaviyo
+Mailchimp
+Braze
+Iterable
+Customer.io | customerio
+Attentive
+Postscript
+Gorgias
+Yotpo
+Recharge | recharge, rechargepayments
+Bolt Financial | boltfinancial
+Faire
+Whatnot
+Depop
+Poshmark
+StockX
+GOAT | goat, goatgroup
+Fanatics
+DraftKings
+FanDuel
+Underdog | underdog, underdogfantasy
+PrizePicks
+Sleeper | sleeper
+Strava
+Peloton
+Whoop
+Oura
+Calm
+Headspace
+Noom
+Hims & Hers | himshers, hims
+Ro | ro
+Thirty Madison | thirtymadison
+Cerebral
+Talkspace
+Lyra Health | lyrahealth
+Spring Health | springhealth
+Modern Health | modernhealth
+Headway | headway
+Alma | alma
+Grow Therapy | growtherapy
+Rula | rula
+SonderMind
+Included Health | includedhealth
+Oscar Health | oscar, oscarhealth
+Devoted Health | devotedhealth, devoted
+Clover Health | cloverhealth
+Cityblock Health | cityblockhealth, cityblock
+One Medical | onemedical
+Carbon Health | carbonhealth
+Forward | forward, goforward
+Tia | tia
+Maven Clinic | mavenclinic
+Kindbody
+Carrot Fertility | carrotfertility, carrot
+Progyny
+Color Health | color
+Tempus
+Flatiron Health | flatironhealth
+Komodo Health | komodohealth
+Datavant
+Veeva Systems | veeva
+Benchling
+Recursion | recursionpharmaceuticals, recursion
+Insitro
+Ginkgo Bioworks | ginkgobioworks, ginkgo
+Zymergen
+Twist Bioscience | twistbioscience
+10x Genomics | 10xgenomics
+Grail | grail
+Freenome
+Natera
+Guardant Health | guardanthealth
+Owkin
+PathAI
+Viz.ai | vizai
+Nuna
+Commure
+Athelas
+Zocdoc
+GoodRx
+Capsule | capsule
+Alto Pharmacy | alto, altopharmacy
+Truepill
+Medely
+Nomad Health | nomadhealth
+Incredible Health | incrediblehealth
+Hinge Health | hingehealth
+Sword Health | swordhealth
+Omada Health | omadahealth
+Virta Health | virtahealth, virta
+Livongo
+Garner Health | garnerhealth
+Ribbon Health | ribbonhealth
+Turquoise Health | turquoisehealth
+Candid Health | candidhealth
+Cedar | cedar
+Olive AI | oliveai
+Akasa
+Notable Health | notablehealth
+Suki | suki, sukiai
+Nabla
+Ambience Healthcare | ambiencehealthcare
+# Consumer & marketplaces
+Airbnb
+Uber
+Lyft
+DoorDash | doordashusa, doordash
+Instacart
+Gopuff
+Postmates
+Grubhub
+Turo
+Getaround
+Vacasa
+Hipcamp
+Sonder
+Zillow
+Redfin
+Opendoor
+Compass | compass, urbancompass
+Divvy Homes | divvyhomes
+Pacaso
+Roofstock
+Bilt
+Belong | belong, belonghome
+Arrived | arrived, arrivedhomes
+Fundrise
+Reddit
+Pinterest
+Snap | snapchat, snap
+Tinder | tinder
+Bumble
+Hinge | hinge
+Match Group | matchgroup
+Nextdoor
+Quora
+Medium
+Substack
+Patreon
+Kickstarter
+GoFundMe
+Etsy
+Wayfair
+Chewy
+Warby Parker | warbyparker
+Allbirds
+Glossier
+Away | away, awaytravel
+Rent the Runway | renttherunway
+ThredUp
+The RealReal | therealreal
+Vinted
+Duolingo
+Coursera
+Udemy
+Chegg
+Quizlet
+Brainly
+Khan Academy | khanacademy
+Outschool
+Masterclass
+Brilliant | brilliant, brilliantorg
+Codecademy
+Replit Inc | replit
+Spotify
+SoundCloud
+Twitch
+Roblox
+Epic Games | epicgames
+Riot Games | riotgames
+Unity | unity3d, unity
+Niantic
+Discord Inc | discord
+Scopely
+Playstudios
+Skillz
+Jam City | jamcity
+Netflix
+Hulu
+Peacock
+Paramount
+Warner Bros | warnerbros
+Vimeo
+Mux
+Cameo
+Strava Inc | strava
+AllTrails
+Komoot
+Life360
+Ring | ring
+Wyze
+SimpliSafe
+Arlo
+Eight Sleep | eightsleep
+Hydrow
+Tonal
+Mirror
+Future | future
+# SaaS
+HubSpot
+Salesforce
+Zendesk
+Freshworks
+Twilio
+SendGrid
+Workday
+ServiceNow
+Gainsight
+Totango
+ChurnZero
+Vitally
+Pendo
+FullStory
+Hotjar
+Contentsquare
+Qualtrics
+SurveyMonkey | surveymonkey, momentive
+Typeform
+Jotform
+Tally Forms | tallyforms
+DocuSign
+PandaDoc
+Dropbox Sign | hellosign
+Lattice
+Culture Amp | cultureamp
+15Five | 15five
+Leapsome
+BambooHR
+Namely
+HiBob | hibob
+Personio
+Greenhouse | greenhouse
+Lever | lever
+Ashby | ashby
+Gem | gem
+Paradox | paradox
+HireRight
+Checkr
+Certn
+Sterling
+Workable
+SmartRecruiters
+Teamtailor
+Wellfound | wellfound, angellist
+AngelList
+Handshake | handshake, joinhandshake
+Indeed
+LinkedIn
+Glassdoor
+ZipRecruiter
+Hired | hired
+Toptal
+Upwork
+Fiverr
+Andela
+Turing | turing
+Braintrust Network | usebraintrust
+Contra | contra
+Catalant
+Mercor | mercor
+Micro1 | micro1
+Outlier | outlier
+Surge AI | surgeai
+Invisible Technologies | invisibletech, invisible
+Sama | sama
+Appen
+DataAnnotation | dataannotation
+Procore
+Autodesk
+Samsara
+Motive | motive, keeptruckin, gomotive
+Flexport
+Convoy
+Project44 | project44
+FourKites
+Stord
+ShipBob
+Shippo
+EasyPost
+Deliverr
+Veho
+Bringg
+Onfleet
+Route | route
+Loop Returns | loopreturns
+Narvar
+Anduril
+Shield AI | shieldai
+Palantir
+Saronic | saronic
+Hadrian | hadrian
+Hermeus
+SpaceX
+Relativity Space | relativity, relativityspace
+Rocket Lab | rocketlab
+Firefly Aerospace | fireflyspace, firefly
+Astranis
+Planet | planet, planetlabs
+Varda Space | varda, vardaspace
+Impulse Space | impulsespace
+Joby Aviation | jobyaviation
+Archer Aviation | archer, archeraviation
+Zipline | zipline, flyzipline
+Skydio
+Boston Dynamics | bostondynamics
+Agility Robotics | agilityrobotics
+Apptronik
+1X | 1x, 1xtechnologies
+Nuro
+Aurora | aurora, aurorainnovation
+Waymo
+Cruise | cruise
+Zoox
+Kodiak Robotics | kodiak
+Gatik
+Wayve
+Applied Intuition | appliedintuition
+Scale Robotics | scalerobotics
+Formlabs
+Desktop Metal | desktopmetal
+Markforged
+Carbon | carbon
+Rivian
+Lucid Motors | lucidmotors, lucid
+Tesla
+Redwood Materials | redwoodmaterials
+Commonwealth Fusion | commonwealthfusionsystems, cfs
+Helion Energy | helionenergy, helion
+TAE Technologies | tae
+Form Energy | formenergy
+Fervo Energy | fervoenergy
+Arcadia | arcadia
+Palmetto | palmetto
+Sunrun
+Aurora Solar | aurorasolar
+Watershed | watershed, watershedclimate
+Pachama
+Patch | patch
+Charm Industrial | charmindustrial
+Heirloom | heirloom, heirloomcarbon
+Climeworks
+Span | span, spanio
+Rewiring America | rewiringamerica
+Octopus Energy | octopusenergy
+Ohm Analytics | ohm
+# More YC-style and growth startups
+Brex Inc | brex
+Deel Inc | deel
+Retool Inc | retool
+Webflow Inc | webflow
+Faire Wholesale | faire
+Gusto Inc | gusto
+Flexport Inc | flexport
+Checkr Inc | checkr
+Segment Inc | segment
+PagerDuty Inc | pagerduty
+Instabase
+Rippling Inc | rippling
+Benchling Inc | benchling
+Vanta Inc | vanta
+Zepto | zepto
+Razorpay
+CRED | cred, dreamplug
+Meesho
+Swiggy
+Zomato
+PhonePe
+Groww
+Zerodha
+Postman Inc | postman
+BrowserStack
+Freshworks Inc | freshworks
+Chargebee
+Zoho
+InMobi
+Unacademy
+upGrad | upgrad
+Byju's | byjus
+ShareChat
+Dream11
+Sprinklr
+Druva
+Hasura
+Atlan
+Rocketlane
+Mindtickle
+Darwinbox
+Whatfix
+Exotel
+Gupshup
+Yellow.ai | yellowai
+Haptik
+Observe | observe
+Ola | ola, olaelectric
+Ather Energy | atherenergy
+Rapido
+Urban Company | urbancompany
+Nykaa
+Lenskart
+Licious
+Slice | slice, sliceit
+Jupiter | jupiter, jupitermoney
+Fi Money | fi, epifi
+Smallcase
+Jar | jar
+Khatabook
+OkCredit
+BharatPe
+Pine Labs | pinelabs
+Juspay
+Cashfree
+Setu | setu
+Perfios
+M2P Fintech | m2p
+Zeta | zeta, zetasuite
+Acko
+Digit Insurance | digit
+PolicyBazaar
+Cars24
+Spinny
+CarDekho
+OYO | oyo, oyorooms
+MakeMyTrip
+Ixigo
+Delhivery
+Shiprocket
+BlackBuck
+Rivigo
+Porter | porter
+Dunzo
+Blinkit
+BigBasket
+Udaan
+Moglix
+Infra.Market | inframarket
+Zetwerk
+OfBusiness
+Physics Wallah | physicswallah
+Vedantu
+Eruditus
+Scaler | scaler, interviewbit
+Masai School | masaischool
+Coding Ninjas | codingninjas
+GeeksforGeeks
+HackerRank
+HackerEarth
+Unstop
+Instahyre
+Apna | apna
+Naukri
