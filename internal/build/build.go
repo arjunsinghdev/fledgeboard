@@ -54,6 +54,7 @@ type Dataset struct {
 	Keys         []string `json:"company_keys"`  // ats/board of each company, for the next run
 	CompanyJobs  []int    `json:"company_jobs"`  // open roles per company
 	CompanySmall []bool   `json:"company_small"` // startups and small teams: fewer applicants per role
+	CompanyURLs  []string `json:"company_urls"`  // each company's job link with "{id}" for the job id; a job whose url is "" uses it
 	Levels       []string `json:"levels"`
 	Categories   []string `json:"categories"`
 	Regions      []string `json:"regions"`
@@ -97,8 +98,46 @@ type Job struct {
 	Exp       int // years of experience asked for, -1 if not stated
 }
 
-func (j Job) row() []any {
-	return []any{j.ID, j.Company, j.Title, j.Location, j.Flags, j.Regions, j.Level, j.Category, j.PayMin, j.PayMax, j.Pay, j.PostedDay, j.Tags, j.URL, j.Exp}
+func (j Job) row(urlTpl string) []any {
+	url := j.URL
+	if urlTpl != "" && expandURL(urlTpl, j.ID) == url {
+		url = "" // the site rebuilds it from the company's pattern
+	}
+	return []any{j.ID, j.Company, j.Title, j.Location, j.Flags, j.Regions, j.Level, j.Category, j.PayMin, j.PayMax, j.Pay, j.PostedDay, j.Tags, url, j.Exp}
+}
+
+// urlPattern is a job's link with its id replaced by "{id}", or "" if the
+// link doesn't hold the id.
+func urlPattern(url, id string) string {
+	if len(id) < 4 || strings.Contains(url, "{id}") || !strings.Contains(url, id) {
+		return ""
+	}
+	return strings.ReplaceAll(url, id, "{id}")
+}
+
+func expandURL(tpl, id string) string { return strings.ReplaceAll(tpl, "{id}", id) }
+
+// companyURLs picks, for each company, the link pattern most of its jobs follow.
+func companyURLs(companies int, jobs []Job) []string {
+	counts := make([]map[string]int, companies)
+	for _, j := range jobs {
+		if p := urlPattern(j.URL, j.ID); p != "" {
+			if counts[j.Company] == nil {
+				counts[j.Company] = map[string]int{}
+			}
+			counts[j.Company][p]++
+		}
+	}
+	out := make([]string, companies)
+	for i, m := range counts {
+		best := 0
+		for p, n := range m {
+			if n > best || (n == best && p < out[i]) {
+				out[i], best = p, n
+			}
+		}
+	}
+	return out
 }
 
 // Previous is what the last published dataset said: the posted day of every
@@ -129,6 +168,7 @@ func LoadPrevious(path string) (Previous, error) {
 	var d struct {
 		Fields []string `json:"fields"`
 		Keys   []string `json:"company_keys"`
+		URLs   []string `json:"company_urls"`
 		Tags   []string `json:"tags"`
 		Jobs   [][]any  `json:"jobs"`
 	}
@@ -164,6 +204,9 @@ func LoadPrevious(path string) (Previous, error) {
 			Flags: num(r, "flags"), Regions: num(r, "regions"), Level: num(r, "level"), Category: num(r, "category"),
 			PayMin: num(r, "pay_min"), PayMax: num(r, "pay_max"), Pay: str(r, "pay"),
 			PostedDay: num(r, "posted_day"), URL: str(r, "url"), Tags: []int{}, Exp: -1,
+		}
+		if j.URL == "" && ci < len(d.URLs) && d.URLs[ci] != "" {
+			j.URL = expandURL(d.URLs[ci], j.ID)
 		}
 		if i, ok := col["exp"]; ok && i < len(r) {
 			j.Exp = num(r, "exp")
@@ -307,9 +350,10 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 		// nothing (famous companies with few openings still get flooded)
 		d.CompanySmall[i] = small[k] && d.CompanyJobs[i] < 60
 	}
+	d.CompanyURLs = companyURLs(len(d.Companies), jobs)
 	companiesWithJobs := map[int]bool{}
 	for _, j := range jobs {
-		d.Jobs = append(d.Jobs, j.row())
+		d.Jobs = append(d.Jobs, j.row(d.CompanyURLs[j.Company]))
 		companiesWithJobs[j.Company] = true
 		if j.PostedDay >= today-1 {
 			d.Stats.New24h++
@@ -358,6 +402,9 @@ func limit(s []string, n int) []string {
 	return s
 }
 
+// FirstJobs is how many of the newest jobs go in first.json: one page of the site's list.
+const FirstJobs = 40
+
 // Write saves the dataset (with the company keys the next run needs) and
 // the RSS feeds under dir.
 func Write(dir, siteURL string, d *Dataset, jobs []Job) error {
@@ -372,6 +419,15 @@ func Write(dir, siteURL string, d *Dataset, jobs []Job) error {
 		return err
 	}
 	if err := os.WriteFile(filepath.Join(dir, "data", "jobs.json"), b, 0o644); err != nil {
+		return err
+	}
+	// the newest jobs alone, so the page has a list to show while jobs.json downloads
+	first := *d
+	first.Jobs = d.Jobs[:min(len(d.Jobs), FirstJobs)]
+	if b, err = json.Marshal(first); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(dir, "data", "first.json"), b, 0o644); err != nil {
 		return err
 	}
 	stats, _ := json.Marshal(struct {
