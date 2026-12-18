@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
  <channel>
-  <title>Freshroles: New internships and new-grad jobs</title>
-  <link>https://arjunsingh-glitch.github.io/freshroles/#level=1,2</link>
-  <description>New internships and new-grad jobs, straight from company careers pages. Updated daily.</description>
+  <title>Freshroles: New jobs for freshers (intern, new grad, 0-1 years)</title>
+  <link>https://arjunsingh-glitch.github.io/freshroles/#fresher=1</link>
+  <description>New jobs for freshers (intern, new grad, 0-1 years), straight from company careers pages. Updated daily.</description>
+  <item>
+   <title>RTA - Test Booking Coordinator, Strategic Partnerships (10-month contract) at Agoda</title>
+   <link>https://job-boards.greenhouse.io/agoda/jobs/8497388</link>
+   <guid>https://job-boards.greenhouse.io/agoda/jobs/8497388</guid>
+   <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Agoda · Bangkok(One Bangkok Office) · Bangkok (One Bangkok Office)</description>
+  </item>
+  <item>
+   <title>influencer marketing at CRED</title>
+   <link>https://jobs.lever.co/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498</link>
+   <guid>https://jobs.lever.co/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498</guid>
+   <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+   <description>CRED · bengaluru</description>
+  </item>
   <item>
    <title>Growth Analytics Intern, Applied AI at Pika</title>
    <link>https://jobs.ashbyhq.com/pika/07a2b29b-2b3e-49ab-8faf-83a63b796153</link>
@@ -26,11 +40,39 @@
    <description>Roblox · San Mateo, CA, United States</description>
   </item>
   <item>
+   <title>Financial Crime Analyst I (AML) at Adyen</title>
+   <link>https://job-boards.greenhouse.io/adyen/jobs/8316750</link>
+   <guid>https://job-boards.greenhouse.io/adyen/jobs/8316750</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Adyen · São Paulo · Sao Paulo</description>
+  </item>
+  <item>
+   <title>Inbound Account Executive SMB - Italy at Alma</title>
+   <link>https://jobs.ashbyhq.com/alma/0b1d6450-34e0-4ee3-86d6-38447e14695f</link>
+   <guid>https://jobs.ashbyhq.com/alma/0b1d6450-34e0-4ee3-86d6-38447e14695f</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Alma · Milano</description>
+  </item>
+  <item>
+   <title>Technical Sales Representative (June 2027 Start) at Formlabs</title>
+   <link>https://careers.formlabs.com/job/8498828/apply/?gh_jid=8498828</link>
+   <guid>https://careers.formlabs.com/job/8498828/apply/?gh_jid=8498828</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Formlabs · Somerville, MA · Somerville, Massachusetts · $92k – $105k</description>
+  </item>
+  <item>
    <title>Software Engineer Intern at Handshake</title>
    <link>https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774</link>
    <guid>https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774</guid>
    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
    <description>Handshake · San Francisco, CA · $49/hr</description>
+  </item>
+  <item>
+   <title>Cybersecurity Analyst at Hermeus</title>
+   <link>https://jobs.lever.co/hermeus/052211c1-9a98-4d94-891a-23b120064cae</link>
+   <guid>https://jobs.lever.co/hermeus/052211c1-9a98-4d94-891a-23b120064cae</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Hermeus · Los Angeles, CA · Remote · $115k – $200k</description>
   </item>
   <item>
    <title>Intern, Associate HR Systems Functional Analyst, Summer 2027 at Lucid Motors</title>
@@ -45,6 +87,13 @@
    <guid>https://lucidmotors.com/careers/search/5290756007?gh_jid=5290756007</guid>
    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
    <description>Lucid Motors · Newark, CA</description>
+  </item>
+  <item>
+   <title>GTM Associate at Modal</title>
+   <link>https://jobs.ashbyhq.com/modal/26039f3d-4b95-4534-9e62-0c4d2c6d462d</link>
+   <guid>https://jobs.ashbyhq.com/modal/26039f3d-4b95-4534-9e62-0c4d2c6d462d</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Modal · New York · $120k – $180k</description>
   </item>
   <item>
    <title>2027 - Legal Intern, Dublin at MongoDB</title>
@@ -110,11 +159,130 @@
    <description>Planet · San Francisco, CA · San Francisco Office</description>
   </item>
   <item>
-   <title>Associate Product Designer at Rho</title>
-   <link>https://jobs.ashbyhq.com/rho/eff06462-986b-417f-b47c-aabaa170284f</link>
-   <guid>https://jobs.ashbyhq.com/rho/eff06462-986b-417f-b47c-aabaa170284f</guid>
+   <title>Consignment Outbound Operations at Poshmark</title>
+   <link>https://jobs.ashbyhq.com/poshmark/d0574155-57c1-4d64-8ee3-12ced46cdec3</link>
+   <guid>https://jobs.ashbyhq.com/poshmark/d0574155-57c1-4d64-8ee3-12ced46cdec3</guid>
    <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Rho · NYC · $97k – $128k</description>
+   <description>Poshmark · US Pennsylvania (Philadelphia) - Office</description>
+  </item>
+  <item>
+   <title>Applied Product Manager, AI Agents at Samsara</title>
+   <link>https://www.samsara.com/company/careers/roles/8439071?gh_jid=8439071</link>
+   <guid>https://www.samsara.com/company/careers/roles/8439071?gh_jid=8439071</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Samsara · Remote - DC; Remote - NYC; Remote - SF Bay Area · $100k – $169k</description>
+  </item>
+  <item>
+   <title>Technical Support Specialist - II at Smartsheet</title>
+   <link>https://job-boards.greenhouse.io/smartsheet/jobs/8485972</link>
+   <guid>https://job-boards.greenhouse.io/smartsheet/jobs/8485972</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Smartsheet · San Jose, CR · Costa Rica</description>
+  </item>
+  <item>
+   <title>Accountant at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8989900002?gh_jid=8989900002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8989900002?gh_jid=8989900002</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Hawthorne, CA · $95k – $140k</description>
+  </item>
+  <item>
+   <title>HRIS Coordinator - Temporary at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8989908002?gh_jid=8989908002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8989908002?gh_jid=8989908002</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Hawthorne, CA</description>
+  </item>
+  <item>
+   <title>Integration Technician (Dragon Operations) - Multiple Shifts at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8991375002?gh_jid=8991375002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8991375002?gh_jid=8991375002</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Cape Canaveral, FL</description>
+  </item>
+  <item>
+   <title>SATELLITE POLICY ASSOCIATE (STARLINK REGULATORY AFFAIRS) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8988325002?gh_jid=8988325002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8988325002?gh_jid=8988325002</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Washington, DC · $160k – $215k</description>
+  </item>
+  <item>
+   <title>Sheet Metal Technician (Starship Mechanisms) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8991835002?gh_jid=8991835002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8991835002?gh_jid=8991835002</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Hawthorne, CA · $23/hr – $38/hr</description>
+  </item>
+  <item>
+   <title>Supplier Development Engineer, Mechanical (Starshield) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8990987002?gh_jid=8990987002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8990987002?gh_jid=8990987002</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Hawthorne, CA · $110k – $160k</description>
+  </item>
+  <item>
+   <title>Thermal Engineer (Starlink) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8990765002?gh_jid=8990765002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8990765002?gh_jid=8990765002</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Bastrop, TX</description>
+  </item>
+  <item>
+   <title>Territory Account Executive, SMB - Newport, RI at Toast</title>
+   <link>https://careers.toasttab.com/jobs?gh_jid=8496440</link>
+   <guid>https://careers.toasttab.com/jobs?gh_jid=8496440</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Toast · Newport, RI · Field Position - USA · $115k – $185k</description>
+  </item>
+  <item>
+   <title>Account Executive, Startups, Activations at Vercel</title>
+   <link>https://job-boards.greenhouse.io/vercel/jobs/6298893004</link>
+   <guid>https://job-boards.greenhouse.io/vercel/jobs/6298893004</guid>
+   <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Vercel · Hybrid - San Francisco · Office - San Francisco · $162k – $176k</description>
+  </item>
+  <item>
+   <title>Securities Finance Analyst at Alpaca</title>
+   <link>https://job-boards.greenhouse.io/alpaca/jobs/6291431004</link>
+   <guid>https://job-boards.greenhouse.io/alpaca/jobs/6291431004</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Alpaca · Remote - Americas · Remote - North America</description>
+  </item>
+  <item>
+   <title>Business Development Representative at Anthropic</title>
+   <link>https://job-boards.greenhouse.io/anthropic/jobs/5496910008</link>
+   <guid>https://job-boards.greenhouse.io/anthropic/jobs/5496910008</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Anthropic · Dublin, IE</description>
+  </item>
+  <item>
+   <title>Associate Solutions Engineer at Box</title>
+   <link>https://job-boards.greenhouse.io/boxinc/jobs/8486389</link>
+   <guid>https://job-boards.greenhouse.io/boxinc/jobs/8486389</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Box · New York, NY, United States · New York City Office · $81k – $90k</description>
+  </item>
+  <item>
+   <title>Business Development Representative - DACH at Chainguard</title>
+   <link>https://job-boards.greenhouse.io/chainguard/jobs/4735124006</link>
+   <guid>https://job-boards.greenhouse.io/chainguard/jobs/4735124006</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Chainguard · Germany - Remote · Remote - Germany</description>
+  </item>
+  <item>
+   <title>New Business, Vertical Solutions at Column</title>
+   <link>https://jobs.ashbyhq.com/column/e1b28f6d-b93b-4b6c-9c3e-f32e74b9ac88</link>
+   <guid>https://jobs.ashbyhq.com/column/e1b28f6d-b93b-4b6c-9c3e-f32e74b9ac88</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Column · San Francisco, CA · $85k – $130k</description>
+  </item>
+  <item>
+   <title>Sales Development Representative at DoorDash</title>
+   <link>https://job-boards.greenhouse.io/doordashusa/jobs/8493625</link>
+   <guid>https://job-boards.greenhouse.io/doordashusa/jobs/8493625</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>DoorDash · Tempe, AZ</description>
   </item>
   <item>
    <title>Canada Research &amp; Insights Co-Op - Winter/Summer 2027 at FanDuel</title>
@@ -152,6 +320,20 @@
    <description>Figure · San Jose, CA · HQ · $40/hr – $45/hr</description>
   </item>
   <item>
+   <title>Manager, Business Development (Enterprise) at Fivetran</title>
+   <link>https://www.fivetran.com/careers/job?gh_jid=8075826003</link>
+   <guid>https://www.fivetran.com/careers/job?gh_jid=8075826003</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Fivetran · Denver, Colorado, United States, AMER; USA - Austin (dbt) · USA - Oakland · $172k – $214k</description>
+  </item>
+  <item>
+   <title>Recruiting Coordinator, EMEA at Harvey</title>
+   <link>https://jobs.ashbyhq.com/harvey/1303e364-9491-482c-b70f-7bc7f6c6a7e2</link>
+   <guid>https://jobs.ashbyhq.com/harvey/1303e364-9491-482c-b70f-7bc7f6c6a7e2</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Harvey · London</description>
+  </item>
+  <item>
    <title>Corporate Communications Intern at Illumio</title>
    <link>https://jobs.ashbyhq.com/illumio/50758019-0adc-48e3-8302-a013e0fa2619</link>
    <guid>https://jobs.ashbyhq.com/illumio/50758019-0adc-48e3-8302-a013e0fa2619</guid>
@@ -166,6 +348,27 @@
    <description>Instacart · United States - Remote · Remote - United States</description>
   </item>
   <item>
+   <title>Outbound Business Development Representative - France at Klaviyo</title>
+   <link>https://www.klaviyo.com/careers/jobs/8237002003?gh_jid=8237002003</link>
+   <guid>https://www.klaviyo.com/careers/jobs/8237002003?gh_jid=8237002003</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Klaviyo · Dublin, IE</description>
+  </item>
+  <item>
+   <title>Sales Development Representative (NY) at LangChain</title>
+   <link>https://jobs.ashbyhq.com/langchain/792b5e2e-be55-47db-be21-733a9dad8f32</link>
+   <guid>https://jobs.ashbyhq.com/langchain/792b5e2e-be55-47db-be21-733a9dad8f32</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>LangChain · New York, NY · $100k – $125k</description>
+  </item>
+  <item>
+   <title>Associate Service Technician, Roswell at Lucid Motors</title>
+   <link>https://lucidmotors.com/careers/search/5283645007?gh_jid=5283645007</link>
+   <guid>https://lucidmotors.com/careers/search/5283645007?gh_jid=5283645007</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Lucid Motors · Roswell, GA</description>
+  </item>
+  <item>
    <title>Indirect Procurement Intern at Lucid Motors</title>
    <link>https://lucidmotors.com/careers/search/5327138007?gh_jid=5327138007</link>
    <guid>https://lucidmotors.com/careers/search/5327138007?gh_jid=5327138007</guid>
@@ -178,6 +381,48 @@
    <guid>https://lucidmotors.com/careers/search/5290760007?gh_jid=5290760007</guid>
    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
    <description>Lucid Motors · Newark, CA</description>
+  </item>
+  <item>
+   <title>Production Operator at Lucid Motors</title>
+   <link>https://lucidmotors.com/careers/search/5299767007?gh_jid=5299767007</link>
+   <guid>https://lucidmotors.com/careers/search/5299767007?gh_jid=5299767007</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Lucid Motors · King Abdullah Economic City, 02</description>
+  </item>
+  <item>
+   <title>Prototype Fabrication Specialist at Lucid Motors</title>
+   <link>https://lucidmotors.com/careers/search/5303307007?gh_jid=5303307007</link>
+   <guid>https://lucidmotors.com/careers/search/5303307007?gh_jid=5303307007</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Lucid Motors · Newark, CA</description>
+  </item>
+  <item>
+   <title>Data Scientist, Algorithms - Integrity &amp; Identity at Lyft</title>
+   <link>https://app.careerpuck.com/job-board/lyft/job/8986952002?gh_jid=8986952002</link>
+   <guid>https://app.careerpuck.com/job-board/lyft/job/8986952002?gh_jid=8986952002</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Lyft · San Francisco, CA · San Francisco Office · $128k – $160k</description>
+  </item>
+  <item>
+   <title>Business Operations Analyst at MongoDB</title>
+   <link>https://www.mongodb.com/careers/job/?gh_jid=8488379</link>
+   <guid>https://www.mongodb.com/careers/job/?gh_jid=8488379</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>MongoDB · New York City · $69k – $136k</description>
+  </item>
+  <item>
+   <title>Deal Operations Support at Okta</title>
+   <link>https://www.okta.com/company/careers/job-listing/?gh_jid=8486741</link>
+   <guid>https://www.okta.com/company/careers/job-listing/?gh_jid=8486741</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Okta · Philippines Remote</description>
+  </item>
+  <item>
+   <title>Intern - Talent Acquisition - Remote (Malayalam/ Tamil/ Kannada/ Telugu - fluent) at Paytm</title>
+   <link>https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02</link>
+   <guid>https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Paytm · Bengaluru, Karnataka</description>
   </item>
   <item>
    <title>Intern, Communications at Planet</title>
@@ -208,6 +453,13 @@
    <description>Ramp · New York, NY (HQ) · San Francisco, CA · Remote (US) · $85k – $105k</description>
   </item>
   <item>
+   <title>Material Flow Specialist at Redwood Materials</title>
+   <link>https://boards.greenhouse.io/redwoodmaterials/jobs/6293546004?gh_jid=6293546004</link>
+   <guid>https://boards.greenhouse.io/redwoodmaterials/jobs/6293546004?gh_jid=6293546004</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Redwood Materials · Ridgeville, South Carolina, United States · Ridgeville, SC</description>
+  </item>
+  <item>
    <title>Communications Intern at Skydio</title>
    <link>https://jobs.ashbyhq.com/skydio/1aea0bdd-0aa0-4aa7-b472-dd849cb07408</link>
    <guid>https://jobs.ashbyhq.com/skydio/1aea0bdd-0aa0-4aa7-b472-dd849cb07408</guid>
@@ -215,11 +467,88 @@
    <description>Skydio · San Mateo, California, United States</description>
   </item>
   <item>
-   <title>Junior Tech Consultant - Graduate Program at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/4dbeef8d-1eab-459c-8006-6cf7d7576193</link>
-   <guid>https://jobs.lever.co/veeva/4dbeef8d-1eab-459c-8006-6cf7d7576193</guid>
+   <title>Renewal Account Executive at Snyk</title>
+   <link>https://jobs.ashbyhq.com/Snyk/660a9d7e-2b91-40c0-8e5a-a7d354ae5084</link>
+   <guid>https://jobs.ashbyhq.com/Snyk/660a9d7e-2b91-40c0-8e5a-a7d354ae5084</guid>
    <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · Poland - Warsaw</description>
+   <description>Snyk · United States - San Francisco Office · United States - Boston Office · $150k</description>
+  </item>
+  <item>
+   <title>Manager, Sales Development at Snyk</title>
+   <link>https://jobs.ashbyhq.com/Snyk/e4a5bcfd-a3a0-4856-91ac-19aa63492144</link>
+   <guid>https://jobs.ashbyhq.com/Snyk/e4a5bcfd-a3a0-4856-91ac-19aa63492144</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Snyk · United States - Boston Office · $150k – $180k</description>
+  </item>
+  <item>
+   <title>Electric Propulsion Engineer, Mechanical (Starshield) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8989031002?gh_jid=8989031002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8989031002?gh_jid=8989031002</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Hawthorne, CA · $115k – $170k</description>
+  </item>
+  <item>
+   <title>Food Services Specialist at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8967366002?gh_jid=8967366002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8967366002?gh_jid=8967366002</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Vandenberg, CA</description>
+  </item>
+  <item>
+   <title>Hardware Test Engineer (Starlink) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8975383002?gh_jid=8975383002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8975383002?gh_jid=8975383002</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Redmond, WA · $105k – $175k</description>
+  </item>
+  <item>
+   <title>Integration Technician (Starshield) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8987860002?gh_jid=8987860002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8987860002?gh_jid=8987860002</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Hawthorne, CA</description>
+  </item>
+  <item>
+   <title>Network Operations Technician (Starlink Mobile) at SpaceX</title>
+   <link>https://boards.greenhouse.io/spacex/jobs/8987656002?gh_jid=8987656002</link>
+   <guid>https://boards.greenhouse.io/spacex/jobs/8987656002?gh_jid=8987656002</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>SpaceX · Redmond, WA</description>
+  </item>
+  <item>
+   <title>North Seattle, WA Strategic Markets Account Executive at Toast</title>
+   <link>https://careers.toasttab.com/jobs?gh_jid=8496504</link>
+   <guid>https://careers.toasttab.com/jobs?gh_jid=8496504</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Toast · Seattle, WA · Field Position - USA · $115k – $237k</description>
+  </item>
+  <item>
+   <title>Territory Account Executive, SMB - Fredericksburg, VA at Toast</title>
+   <link>https://careers.toasttab.com/jobs?gh_jid=8495470</link>
+   <guid>https://careers.toasttab.com/jobs?gh_jid=8495470</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Toast · Fredericksburg, VA · Field Position - USA · $128k – $205k</description>
+  </item>
+  <item>
+   <title>Territory Account Executive, SMB - New London, CT at Toast</title>
+   <link>https://careers.toasttab.com/jobs?gh_jid=8473370</link>
+   <guid>https://careers.toasttab.com/jobs?gh_jid=8473370</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Toast · New London, CT · Field Position - USA · $128k – $205k</description>
+  </item>
+  <item>
+   <title>Certified Operations Manager - Autonomous Vehicle Operations / 運行管理責任者（有資格者） - 自律走行車両の運行 at Waymo</title>
+   <link>https://careers.withwaymo.com/jobs?gh_jid=8329369</link>
+   <guid>https://careers.withwaymo.com/jobs?gh_jid=8329369</guid>
+   <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Waymo · Tokyo, Japan · Tokyo (JP-TOK-STRM)</description>
+  </item>
+  <item>
+   <title>[Summer Internship 2027] People Services Intern at Agoda</title>
+   <link>https://job-boards.greenhouse.io/agoda/jobs/8475767</link>
+   <guid>https://job-boards.greenhouse.io/agoda/jobs/8475767</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Agoda · Bangkok, Thailand · Bangkok (One Bangkok Office)</description>
   </item>
   <item>
    <title>People Relations Intern at Braze</title>
@@ -229,11 +558,32 @@
    <description>Braze · São Paulo · Sao Paulo</description>
   </item>
   <item>
+   <title>Field Engineer at Fervo Energy</title>
+   <link>https://job-boards.greenhouse.io/fervoenergy/jobs/4554835009</link>
+   <guid>https://job-boards.greenhouse.io/fervoenergy/jobs/4554835009</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Fervo Energy · Milford, UT</description>
+  </item>
+  <item>
+   <title>Global Operations Specialist at Flexport</title>
+   <link>https://job-boards.greenhouse.io/flexport/jobs/8488969</link>
+   <guid>https://job-boards.greenhouse.io/flexport/jobs/8488969</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Flexport · Dallas, Texas, United States · Atlanta · Chicago</description>
+  </item>
+  <item>
    <title>Junior Operations Supervisor at Gopuff</title>
    <link>https://jobs.lever.co/gopuff/66100e5f-e432-4c4d-bdd9-1fd12ba4dace</link>
    <guid>https://jobs.lever.co/gopuff/66100e5f-e432-4c4d-bdd9-1fd12ba4dace</guid>
    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
    <description>Gopuff · Cardiff, Wales</description>
+  </item>
+  <item>
+   <title>Associate Triage Analyst at Huntress</title>
+   <link>https://job-boards.greenhouse.io/huntress/jobs/8224017003</link>
+   <guid>https://job-boards.greenhouse.io/huntress/jobs/8224017003</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Huntress · United States of America · $65k – $70k</description>
   </item>
   <item>
    <title>Machine Learning Engineer, PhD Intern at Instacart</title>
@@ -250,6 +600,48 @@
    <description>Instacart · United States - Remote · Remote - United States</description>
   </item>
   <item>
+   <title>Business Development Representative - French Speaking at Intercom</title>
+   <link>https://job-boards.greenhouse.io/intercom/jobs/8484842</link>
+   <guid>https://job-boards.greenhouse.io/intercom/jobs/8484842</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Intercom · Dublin, Ireland</description>
+  </item>
+  <item>
+   <title>Business Development Representative - German Speaking at Intercom</title>
+   <link>https://job-boards.greenhouse.io/intercom/jobs/8484843</link>
+   <guid>https://job-boards.greenhouse.io/intercom/jobs/8484843</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Intercom · Dublin, Ireland</description>
+  </item>
+  <item>
+   <title>Development Representative - German Speaking at Intercom</title>
+   <link>https://job-boards.greenhouse.io/intercom/jobs/8487195</link>
+   <guid>https://job-boards.greenhouse.io/intercom/jobs/8487195</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Intercom · Dublin, Ireland</description>
+  </item>
+  <item>
+   <title>Sales Development Representative - French Speaking at Intercom</title>
+   <link>https://job-boards.greenhouse.io/intercom/jobs/8487194</link>
+   <guid>https://job-boards.greenhouse.io/intercom/jobs/8487194</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Intercom · Dublin, Ireland</description>
+  </item>
+  <item>
+   <title>Enterprise Business Development Representative at Iterable</title>
+   <link>https://jobs.ashbyhq.com/iterable/25f74ecf-3915-480b-be52-b39a551ce06a</link>
+   <guid>https://jobs.ashbyhq.com/iterable/25f74ecf-3915-480b-be52-b39a551ce06a</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Iterable · Denver, CO · $71k – $89k</description>
+  </item>
+  <item>
+   <title>Engineer, Plant Modeling and Simulations at Lucid Motors</title>
+   <link>https://lucidmotors.com/careers/search/5313951007?gh_jid=5313951007</link>
+   <guid>https://lucidmotors.com/careers/search/5313951007?gh_jid=5313951007</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Lucid Motors · Southfield, MI</description>
+  </item>
+  <item>
    <title>Jr. Repair Technician at Lucid Motors</title>
    <link>https://lucidmotors.com/careers/search/5299689007?gh_jid=5299689007</link>
    <guid>https://lucidmotors.com/careers/search/5299689007?gh_jid=5299689007</guid>
@@ -257,11 +649,32 @@
    <description>Lucid Motors · King Abdullah Economic City, 02</description>
   </item>
   <item>
+   <title>Software Engineer 2, Atlas Growth Partner Integrations at MongoDB</title>
+   <link>https://www.mongodb.com/careers/job/?gh_jid=8383896</link>
+   <guid>https://www.mongodb.com/careers/job/?gh_jid=8383896</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>MongoDB · New York City</description>
+  </item>
+  <item>
+   <title>Customer Security Assurance Analyst at Notion</title>
+   <link>https://jobs.ashbyhq.com/notion/1ae1eab7-731f-4cf9-9a7c-adb22dc737c5</link>
+   <guid>https://jobs.ashbyhq.com/notion/1ae1eab7-731f-4cf9-9a7c-adb22dc737c5</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Notion · Dublin, Ireland · €55k – €75k</description>
+  </item>
+  <item>
    <title>Technical Product Manager Intern at Oscar Health</title>
    <link>https://oscarhealth.com/careers/jobs?gh_jid=8484122</link>
    <guid>https://oscarhealth.com/careers/jobs?gh_jid=8484122</guid>
    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
    <description>Oscar Health · New York, New York, United States · New York, NY</description>
+  </item>
+  <item>
+   <title>Manufacturing Test Engineer I, Vehicle Integration at Relativity Space</title>
+   <link>https://boards.greenhouse.io/relativity/jobs/8987558002?gh_jid=8987558002</link>
+   <guid>https://boards.greenhouse.io/relativity/jobs/8987558002?gh_jid=8987558002</guid>
+   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+   <description>Relativity Space · Long Beach, California, United States · LB - Wormhole HQ (CA) · $93k – $139k</description>
   </item>
   <item>
    <title>[2027] Engine Software Engineer, Early Career at Roblox</title>
@@ -290,419 +703,6 @@
    <guid>https://careers.roblox.com/jobs/8431693?gh_jid=8431693</guid>
    <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
    <description>Roblox · San Mateo, CA, United States · $153k</description>
-  </item>
-  <item>
-   <title>[2027] Software Engineer, Rendering - Early Career at Roblox</title>
-   <link>https://careers.roblox.com/jobs/8435829?gh_jid=8435829</link>
-   <guid>https://careers.roblox.com/jobs/8435829?gh_jid=8435829</guid>
-   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Roblox · Vancouver, British Columbia, Canada · Vancouver, Canada · CA$145k</description>
-  </item>
-  <item>
-   <title>Camera Systems Engineering Intern - Summer 2027 at Skydio</title>
-   <link>https://jobs.ashbyhq.com/skydio/d0434556-f668-45f5-a20f-8cebc9565a52</link>
-   <guid>https://jobs.ashbyhq.com/skydio/d0434556-f668-45f5-a20f-8cebc9565a52</guid>
-   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Skydio · San Mateo, California, United States</description>
-  </item>
-  <item>
-   <title>Image Quality Intern at Skydio</title>
-   <link>https://jobs.ashbyhq.com/skydio/273efaaf-3425-460b-b5ec-8b8739d9a06a</link>
-   <guid>https://jobs.ashbyhq.com/skydio/273efaaf-3425-460b-b5ec-8b8739d9a06a</guid>
-   <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Skydio · FI Tampere</description>
-  </item>
-  <item>
-   <title>Design Intern (New York) at Eight Sleep</title>
-   <link>https://jobs.ashbyhq.com/eightsleep/7a4e9c54-8d46-4577-922a-8f7398b711aa</link>
-   <guid>https://jobs.ashbyhq.com/eightsleep/7a4e9c54-8d46-4577-922a-8f7398b711aa</guid>
-   <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Eight Sleep · New York City · $17/hr</description>
-  </item>
-  <item>
-   <title>Creative Producer Intern 2027 (New York) at Eight Sleep</title>
-   <link>https://jobs.ashbyhq.com/eightsleep/27512baf-ad6f-4ad4-87e8-53e32e877d6a</link>
-   <guid>https://jobs.ashbyhq.com/eightsleep/27512baf-ad6f-4ad4-87e8-53e32e877d6a</guid>
-   <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Eight Sleep · New York City · $17/hr</description>
-  </item>
-  <item>
-   <title>Systems Integration Engineer Intern [Winter 2027] at Figure</title>
-   <link>https://job-boards.greenhouse.io/figureai/jobs/4736285006</link>
-   <guid>https://job-boards.greenhouse.io/figureai/jobs/4736285006</guid>
-   <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Figure · San Jose, CA · HQ · $40/hr – $45/hr</description>
-  </item>
-  <item>
-   <title>Social Media Marketing Intern - EMEA at Match Group</title>
-   <link>https://jobs.lever.co/matchgroup/babf2275-665c-4a65-9bd6-b096befb9d2a</link>
-   <guid>https://jobs.lever.co/matchgroup/babf2275-665c-4a65-9bd6-b096befb9d2a</guid>
-   <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Match Group · Dublin, Ireland</description>
-  </item>
-  <item>
-   <title>Wireless Software Engineer Intern - Summer 2027 at Skydio</title>
-   <link>https://jobs.ashbyhq.com/skydio/2282be30-b1b5-41d5-b0b3-d72215338639</link>
-   <guid>https://jobs.ashbyhq.com/skydio/2282be30-b1b5-41d5-b0b3-d72215338639</guid>
-   <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Skydio · San Mateo, California, United States</description>
-  </item>
-  <item>
-   <title>Computational Photography Intern at Skydio</title>
-   <link>https://jobs.ashbyhq.com/skydio/39c4238e-4f2d-4c38-8fae-0dde7a014561</link>
-   <guid>https://jobs.ashbyhq.com/skydio/39c4238e-4f2d-4c38-8fae-0dde7a014561</guid>
-   <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Skydio · FI Tampere</description>
-  </item>
-  <item>
-   <title>Applied AI Intern - Warsaw 2027 at Snowflake</title>
-   <link>https://jobs.ashbyhq.com/snowflake/cffe3bcc-9a6c-41ef-b35c-379be6966fb9</link>
-   <guid>https://jobs.ashbyhq.com/snowflake/cffe3bcc-9a6c-41ef-b35c-379be6966fb9</guid>
-   <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Snowflake · PL-Warsaw-Lixa C</description>
-  </item>
-  <item>
-   <title>Jr. Paint Technician at Lucid Motors</title>
-   <link>https://lucidmotors.com/careers/search/5299397007?gh_jid=5299397007</link>
-   <guid>https://lucidmotors.com/careers/search/5299397007?gh_jid=5299397007</guid>
-   <pubDate>Sun, 13 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lucid Motors · Saudi Arabia · King Abdullah Economic City, 02</description>
-  </item>
-  <item>
-   <title>Industrial Design Intern (Summer 2027) at Formlabs</title>
-   <link>https://careers.formlabs.com/job/8474744/apply/?gh_jid=8474744</link>
-   <guid>https://careers.formlabs.com/job/8474744/apply/?gh_jid=8474744</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Formlabs · Somerville, MA · Somerville, Massachusetts</description>
-  </item>
-  <item>
-   <title>Intern, ADAS Product Benchmarking &amp; Analytics, Summer 2027 at Lucid Motors</title>
-   <link>https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007</link>
-   <guid>https://lucidmotors.com/careers/search/5290782007?gh_jid=5290782007</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lucid Motors · Newark, CA</description>
-  </item>
-  <item>
-   <title>Jr. Manufacturing Technician at Lucid Motors</title>
-   <link>https://lucidmotors.com/careers/search/5299802007?gh_jid=5299802007</link>
-   <guid>https://lucidmotors.com/careers/search/5299802007?gh_jid=5299802007</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lucid Motors · Saudi Arabia · King Abdullah Economic City, 02</description>
-  </item>
-  <item>
-   <title>Intern, Finance &amp; Accounting at Planet</title>
-   <link>https://job-boards.greenhouse.io/planetlabs/jobs/8458238</link>
-   <guid>https://job-boards.greenhouse.io/planetlabs/jobs/8458238</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Planet · San Francisco, CA · San Francisco Office</description>
-  </item>
-  <item>
-   <title>Intern, Software Engineer - Enterprise AI at Planet</title>
-   <link>https://job-boards.greenhouse.io/planetlabs/jobs/8448489</link>
-   <guid>https://job-boards.greenhouse.io/planetlabs/jobs/8448489</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Planet · San Francisco, CA · San Francisco Office</description>
-  </item>
-  <item>
-   <title>Intern, Space Operations - Collection Planning at Planet</title>
-   <link>https://job-boards.greenhouse.io/planetlabs/jobs/8458225</link>
-   <guid>https://job-boards.greenhouse.io/planetlabs/jobs/8458225</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Planet · San Francisco, CA · San Francisco Office</description>
-  </item>
-  <item>
-   <title>Associate Product Partnerships Manager at Ramp</title>
-   <link>https://jobs.ashbyhq.com/ramp/f9549c76-1a7b-4463-aae2-0733c15c1455</link>
-   <guid>https://jobs.ashbyhq.com/ramp/f9549c76-1a7b-4463-aae2-0733c15c1455</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Ramp · New York, NY (HQ) · San Francisco, CA · Remote (US) · $115k – $176k</description>
-  </item>
-  <item>
-   <title>Power Systems Intern at Redwood Materials</title>
-   <link>https://boards.greenhouse.io/redwoodmaterials/jobs/6285969004?gh_jid=6285969004</link>
-   <guid>https://boards.greenhouse.io/redwoodmaterials/jobs/6285969004?gh_jid=6285969004</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Redwood Materials · San Francisco, California, United States</description>
-  </item>
-  <item>
-   <title>Financial Reporting Intern (Summer 2027) at Robinhood</title>
-   <link>https://boards.greenhouse.io/robinhood/jobs/8475675?t=gh_src=&amp;gh_jid=8475675</link>
-   <guid>https://boards.greenhouse.io/robinhood/jobs/8475675?t=gh_src=&amp;gh_jid=8475675</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Robinhood · Menlo Park, CA</description>
-  </item>
-  <item>
-   <title>[2027] Data Scientist - PhD Early Career - Economy at Roblox</title>
-   <link>https://careers.roblox.com/jobs/8379556?gh_jid=8379556</link>
-   <guid>https://careers.roblox.com/jobs/8379556?gh_jid=8379556</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Roblox · San Mateo, CA, United States · $190k – $226k</description>
-  </item>
-  <item>
-   <title>Flight Software Intern Summer 2027 at Rocket Lab</title>
-   <link>https://job-boards.greenhouse.io/rocketlab/jobs/8232634003</link>
-   <guid>https://job-boards.greenhouse.io/rocketlab/jobs/8232634003</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Rocket Lab · Long Beach, CA · RL Headquarters</description>
-  </item>
-  <item>
-   <title>Wireless Hardware Engineer Intern - Summer 2027 at Skydio</title>
-   <link>https://jobs.ashbyhq.com/skydio/1ac972b1-8094-4765-8869-63e1c4d50dea</link>
-   <guid>https://jobs.ashbyhq.com/skydio/1ac972b1-8094-4765-8869-63e1c4d50dea</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Skydio · San Mateo, California, United States</description>
-  </item>
-  <item>
-   <title>Systems Engineering Intern at Skydio</title>
-   <link>https://jobs.ashbyhq.com/skydio/33f1f123-8cec-4e6a-b125-e8831603a62a</link>
-   <guid>https://jobs.ashbyhq.com/skydio/33f1f123-8cec-4e6a-b125-e8831603a62a</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Skydio · San Mateo, California, United States</description>
-  </item>
-  <item>
-   <title>New Graduate Software Engineer (Starshield) at SpaceX</title>
-   <link>https://boards.greenhouse.io/spacex/jobs/8743440002?gh_jid=8743440002</link>
-   <guid>https://boards.greenhouse.io/spacex/jobs/8743440002?gh_jid=8743440002</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>SpaceX · Hawthorne, CA · $125k – $195k</description>
-  </item>
-  <item>
-   <title>Associate Consultant - Agentic CRM Implementation (Entry-Level) at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/48c16e47-b7b6-4ce0-9f53-9023d471defe</link>
-   <guid>https://jobs.lever.co/veeva/48c16e47-b7b6-4ce0-9f53-9023d471defe</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · Germany - Berlin</description>
-  </item>
-  <item>
-   <title>Associate Consultant - Agentic CRM Implementation (Entry-Level) at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/58d761c5-a879-41b9-bb80-b499fcdee304</link>
-   <guid>https://jobs.lever.co/veeva/58d761c5-a879-41b9-bb80-b499fcdee304</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · New York - New York City</description>
-  </item>
-  <item>
-   <title>Associate Consultant - Agentic CRM Implementation (Entry-Level) at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/788f61b8-a35c-4673-8bcd-cb6eb5f1e8ec</link>
-   <guid>https://jobs.lever.co/veeva/788f61b8-a35c-4673-8bcd-cb6eb5f1e8ec</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · Massachusetts - Boston</description>
-  </item>
-  <item>
-   <title>Associate Consultant - Agentic CRM Implementation (Entry-Level) at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/a4dfe0a4-c2ef-419e-8e31-45410743ce9d</link>
-   <guid>https://jobs.lever.co/veeva/a4dfe0a4-c2ef-419e-8e31-45410743ce9d</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · Spain - Barcelona</description>
-  </item>
-  <item>
-   <title>Associate Consultant - Agentic CRM Implementation (Entry-Level) at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/cba5ee70-2c9c-47d3-9604-0fefe7d557b1</link>
-   <guid>https://jobs.lever.co/veeva/cba5ee70-2c9c-47d3-9604-0fefe7d557b1</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · Wisconsin - Madison</description>
-  </item>
-  <item>
-   <title>Associate Consultant - Agentic CRM Implementation (Entry-Level) at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/eded1e7d-9007-422e-9d0c-95642771db38</link>
-   <guid>https://jobs.lever.co/veeva/eded1e7d-9007-422e-9d0c-95642771db38</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · Germany - Frankfurt</description>
-  </item>
-  <item>
-   <title>Associate Consultant - Agentic CRM Implementation (Entry-Level) at Veeva Systems</title>
-   <link>https://jobs.lever.co/veeva/fe7921e2-83a4-45ea-a217-68958446d4b8</link>
-   <guid>https://jobs.lever.co/veeva/fe7921e2-83a4-45ea-a217-68958446d4b8</guid>
-   <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Veeva Systems · United Kingdom - London</description>
-  </item>
-  <item>
-   <title>Software Engineer Intern at Asana</title>
-   <link>https://www.asana.com/jobs/apply/8443434?gh_jid=8443434</link>
-   <guid>https://www.asana.com/jobs/apply/8443434?gh_jid=8443434</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Asana · Reykjavík</description>
-  </item>
-  <item>
-   <title>Software Engineer Intern at Asana</title>
-   <link>https://www.asana.com/jobs/apply/8443370?gh_jid=8443370</link>
-   <guid>https://www.asana.com/jobs/apply/8443370?gh_jid=8443370</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Asana · Vancouver, BC</description>
-  </item>
-  <item>
-   <title>Software Engineer Intern at Asana</title>
-   <link>https://www.asana.com/jobs/apply/8443383?gh_jid=8443383</link>
-   <guid>https://www.asana.com/jobs/apply/8443383?gh_jid=8443383</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Asana · Warsaw</description>
-  </item>
-  <item>
-   <title>Junior Paralegal, Compliance (Analyst) at Carta</title>
-   <link>https://job-boards.greenhouse.io/carta/jobs/8231365003</link>
-   <guid>https://job-boards.greenhouse.io/carta/jobs/8231365003</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Carta · Hamilton, NJ; Seattle,WA · New Jersey · Sandy</description>
-  </item>
-  <item>
-   <title>Global Collections Analyst Intern at Dropbox</title>
-   <link>https://jobs.dropbox.com/listing/8471857?gh_jid=8471857</link>
-   <guid>https://jobs.dropbox.com/listing/8471857?gh_jid=8471857</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Dropbox · Remote - Ireland</description>
-  </item>
-  <item>
-   <title>Datapath Architecture Intern at Etched</title>
-   <link>https://jobs.ashbyhq.com/Etched/953b6f2c-2c63-41d4-8d4b-0bffe36fb187</link>
-   <guid>https://jobs.ashbyhq.com/Etched/953b6f2c-2c63-41d4-8d4b-0bffe36fb187</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Etched · San Jose</description>
-  </item>
-  <item>
-   <title>Marketing Events Logistics Intern (Winter/Spring 2027) at Formlabs</title>
-   <link>https://careers.formlabs.com/job/8439195/apply/?gh_jid=8439195</link>
-   <guid>https://careers.formlabs.com/job/8439195/apply/?gh_jid=8439195</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Formlabs · Somerville, MA · Somerville, Massachusetts</description>
-  </item>
-  <item>
-   <title>Avionics Manufacturing Engineering Intern - Spring 2027 at Hermeus</title>
-   <link>https://jobs.lever.co/hermeus/838b116b-4a15-4a9f-9f08-50f5d4d02246</link>
-   <guid>https://jobs.lever.co/hermeus/838b116b-4a15-4a9f-9f08-50f5d4d02246</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Hermeus · Atlanta, GA · $30/hr – $35/hr</description>
-  </item>
-  <item>
-   <title>Jr. Autonomous Maintenance Technician at Lucid Motors</title>
-   <link>https://lucidmotors.com/careers/search/5299605007?gh_jid=5299605007</link>
-   <guid>https://lucidmotors.com/careers/search/5299605007?gh_jid=5299605007</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lucid Motors · Saudi Arabia · King Abdullah Economic City, 02</description>
-  </item>
-  <item>
-   <title>Jr. Maintenance Technician at Lucid Motors</title>
-   <link>https://lucidmotors.com/careers/search/5299659007?gh_jid=5299659007</link>
-   <guid>https://lucidmotors.com/careers/search/5299659007?gh_jid=5299659007</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lucid Motors · Saudi Arabia · King Abdullah Economic City, 02</description>
-  </item>
-  <item>
-   <title>Jr. Manufacturing Technician at Lucid Motors</title>
-   <link>https://lucidmotors.com/careers/search/5299669007?gh_jid=5299669007</link>
-   <guid>https://lucidmotors.com/careers/search/5299669007?gh_jid=5299669007</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lucid Motors · Saudi Arabia · King Abdullah Economic City, 02</description>
-  </item>
-  <item>
-   <title>Communications Internship at Match Group</title>
-   <link>https://jobs.lever.co/matchgroup/7986e420-3d6c-40e3-af1b-f065a54298c3</link>
-   <guid>https://jobs.lever.co/matchgroup/7986e420-3d6c-40e3-af1b-f065a54298c3</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Match Group · London, England</description>
-  </item>
-  <item>
-   <title>Intern, Content Marketing (Customer Storytelling) at Planet</title>
-   <link>https://job-boards.greenhouse.io/planetlabs/jobs/8460727</link>
-   <guid>https://job-boards.greenhouse.io/planetlabs/jobs/8460727</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Planet · San Francisco, CA · San Francisco Office</description>
-  </item>
-  <item>
-   <title>Intern, Finance &amp; Accounting at Planet</title>
-   <link>https://job-boards.greenhouse.io/planetlabs/jobs/8458747</link>
-   <guid>https://job-boards.greenhouse.io/planetlabs/jobs/8458747</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Planet · San Francisco, CA · San Francisco Office</description>
-  </item>
-  <item>
-   <title>Intern, Financial Planning &amp; Analysis at Planet</title>
-   <link>https://job-boards.greenhouse.io/planetlabs/jobs/8460730</link>
-   <guid>https://job-boards.greenhouse.io/planetlabs/jobs/8460730</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Planet · San Francisco, CA · San Francisco Office</description>
-  </item>
-  <item>
-   <title>Data &amp; Insights Intern (AMS) at Scaler</title>
-   <link>https://jobs.ashbyhq.com/scaler/3f15210d-61dd-4962-9eed-3ff7cbabc8ed</link>
-   <guid>https://jobs.ashbyhq.com/scaler/3f15210d-61dd-4962-9eed-3ff7cbabc8ed</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Scaler · Amsterdam (Hybrid)</description>
-  </item>
-  <item>
-   <title>Intern  Art - Royal Lounge Casino at Scopely</title>
-   <link>https://job-boards.greenhouse.io/scopely/jobs/5495176008?gh_jid=5495176008</link>
-   <guid>https://job-boards.greenhouse.io/scopely/jobs/5495176008?gh_jid=5495176008</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Scopely · IN - Bangalore, India</description>
-  </item>
-  <item>
-   <title>Summer 2027 Internship/Co-op at SpaceX</title>
-   <link>https://boards.greenhouse.io/spacex/jobs/8694573002?gh_jid=8694573002</link>
-   <guid>https://boards.greenhouse.io/spacex/jobs/8694573002?gh_jid=8694573002</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>SpaceX · Flexible - Any SpaceX Site · Bastrop, TX · Bloomfield, CT</description>
-  </item>
-  <item>
-   <title>2027 Summer Intern, MS/PhD, Vehicle Dynamics Modeling and Simulation at Waymo</title>
-   <link>https://careers.withwaymo.com/jobs?gh_jid=8471060</link>
-   <guid>https://careers.withwaymo.com/jobs?gh_jid=8471060</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Waymo · Mountain View, CA, USA · Mountain View (US-MTV-EMF680)</description>
-  </item>
-  <item>
-   <title>Intern, Product Management at Workato</title>
-   <link>https://www.workato.com/careers?gh_jid=8971856002#open-roles</link>
-   <guid>https://www.workato.com/careers?gh_jid=8971856002#open-roles</guid>
-   <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Workato · Singapore</description>
-  </item>
-  <item>
-   <title>Electrical Engineer New Grad at Cerebras</title>
-   <link>https://jobs.ashbyhq.com/cerebras/1b4ca166-72a2-4af2-9910-6b3bfd61a676</link>
-   <guid>https://jobs.ashbyhq.com/cerebras/1b4ca166-72a2-4af2-9910-6b3bfd61a676</guid>
-   <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Cerebras · Sunnyvale, CA</description>
-  </item>
-  <item>
-   <title>Power Validation Engineer New Grad at Cerebras</title>
-   <link>https://jobs.ashbyhq.com/cerebras/fb789d52-a72d-4d70-bdd1-44d290980490</link>
-   <guid>https://jobs.ashbyhq.com/cerebras/fb789d52-a72d-4d70-bdd1-44d290980490</guid>
-   <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Cerebras · Sunnyvale, CA</description>
-  </item>
-  <item>
-   <title>System Engineer Intern at Cerebras</title>
-   <link>https://jobs.ashbyhq.com/cerebras/088ea695-e264-447a-a5ce-b1534b0bac6b</link>
-   <guid>https://jobs.ashbyhq.com/cerebras/088ea695-e264-447a-a5ce-b1534b0bac6b</guid>
-   <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Cerebras · Sunnyvale, CA</description>
-  </item>
-  <item>
-   <title>SI/PI Intern at Cerebras</title>
-   <link>https://jobs.ashbyhq.com/cerebras/fa3909e6-fae5-4c10-a7c1-2d0a02f7db75</link>
-   <guid>https://jobs.ashbyhq.com/cerebras/fa3909e6-fae5-4c10-a7c1-2d0a02f7db75</guid>
-   <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Cerebras · Sunnyvale, CA</description>
-  </item>
-  <item>
-   <title>Mechanical Engineer - Entry Level at Formlabs</title>
-   <link>https://careers.formlabs.com/job/8456705/apply/?gh_jid=8456705</link>
-   <guid>https://careers.formlabs.com/job/8456705/apply/?gh_jid=8456705</guid>
-   <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Formlabs · Somerville, MA · Somerville, Massachusetts · $110k – $140k</description>
-  </item>
-  <item>
-   <title>Laser Development Intern – Summer 2027 at Lightmatter</title>
-   <link>https://boards.greenhouse.io/lightmatter/jobs/5506048008?gh_jid=5506048008</link>
-   <guid>https://boards.greenhouse.io/lightmatter/jobs/5506048008?gh_jid=5506048008</guid>
-   <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lightmatter · Mountain View, CA</description>
-  </item>
-  <item>
-   <title>Intern, IT Salesforce Engineering, Summer 2027 at Lucid Motors</title>
-   <link>https://lucidmotors.com/careers/search/5290774007?gh_jid=5290774007</link>
-   <guid>https://lucidmotors.com/careers/search/5290774007?gh_jid=5290774007</guid>
-   <pubDate>Wed, 09 Dec 2026 00:00:00 +0000</pubDate>
-   <description>Lucid Motors · Newark, CA</description>
   </item>
  </channel>
 </rss>

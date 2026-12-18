@@ -42,6 +42,26 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px);
 .stats { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 14px; }
 .stats b { color: var(--text); font-size: 18px; font-variant-numeric: tabular-nums; }
 
+/* popular searches */
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; align-items: center; }
+.quick__label { color: var(--muted); font-size: 13.5px; margin-right: 2px; }
+.quick a { font-size: 13.5px; text-decoration: none; color: var(--accent); border: 1px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 999px; padding: 5px 11px; }
+.quick a:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+/* resume skills */
+.skills { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.skills h2 { font-size: 16px; margin: 0 0 4px; }
+.skills__lede, .skills__tip { color: var(--muted); font-size: 14px; margin: 0; }
+.skills__tip { margin-top: 12px; }
+.skills__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin-top: 12px; }
+.skill { position: relative; overflow: hidden; display: flex; justify-content: space-between; gap: 8px; font: 500 14px var(--sans); color: var(--text);
+  background: var(--panel2); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; cursor: pointer; text-align: left; }
+.skill::before { content: ""; position: absolute; inset: 0; width: var(--pct); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.skill > span { position: relative; }
+.skill__pct { color: var(--accent); font-variant-numeric: tabular-nums; }
+.skill:hover { border-color: var(--accent); }
+.tag--fresher { color: var(--accent); }
+
 /* search */
 .search { position: sticky; top: 55px; z-index: 5; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--line); }
 .search__bar { display: flex; gap: 8px; }
@@ -161,3 +181,5 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
 }
+
+.chip--on { color: var(--bg); background: var(--accent); border-color: var(--accent); cursor: pointer; }

@@ -14,7 +14,7 @@
   <meta property="og:image" content="https://arjunsingh-glitch.github.io/freshroles/assets/og.png">
   <meta property="og:url" content="https://arjunsingh-glitch.github.io/freshroles/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=8">
 </head>
 <body>
   <header class="top">
@@ -34,8 +34,19 @@
         <li><b id="s-jobs">–</b> open roles</li>
         <li><b id="s-new">–</b> posted since yesterday</li>
         <li><b id="s-pay">–</b> show the salary</li>
+        <li><b id="s-fresher">–</b> open to freshers</li>
         <li><b id="s-visa">–</b> mention visa sponsorship</li>
       </ul>
+      <nav class="quick" aria-label="Popular searches">
+        <span class="quick__label">Popular:</span>
+        <a href="#fresher=1&amp;small=1">Freshers at small startups</a>
+        <a href="#q=analyst&amp;cat=3">Data analyst (SQL, Excel, Power BI)</a>
+        <a href="#q=analyst&amp;cat=3&amp;mode=remote">Remote data analyst</a>
+        <a href="#region=16&amp;fresher=1&amp;mode=onsite">Fresher jobs in India, on-site</a>
+        <a href="#tag=Power+BI">Power BI roles</a>
+        <a href="#region=1&amp;fresher=1&amp;cat=1">New-grad software, US</a>
+        <a href="#visa=1">Sponsors visas</a>
+      </nav>
     </section>
 
     <section class="search" aria-label="Search jobs">
@@ -64,7 +75,15 @@
           <option value="200000">$200k+</option>
           <option value="250000">$250k+</option>
         </select>
-        <label class="chip chip--toggle"><input type="checkbox" id="remote"> Remote</label>
+        <select id="mode" class="chip" aria-label="Workplace">
+          <option value="">Any workplace</option>
+          <option value="remote">Remote</option>
+          <option value="onsite">On-site or hybrid</option>
+        </select>
+        <input type="hidden" id="tag">
+        <button type="button" class="chip chip--on" id="tag-chip" hidden title="Clear the skill filter"></button>
+        <label class="chip chip--toggle"><input type="checkbox" id="fresher"> Fresher-friendly (0–1 yrs)</label>
+        <label class="chip chip--toggle" title="Young startups and small teams: fewer applicants per role, and founders often read every application"><input type="checkbox" id="small"> Startups &amp; small teams</label>
         <label class="chip chip--toggle"><input type="checkbox" id="visa"> Sponsors visas</label>
         <label class="chip chip--toggle"><input type="checkbox" id="fresh"> Hide 60+ day old</label>
         <label class="chip chip--toggle"><input type="checkbox" id="saved"> ★ Saved</label>
@@ -80,6 +99,13 @@
           <button class="chip chip--solid" id="share" type="button">Copy link to this search</button>
         </div>
       </div>
+    </section>
+
+    <section class="skills" id="skills" aria-label="What to put on your resume" hidden>
+      <h2>What to put on your resume for these jobs</h2>
+      <p class="skills__lede" id="skills-lede"></p>
+      <div class="skills__list" id="skills-list"></div>
+      <p class="skills__tip">Add the ones you really know to your skills section, and show each one in a project bullet ("built a Power BI dashboard of…"). Recruiters skim for these exact words, and so do the screening tools. Click a skill to see only the jobs that ask for it.</p>
     </section>
 
     <section aria-label="Results">
@@ -140,6 +166,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="config.js?v=2"></script>
-  <script src="assets/app.js?v=6"></script>
+  <script src="assets/app.js?v=8"></script>
 </body>
 </html>

@@ -61,6 +61,7 @@
     $("s-new").textContent = fmt(s.new_24h);
     $("s-pay").textContent = fmt(s.with_pay);
     $("s-visa").textContent = fmt(s.visa_yes);
+    $("s-fresher").textContent = s.fresher != null ? fmt(s.fresher) : "–";
     $("h-companies").textContent = fmt(s.companies);
     $("count").textContent = "Loading " + fmt(s.jobs) + " jobs…";
   }
@@ -85,7 +86,8 @@
         company: company, title: r[F.title], location: r[F.location],
         flags: r[F.flags], regions: r[F.regions], level: r[F.level], cat: r[F.category],
         payMin: r[F.pay_min], payMax: r[F.pay_max], pay: r[F.pay], day: r[F.posted_day],
-        tags: tags, url: r[F.url],
+        tags: tags, url: r[F.url], exp: F.exp != null ? r[F.exp] : -1,
+        small: !!(d.company_small && d.company_small[r[F.company]]),
         hay: (r[F.title] + " " + company + " " + tags.join(" ") + " " + r[F.location]).toLowerCase()
       };
     });
@@ -98,7 +100,7 @@
     var hours = Math.max(0, Math.round((Date.now() / 1000 - d.generated) / 3600));
     $("updated").textContent = "Jobs updated " + (hours < 1 ? "less than an hour" : hours + (hours === 1 ? " hour" : " hours")) + " ago.";
 
-    var feeds = [["all.xml", "Every new job"], ["entry-level.xml", "Internships & new grad"], ["remote.xml", "Remote"], ["visa-sponsorship.xml", "Sponsors visas"], ["software-engineering.xml", "Software engineering"], ["ai-ml.xml", "AI / ML"]];
+    var feeds = [["all.xml", "Every new job"], ["entry-level.xml", "Freshers (intern, new grad, 0–1 yrs)"], ["india-freshers.xml", "Fresher jobs in India"], ["data-analyst.xml", "Data analyst"], ["remote.xml", "Remote"], ["visa-sponsorship.xml", "Sponsors visas"], ["software-engineering.xml", "Software engineering"], ["ai-ml.xml", "AI / ML"]];
     feeds.forEach(function (f) {
       var li = document.createElement("li"), a = document.createElement("a");
       a.href = "feeds/" + f[0]; a.textContent = f[1]; li.appendChild(a); $("feeds").appendChild(li);
@@ -116,8 +118,8 @@
   }
 
   // ---------- state <-> URL ----------
-  var controls = ["q", "region", "posted", "level", "cat", "pay", "sort"];
-  var toggles = ["remote", "visa", "fresh", "saved"];
+  var controls = ["q", "tag", "region", "posted", "level", "cat", "pay", "mode", "sort"];
+  var toggles = ["fresher", "small", "visa", "fresh", "saved"];
 
   function readHash() {
     var p = new URLSearchParams(location.hash.slice(1));
@@ -128,6 +130,7 @@
       el.value = v || (k === "sort" ? "new" : "");
     });
     toggles.forEach(function (k) { $(k).checked = p.get(k) === "1"; });
+    if (p.get("remote") === "1") $("mode").value = "remote"; // links shared before "mode" existed
   }
 
   function writeHash() {
@@ -148,10 +151,17 @@
     var level = $("level").value;
     var cat = $("cat").value;
     var pay = +$("pay").value || 0;
-    var remote = $("remote").checked, visa = $("visa").checked, fresh = $("fresh").checked, onlySaved = $("saved").checked;
+    var mode = $("mode").value, visa = $("visa").checked, fresh = $("fresh").checked, onlySaved = $("saved").checked;
+    var fresher = $("fresher").checked, small = $("small").checked, tag = $("tag").value;
+    $("tag-chip").hidden = !tag;
+    $("tag-chip").textContent = "Skill: " + tag + " ✕";
 
     shown = jobs.filter(function (j) {
-      if (remote && !(j.flags & 1)) return false;
+      if (mode === "remote" && !(j.flags & 1)) return false;
+      if (mode === "onsite" && (j.flags & 1)) return false;
+      if (fresher && !(j.flags & 8)) return false;
+      if (tag && j.tags.indexOf(tag) < 0) return false;
+      if (small && !j.small) return false;
       if (visa && !(j.flags & 2)) return false;
       if (region && !(j.regions & region) && !(j.regions & 128 && region !== 128)) return false;
       if (posted && j.day < today - posted) return false;
@@ -166,7 +176,8 @@
     });
     if ($("sort").value === "pay") shown.sort(function (a, b) { return b.payMax - a.payMax || b.day - a.day; });
 
-    ["region", "posted", "level", "cat", "pay"].forEach(function (k) { $(k).classList.toggle("is-set", $(k).value !== ""); });
+    skills();
+    ["region", "posted", "level", "cat", "pay", "mode"].forEach(function (k) { $(k).classList.toggle("is-set", $(k).value !== ""); });
     var companies = {};
     shown.forEach(function (j) { companies[j.company] = 1; });
     $("count").innerHTML = "";
@@ -231,7 +242,10 @@
     if (j.flags & 1) tags.appendChild(el("span", "tag tag--remote", "Remote"));
     if (j.flags & 2) tags.appendChild(el("span", "tag tag--visa", "Sponsors visas"));
     if (j.flags & 4) tags.appendChild(el("span", "tag tag--novisa", "No sponsorship"));
-    if (j.level === 1 || j.level === 2) tags.appendChild(el("span", "tag", data.levels[j.level]));
+    if (j.level === 1 || j.level === 2) tags.appendChild(el("span", "tag tag--fresher", data.levels[j.level]));
+    else if (j.flags & 8) tags.appendChild(el("span", "tag tag--fresher", j.exp === 0 ? "0–1 yrs experience" : j.exp === 1 ? "1 yr experience" : "Open to freshers"));
+    else if (j.exp > 1) tags.appendChild(el("span", "tag", j.exp + "+ yrs experience"));
+    if (j.small) tags.appendChild(el("span", "tag", "Startup / small team"));
     if (today - j.day > 60) tags.appendChild(el("span", "tag tag--stale", "Open 60+ days"));
     j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
 
@@ -252,6 +266,31 @@
     return li;
   }
 
+  // ---------- "what to put on your resume" ----------
+  function skills() {
+    var box = $("skills");
+    if (shown.length < 10) { box.hidden = true; return; }
+    var counts = {};
+    shown.forEach(function (j) { j.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
+    var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 10)
+      .filter(function (t) { return counts[t] / shown.length >= 0.04; });
+    if (!top.length) { box.hidden = true; return; }
+    box.hidden = false;
+    $("skills-lede").textContent = "The tools and skills these " + fmt(shown.length) + " jobs ask for most, read from their descriptions:";
+    var list = $("skills-list");
+    list.textContent = "";
+    top.forEach(function (t) {
+      var pct = Math.round(100 * counts[t] / shown.length);
+      var b = el("button", "skill");
+      b.type = "button";
+      b.style.setProperty("--pct", pct + "%");
+      b.append(el("span", "skill__name", t), el("span", "skill__pct", pct + "%"));
+      b.title = "Show only jobs that ask for " + t;
+      b.addEventListener("click", function () { $("tag").value = t; run(); });
+      list.appendChild(b);
+    });
+  }
+
   // ---------- events ----------
   var timer;
   $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
@@ -261,6 +300,7 @@
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
     readHash(); run();
   });
+  $("tag-chip").addEventListener("click", function () { $("tag").value = ""; run(); });
   $("reset").addEventListener("click", function () {
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
     toggles.forEach(function (k) { $(k).checked = false; });
