@@ -338,15 +338,16 @@
     readHash(); run();
   });
   // "Support" links: the bottom one sits right under the section, so a plain
-  // jump barely moves. Scroll it clear of the sticky search bar and flash it.
+  // jump barely moves. Scroll it clear of the sticky header and flash it.
   Array.prototype.forEach.call(document.querySelectorAll('a[href="#support"]'), function (a) {
     a.addEventListener("click", function (e) {
       var sec = $("support");
       if (sec.hidden) return;
       e.preventDefault();
-      var bar = document.querySelector(".search");
+      // the search bar stops sticking at the end of the results, so only the header covers the section
+      var head = document.querySelector(".top");
       var off = 16;
-      if (bar && getComputedStyle(bar).position === "sticky") off += parseFloat(getComputedStyle(bar).top) + bar.offsetHeight;
+      if (head && /sticky|fixed/.test(getComputedStyle(head).position)) off += head.offsetHeight;
       window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - off, behavior: "smooth" });
       sec.classList.remove("support--flash");
       void sec.offsetWidth; // restart the animation on repeat clicks

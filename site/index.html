@@ -49,6 +49,8 @@
       </nav>
     </section>
 
+    <!-- the search bar sticks only while the results are on screen -->
+    <div class="finder">
     <section class="search" aria-label="Search jobs">
       <div class="search__bar">
         <input id="q" type="search" placeholder="Job title, company or skill: “backend go”, “stripe”, “designer”" autocomplete="off" aria-label="Search">
@@ -113,6 +115,7 @@
       <button id="more" class="more" type="button" hidden>Show more jobs</button>
       <p id="empty" class="empty" hidden>No jobs match. Try fewer filters.</p>
     </section>
+    </div>
 
     <section class="how" id="how">
       <h2>How it works</h2>
@@ -167,6 +170,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="config.js?v=4"></script>
-  <script src="assets/app.js?v=11"></script>
+  <script src="assets/app.js?v=12"></script>
 </body>
 </html>
