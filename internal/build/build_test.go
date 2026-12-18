@@ -96,3 +96,56 @@ func TestBareDollarOutsideUS(t *testing.T) {
 		}
 	}
 }
+
+func TestCompanyURLPatternRoundTrip(t *testing.T) {
+	now := time.Date(2026, 12, 18, 12, 0, 0, 0, time.UTC)
+	gh := Company{Name: "Gh", ATS: "greenhouse", Board: "gh"}
+	res := []Result{{Company: gh, Jobs: []ats.Job{
+		{ID: "8474396", Title: "A", URL: "https://boards.greenhouse.io/gh/jobs/8474396?gh_jid=8474396"},
+		{ID: "8474397", Title: "B", URL: "https://boards.greenhouse.io/gh/jobs/8474397?gh_jid=8474397"},
+		{ID: "8474398", Title: "C", URL: "https://careers.gh.example/role?id=8474398"}, // its own link
+		{ID: "12", Title: "D", URL: "https://boards.greenhouse.io/gh/jobs/12"},         // id too short to trust
+	}}}
+	d, jobs := Build(res, EmptyPrevious(), now)
+	if d.CompanyURLs[0] != "https://boards.greenhouse.io/gh/jobs/{id}?gh_jid={id}" {
+		t.Fatalf("pattern %q", d.CompanyURLs[0])
+	}
+	urls := map[string]string{}
+	for _, r := range d.Jobs {
+		urls[r[0].(string)] = r[13].(string)
+	}
+	if urls["8474396"] != "" || urls["8474397"] != "" || urls["8474398"] == "" || urls["12"] == "" {
+		t.Fatalf("stored urls %v", urls)
+	}
+	dir := t.TempDir()
+	if err := Write(dir, "https://x.example", d, jobs); err != nil {
+		t.Fatal(err)
+	}
+	var first Dataset
+	if b, err := os.ReadFile(filepath.Join(dir, "data", "first.json")); err != nil || json.Unmarshal(b, &first) != nil || len(first.Jobs) != 4 || len(first.CompanyURLs) != 1 {
+		t.Fatalf("first.json: %v, %d jobs", err, len(first.Jobs))
+	}
+	// next run: the board fails, so yesterday's jobs are carried over with full links
+	prev, err := LoadPrevious(filepath.Join(dir, "data", "jobs.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := map[string]string{}
+	for _, j := range jobs {
+		want[j.ID] = j.URL
+	}
+	for _, j := range prev.Boards["greenhouse/gh"] {
+		if j.URL != want[j.ID] {
+			t.Errorf("job %s: loaded %q, want %q", j.ID, j.URL, want[j.ID])
+		}
+	}
+	d2, jobs2 := Build([]Result{{Company: gh, Err: errors.New("down")}}, prev, now)
+	if len(jobs2) != 4 || d2.CompanyURLs[0] != d.CompanyURLs[0] {
+		t.Fatalf("carried over %d jobs, pattern %q", len(jobs2), d2.CompanyURLs[0])
+	}
+	for _, j := range jobs2 {
+		if j.URL != want[j.ID] {
+			t.Errorf("carried job %s: %q", j.ID, j.URL)
+		}
+	}
+}

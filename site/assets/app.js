@@ -12,6 +12,8 @@
   var jobs = [];         // decoded rows
   var shown = [];        // current filtered + sorted list
   var rendered = 0;
+  var levelNames = [];
+  var previewed = false, failed = false; // first.json shown; jobs.json failed
   var today = Math.floor(Date.now() / 1000 / DAY);
   var saved = load("fr_saved", {});
   var lastVisit = load("fr_last_visit", 0);
@@ -72,22 +74,42 @@
     $("s-visa").textContent = fmt(s.visa_yes);
     $("s-fresher").textContent = s.fresher != null ? fmt(s.fresher) : "–";
     $("h-companies").textContent = fmt(s.companies);
-    $("count").textContent = "Loading " + fmt(s.jobs) + " jobs…";
+    if (!previewed) $("count").textContent = "Loading " + fmt(s.jobs) + " jobs…";
+  }
+
+  // the newest jobs come from a small file too, so the list fills in while
+  // the full dataset downloads; filters start working once that arrives
+  if (location.hash.indexOf("=") < 0) {
+    fetch("data/first.json", { cache: "no-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || data || failed) return;
+        previewed = true;
+        levelNames = d.levels;
+        shown = toJobs(d);
+        $("results").textContent = "";
+        rendered = 0;
+        renderMore();
+        $("more").hidden = true;
+        $("count").textContent = "Newest jobs. Loading all " + fmt(d.stats.jobs) + " to search…";
+      })
+      .catch(function () {});
   }
 
   fetch("data/jobs.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
     .catch(function (e) {
+      failed = true;
       $("results").textContent = "";
       $("count").textContent = "Could not load jobs (" + e.message + "). Refresh to try again.";
     });
 
-  function init(d) {
-    data = d;
+  // the dataset's rows as job objects; a row with no link uses its company's pattern
+  function toJobs(d) {
     var F = {};
     d.fields.forEach(function (f, i) { F[f] = i; });
-    jobs = d.jobs.map(function (r) {
+    return d.jobs.map(function (r) {
       var company = d.companies[r[F.company]];
       var tags = r[F.tags].map(function (t) { return d.tags[t]; });
       return {
@@ -95,11 +117,17 @@
         company: company, title: r[F.title], location: r[F.location],
         flags: r[F.flags], regions: r[F.regions], level: r[F.level], cat: r[F.category],
         payMin: r[F.pay_min], payMax: r[F.pay_max], pay: r[F.pay], day: r[F.posted_day],
-        tags: tags, url: r[F.url], exp: F.exp != null ? r[F.exp] : -1,
+        tags: tags, url: r[F.url] || ((d.company_urls || [])[r[F.company]] || "").split("{id}").join(r[F.id]), exp: F.exp != null ? r[F.exp] : -1,
         small: !!(d.company_small && d.company_small[r[F.company]]),
         hay: (r[F.title] + " " + company + " " + tags.join(" ") + " " + r[F.location]).toLowerCase()
       };
     });
+  }
+
+  function init(d) {
+    data = d;
+    levelNames = d.levels;
+    jobs = toJobs(d);
 
     fillSelect("region", d.regions.map(function (n, i) { return [String(1 << i), n]; }));
     fillSelect("level", d.levels.map(function (n, i) { return [String(i), n]; }).slice(1));
@@ -251,7 +279,7 @@
     if (j.flags & 1) tags.appendChild(el("span", "tag tag--remote", "Remote"));
     if (j.flags & 2) tags.appendChild(el("span", "tag tag--visa", "Sponsors visas"));
     if (j.flags & 4) tags.appendChild(el("span", "tag tag--novisa", "No sponsorship"));
-    if (j.level === 1 || j.level === 2) tags.appendChild(el("span", "tag tag--fresher", data.levels[j.level]));
+    if (j.level === 1 || j.level === 2) tags.appendChild(el("span", "tag tag--fresher", levelNames[j.level]));
     else if (j.flags & 8) tags.appendChild(el("span", "tag tag--fresher", j.exp === 0 ? "0–1 yrs experience" : j.exp === 1 ? "1 yr experience" : "Open to freshers"));
     else if (j.exp > 1) tags.appendChild(el("span", "tag", j.exp + "+ yrs experience"));
     if (j.small) tags.appendChild(el("span", "tag", "Startup / small team"));
