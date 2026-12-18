@@ -66,8 +66,9 @@ var categoryRules = []struct {
 	{1, regexp.MustCompile(`(?i)growth (software |full[- ]?stack |product )?engineer`)},
 	{9, regexp.MustCompile(`(?i)data ?cent(er|re)`)},
 	{2, regexp.MustCompile(`(?i)machine learning|\bml\b|\bai\b|\bllm|deep learning|computer vision|\bnlp\b|research (scientist|engineer)|applied scientist|\bgenai\b|inference|model (training|evaluation)`)},
+	{3, regexp.MustCompile(`(?i)\b(sales|revenue|revenue operations|rev ?ops) analyst`)},
 	{6, regexp.MustCompile(`(?i)\bsales\b|account executive|\b[sb]dr\b|business development|account manager|solutions? (engineer|consultant|architect)|pre-?sales|partnerships?|\bAE\b|revenue|deal desk`)},
-	{3, regexp.MustCompile(`(?i)\bdata\b|analytics|\banalyst\b|\bscientist\b|\bbi\b|business intelligence|statistic`)},
+	{3, regexp.MustCompile(`(?i)\bdata\b|analytics|\b(business|product|marketing|reporting|insights?|bi|growth|pricing|strategy|supply chain|mis) analyst|\bscientist\b|\bbi\b|business intelligence|statistic`)},
 	{4, regexp.MustCompile(`(?i)design|\bux\b|\bui\b|user research|illustrat|creative director`)},
 	{5, regexp.MustCompile(`(?i)product manager|product owner|product lead|head of product|product director|director,? product|vp,? product|program manager|\btpm\b|product operations`)},
 	{7, regexp.MustCompile(`(?i)marketing|\bgrowth\b|content|\bbrand\b|\bseo\b|communications|\bpr\b|social media|demand gen|community|copywrit|events?\b|lifecycle`)},
@@ -405,6 +406,11 @@ var Techs = []Tech{
 	t("Airflow", `Airflow`), t("SQL", `SQL`), t("PyTorch", `PyTorch|Pytorch`), t("TensorFlow", `TensorFlow|Tensorflow`),
 	t("LLMs", `LLMs?|large language models?`, "llm", "language model"), t("Figma", `Figma`), t("Salesforce", `Salesforce`),
 	t("HubSpot", `HubSpot|Hubspot`), t("Tableau", `Tableau`), t("Looker", `Looker`),
+	ctx("Excel", `(?:MS|Microsoft|Advanced|in|with|of|using|and|or|,|/) ?Excel\b|\bExcel(?:,| and| or| ?/| \(|\)| skills| spreadsheets?| models?| proficiency| formulas| macros|\.|$)`, "excel"), t("Power BI", `Power ?BI|PowerBI`, "power bi", "powerbi"),
+	t("PowerPoint", `Power[Pp]oint|PPT`, "powerpoint", "ppt"), t("Google Sheets", `Google Sheets`, "google sheets"),
+	ctx("R", `(?:Python|SQL|SAS|Stata)(?:,| or| and|/) ?R\b|\bR(?:,| or| and|/) ?(?:Python|SQL|SAS|Stata)\b|\bR programming\b|\bin R(?:[\s,.;)]|$)`, "r"),
+	t("SAS", `SAS`), t("Alteryx", `Alteryx`), t("Statistics", `[Ss]tatistics|[Ss]tatistical analysis`, "statistic"),
+	t("A/B testing", `A/B test(?:s|ing)?|[Ee]xperimentation (?:platforms?|design|frameworks?)`, "a/b", "experimentation"), t("Jira", `Jira|JIRA`),
 }
 
 // TechTags returns the labels of the technologies a posting mentions.
@@ -424,4 +430,71 @@ func TechTags(text string) []string {
 		}
 	}
 	return out
+}
+
+var (
+	num            = `(\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten)`
+	reYears        = regexp.MustCompile(`(?i)\b` + num + `\s*(?:\+|plus)?\s*(?:(?:-|–|to)\s*\d{1,2}\s*\+?\s*)?(?:years?|yrs?)['’]?\s+(?:of\s+)?(?:[\w/&,-]+\s+){0,4}?(?:experience\b|exp\b)`)
+	reExpAt        = regexp.MustCompile(`(?i)\bexperience(?: required| needed)?\s*[:–-]\s*` + num + `\s*\+?\s*(?:(?:-|–|to)\s*\d{1,2}\s*\+?\s*)?(?:years?|yrs?)\b`)
+	reNotBar       = regexp.MustCompile(`(?i)\b(?:ago|next|over the|contract|our|we|we've|company|industry|serving|history|founded)\b`)
+	reNotBarBefore = regexp.MustCompile(`(?i)\b(?:over the (?:next|last|past)|next|in the (?:next|last|past)|for (?:the )?(?:last|past)|a)\s+$`)
+	reFresher      = regexp.MustCompile(`(?i)\bfreshers?\b|recent(?:ly)? graduat|new grads?\b|no (?:prior |previous )?(?:work )?experience (?:is )?(?:required|necessary|needed)|entry[- ]level`)
+	reNegated      = regexp.MustCompile(`(?i)\b(?:not|n't|no longer)\s+(?:\w+\s+){0,3}$`)
+	numWords       = map[string]int{"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+)
+
+// Experience returns the years of experience a posting asks for, or -1 if
+// it does not say. When it names several ("3+ years in data, 1+ year of
+// dbt") the largest is the real bar, so that is what is returned.
+func Experience(text string) int {
+	low := strings.ToLower(text)
+	if !strings.Contains(low, "year") && !strings.Contains(low, "yr") {
+		return -1
+	}
+	most := -1
+	ms := append(reYears.FindAllStringSubmatchIndex(text, 20), reExpAt.FindAllStringSubmatchIndex(text, 5)...)
+	for _, m := range ms {
+		// "founded 10 years ago", "a 1 year contract", "over the next 2 years
+		// you will gain experience": a number of years, but not the bar
+		if reNotBar.MatchString(text[m[0]:m[1]]) || reNotBarBefore.MatchString(text[max(0, m[0]-20):m[0]]) {
+			continue
+		}
+		g := text[m[2]:m[3]]
+		n, ok := numWords[strings.ToLower(g)]
+		if !ok {
+			var err error
+			if n, err = strconv.Atoi(g); err != nil {
+				continue
+			}
+		}
+		if n >= 15 { // asks this high are company boilerplate, not a hiring bar
+			continue
+		}
+		if n > most {
+			most = n
+		}
+	}
+	return most
+}
+
+// Fresher reports whether someone with no full-time experience can apply:
+// an intern or entry-level title, a posting that asks for at most one year,
+// or one that says freshers or new grads are welcome without asking for more.
+func Fresher(level, years int, text string) bool {
+	if level == LevelIntern {
+		return true
+	}
+	if years >= 2 || level >= LevelSenior { // what the posting asks for beats the title
+		return false
+	}
+	if level == LevelEntry || years >= 0 {
+		return true
+	}
+	for _, loc := range reFresher.FindAllStringIndex(text, 5) {
+		before := text[max(0, loc[0]-40):loc[0]]
+		if !reNegated.MatchString(before) { // "this is not an entry-level role"
+			return true
+		}
+	}
+	return false
 }

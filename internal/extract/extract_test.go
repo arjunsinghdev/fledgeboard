@@ -1,6 +1,9 @@
 package extract
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestLevel(t *testing.T) {
 	cases := map[string]int{
@@ -34,6 +37,11 @@ func TestCategory(t *testing.T) {
 		"Senior Software Engineer":         "Software engineering",
 		"Machine Learning Engineer":        "AI / ML",
 		"Data Engineer":                    "Data",
+		"Business Analyst":                 "Data",
+		"Cybersecurity Analyst":            "Software engineering",
+		"Treasury Analyst":                 "Operations & finance",
+		"Revenue Operations Analyst":       "Data",
+		"Sales Analyst":                    "Data",
 		"Sales Engineer":                   "Sales",
 		"Account Executive, Mid-Market":    "Sales",
 		"Product Designer":                 "Design",
@@ -215,5 +223,65 @@ func TestMakePayRejectsJunk(t *testing.T) {
 	}
 	if p := MakePay(0, 120000, "USD", "year"); p == nil || p.Text != "$120k" {
 		t.Errorf("single value: %+v", p)
+	}
+}
+
+func TestExperience(t *testing.T) {
+	cases := map[string]int{
+		"Requirements: 3+ years of experience in data analysis.":                      3,
+		"0-1 years of experience with SQL and Excel":                                  0,
+		"1 year of professional experience":                                           1,
+		"5+ years of software engineering experience; 2+ years of experience with Go": 5,
+		"We have been around for 10 years.":                                           -1,
+		"Experience with Power BI is a plus.":                                         -1,
+		"2–4 yrs of relevant work experience":                                         2,
+		"Founded 10 years ago, our experienced team":                                  -1,
+		"We have 15 years of industry experience serving clients":                     -1,
+		"This is a 1 year contract role, experience with SQL":                         -1,
+		"Over the next 2 years you will gain experience":                              -1,
+		"At least three years of experience in analytics":                             3,
+		"Experience: 2-5 Years":                                                       2,
+		"We require 3+ years of experience with SQL":                                  3,
+		"Our ideal candidate has 2 years of experience":                               2,
+		"one year of experience with Excel":                                           1,
+	}
+	for s, want := range cases {
+		if got := Experience(s); got != want {
+			t.Errorf("Experience(%q) = %d, want %d", s, got, want)
+		}
+	}
+}
+
+func TestFresher(t *testing.T) {
+	if !Fresher(LevelMid, 0, "") || !Fresher(LevelMid, 1, "") || Fresher(LevelMid, 3, "freshers welcome") {
+		t.Error("years decide")
+	}
+	if Fresher(LevelMid, -1, "This is not an entry-level role") || Fresher(LevelMid, -1, "not suitable for freshers") {
+		t.Error("negated fresher text")
+	}
+	if !Fresher(LevelMid, -1, "Freshers are welcome to apply") || Fresher(LevelMid, -1, "Great team") {
+		t.Error("text decides when years are unknown")
+	}
+	if Fresher(LevelEntry, 2, "") || !Fresher(LevelEntry, -1, "") {
+		t.Error("years beat an entry-level title")
+	}
+	if !Fresher(LevelIntern, 5, "") || Fresher(LevelSenior, 0, "") {
+		t.Error("level decides first")
+	}
+}
+
+func TestAnalystSkills(t *testing.T) {
+	got := strings.Join(TechTags("Strong Excel, Power BI and PowerPoint skills. SQL, Python or R. Experience with A/B testing."), ",")
+	for _, want := range []string{"Excel", "Power BI", "PowerPoint", "SQL", "Python", "R", "A/B testing"} {
+		if !strings.Contains(","+got+",", ","+want+",") {
+			t.Errorf("missing %s in %s", want, got)
+		}
+	}
+	for _, s := range []string{"You will excel in a fast-paced team", "R&D team", "Our HR team", "experience in R&D", "Excel at building things.", "We value experimentation"} {
+		for _, g := range TechTags(s) {
+			if g == "Excel" || g == "R" || g == "A/B testing" {
+				t.Errorf("false %s in %q", g, s)
+			}
+		}
 	}
 }

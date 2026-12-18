@@ -23,6 +23,7 @@ type Company struct {
 	Name  string `json:"name"`
 	ATS   string `json:"ats"`
 	Board string `json:"board"`
+	Small bool   `json:"small,omitempty"` // hand-picked as a young startup with a small team
 }
 
 // Key identifies a company across runs.
@@ -40,22 +41,25 @@ const (
 	FlagRemote = 1 << iota
 	FlagVisaYes
 	FlagVisaNo
+	FlagFresher // open to people with 0-1 years of full-time experience
 )
 
 // Dataset is the JSON file the site loads. Jobs are arrays, not objects, to
 // keep the download small; the field order is in Fields.
 type Dataset struct {
-	Version    int      `json:"v"`
-	Generated  int64    `json:"generated"`
-	Fields     []string `json:"fields"`
-	Companies  []string `json:"companies"`
-	Keys       []string `json:"company_keys"` // ats/board of each company, for the next run
-	Levels     []string `json:"levels"`
-	Categories []string `json:"categories"`
-	Regions    []string `json:"regions"`
-	Tags       []string `json:"tags"`
-	Jobs       [][]any  `json:"jobs"`
-	Stats      Stats    `json:"stats"`
+	Version      int      `json:"v"`
+	Generated    int64    `json:"generated"`
+	Fields       []string `json:"fields"`
+	Companies    []string `json:"companies"`
+	Keys         []string `json:"company_keys"`  // ats/board of each company, for the next run
+	CompanyJobs  []int    `json:"company_jobs"`  // open roles per company
+	CompanySmall []bool   `json:"company_small"` // startups and small teams: fewer applicants per role
+	Levels       []string `json:"levels"`
+	Categories   []string `json:"categories"`
+	Regions      []string `json:"regions"`
+	Tags         []string `json:"tags"`
+	Jobs         [][]any  `json:"jobs"`
+	Stats        Stats    `json:"stats"`
 }
 
 // Stats are shown on the page.
@@ -65,13 +69,14 @@ type Stats struct {
 	New24h       int `json:"new_24h"`
 	WithPay      int `json:"with_pay"`
 	VisaYes      int `json:"visa_yes"`
+	Fresher      int `json:"fresher"`
 	Remote       int `json:"remote"`
 	FailedBoards int `json:"failed_boards"`
 	CarriedOver  int `json:"carried_over"` // boards that failed today and show yesterday's jobs
 }
 
 // Fields is the order of values in each job array.
-var Fields = []string{"id", "company", "title", "location", "flags", "regions", "level", "category", "pay_min", "pay_max", "pay", "posted_day", "tags", "url"}
+var Fields = []string{"id", "company", "title", "location", "flags", "regions", "level", "category", "pay_min", "pay_max", "pay", "posted_day", "tags", "url", "exp"}
 
 // Job is one row in the dataset, before it is flattened.
 type Job struct {
@@ -89,10 +94,11 @@ type Job struct {
 	PostedDay int // days since 1970-01-01, UTC
 	Tags      []int
 	URL       string
+	Exp       int // years of experience asked for, -1 if not stated
 }
 
 func (j Job) row() []any {
-	return []any{j.ID, j.Company, j.Title, j.Location, j.Flags, j.Regions, j.Level, j.Category, j.PayMin, j.PayMax, j.Pay, j.PostedDay, j.Tags, j.URL}
+	return []any{j.ID, j.Company, j.Title, j.Location, j.Flags, j.Regions, j.Level, j.Category, j.PayMin, j.PayMax, j.Pay, j.PostedDay, j.Tags, j.URL, j.Exp}
 }
 
 // Previous is what the last published dataset said: the posted day of every
@@ -133,7 +139,7 @@ func LoadPrevious(path string) (Previous, error) {
 	for i, f := range d.Fields {
 		col[f] = i
 	}
-	for _, f := range Fields {
+	for _, f := range Fields[:14] { // "exp" came later; old files may lack it
 		if _, ok := col[f]; !ok {
 			return prev, fmt.Errorf("previous dataset has no field %q", f)
 		}
@@ -157,7 +163,10 @@ func LoadPrevious(path string) (Previous, error) {
 			ID: str(r, "id"), Title: str(r, "title"), Location: str(r, "location"),
 			Flags: num(r, "flags"), Regions: num(r, "regions"), Level: num(r, "level"), Category: num(r, "category"),
 			PayMin: num(r, "pay_min"), PayMax: num(r, "pay_max"), Pay: str(r, "pay"),
-			PostedDay: num(r, "posted_day"), URL: str(r, "url"), Tags: []int{},
+			PostedDay: num(r, "posted_day"), URL: str(r, "url"), Tags: []int{}, Exp: -1,
+		}
+		if i, ok := col["exp"]; ok && i < len(r) {
+			j.Exp = num(r, "exp")
 		}
 		if tags, ok := r[col["tags"]].([]any); ok {
 			for _, t := range tags {
@@ -229,6 +238,10 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 			if extract.Remote(j.Remote, j.Title, j.Locations) {
 				job.Flags |= FlagRemote
 			}
+			job.Exp = extract.Experience(j.Description)
+			if extract.Fresher(job.Level, job.Exp, j.Title+"\n"+j.Description) {
+				job.Flags |= FlagFresher
+			}
 			switch extract.Visa(j.Description) {
 			case extract.VisaYes:
 				job.Flags |= FlagVisaYes
@@ -263,7 +276,7 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 				job.PostedDay = today
 			}
 			tags := extract.TechTags(text)
-			for _, t := range limit(tags, 8) {
+			for _, t := range limit(tags, 16) {
 				job.Tags = append(job.Tags, tagIndex[t])
 			}
 			if job.Tags == nil {
@@ -280,6 +293,20 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 		}
 		return jobs[a].Company < jobs[b].Company
 	})
+	d.CompanyJobs = make([]int, len(d.Companies))
+	for _, j := range jobs {
+		d.CompanyJobs[j.Company]++
+	}
+	small := map[string]bool{}
+	for _, r := range results {
+		small[r.Company.Key()] = r.Company.Small
+	}
+	d.CompanySmall = make([]bool, len(d.Companies))
+	for i, k := range d.Keys {
+		// a hand-picked startup that has not grown big; open roles alone say
+		// nothing (famous companies with few openings still get flooded)
+		d.CompanySmall[i] = small[k] && d.CompanyJobs[i] < 60
+	}
 	companiesWithJobs := map[int]bool{}
 	for _, j := range jobs {
 		d.Jobs = append(d.Jobs, j.row())
@@ -292,6 +319,9 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 		}
 		if j.Flags&FlagVisaYes != 0 {
 			d.Stats.VisaYes++
+		}
+		if j.Flags&FlagFresher != 0 {
+			d.Stats.Fresher++
 		}
 		if j.Flags&FlagRemote != 0 {
 			d.Stats.Remote++
@@ -369,7 +399,11 @@ type Feed struct {
 var Feeds = []Feed{
 	{"all.xml", "Every new job", "", func(Job) bool { return true }},
 	{"remote.xml", "New remote jobs", "#remote=1", func(j Job) bool { return j.Flags&FlagRemote != 0 }},
-	{"entry-level.xml", "New internships and new-grad jobs", "#level=1,2", func(j Job) bool { return j.Level == extract.LevelIntern || j.Level == extract.LevelEntry }},
+	{"entry-level.xml", "New jobs for freshers (intern, new grad, 0-1 years)", "#fresher=1", func(j Job) bool { return j.Flags&FlagFresher != 0 }},
+	{"india-freshers.xml", "New fresher jobs in India", "#region=16&fresher=1", func(j Job) bool {
+		return j.Flags&FlagFresher != 0 && j.Regions&(extract.RegionIndia|extract.RegionAnywhere) != 0
+	}},
+	{"data-analyst.xml", "New data analyst jobs", "#q=analyst&cat=3", func(j Job) bool { return j.Category == 3 && strings.Contains(strings.ToLower(j.Title), "analyst") }},
 	{"visa-sponsorship.xml", "New jobs that sponsor visas", "#visa=1", func(j Job) bool { return j.Flags&FlagVisaYes != 0 }},
 	{"software-engineering.xml", "New software engineering jobs", "#cat=1", func(j Job) bool { return j.Category == 1 }},
 	{"ai-ml.xml", "New AI / ML jobs", "#cat=2", func(j Job) bool { return j.Category == 2 }},
