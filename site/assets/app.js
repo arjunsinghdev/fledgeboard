@@ -49,6 +49,22 @@
   // ---------- skeleton while loading ----------
   for (var i = 0; i < 6; i++) { var li = document.createElement("li"); li.className = "skeleton"; $("results").appendChild(li); }
 
+  // the headline numbers come from a tiny file, so they show before the
+  // full dataset has downloaded on a slow connection
+  fetch("data/stats.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) { if (s && !data) showStats(s); })
+    .catch(function () {});
+
+  function showStats(s) {
+    $("s-jobs").textContent = fmt(s.jobs);
+    $("s-new").textContent = fmt(s.new_24h);
+    $("s-pay").textContent = fmt(s.with_pay);
+    $("s-visa").textContent = fmt(s.visa_yes);
+    $("h-companies").textContent = fmt(s.companies);
+    $("count").textContent = "Loading " + fmt(s.jobs) + " jobs…";
+  }
+
   fetch("data/jobs.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(init)
@@ -78,12 +94,7 @@
     fillSelect("level", d.levels.map(function (n, i) { return [String(i), n]; }).slice(1));
     fillSelect("cat", d.categories.map(function (n, i) { return [String(i), n]; }).slice(1).concat([["0", "Other"]]));
 
-    var s = d.stats;
-    $("s-jobs").textContent = fmt(s.jobs);
-    $("s-new").textContent = fmt(s.new_24h);
-    $("s-pay").textContent = fmt(s.with_pay);
-    $("s-visa").textContent = fmt(s.visa_yes);
-    $("h-companies").textContent = fmt(s.companies);
+    showStats(d.stats);
     var hours = Math.max(0, Math.round((Date.now() / 1000 - d.generated) / 3600));
     $("updated").textContent = "Jobs updated " + (hours < 1 ? "less than an hour" : hours + (hours === 1 ? " hour" : " hours")) + " ago.";
 
