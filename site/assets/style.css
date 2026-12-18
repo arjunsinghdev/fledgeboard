@@ -154,6 +154,8 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
 .support__card--upi { display: flex; gap: 16px; align-items: flex-start; }
 .support__card--upi img { border-radius: 10px; background: #fff; flex: 0 0 auto; }
 .support__id { margin: 10px 0 0 !important; }
+.support--flash .support__card { animation: support-flash 1.6s ease-out; }
+@keyframes support-flash { 0%, 30% { border-color: #ffdd00; box-shadow: 0 0 0 3px rgba(255, 221, 0, .35); } 100% { border-color: var(--line); box-shadow: none; } }
 .support__id button { font: 600 14px var(--sans); color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; cursor: pointer; }
 .foot #tip-bottom { color: var(--text); }
 
