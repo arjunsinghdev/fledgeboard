@@ -309,6 +309,22 @@
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
     readHash(); run();
   });
+  // "Support" links: the bottom one sits right under the section, so a plain
+  // jump barely moves. Scroll it clear of the sticky search bar and flash it.
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#support"]'), function (a) {
+    a.addEventListener("click", function (e) {
+      var sec = $("support");
+      if (sec.hidden) return;
+      e.preventDefault();
+      var bar = document.querySelector(".search");
+      var off = 16;
+      if (bar && getComputedStyle(bar).position === "sticky") off += parseFloat(getComputedStyle(bar).top) + bar.offsetHeight;
+      window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - off, behavior: "smooth" });
+      sec.classList.remove("support--flash");
+      void sec.offsetWidth; // restart the animation on repeat clicks
+      sec.classList.add("support--flash");
+    });
+  });
   $("tag-chip").addEventListener("click", function () { $("tag").value = ""; run(); });
   $("reset").addEventListener("click", function () {
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
