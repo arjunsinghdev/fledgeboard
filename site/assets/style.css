@@ -181,8 +181,24 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
   .how, .support { scroll-margin-top: 64px; }
   .support__card--upi { flex-direction: column; align-items: center; text-align: center; }
 }
+/* motion: quick, small feedback on hover and press */
+.chip, .skill, .more, .star, .quick a, .tip, .top__nav a, .support__id button, .job__co, .job__logo, .job {
+  transition: color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.chip:hover, .more:hover, .star:hover, .support__id button:hover { border-color: var(--accent); }
+.chip:active, .skill:active, .more:active, .star:active, .quick a:active, .tip:active, .support__id button:active { transform: scale(.96); }
+.tip:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(255, 221, 0, .25); }
+.quick a:hover { transform: translateY(-1px); }
+.skill:hover { transform: translateY(-1px); }
+.job:hover { background: color-mix(in srgb, var(--accent) 4%, transparent); }
+.job:hover .job__logo { transform: scale(1.06) rotate(-3deg); }
+.star[aria-pressed="true"] { animation: star-pop .35s ease-out; }
+@keyframes star-pop { 40% { transform: scale(1.3); } }
+.results .job { animation: job-in .25s ease-out both; }
+@keyframes job-in { from { opacity: 0; transform: translateY(6px); } }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
 
 .chip--on { color: var(--bg); background: var(--accent); border-color: var(--accent); cursor: pointer; }
