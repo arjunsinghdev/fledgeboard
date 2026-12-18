@@ -137,6 +137,7 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
 
 .foot { max-width: var(--max); margin: 30px auto 0; padding: 26px clamp(16px, 4vw, 32px) 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .foot p { margin: 0; }
+.foot .foot__note { flex-basis: 100%; font-size: 13px; line-height: 1.5; }
 .foot a { color: var(--text); }
 .tip { display: inline-block; text-decoration: none; background: #ffdd00; color: #1a1400 !important; font-weight: 600; border-radius: 999px; padding: 8px 14px; }
 .tip--small { padding: 4px 10px; font-size: 13px; }
