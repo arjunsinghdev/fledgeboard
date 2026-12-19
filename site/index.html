@@ -5,79 +5,61 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Freshroles · every tech job, straight from the company</title>
   <meta name="description" content="Search open jobs at hundreds of tech companies, read daily from their own careers pages. Filter by salary, visa sponsorship, remote and new-grad roles. Free, no signup.">
-  <meta name="theme-color" content="#f2ede1" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#151310" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Freshroles: every new job" href="feeds/all.xml">
-  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/unifraktur.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Freshroles · every tech job, straight from the company">
   <meta property="og:description" content="Jobs read daily from company careers pages. Salary, visa sponsorship, remote, new grad. Free, no signup.">
   <meta property="og:image" content="https://arjunsinghdev.github.io/freshroles/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/freshroles/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=11">
+  <link rel="stylesheet" href="assets/style.css?v=12">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="./" aria-label="Freshroles home">Freshroles</a>
-    <nav class="top__nav">
-      <a href="#how" data-scroll>How it works</a>
-      <a href="https://github.com/arjunsinghdev/freshroles" target="_blank" rel="noopener">GitHub</a>
-      <a class="tip tip--small" id="tip-top" href="#support" hidden>Support</a>
-    </nav>
+    <div class="top__in">
+      <a class="logo" href="./" aria-label="Freshroles home">
+        <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7"/><path d="M9 20V8h10M9 14h7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Freshroles
+      </a>
+      <nav class="top__nav">
+        <a href="#how" data-scroll>How it works</a>
+        <a href="https://github.com/arjunsinghdev/freshroles" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn--ghost btn--sm" id="tip-top" href="#support" hidden>Support</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- the front page: dateline, nameplate, lead story -->
-    <section class="paper" aria-label="Freshroles">
-      <p class="dateline">
-        <span id="d-no">Vol. I</span>
-        <span id="d-date"></span>
-        <span>Free · printed every morning</span>
-      </p>
-      <div class="masthead">
-        <p class="ear">Read from each company's own <b>careers page</b></p>
-        <p class="nameplate" aria-hidden="true">Freshroles</p>
-        <p class="ear ear--r">No reposts. No recruiters. <b>No signup.</b></p>
-      </div>
-      <p class="motto">“Fresh every morning. No middlemen.”</p>
-    </section>
-
     <section class="hero">
-      <p class="kicker">This morning's edition</p>
-      <h1>Every job at <span id="h-companies">hundreds of</span> tech companies, <em>straight from the source.</em></h1>
-      <p class="hero__sub">Read every day from each company's own careers page. No reposts, no recruiters, no signup. Salary, visa sponsorship and remote, pulled from the posting itself.</p>
+      <p class="pill"><span class="pill__dot"></span>Updated every morning from company careers pages</p>
+      <h1>Every tech job,<br><span>straight from the company.</span></h1>
+      <p class="hero__sub">Freshroles reads the careers pages of <b id="h-companies">hundreds of</b> tech companies every day and puts every open role in one free search. See the salary, visa sponsorship and remote options before you click.</p>
       <ul class="stats" id="stats" aria-live="polite">
-        <li><b id="s-jobs">–</b> open roles</li>
-        <li><b id="s-new">–</b> posted since yesterday</li>
-        <li><b id="s-pay">–</b> show the salary</li>
-        <li><b id="s-fresher">–</b> open to freshers</li>
-        <li><b id="s-visa">–</b> mention visa sponsorship</li>
+        <li><b id="s-jobs">–</b><span>open roles</span></li>
+        <li><b id="s-new">–</b><span>new since yesterday</span></li>
+        <li><b id="s-pay">–</b><span>show the salary</span></li>
+        <li><b id="s-fresher">–</b><span>open to freshers</span></li>
+        <li><b id="s-visa">–</b><span>sponsor visas</span></li>
       </ul>
-      <nav class="quick" aria-label="Popular searches">
-        <p class="quick__label">In this edition</p>
-        <a href="#fresher=1&amp;small=1">Freshers at small startups</a>
-        <a href="#q=analyst&amp;cat=3">Data analyst (SQL, Excel, Power BI)</a>
-        <a href="#q=analyst&amp;cat=3&amp;mode=remote">Remote data analyst</a>
-        <a href="#region=16&amp;fresher=1&amp;mode=onsite">Fresher jobs in India, on-site</a>
-        <a href="#tag=Power+BI">Power BI roles</a>
-        <a href="#region=1&amp;fresher=1&amp;cat=1">New-grad software, US</a>
-        <a href="#visa=1">Sponsors visas</a>
-      </nav>
     </section>
-
-    <h2 class="section-head"><span>Classifieds</span></h2>
 
     <!-- the search bar sticks only while the results are on screen -->
     <div class="finder">
-    <section class="search" aria-label="Search jobs">
+    <section class="search" id="search" aria-label="Search jobs">
       <div class="search__bar">
-        <input id="q" type="search" placeholder="Job title, company or skill: “backend go”, “stripe”, “designer”" autocomplete="off" aria-label="Search">
-        <select id="region" aria-label="Location">
-          <option value="">Anywhere</option>
-        </select>
+        <label class="field field--q">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m13.5 13.5 4 4"/></svg>
+          <input id="q" type="search" placeholder="Job title, company or skill, like “backend go” or “stripe”" autocomplete="off" aria-label="Search">
+        </label>
+        <label class="field field--where">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 0 0-12 0c0 4.7 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg>
+          <select id="region" aria-label="Location">
+            <option value="">Anywhere</option>
+          </select>
+        </label>
       </div>
       <div class="chips" role="group" aria-label="Filters">
         <select id="posted" class="chip" aria-label="Posted">
@@ -109,27 +91,38 @@
         <label class="chip chip--toggle" title="Young startups and small teams: fewer applicants per role, and founders often read every application"><input type="checkbox" id="small"> Startups &amp; small teams</label>
         <label class="chip chip--toggle"><input type="checkbox" id="visa"> Sponsors visas</label>
         <label class="chip chip--toggle"><input type="checkbox" id="fresh"> Hide 60+ day old</label>
-        <label class="chip chip--toggle" title="Jobs you clipped on this device"><input type="checkbox" id="saved"> ✂ My clippings</label>
+        <label class="chip chip--toggle" title="Jobs you saved on this device"><input type="checkbox" id="saved"> Saved</label>
         <button class="chip chip--ghost" id="reset" type="button">Reset</button>
       </div>
       <div class="bar">
         <p id="count" class="bar__count">Loading jobs…</p>
         <div class="bar__right">
           <select id="sort" class="chip" aria-label="Sort">
-            <option value="new">Newest</option>
+            <option value="new">Newest first</option>
             <option value="pay">Highest pay</option>
           </select>
-          <button class="chip chip--solid" id="share" type="button">Copy link to this search</button>
+          <button class="btn btn--primary btn--sm" id="share" type="button">Copy link to this search</button>
         </div>
       </div>
     </section>
 
-    <section class="skills" id="skills" aria-label="What to put on your resume" hidden>
-      <h2>What to put on your resume for these jobs</h2>
+    <nav class="quick" aria-label="Popular searches">
+      <span class="quick__label">Popular:</span>
+      <a href="#fresher=1&amp;small=1">Freshers at small startups</a>
+      <a href="#q=analyst&amp;cat=3">Data analyst</a>
+      <a href="#q=analyst&amp;cat=3&amp;mode=remote">Remote data analyst</a>
+      <a href="#region=16&amp;fresher=1&amp;mode=onsite">Fresher jobs in India</a>
+      <a href="#tag=Power+BI">Power BI</a>
+      <a href="#region=1&amp;fresher=1&amp;cat=1">New-grad software, US</a>
+      <a href="#visa=1">Sponsors visas</a>
+    </nav>
+
+    <details class="skills card" id="skills" hidden>
+      <summary><span class="skills__title">What to put on your resume for these jobs</span> <span class="skills__hint">Top skills they ask for</span></summary>
       <p class="skills__lede" id="skills-lede"></p>
       <div class="skills__list" id="skills-list"></div>
       <p class="skills__tip">Add the ones you really know to your skills section, and show each one in a project bullet ("built a Power BI dashboard of…"). Recruiters skim for these exact words, and so do the screening tools. Click a skill to see only the jobs that ask for it.</p>
-    </section>
+    </details>
 
     <section aria-label="Results">
       <ol id="results" class="results"></ol>
@@ -139,43 +132,51 @@
     </div>
 
     <section class="how" id="how">
-      <h2 class="section-head"><span>How it works</span></h2>
+      <p class="eyebrow">How it works</p>
+      <h2>Real jobs, read at the source</h2>
       <div class="how__grid">
-        <div>
+        <div class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 17V7l7-4 7 4v10M7 17v-5h6v5"/></svg></span>
           <h3>Straight from the company</h3>
           <p>Most tech companies post jobs through Greenhouse, Lever or Ashby. All three publish each company's openings as public data. Freshroles reads them every day, so every listing links to the company's own application page.</p>
         </div>
-        <div>
+        <div class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 2v16M14 5.5c-.7-1-2.2-1.5-4-1.5-2.2 0-4 1-4 3s1.8 2.6 4 3 4 1 4 3-1.8 3-4 3c-1.8 0-3.3-.5-4-1.5"/></svg></span>
           <h3>Salary</h3>
           <p>US pay-transparency laws mean many postings now include a range. Freshroles reads the range from the posting text or the job board's salary field. Pay in other currencies is converted roughly for filtering, but shown as written.</p>
         </div>
-        <div>
+        <div class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2 2.2 3 4.7 3 7.5s-1 5.3-3 7.5c-2-2.2-3-4.7-3-7.5s1-5.3 3-7.5Z"/></svg></span>
           <h3>Visa sponsorship</h3>
           <p>“Sponsors visas” means the posting says so. Postings that say they <em>can't</em> sponsor are marked too. Most postings say nothing either way, so always confirm with the company.</p>
         </div>
-        <div>
+        <div class="card">
+          <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 16a1 1 0 1 0 0 .01M3 9a8 8 0 0 1 8 8M3 3a14 14 0 0 1 14 14"/></svg></span>
           <h3>Get new jobs automatically</h3>
           <p>Subscribe in any RSS reader, or turn a feed into email with a free service like Blogtrottr:</p>
           <ul class="feeds" id="feeds"></ul>
         </div>
       </div>
     </section>
+
     <section class="support" id="support" hidden>
       <div class="support__box">
-        <h2>Keep Freshroles free</h2>
-        <p class="support__lede">No ads, no paid tier, no selling your data. If Freshroles helped you, a small tip keeps it running. It's completely optional, and sharing the link helps just as much.</p>
+        <div class="support__text">
+          <h2>Keep Freshroles free</h2>
+          <p>No ads, no paid tier, no selling your data. If Freshroles helped you, a small tip keeps it running. It's completely optional, and sharing the link helps just as much.</p>
+        </div>
         <div class="support__grid">
           <div class="support__card" id="support-paypal" hidden>
             <h3>From anywhere</h3>
             <p>Card or PayPal balance, any currency.</p>
-            <a class="tip" id="pay-paypal" href="#" target="_blank" rel="noopener">Tip with PayPal</a>
+            <a class="btn btn--primary" id="pay-paypal" href="#" target="_blank" rel="noopener">Tip with PayPal</a>
           </div>
           <div class="support__card support__card--upi" id="support-upi" hidden>
-            <img src="assets/upi-qr.png" alt="UPI QR code to tip Arjun Singh" width="132" height="132" loading="lazy">
+            <img src="assets/upi-qr.png" alt="UPI QR code to tip Arjun Singh" width="120" height="120" loading="lazy">
             <div>
               <h3>From India (UPI)</h3>
               <p>Scan with GPay, PhonePe, Paytm or any UPI app.</p>
-              <a class="tip" id="pay-upi" href="#" hidden>Open my UPI app</a>
+              <a class="btn btn--primary" id="pay-upi" href="#" hidden>Open my UPI app</a>
               <p class="support__id">UPI ID: <button type="button" id="copy-upi"></button></p>
             </div>
           </div>
@@ -185,15 +186,16 @@
   </main>
 
   <footer class="foot">
-    <p class="foot__plate" aria-hidden="true">Freshroles</p>
-    <p>Built by <a id="author" href="https://arjunsinghdev.github.io" target="_blank" rel="noopener">Arjun Singh</a>. Free and open source. <span id="updated"></span></p>
-    <p><a id="tip-bottom" href="#support" hidden>Support Freshroles</a></p>
-    <p class="foot__note">Not affiliated with any company listed. Jobs come from each company's public job board and link to the original posting. Salary, visa and other details are read automatically and can be wrong or out of date, so check the company's page before you apply. A company that wants its jobs removed can <a href="https://github.com/arjunsinghdev/freshroles/issues" target="_blank" rel="noopener">open an issue</a>. No cookies or accounts; visits are counted anonymously.</p>
+    <div class="foot__in">
+      <p>Built by <a id="author" href="https://arjunsinghdev.github.io" target="_blank" rel="noopener">Arjun Singh</a>. Free and open source. <span id="updated"></span></p>
+      <p><a id="tip-bottom" href="#support" hidden>Support Freshroles</a></p>
+      <p class="foot__note">Not affiliated with any company listed. Jobs come from each company's public job board and link to the original posting. Salary, visa and other details are read automatically and can be wrong or out of date, so check the company's page before you apply. A company that wants its jobs removed can <a href="https://github.com/arjunsinghdev/freshroles/issues" target="_blank" rel="noopener">open an issue</a>. No cookies or accounts; visits are counted anonymously.</p>
+    </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="config.js?v=5"></script>
-  <script src="assets/app.js?v=13"></script>
+  <script src="assets/app.js?v=14"></script>
 </body>
 </html>
