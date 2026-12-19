@@ -86,7 +86,8 @@
     var doc = files.filter(function (f) { return f.name === "word/document.xml"; })[0];
     if (!doc) return Promise.reject(new Error("this doesn't look like a Word file"));
     return inflate(doc).then(function (bytes) {
-      var xml = new DOMParser().parseFromString(new TextDecoder().decode(bytes), "application/xml");
+      var raw = new TextDecoder().decode(bytes), decl = (raw.match(/^\uFEFF?(<\?xml[^>]*\?>)/) || [])[1];
+      var xml = new DOMParser().parseFromString(raw, "application/xml");
       var paras = Array.prototype.slice.call(xml.getElementsByTagNameNS(W, "p"));
       var lines = [], warn = {};
       paras.forEach(function (p, i) {
@@ -101,7 +102,7 @@
       if (cols && +cols.getAttributeNS(W, "num") > 1) warn.columns = true;
       var hdr = files.some(function (f) { return /^word\/header\d*\.xml$/.test(f.name) && f.usize > 1200; });
       if (hdr) warn.header = true;
-      return { kind: "docx", lines: lines, warn: warn, files: files, xml: xml, pages: null, chars: lines.reduce(function (s, l) { return s + l.t.length; }, 0) };
+      return { kind: "docx", lines: lines, warn: warn, files: files, xml: xml, decl: decl, pages: null, chars: lines.reduce(function (s, l) { return s + l.t.length; }, 0) };
     });
   }
 
@@ -316,7 +317,7 @@
       for (var c = n.firstChild; c; c = c.nextSibling) {
         if (c.nodeType !== 1) continue;
         if (c.namespaceURI === W && c.localName === "t") segs[segs.length - 1].push({ node: c, text: c.textContent, fixed: false });
-        else if (c.namespaceURI === W && (c.localName === "tab" || c.localName === "ptab")) segs.push([]);
+        else if (c.namespaceURI === W && (c.localName === "tab" || c.localName === "ptab")) { var s = []; s.tab = c; segs.push(s); }
         else if (c.namespaceURI === W && (c.localName === "br" || c.localName === "cr")) segs[segs.length - 1].push({ node: c, text: " ", fixed: true });
         else if (!(c.namespaceURI === W && (c.localName === "pPr" || c.localName === "rPr" || c.localName === "instrText" || c.localName === "delText"))) walk(c);
       }
@@ -325,7 +326,7 @@
     return segs;
   }
   function setSeg(toks, next) {
-    var old = toks.map(function (k) { return k.text; }).join("");
+    var old = toks.map(function (k) { return k.text; }).join("").replace(/\u00a0/g, " ");
     if (old === next) return;
     var free = toks.filter(function (k) { return !k.fixed; });
     if (!free.length) return false;
@@ -353,9 +354,12 @@
     while (parts.length < segs.length) parts.push("");
     segs.forEach(function (toks, k) {
       if (setSeg(toks, parts[k]) === false && parts[k]) {
-        // a part with no text run of its own: borrow the nearest run
-        var any = segs.filter(function (s) { return s.some(function (x) { return !x.fixed; }); })[0];
-        if (any) { var x = any.filter(function (y) { return !y.fixed; })[0]; x.node.textContent += (k ? " " : "") + parts[k]; }
+        // a part with no text run of its own: give it one, right after its tab
+        var tn = p.ownerDocument.createElementNS(W, "w:t");
+        tn.textContent = parts[k];
+        tn.setAttributeNS("http://www.w3.org/XML/1998/namespace", "xml:space", "preserve");
+        if (toks.tab) toks.tab.parentNode.insertBefore(tn, toks.tab.nextSibling);
+        else if (segs[1] && segs[1].tab) segs[1].tab.parentNode.insertBefore(tn, segs[1].tab);
       }
     });
   }
@@ -387,7 +391,7 @@
     var lead = function (i) { return ((orig[i] || "").match(BUL) || [""])[0]; };
     var set = function (i, text) { if (P(i) && orig[i] !== text) setParaText(P(i), text); };
     var bulletTmpl = null;
-    R.sections.forEach(function (s) { (s.entries || []).forEach(function (e) { (e.origPs || []).forEach(function (i) { if (!bulletTmpl && P(i)) bulletTmpl = P(i); }); }); });
+    R.sections.forEach(function (s) { (s.entries || []).forEach(function (e) { e.bullets.forEach(function (b) { if (!bulletTmpl && b.p != null && !b.plain && P(b.p)) bulletTmpl = P(b.p); }); }); });
     var clone = function (tmpl, text) { var n = tmpl.cloneNode(true); setParaText(n, text); return n; };
 
     // header: name, headline and contact details, changed inside their own lines
@@ -421,6 +425,7 @@
       set(+p, line);
     });
 
+    (R.origLoose || []).forEach(function (o) { if (!R.sections.some(function (s) { return s.id === o.id; })) o.ps.forEach(function (i) { drop(P(i)); }); });
     R.sections.forEach(function (s) {
       if (s.hp == null) { if (!(s.ps && s.ps.length)) gaps.push("the new section \"" + s.title + "\""); }
       else if (orig[s.hp] != null) { var o = orig[s.hp], core = o.replace(/[:\s]+$/, ""); set(s.hp, s.title + o.slice(core.length)); }
@@ -435,8 +440,12 @@
       (s.items || []).forEach(function (it) {
         var text = (it.label ? it.label + ": " : "") + it.value;
         if (it.p != null && P(it.p)) {
-          set(it.p, lead(it.p) + text);
-          (it.more || []).forEach(function (i) { drop(P(i)); });
+          var oi = it.orig || {};
+          if (oi.label !== it.label || oi.value !== it.value) {
+            var tabbed = /:\t/.test(orig[it.p] || "");
+            set(it.p, lead(it.p) + (it.label ? it.label + (tabbed ? ":\t" : ": ") : "") + it.value);
+            (it.more || []).forEach(function (i) { drop(P(i)); });
+          }
           prevItem = P(it.p);
         } else if (itemTmpl) {
           var src0 = prevItem || itemTmpl, l0 = (paraText(src0).match(BUL) || [""])[0];
@@ -447,13 +456,15 @@
       });
       // entries
       var keepE = {};
-      (s.entries || []).forEach(function (e) { if (e.hp && e.hp.length) keepE[e.hp[0]] = 1; });
-      (s.origEntries || []).forEach(function (o) { if (!keepE[o.hp[0]]) o.ps.forEach(function (i) { drop(P(i)); }); });
+      (s.entries || []).forEach(function (e) { if (e.okey != null) keepE[e.okey] = 1; });
+      (s.origEntries || []).forEach(function (o) { if (!keepE[o.key]) o.ps.forEach(function (i) { drop(P(i)); }); });
       var end = P(s.hp), tmplE = null;
       (s.entries || []).forEach(function (e) { if (!tmplE && e.hp && e.hp.length && e.orig) tmplE = e; });
       (s.entries || []).forEach(function (e) {
         var heads = [];
-        if (e.hp && e.hp.length) {
+        if (e.orig && !(e.hp && e.hp.length)) {
+          // an entry that had no header line: only its bullets
+        } else if (e.orig) {
           e.hp.forEach(function (i) {
             var line = orig[i]; if (line == null) return;
             var o = e.orig || {}, next = line;
@@ -519,7 +530,9 @@
       }
     }
 
-    var out = new TextEncoder().encode(new XMLSerializer().serializeToString(xml));
+    var str = new XMLSerializer().serializeToString(xml);
+    if (!/^<\?xml/.test(str)) str = (src.decl || '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>') + "\r\n" + str;
+    var out = new TextEncoder().encode(str);
     var blob = zip(src.files.map(function (f) { return f.name === "word/document.xml" ? { name: f.name, data: out } : f; }));
     return { blob: blob, gaps: gaps.filter(function (g, i) { return gaps.indexOf(g) === i; }) };
   };
@@ -529,18 +542,19 @@
     R.srcOrder = R.sections.map(function (s) { return s.hp; }).filter(function (p) { return p != null; });
     R.orig = { name: R.name, headline: R.headline, contact: R.contact.slice(), contactP: (R.contactP || []).slice() };
     R.contactIds = R.contact.map(function (c, k) { return k; });
+    R.origLoose = R.sections.filter(function (s) { return s.hp == null && s.ps && s.ps.length; }).map(function (s) { return { id: s.id, ps: s.ps.slice() }; });
     R.sections.forEach(function (s) {
       s.origText = s.text;
       s.origItems = (s.items || []).filter(function (i) { return i.p != null; }).map(function (i) { return { p: i.p, more: i.more || [] }; });
+      (s.items || []).forEach(function (i) { i.orig = { label: i.label, value: i.value }; });
       s.origEntries = [];
       (s.entries || []).forEach(function (e) {
         e.orig = { title: e.title, org: e.org, where: e.where, dates: e.dates };
         e.origPs = e.bullets.map(function (b) { return b.p; }).filter(function (p) { return p != null; });
-        if (e.hp && e.hp.length) {
-          var all = e.hp.slice();
-          e.bullets.forEach(function (b) { if (b.p != null) all.push(b.p); (b.more || []).forEach(function (m) { all.push(m); }); });
-          s.origEntries.push({ hp: e.hp.slice(), ps: all });
-        }
+        var all = (e.hp || []).slice();
+        e.bullets.forEach(function (b) { if (b.p != null) all.push(b.p); (b.more || []).forEach(function (m) { all.push(m); }); });
+        e.okey = all.length ? all[0] : null;
+        if (all.length) s.origEntries.push({ key: e.okey, ps: all });
       });
     });
   };

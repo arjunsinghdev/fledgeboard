@@ -93,7 +93,7 @@
       b.appendChild(el("h2", "modal__title", st.user.name || "Your account"));
       b.appendChild(el("p", "modal__lede", st.user.email));
       var out = el("button", "btn btn--wide", "Log out"); out.type = "button";
-      out.addEventListener("click", function () { A.signOut().then(closeModal); });
+      out.addEventListener("click", function () { flush(); A.signOut().then(closeModal); });
       var del = el("button", "btn btn--wide btn--danger", "Delete my account and data"); del.type = "button";
       del.addEventListener("click", function () {
         if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Click again to delete everything. This can't be undone."; return; }
@@ -112,7 +112,7 @@
   }).catch(function (e) { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-off").textContent = "Couldn't load login (" + e.message + "). Check your connection and refresh."; $("gate-cta").hidden = true; });
 
   function onUser(u) {
-    if (!st.user || !u || st.user.uid !== u.uid) { pending = null; clearTimeout(saveSoon.t); var keepJobs = st.jobs; st = blank(); st.jobs = keepJobs; $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = ""; }
+    if (!st.user || !u || st.user.uid !== u.uid) { pending = null; clearTimeout(saveSoon.t); retargetN++; var keepJobs = st.jobs; st = blank(); st.jobs = keepJobs; $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = ""; }
     st.user = u;
     $("gate").hidden = !!u; $("app").hidden = !u; $("acct").hidden = !u; $("bot-btn").hidden = !u;
     if (!u) { $("gate-cta").hidden = false; return; }
@@ -634,7 +634,7 @@
       var opts = el("div", "dlopts");
       var tpl = S.TEMPLATES.filter(function (t) { return t.id === st.tpl; })[0];
       if (st.src.kind === "docx" && st.src.xml) {
-        var ex = S.exportDocx(st.src, st.R);
+        var ex; try { ex = S.exportDocx(st.src, st.R); } catch (e) { ex = { gaps: ["your changes (the Word file couldn't be rebuilt: " + e.message + ")"] }; }
         opts.appendChild(dlopt("Word (.docx), your own format", "Your file with your changes, same fonts and layout. To make a PDF: open it in Word or Google Docs → File → Download / Save as → PDF.", function () {
           S.download(S.exportDocx(st.src, st.R).blob, name + suffix + ".docx"); after();
         }));
