@@ -58,6 +58,7 @@ type Dataset struct {
 	Levels       []string `json:"levels"`
 	Categories   []string `json:"categories"`
 	Regions      []string `json:"regions"`
+	Countries    []string `json:"countries"`
 	Tags         []string `json:"tags"`
 	Jobs         [][]any  `json:"jobs"`
 	Stats        Stats    `json:"stats"`
@@ -77,7 +78,7 @@ type Stats struct {
 }
 
 // Fields is the order of values in each job array.
-var Fields = []string{"id", "company", "title", "location", "flags", "regions", "level", "category", "pay_min", "pay_max", "pay", "posted_day", "tags", "url", "exp"}
+var Fields = []string{"id", "company", "title", "location", "flags", "regions", "level", "category", "pay_min", "pay_max", "pay", "posted_day", "tags", "url", "exp", "countries"}
 
 // Job is one row in the dataset, before it is flattened.
 type Job struct {
@@ -96,6 +97,7 @@ type Job struct {
 	Tags      []int
 	URL       string
 	Exp       int // years of experience asked for, -1 if not stated
+	Countries []int
 }
 
 func (j Job) row(urlTpl string) []any {
@@ -103,7 +105,7 @@ func (j Job) row(urlTpl string) []any {
 	if urlTpl != "" && expandURL(urlTpl, j.ID) == url {
 		url = "" // the site rebuilds it from the company's pattern
 	}
-	return []any{j.ID, j.Company, j.Title, j.Location, j.Flags, j.Regions, j.Level, j.Category, j.PayMin, j.PayMax, j.Pay, j.PostedDay, j.Tags, url, j.Exp}
+	return []any{j.ID, j.Company, j.Title, j.Location, j.Flags, j.Regions, j.Level, j.Category, j.PayMin, j.PayMax, j.Pay, j.PostedDay, j.Tags, url, j.Exp, j.Countries}
 }
 
 // urlPattern is a job's link with its id replaced by "{id}", or "" if the
@@ -211,6 +213,8 @@ func LoadPrevious(path string) (Previous, error) {
 		if i, ok := col["exp"]; ok && i < len(r) {
 			j.Exp = num(r, "exp")
 		}
+		// countries came later; work them out again from the stored location
+		j.Countries = extract.JobCountries(strings.Split(j.Location, " · "))
 		if tags, ok := r[col["tags"]].([]any); ok {
 			for _, t := range tags {
 				if i, ok := t.(float64); ok && int(i) < len(d.Tags) {
@@ -232,7 +236,7 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 	today := int(now.Unix() / 86400)
 	d := &Dataset{
 		Version: 1, Generated: now.Unix(), Fields: Fields,
-		Levels: extract.LevelNames, Categories: extract.CategoryNames, Regions: extract.RegionNames,
+		Levels: extract.LevelNames, Categories: extract.CategoryNames, Regions: extract.RegionNames, Countries: extract.CountryNames,
 	}
 	for _, t := range extract.Techs {
 		d.Tags = append(d.Tags, t.Label)
@@ -272,11 +276,12 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 			text := j.Title + "\n" + j.Description
 			job := Job{
 				ID: j.ID, Company: ci, Title: j.Title,
-				Location: strings.Join(limit(distinct(j.Locations), 3), " · "),
-				Regions:  extract.Regions(j.Locations),
-				Level:    extract.Level(j.Title, j.Employment),
-				Category: extract.Category(j.Title, j.Department),
-				URL:      j.URL,
+				Location:  strings.Join(limit(distinct(j.Locations), 3), " · "),
+				Regions:   extract.Regions(j.Locations),
+				Countries: extract.JobCountries(j.Locations),
+				Level:     extract.Level(j.Title, j.Employment),
+				Category:  extract.Category(j.Title, j.Department),
+				URL:       j.URL,
 			}
 			if extract.Remote(j.Remote, j.Title, j.Locations) {
 				job.Flags |= FlagRemote
