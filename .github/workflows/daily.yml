@@ -11,8 +11,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -45,7 +43,14 @@ jobs:
         # Keeps the first-seen day of jobs whose board gives no posting date.
         run: |
           mkdir -p site/data
-          curl -sfL -o site/data/jobs.json https://arjunsinghdev.github.io/freshroles/data/jobs.json || rm -f site/data/jobs.json
+          # Without it, failing boards drop off and undated jobs all look new,
+          # so retry, and stop if the live site has data we couldn't read.
+          url=https://arjunsinghdev.github.io/freshroles/data/jobs.json
+          if ! curl -sfL --retry 5 --retry-all-errors --retry-delay 10 -o site/data/jobs.json "$url"; then
+            rm -f site/data/jobs.json
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+            if [ "$code" != "404" ]; then echo "yesterday's data exists but couldn't be read (HTTP $code)"; exit 1; fi
+          fi
       - name: Crawl
         run: go run ./cmd/freshroles crawl -workers 12
       - uses: actions/upload-pages-artifact@v3
@@ -55,6 +60,9 @@ jobs:
   deploy:
     needs: crawl
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -109,8 +109,7 @@ func JobCountries(locations []string) []int {
 			}
 		}
 		// a US or Canadian city that shares a foreign city's name
-		l = reProvince.ReplaceAllString(reStateSure.ReplaceAllString(l, " "), " ")
-		l = reNotCountry.ReplaceAllString(l, "")
+		l, _, _ = placeOnly(l)
 		for i, c := range Countries {
 			if c.re != nil && c.re.MatchString(l) {
 				add(i)

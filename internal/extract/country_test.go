@@ -5,6 +5,17 @@ import (
 	"testing"
 )
 
+func TestNotWorldwide(t *testing.T) {
+	for _, l := range []string{"U.S. Anywhere", "Remote - USA · All locations", "Anywhere in the United States", "Global - Remote North America", "Global Offices"} {
+		if Regions([]string{l})&RegionAnywhere != 0 {
+			t.Errorf("%q read as open worldwide", l)
+		}
+	}
+	if Regions([]string{"Remote - Anywhere"})&RegionAnywhere == 0 {
+		t.Error("Remote - Anywhere lost")
+	}
+}
+
 func TestJobCountries(t *testing.T) {
 	name := func(locs ...string) []string {
 		out := []string{}
@@ -37,6 +48,14 @@ func TestJobCountries(t *testing.T) {
 		{[]string{"Lucknow, IN"}, []string{"India"}},
 		{[]string{"Delhi, IN"}, []string{"India"}},
 		{[]string{"Munich, DE"}, []string{"Germany"}},
+		{[]string{"Remote - Europe or New York, NY"}, []string{"United States"}},
+		{[]string{"Paris and San Francisco, CA"}, []string{"United States", "France"}},
+		{[]string{"Toronto, CA"}, []string{"Canada"}},
+		{[]string{"Birmingham, Alabama, United States"}, []string{"United States"}},
+		{[]string{"Vancouver, Washington"}, []string{"United States"}},
+		{[]string{"US-CA-Dublin"}, []string{"United States"}},
+		{[]string{"U.S. Anywhere"}, []string{"United States"}},
+		{[]string{"London, ON or New York, NY"}, []string{"United States", "Canada"}},
 	}
 	for _, c := range cases {
 		if got := name(c.locs...); !reflect.DeepEqual(got, c.want) {

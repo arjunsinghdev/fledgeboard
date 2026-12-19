@@ -158,7 +158,7 @@
     levelNames = d.levels;
     jobs = toJobs(d);
 
-    fillSelect("region", d.regions.map(function (n, i) { return [String(1 << i), n]; }));
+    fillSelect("region", d.regions.map(function (n, i) { return [String(1 << i), n === "Anywhere" ? "Remote, open worldwide" : n]; }));
     countryOptions(d);
     fillSelect("level", d.levels.map(function (n, i) { return [String(i), n]; }).slice(1));
     fillSelect("cat", d.categories.map(function (n, i) { return [String(i), n]; }).slice(1).concat([["0", "Other"]]));
@@ -435,7 +435,16 @@
   // only search links change the search; "#how" is just a jump on the page
   window.addEventListener("hashchange", function () {
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
+    $("geo").hidden = true;
     readHash(); run();
+  });
+  // in-page links scroll without touching the hash, which holds the search
+  Array.prototype.forEach.call(document.querySelectorAll("a[data-scroll]"), function (a) {
+    a.addEventListener("click", function (e) {
+      var t = document.getElementById(a.getAttribute("href").slice(1));
+      if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   });
   // "Support" links: the bottom one sits right under the section, so a plain
   // jump barely moves. Scroll it clear of the sticky header and flash it.
