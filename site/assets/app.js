@@ -57,6 +57,30 @@
   }
   if (CFG.authorUrl) $("author").href = CFG.authorUrl;
 
+  // ---------- light / dark ----------
+  // index.html sets data-theme before the first paint; this keeps the button in step
+  var root = document.documentElement;
+  function setTheme(t, remember) {
+    root.setAttribute("data-theme", t);
+    $("theme").setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = t === "dark" ? "#141110" : "#ffffff";
+    if (remember) { try { localStorage.setItem("fr_theme", t); } catch (e) {} }
+  }
+  setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+  $("theme").addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+  });
+  // follow the system setting until the visitor picks one
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var follow = function (e) {
+      var chosen; try { chosen = localStorage.getItem("fr_theme"); } catch (x) {}
+      if (chosen !== "light" && chosen !== "dark") setTheme(e.matches ? "dark" : "light", false);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+  }
+
   // ---------- skeleton while loading ----------
   for (var i = 0; i < 6; i++) { var li = document.createElement("li"); li.className = "skeleton"; $("results").appendChild(li); }
 
@@ -271,8 +295,7 @@
     var li = el("li", "job");
     var h = hue(j.company);
     var logo = el("div", "job__logo", j.company.charAt(0));
-    logo.style.background = "hsl(" + h + " 55% 93%)";
-    logo.style.color = "hsl(" + h + " 50% 30%)";
+    logo.style.setProperty("--h", h); // the stylesheet picks the light or dark tint
     logo.setAttribute("aria-hidden", "true");
 
     var title = el("h3", "job__title");

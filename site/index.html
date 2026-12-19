@@ -6,6 +6,14 @@
   <title>Freshroles · every tech job, straight from the company</title>
   <meta name="description" content="Search open jobs at hundreds of tech companies, read daily from their own careers pages. Filter by salary, visa sponsorship, remote and new-grad roles. Free, no signup.">
   <meta name="theme-color" content="#ffffff">
+  <script>
+    // pick the theme before the first paint, so dark mode never flashes white
+    (function () {
+      var t; try { t = localStorage.getItem("fr_theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="Freshroles: every new job" href="feeds/all.xml">
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,27 +23,31 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/freshroles/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/freshroles/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=12">
+  <link rel="stylesheet" href="assets/style.css?v=14">
 </head>
 <body>
   <header class="top">
     <div class="top__in">
       <a class="logo" href="./" aria-label="Freshroles home">
-        <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7"/><path d="M9 20V8h10M9 14h7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8"/><path d="M9 20V8h10M9 14h7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Freshroles
       </a>
       <nav class="top__nav">
         <a href="#how" data-scroll>How it works</a>
         <a href="https://github.com/arjunsinghdev/freshroles" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn--ghost btn--sm" id="tip-top" href="#support" hidden>Support</a>
+        <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+          <svg class="theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
+          <svg class="theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
+        </button>
       </nav>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <p class="pill"><span class="pill__dot"></span>Updated every morning from company careers pages</p>
-      <h1>Every tech job,<br><span>straight from the company.</span></h1>
+      <p class="pill">Free · no signup · updated every morning</p>
+      <h1>Every tech job,<br>straight from <mark>the company.</mark></h1>
       <p class="hero__sub">Freshroles reads the careers pages of <b id="h-companies">hundreds of</b> tech companies every day and puts every open role in one free search. See the salary, visa sponsorship and remote options before you click.</p>
       <ul class="stats" id="stats" aria-live="polite">
         <li><b id="s-jobs">–</b><span>open roles</span></li>
@@ -196,6 +208,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="config.js?v=5"></script>
-  <script src="assets/app.js?v=14"></script>
+  <script src="assets/app.js?v=15"></script>
 </body>
 </html>
