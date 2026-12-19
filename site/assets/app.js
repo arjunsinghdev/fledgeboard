@@ -58,10 +58,10 @@
   if (CFG.authorUrl) $("author").href = CFG.authorUrl;
 
   // ---------- the dateline: today's issue, counted from the first one ----------
-  var FIRST_ISSUE = Date.UTC(2026, 11, 18) / 1000 / DAY; // 18 Dec 2026
+  var FIRST_ISSUE = Date.UTC(2026, 11, 18) / 1000 / DAY; // 18 Dec 2026; the dateline and issue number both use UTC days
   function dateline(sec) {
     var d = new Date(sec * 1000);
-    $("d-date").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    $("d-date").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     var no = Math.floor(sec / DAY) - FIRST_ISSUE + 1;
     $("d-no").textContent = "Vol. I · No. " + Math.max(1, no);
   }
@@ -245,7 +245,8 @@
     $("results").appendChild(frag);
     rendered = end;
     $("more").hidden = rendered >= shown.length;
-    $("more").textContent = "Turn the page: " + fmt(shown.length - rendered) + " more jobs";
+    var left = shown.length - rendered;
+    $("more").textContent = "Turn the page: " + fmt(left) + (left === 1 ? " more job" : " more jobs");
   }
 
   // a button, not endless scrolling, so the page has a bottom to reach
