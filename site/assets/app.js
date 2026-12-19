@@ -57,26 +57,26 @@
   }
   if (CFG.authorUrl) $("author").href = CFG.authorUrl;
 
-  // ---------- light / dark ----------
+  // ---------- dark / light ----------
   // index.html sets data-theme before the first paint; this keeps the button in step
   var root = document.documentElement;
   function setTheme(t, remember) {
     root.setAttribute("data-theme", t);
-    $("theme").setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t === "dark" ? "#141110" : "#ffffff";
+    if (meta) meta.content = t === "light" ? "#f7f8f6" : "#0b0d0c";
     if (remember) { try { localStorage.setItem("fr_theme", t); } catch (e) {} }
   }
-  setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+  setTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
   $("theme").addEventListener("click", function () {
-    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+    setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light", true);
   });
   // follow the system setting until the visitor picks one
   if (window.matchMedia) {
-    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var mq = matchMedia("(prefers-color-scheme: light)");
     var follow = function (e) {
       var chosen; try { chosen = localStorage.getItem("fr_theme"); } catch (x) {}
-      if (chosen !== "light" && chosen !== "dark") setTheme(e.matches ? "dark" : "light", false);
+      if (chosen !== "light" && chosen !== "dark") setTheme(e.matches ? "light" : "dark", false);
     };
     if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
   }
@@ -259,8 +259,7 @@
     $("results").appendChild(frag);
     rendered = end;
     $("more").hidden = rendered >= shown.length;
-    var left = shown.length - rendered;
-    $("more").textContent = "Show " + fmt(Math.min(PAGE, left)) + " more (" + fmt(left) + (left === 1 ? " job" : " jobs") + " left)";
+    $("more").textContent = "Show more jobs (" + fmt(shown.length - rendered) + " left)";
   }
 
   // a button, not endless scrolling, so the page has a bottom to reach
@@ -268,6 +267,8 @@
 
   // ---------- one job ----------
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
 
   function age(day) {
     var d = today - day;
@@ -278,24 +279,10 @@
     return m + (m === 1 ? " month ago" : " months ago");
   }
 
-  // a soft, stable colour per company for its initial tile
-  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
-
-  var SVG = "http://www.w3.org/2000/svg";
-  function bookmark() {
-    var svg = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path");
-    svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("aria-hidden", "true");
-    p.setAttribute("d", "M4 2.5h8v11l-4-2.8-4 2.8z");
-    svg.appendChild(p);
-    return svg;
-  }
-
-  // one job as a card: company tile, title, company and place, then the facts
   function row(j) {
     var li = el("li", "job");
-    var h = hue(j.company);
     var logo = el("div", "job__logo", j.company.charAt(0));
-    logo.style.setProperty("--h", h); // the stylesheet picks the light or dark tint
+    logo.style.background = "hsl(" + hue(j.company) + " 45% 38%)";
     logo.setAttribute("aria-hidden", "true");
 
     var title = el("h3", "job__title");
@@ -303,7 +290,7 @@
     a.href = /^https:\/\//.test(j.url) ? j.url : "#";
     a.target = "_blank"; a.rel = "noopener";
     title.appendChild(a);
-    if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "job__new", "New"));
+    if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "job__new", "NEW"));
 
     var meta = el("p", "job__meta");
     var co = el("button", "job__co", j.company);
@@ -326,23 +313,16 @@
 
     var side = el("div", "job__side");
     side.appendChild(el("span", "job__age", age(j.day)));
-    var save = el("button", "save");
-    save.type = "button";
-    save.setAttribute("aria-label", "Save " + j.title + " at " + j.company);
-    var label = el("span");
-    save.append(bookmark(), label);
-    function saveState() {
-      var on = !!saved[j.key];
-      save.setAttribute("aria-pressed", on ? "true" : "false");
-      label.textContent = on ? "Saved" : "Save";
-    }
-    saveState();
-    save.addEventListener("click", function () {
+    var star = el("button", "star", "★");
+    star.type = "button";
+    star.setAttribute("aria-pressed", saved[j.key] ? "true" : "false");
+    star.setAttribute("aria-label", "Save " + j.title + " at " + j.company);
+    star.addEventListener("click", function () {
       if (saved[j.key]) delete saved[j.key]; else saved[j.key] = 1;
       store("fr_saved", saved);
-      saveState();
+      star.setAttribute("aria-pressed", saved[j.key] ? "true" : "false");
     });
-    side.appendChild(save);
+    side.appendChild(star);
 
     li.append(logo, title, side, meta, tags);
     return li;
