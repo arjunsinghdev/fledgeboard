@@ -57,15 +57,29 @@
   }
   if (CFG.authorUrl) $("author").href = CFG.authorUrl;
 
-  // ---------- the dateline: today's issue, counted from the first one ----------
-  var FIRST_ISSUE = Date.UTC(2026, 11, 18) / 1000 / DAY; // 18 Dec 2026; the dateline and issue number both use UTC days
-  function dateline(sec) {
-    var d = new Date(sec * 1000);
-    $("d-date").textContent = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-    var no = Math.floor(sec / DAY) - FIRST_ISSUE + 1;
-    $("d-no").textContent = "Vol. I · No. " + Math.max(1, no);
+  // ---------- light / dark ----------
+  // index.html sets data-theme before the first paint; this keeps the button in step
+  var root = document.documentElement;
+  function setTheme(t, remember) {
+    root.setAttribute("data-theme", t);
+    $("theme").setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = t === "dark" ? "#141110" : "#ffffff";
+    if (remember) { try { localStorage.setItem("fr_theme", t); } catch (e) {} }
   }
-  dateline(Date.now() / 1000);
+  setTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+  $("theme").addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark", true);
+  });
+  // follow the system setting until the visitor picks one
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    var follow = function (e) {
+      var chosen; try { chosen = localStorage.getItem("fr_theme"); } catch (x) {}
+      if (chosen !== "light" && chosen !== "dark") setTheme(e.matches ? "dark" : "light", false);
+    };
+    if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
+  }
 
   // ---------- skeleton while loading ----------
   for (var i = 0; i < 6; i++) { var li = document.createElement("li"); li.className = "skeleton"; $("results").appendChild(li); }
@@ -144,7 +158,6 @@
     fillSelect("cat", d.categories.map(function (n, i) { return [String(i), n]; }).slice(1).concat([["0", "Other"]]));
 
     showStats(d.stats);
-    dateline(d.generated);
     var hours = Math.max(0, Math.round((Date.now() / 1000 - d.generated) / 3600));
     $("updated").textContent = "Jobs updated " + (hours < 1 ? "less than an hour" : hours + (hours === 1 ? " hour" : " hours")) + " ago.";
 
@@ -230,7 +243,8 @@
     shown.forEach(function (j) { companies[j.company] = 1; });
     $("count").innerHTML = "";
     var b = document.createElement("b"); b.textContent = fmt(shown.length);
-    $("count").append(b, " jobs at " + fmt(Object.keys(companies).length) + " companies");
+    var nco = Object.keys(companies).length;
+    $("count").append(b, (shown.length === 1 ? " job" : " jobs") + " at " + fmt(nco) + (nco === 1 ? " company" : " companies"));
     $("results").textContent = "";
     rendered = 0;
     $("empty").hidden = shown.length > 0;
@@ -246,7 +260,7 @@
     rendered = end;
     $("more").hidden = rendered >= shown.length;
     var left = shown.length - rendered;
-    $("more").textContent = "Turn the page: " + fmt(left) + (left === 1 ? " more job" : " more jobs");
+    $("more").textContent = "Show " + fmt(Math.min(PAGE, left)) + " more (" + fmt(left) + (left === 1 ? " job" : " jobs") + " left)";
   }
 
   // a button, not endless scrolling, so the page has a bottom to reach
@@ -264,53 +278,73 @@
     return m + (m === 1 ? " month ago" : " months ago");
   }
 
-  // one job, set like a classified ad: company, title, place, then the terms
+  // a soft, stable colour per company for its initial tile
+  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
+
+  var SVG = "http://www.w3.org/2000/svg";
+  function bookmark() {
+    var svg = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path");
+    svg.setAttribute("viewBox", "0 0 16 16"); svg.setAttribute("aria-hidden", "true");
+    p.setAttribute("d", "M4 2.5h8v11l-4-2.8-4 2.8z");
+    svg.appendChild(p);
+    return svg;
+  }
+
+  // one job as a card: company tile, title, company and place, then the facts
   function row(j) {
-    var li = el("li", "ad");
+    var li = el("li", "job");
+    var h = hue(j.company);
+    var logo = el("div", "job__logo", j.company.charAt(0));
+    logo.style.setProperty("--h", h); // the stylesheet picks the light or dark tint
+    logo.setAttribute("aria-hidden", "true");
 
-    var head = el("div", "ad__head");
-    var co = el("button", "ad__co", j.company);
-    co.type = "button";
-    co.title = "Show only " + j.company;
-    co.addEventListener("click", function () { $("q").value = j.company.toLowerCase(); run(); window.scrollTo({ top: 0 }); });
-    var clip = el("button", "clip");
-    clip.type = "button";
-    clip.setAttribute("aria-label", "Clip (save) " + j.title + " at " + j.company);
-    function clipState() {
-      var on = !!saved[j.key];
-      clip.setAttribute("aria-pressed", on ? "true" : "false");
-      clip.textContent = on ? "✂ Clipped" : "✂ Clip";
-    }
-    clipState();
-    clip.addEventListener("click", function () {
-      if (saved[j.key]) delete saved[j.key]; else saved[j.key] = 1;
-      store("fr_saved", saved);
-      clipState();
-    });
-    head.append(co, el("span", "ad__age", age(j.day)), clip);
-
-    var title = el("h3", "ad__title");
+    var title = el("h3", "job__title");
     var a = el("a", null, j.title);
     a.href = /^https:\/\//.test(j.url) ? j.url : "#";
     a.target = "_blank"; a.rel = "noopener";
     title.appendChild(a);
-    if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "ad__new", "New"));
+    if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "job__new", "New"));
 
-    li.append(head, title);
-    if (j.location) li.appendChild(el("p", "ad__where", j.location));
+    var meta = el("p", "job__meta");
+    var co = el("button", "job__co", j.company);
+    co.type = "button";
+    co.title = "Show only " + j.company;
+    co.addEventListener("click", function () { $("q").value = j.company.toLowerCase(); run(); window.scrollTo({ top: 0 }); });
+    meta.append(co, j.location ? " · " + j.location : "");
 
-    var terms = el("p", "ad__terms");
-    if (j.pay) terms.appendChild(el("span", "t-pay", j.pay));
-    if (j.flags & 1) terms.appendChild(el("span", null, "Remote"));
-    if (j.flags & 2) terms.appendChild(el("span", null, "Sponsors visas"));
-    if (j.flags & 4) terms.appendChild(el("span", "t-bad", "No sponsorship"));
-    if (j.level === 1 || j.level === 2) terms.appendChild(el("span", null, levelNames[j.level]));
-    else if (j.flags & 8) terms.appendChild(el("span", null, j.exp === 0 ? "0–1 yrs experience" : j.exp === 1 ? "1 yr experience" : "Open to freshers"));
-    else if (j.exp > 1) terms.appendChild(el("span", null, j.exp + "+ yrs experience"));
-    if (j.small) terms.appendChild(el("span", null, "Startup / small team"));
-    if (today - j.day > 60) terms.appendChild(el("span", "t-old", "Open 60+ days"));
-    if (terms.firstChild) li.appendChild(terms);
-    if (j.tags.length) li.appendChild(el("p", "ad__skills", j.tags.slice(0, 5).join(" · ")));
+    var tags = el("div", "job__tags");
+    if (j.pay) tags.appendChild(el("span", "tag tag--pay", j.pay));
+    if (j.flags & 1) tags.appendChild(el("span", "tag tag--remote", "Remote"));
+    if (j.flags & 2) tags.appendChild(el("span", "tag tag--visa", "Sponsors visas"));
+    if (j.flags & 4) tags.appendChild(el("span", "tag tag--novisa", "No sponsorship"));
+    if (j.level === 1 || j.level === 2) tags.appendChild(el("span", "tag tag--fresher", levelNames[j.level]));
+    else if (j.flags & 8) tags.appendChild(el("span", "tag tag--fresher", j.exp === 0 ? "0–1 yrs experience" : j.exp === 1 ? "1 yr experience" : "Open to freshers"));
+    else if (j.exp > 1) tags.appendChild(el("span", "tag", j.exp + "+ yrs experience"));
+    if (j.small) tags.appendChild(el("span", "tag", "Startup / small team"));
+    if (today - j.day > 60) tags.appendChild(el("span", "tag tag--stale", "Open 60+ days"));
+    j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+
+    var side = el("div", "job__side");
+    side.appendChild(el("span", "job__age", age(j.day)));
+    var save = el("button", "save");
+    save.type = "button";
+    save.setAttribute("aria-label", "Save " + j.title + " at " + j.company);
+    var label = el("span");
+    save.append(bookmark(), label);
+    function saveState() {
+      var on = !!saved[j.key];
+      save.setAttribute("aria-pressed", on ? "true" : "false");
+      label.textContent = on ? "Saved" : "Save";
+    }
+    saveState();
+    save.addEventListener("click", function () {
+      if (saved[j.key]) delete saved[j.key]; else saved[j.key] = 1;
+      store("fr_saved", saved);
+      saveState();
+    });
+    side.appendChild(save);
+
+    li.append(logo, title, side, meta, tags);
     return li;
   }
 
