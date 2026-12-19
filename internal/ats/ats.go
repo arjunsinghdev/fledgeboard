@@ -60,7 +60,7 @@ type Client struct {
 func NewClient() *Client {
 	return &Client{
 		HTTP:       &http.Client{Timeout: 60 * time.Second},
-		UserAgent:  "freshroles/1.0 (+https://github.com/arjunsingh-glitch/freshroles)",
+		UserAgent:  "freshroles/1.0 (+https://github.com/arjunsinghdev/freshroles)",
 		Greenhouse: "https://boards-api.greenhouse.io",
 		Lever:      "https://api.lever.co",
 		Ashby:      "https://api.ashbyhq.com",

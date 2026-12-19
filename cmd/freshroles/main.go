@@ -21,8 +21,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/arjunsingh-glitch/freshroles/internal/ats"
-	"github.com/arjunsingh-glitch/freshroles/internal/build"
+	"github.com/arjunsinghdev/freshroles/internal/ats"
+	"github.com/arjunsinghdev/freshroles/internal/build"
 )
 
 func main() {
@@ -188,7 +188,7 @@ func crawl(ctx context.Context, args []string) error {
 	list := fs.String("companies", "companies/companies.json", "companies to read")
 	site := fs.String("site", "site", "site directory to write data/ and feeds/ into")
 	prevPath := fs.String("prev", "", "previous jobs.json (default: the one in -site)")
-	siteURL := fs.String("url", "https://arjunsingh-glitch.github.io/freshroles", "public URL of the site, for feeds")
+	siteURL := fs.String("url", "https://arjunsinghdev.github.io/freshroles", "public URL of the site, for feeds")
 	workers := fs.Int("workers", 8, "boards read at once")
 	verbose := fs.Bool("v", false, "log every board")
 	maxFailPct := fs.Int("max-fail-pct", 20, "fail (and publish nothing) if more boards than this percent fail")
