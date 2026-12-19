@@ -8,7 +8,7 @@ Cohere
 Mistral AI | mistral
 Perplexity | perplexity, perplexityai
 Hugging Face | huggingface
-Runway | runwayml, runway
+Runway | runwayml
 ElevenLabs | elevenlabs
 Character.AI | character, characterai
 Glean | gleanwork, glean
@@ -74,7 +74,7 @@ Instantly | instantly
 Unify | unify
 Rox | rox
 Common Room | commonroom
-Pylon | pylon, usepylon
+Pylon | usepylon
 Intercom
 Ada | ada, adasupport
 Cresta
@@ -128,7 +128,7 @@ MoonPay
 Gusto
 Rippling
 Deel
-Remote | remote, remotecom
+Remote | remotecom
 Oyster | oyster, oysterhr
 Papaya Global | papayaglobal
 Justworks
@@ -141,7 +141,7 @@ Tipalti
 Navan | navan, tripactions
 Expensify
 Airwallex
-Wise | wise, transferwise
+Wise | transferwise
 Revolut
 Monzo
 N26
@@ -157,7 +157,6 @@ SoFi
 Upstart
 Nubank
 Dave | dave
-Current | current
 Step | step
 Acorns
 Betterment
@@ -202,7 +201,6 @@ Puzzle | puzzle
 Digits | digits
 Mosaic | mosaic
 Runway Financial | runwayfinancial
-Causal
 Cube | cube
 Pigment
 Vena
@@ -474,7 +472,6 @@ Turo
 Getaround
 Vacasa
 Hipcamp
-Sonder
 Zillow
 Redfin
 Opendoor
@@ -691,7 +688,6 @@ TAE Technologies | tae
 Form Energy | formenergy
 Fervo Energy | fervoenergy
 Arcadia | arcadia
-Palmetto | palmetto
 Sunrun
 Aurora Solar | aurorasolar
 Watershed | watershed, watershedclimate
@@ -787,7 +783,6 @@ Delhivery
 Shiprocket
 BlackBuck
 Rivigo
-Porter | porter
 Dunzo
 Blinkit
 BigBasket
@@ -799,7 +794,7 @@ OfBusiness
 Physics Wallah | physicswallah
 Vedantu
 Eruditus
-Scaler | scaler, interviewbit
+Scaler | interviewbit
 Masai School | masaischool
 Coding Ninjas | codingninjas
 GeeksforGeeks
@@ -833,7 +828,7 @@ Sarvam AI | sarvam, sarvamai
 Krutrim
 Glance | glance, inmobiglance
 Simpl | simpl, getsimpl
-Navi | navi, navitechnologies
+Navi | navitechnologies
 Upstox
 Angel One | angelone
 INDmoney | indmoney
@@ -946,7 +941,7 @@ Hamming AI | hamming, hammingai
 Greptile
 CodeRabbit | coderabbit
 Ellipsis | ellipsis
-Magic | magic, magicdev
+Magic | magicdev
 Continue | continue, continuedev
 Tabby | tabbyml
 Dub | dub, dubco
@@ -1006,7 +1001,6 @@ Keywords AI | keywordsai
 Spline | spline
 Rive | rive
 Jitter | jitter
-Fig | fig
 Graphite Labs | graphite
 Trunk | trunk, trunkio
 Depot | depot
@@ -1022,7 +1016,7 @@ Neon Labs | neon
 Electric SQL | electricsql, electric
 Triplit
 Instant | instant, instantdb
-Zero | zero, rocicorp
+Zero | rocicorp
 Ditto | ditto, dittolive
 Knock | knock, knocklabs
 Novu
@@ -1062,7 +1056,6 @@ Beautiful.ai | beautifulai
 Rows | rows
 Equals | equals
 Grid | grid
-Causal Labs | causal
 Hex Technologies | hex
 Count | count
 Evidence | evidence, evidencedev
@@ -1136,3 +1129,915 @@ Juspay India | juspay
 Setu India | setu
 Decentro
 Cashfree India | cashfree
+
+# ---- added 2026-12-19 ----
+# New candidate companies for Greenhouse / Lever / Ashby discovery.
+# One company per line: "Name" or "Name | board-slug, other-slug".
+
+# AI and machine learning
+Luma AI | lumalabs, luma-ai
+Black Forest Labs
+Ideogram
+Krea
+Leonardo AI
+Captions
+HeyGen
+Higgsfield
+Moonvalley
+Genmo
+Udio
+Sesame
+Hume AI
+Deepgram
+AssemblyAI
+Speechmatics
+Rev
+PlayHT
+Resemble AI
+LMNT
+Inworld AI
+Kore.ai
+Sana Labs
+Tavily
+Exa
+You.com
+Contextual AI
+Reka AI | reka
+AI21 Labs | ai21
+Aleph Alpha
+Sakana AI
+Liquid AI
+Nous Research
+Reflection AI
+Thinking Machines Lab | thinkingmachines
+Imbue
+Essential AI
+Augment Code | augmentcode, augment
+Factory AI | factory, factoryai
+Tabnine
+Sourcery
+Qodo
+All Hands AI
+StackBlitz
+Anyscale
+Lamini
+Predibase
+Nebius
+Vast.ai
+RunPod
+Voltage Park
+SF Compute
+Fal.ai | fal
+DeepInfra
+OpenRouter
+Portkey
+Martian | withmartian
+
+# Developer tools and infrastructure
+GitBook
+ReadMe
+Stainless
+Fern | fern, buildwithfern
+Apollo GraphQL | apollographql, apollo
+Grafbase
+WunderGraph
+ngrok
+Zuplo
+Checkly
+Better Stack
+Axiom
+Coralogix
+Logz.io
+Mezmo
+Groundcover
+Kloudfuse
+Edge Delta
+Last9
+Komodor
+CAST AI
+Vantage
+CloudZero
+ProsperOps
+Scalr
+Upbound
+Mirantis
+Loft Labs
+Northflank
+Koyeb
+Qovery
+Garden
+Okteto
+Gitpod
+Daytona
+CodeSandbox
+Val Town
+Deno
+Oven
+Astral
+Anaconda
+Posit
+Deepnote
+Observable | observablehq
+Plotly
+Nx | nrwl
+EngFlow
+BuildBuddy
+Aspect Build
+Earthly
+Dagger
+Codefresh
+Bitrise
+Codemagic
+
+# Security
+Sublime Security
+Push Security
+Nudge Security
+AppOmni
+Obsidian Security
+Grip Security
+Reco
+Torq
+Swimlane
+Panther | panther, pantherlabs
+Hunters
+Anvilogic
+Exabeam
+Securonix
+Blumira
+Bishop Fox
+NCC Group
+Trail of Bits
+Horizon3.ai
+Pentera
+Cobalt
+HackerOne
+Bugcrowd
+Intigriti
+Synack
+SafeBreach
+AttackIQ
+Cymulate
+Axonius
+JupiterOne
+runZero
+Censys
+Recorded Future
+Flashpoint
+ZeroFox
+Cyberhaven
+Nightfall AI | nightfall
+Varonis
+BigID
+
+# Fintech (US)
+Meow
+Bluevine
+Fundbox
+Lendio
+Center
+Emburse
+Airbase
+Spendesk
+Pleo
+Payhawk
+Moss | moss, getmoss
+Yokoy
+Routable
+AvidXchange
+Paystand
+Plastiq
+Stampli
+Vic.ai
+HighRadius
+Billtrust
+Versapay
+Upflow
+Tesorio
+FloQast
+BlackLine
+DualEntry
+Layer
+Kruze
+Zeni
+Keeper Tax
+Column Tax
+April
+TaxBit
+Avalara
+Anrok
+Numeral
+Fonoa
+Recurly
+Maxio
+Zuora
+FastSpring
+Primer
+Spreedly
+Gr4vy
+Rapyd
+dLocal
+EBANX
+Nium
+Thunes
+Mollie
+Paysafe
+Nuvei
+Finix
+Stax
+Rainforest
+Moov
+Dwolla
+
+# Trading and quant firms
+Jump Trading
+Jane Street
+Citadel
+Citadel Securities
+Hudson River Trading | hudsonrivertrading, wehrtyou
+Two Sigma
+DE Shaw
+Optiver
+IMC Trading | imc
+Susquehanna | sig
+
+# Crypto and web3
+OKX
+Bybit
+Bitpanda
+Bitstamp
+Crypto.com
+Binance
+Bitso
+CoinDCX
+CoinSwitch
+Mudrex
+Polygon Labs | polygon
+Solana Foundation
+Aptos Labs
+Mysten Labs
+Ava Labs
+Near Foundation | near
+Offchain Labs
+OP Labs
+Matter Labs
+StarkWare
+Scroll
+Celestia
+Eigen Labs
+Flashbots
+Paradigm
+
+# E-commerce, marketing and sales tech
+Fast
+Global-e
+Zonos
+Afterpay
+Sezzle
+Tamara
+Kueski
+Addi
+Atome
+Kredivo
+Scalapay
+Billie
+Mondu
+Balance
+Wayflyer
+Triple Whale
+Northbeam
+Rockerbox
+Haus
+Okendo
+Rebuy
+Nosto
+Algolia
+Constructor
+Bloomreach
+Coveo
+Replo
+Commercetools
+Swell
+Fabric
+VTEX
+Salsify
+Akeneo
+Pattern
+Pacvue
+Skai
+Teikametrics
+Jungle Scout
+Rithum
+Cin7
+Katana
+ShipMonk
+Flowspace
+Shipium
+ShipStation
+AfterShip
+Happy Returns
+Kustomer
+Gladly
+Richpanel
+Tidio
+Drift
+Qualified
+Chili Piper
+Mutiny
+6sense
+Demandbase
+
+# Consumer, travel and marketplaces
+Mercari
+OfferUp
+Grailed
+Vestiaire Collective
+Rebag
+Rover
+Wag
+Care.com | care
+Thumbtack
+Angi
+TaskRabbit
+Frontdoor
+Porch
+Houzz
+Yelp
+Tripadvisor
+Hopper
+Kayak
+Expedia
+Booking.com | booking
+GetYourGuide
+Klook
+Headout
+Tiqets
+Fever
+Eventbrite
+Dice
+SeatGeek
+Vivid Seats
+StubHub
+Gametime
+Resy
+OpenTable
+SevenRooms
+Olo
+Owner.com | owner
+ChowNow
+Wonder
+Sweetgreen
+HelloFresh
+Gousto
+Picnic
+Getir
+Flink
+Rappi
+iFood
+PedidosYa
+Glovo
+Wolt
+Deliveroo
+Just Eat Takeaway
+Delivery Hero
+Talabat
+Careem
+
+# Health tech and biotech
+DeepScribe
+Heidi Health
+Tandem Health
+Infinitus
+Cohere Health
+Anterior
+Rad AI
+Aidoc
+Qure.ai
+Lunit
+Paige
+Iterative Health
+Butterfly Network
+Hyperfine
+RapidAI
+Cleerly
+HeartFlow
+Eko Health
+AliveCor
+Biofourmis
+Levels
+Nutrisense
+Function Health
+Superpower
+Everlywell
+LetsGetChecked
+Nurx
+Wisp
+Midi Health
+Oula
+Pomelo Care
+Summer Health
+Brightline
+Little Otter
+Done
+Talkiatry
+Two Chairs
+Octave
+Woebot
+Wysa
+Big Health
+Akili
+Ophelia
+Bicycle Health
+Boulder Care
+Workit Health
+Equip Health
+Health Gorilla
+Particle Health
+Redox
+Health Catalyst
+
+# Climate and energy
+Electric Hydrogen
+Antora Energy | antora
+Rondo Energy | rondo
+Twelve
+Sila Nanotechnologies | silanano
+QuantumScape
+Lyten
+Ascend Elements
+Natron Energy | natron
+Fluence
+Stem
+Enphase
+Base Power
+Lunar Energy
+Sense
+Leap
+Voltus
+Uplight
+Camus Energy | camus
+Kraken Technologies | krakentech
+OVO Energy | ovo
+Habitat Energy
+Zeitview
+Gridware
+General Fusion
+Zap Energy
+Type One Energy
+Pacific Fusion
+Kairos Power
+X-energy
+Oklo
+TerraPower
+Radiant
+Last Energy
+Valar Atomics
+Aalo Atomics | aalo
+Quaise Energy | quaise
+Dandelion Energy | dandelion
+Quilt
+BlocPower
+Elephant Energy
+ChargePoint
+EVgo
+Electric Era
+
+# Robotics, hardware, aerospace and defense
+Covariant
+Dexterity
+Mujin
+Plus One Robotics
+Berkshire Grey
+Locus Robotics
+Symbotic
+Exotec
+AutoStore
+Ocado Technology | ocado
+GreyOrange
+Addverb
+Ati Motors
+CynLr
+Brain Corp
+Bear Robotics
+Miso Robotics
+Chef Robotics
+Dusty Robotics
+Built Robotics
+Monarch Tractor
+Carbon Robotics
+Sanctuary AI | sanctuary
+Unitree
+The Bot Company
+Collaborative Robotics
+Mytra
+Formic
+Standard Bots
+Path Robotics
+Machina Labs
+Divergent
+Bright Machines
+Instrumental
+Vention
+Fictiv
+Xometry
+Protolabs
+Paperless Parts
+CloudNC
+Freeform
+VulcanForms
+Ursa Major
+Stoke Space
+Vast
+Axiom Space
+Sierra Space
+Muon Space
+Apex Space | apex
+K2 Space
+True Anomaly
+Albedo
+Umbra
+Capella Space
+ICEYE
+Spire Global | spire
+HawkEye 360
+BlackSky
+Pixxel
+Skyroot Aerospace | skyroot
+Agnikul Cosmos | agnikul
+Digantara
+Isar Aerospace
+The Exploration Company
+
+# Gaming and media
+Supercell
+Rovio
+King
+Playrix
+Moon Active
+Playtika
+Zynga
+Miniclip
+Voodoo
+Homa Games
+Kwalee
+AppLovin
+Bungie
+Valve
+Electronic Arts | ea
+Ubisoft
+CD Projekt
+Paradox Interactive
+Remedy Entertainment | remedy
+Krafton
+
+# HR, recruiting and careers
+Betterworks
+Workleap
+Perceptyx
+Bonusly
+Workhuman
+Benevity
+Velocity Global
+Multiplier
+Atlas HXM | atlas
+Globalization Partners
+Omnipresent
+Skuad
+Ontop
+Factorial
+Kenjo
+Humaans
+CharlieHR
+Pinpoint
+Recruitee
+Breezy HR
+Manatal
+Comeet
+Jobvite
+iCIMS
+Eightfold AI | eightfold
+Beamery
+Phenom
+
+# Education
+Emeritus
+Simplilearn
+Great Learning
+Newton School
+AlmaBetter
+Crio.Do | crio
+Interview Kickstart
+Kalvium
+Leap Scholar
+Yocket
+Cuemath
+Seekho
+Suraasa
+LEAD School
+Extramarks
+Embibe
+PlanetSpark
+BrightChamps
+Codingal
+Collegedunia
+Info Edge
+2U
+Guild Education | guild
+Multiverse
+Springboard
+General Assembly
+BloomTech
+Flatiron School
+Le Wagon
+Ironhack
+TripleTen
+
+# India startups
+Tata Digital
+Jio Platforms | jio
+MobiKwik
+Freecharge
+PayU
+Easebuzz
+PayGlocal
+Zaggle
+Happay
+Volopay
+Niyo
+Freo
+Stashfin
+Fibe
+LazyPay
+Snapmint
+Lendingkart
+FlexiLoans
+Indifi
+Progcap
+Aye Finance
+Vivriti Capital | vivriti
+Jiraaf
+Grip Invest
+Wint Wealth
+Stable Money
+Dhan
+Fyers
+Sensibull
+Kuvera
+Scripbox
+ET Money
+Vested Finance | vested
+Univest
+Tickertape
+Turtlemint
+InsuranceDekho
+Ditto Insurance | joinditto
+Onsurity
+Loop Health
+Nova Benefits
+Pazcare
+Eka Care
+HealthPlix
+Niramai
+Tricog
+Cloudphysician
+Medikabazaar
+Truemeds
+Apollo 24/7
+MediBuddy
+Fittr
+Sugar.fit
+Fitterfly
+Mosaic Wellness
+Allo Health
+Bombay Shaving Company
+Sugar Cosmetics
+Purplle
+Minimalist
+The Souled Store
+Bewakoof
+Snitch
+FirstCry
+CaratLane
+GIVA
+Livspace
+HomeLane
+Wakefit
+BookMyShow
+Zostel
+Treebo
+EaseMyTrip
+Cleartrip
+redBus
+Zingbus
+Chalo
+Euler Motors
+Ultraviolette
+River
+Simple Energy
+Log9 Materials | log9
+Exponent Energy | exponent
+Battery Smart
+Statiq
+Shadowfax
+Ecom Express
+
+# Europe and UK
+Starling Bank
+OakNorth
+Zopa
+Tide
+Allica Bank | allica
+Kroo
+Chip
+Moneybox
+Freetrade
+Trading 212
+eToro
+Lightyear
+Scalable Capital
+Trade Republic
+Raisin
+Qonto
+Shine
+Swan
+Lydia
+Alan
+Mirakl
+Back Market
+Swile
+PayFit
+Pennylane
+Agicap
+Libeo
+Brevo
+Malt
+Ornikar
+Ankorstore
+H Company
+Aircall
+Ogury
+Criteo
+Lifen
+Solaris
+SumUp
+Celonis
+Zalando
+Flix
+Omio
+Wefox
+Clark
+Getsafe
+Ottonova
+Taxfix
+Smava
+Finom
+Kontist
+Upvest
+Pliant
+Sunfire
+Volocopter
+Langdock
+Staffbase
+Spryker
+Tink
+Trustly
+Anyfin
+Lunar
+Vivino
+Trustpilot
+Templafy
+Smartly.io | smartly
+Swappie
+Vipps
+Oda
+Pipedrive
+Glia
+Starship Technologies | starship
+
+# Canada
+Wealthsimple
+KOHO
+Neo Financial
+Float
+Loop Card | loop
+Borrowell
+Questrade
+Nesto
+FreshBooks
+Lightspeed Commerce | lightspeedhq
+Unbounce
+Visier
+Procurify
+
+# Latin America
+Mercado Libre
+Clip | clip, payclip
+Konfio
+Stori
+Klar
+Covalto
+Belvo
+Truora
+Jeeves
+Clara
+Fondeadora
+Albo
+Ualá | uala
+Brubank
+Naranja X
+Satellogic
+Tiendanube
+Loft
+QuintoAndar
+Creditas
+Stone
+PagSeguro
+CloudWalk
+Banco Inter | inter
+
+# Middle East and Africa
+Kitopi
+Property Finder
+Bayut
+Dubizzle
+Sarwa
+Baraka
+Ziina
+Huspy
+Pure Harvest
+Instashop
+Salla
+Zid
+Foodics
+Lean Technologies | lean, leantech
+Tarabut
+HyperPay
+Rain
+BitOasis
+Mozn
+Unifonic
+Sary
+Jahez
+Ninja
+Lucidya
+Pagaya
+Run:ai
+Outbrain
+Taboola
+Flutterwave
+Paystack
+Chipper Cash
+Moniepoint
+
+# APAC
+GoTo
+Traveloka
+Bukalapak
+Xendit
+Ajaib
+Pluang
+Bibit
+Akulaku
+eFishery
+Ruangguru
+Halodoc
+Alodokter
+Sayurbox
+Astro
+Mekari
+Flip
+Lazada
+Carousell
+PropertyGuru
+Ninja Van
+Lalamove
+ShopBack
+Funding Societies
+Endowus
+StashAway
+Syfe
+Coda Payments
+2C2P
+Advance Intelligence Group | advance
+Ascenda
+Carro
+Glints
+Employment Hero
+PatSnap
+Trax
+Doctor Anywhere
+Homage
+MoneyHero
+Validus
+YouTrip
+Tiki
+VNG
+MoMo
+Sky Mavis
+Kyber Network | kyber
+GCash
+Maya
+Kumu
+SafetyCulture
+Judo Bank
+Up Bank | up

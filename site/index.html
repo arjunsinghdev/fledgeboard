@@ -24,7 +24,7 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/freshroles/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/freshroles/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=18">
+  <link rel="stylesheet" href="assets/style.css?v=19">
 </head>
 <body>
   <header class="top">
@@ -108,6 +108,12 @@
         <label class="chip chip--toggle"><input type="checkbox" id="saved"> ★ Saved</label>
         <button class="chip chip--ghost" id="reset" type="button">Reset</button>
       </div>
+      <div class="geo" id="geo" hidden>
+        <span class="geo__globe" aria-hidden="true">🌍</span>
+        <p class="geo__text" id="geo-text"></p>
+        <button class="chip chip--solid" id="geo-yes" type="button"></button>
+        <button class="chip chip--ghost" id="geo-no" type="button">No thanks</button>
+      </div>
       <div class="bar">
         <p id="count" class="bar__count">Loading jobs…</p>
         <div class="bar__right">
@@ -187,6 +193,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="config.js?v=7"></script>
-  <script src="assets/app.js?v=18"></script>
+  <script src="logos/logos.js?v=1"></script>
+  <script src="assets/app.js?v=20"></script>
 </body>
 </html>

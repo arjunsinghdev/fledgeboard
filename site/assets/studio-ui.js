@@ -449,12 +449,14 @@
         btn.addEventListener("click", function () {
           st.answers[k.label] = x[0]; saveAnswers();
           if (x[0] === "yes") { snapshot(); S.addSkill(st.R, k.label); toast(k.label + " added to your skills. Add a bullet that shows where you used it, if you can."); draw(); saveSoon(); }
-          else if (x[0] === "learning") toast("Not added. Mention it in interviews or a project once you've built something with it.");
+          else learnModal(k.label, x[0]);
           li.classList.add("is-gone"); setTimeout(function () { analyse(); }, 250);
         });
         g.appendChild(btn);
       });
-      li.appendChild(g); ask.appendChild(li);
+      var how = el("button", "linkbtn ask__learn", "How long to learn it?"); how.type = "button";
+      how.addEventListener("click", function () { learnModal(k.label); });
+      li.appendChild(g); li.appendChild(how); ask.appendChild(li);
     });
 
     // suggestions
@@ -971,8 +973,49 @@
     [/hi|hello|hey|namaste/, "Hi! I'm Sprout 🌱. Ask me about ATS, resume length, freshers, buckets, or how to apply on Greenhouse, Lever or Ashby."],
     [/thank/, "Happy to help! Good luck with the applications 🍀"]
   ];
+  // ---------- learning a missing skill ----------
+  function learnModal(label, answer) {
+    var info = S.learnInfo(label);
+    modal(function (b) {
+      b.parentNode.classList.add("modal__box--wide");
+      b.appendChild(el("h2", null, answer ? "No problem. Here's how to learn " + label : "Learning " + label));
+      if (answer) b.appendChild(el("p", "muted", "Not added to your resume. Once you've built something with it, add it with a bullet that shows the project."));
+      var facts = el("div", "learn__facts");
+      var f1 = el("div", "learn__fact"); f1.appendChild(el("b", null, info.days ? S.weeks(info.days) : "a few weeks")); f1.appendChild(el("span", null, info.days ? "to job-ready basics at 1–2 hours a day" : "for the basics, at 1–2 hours a day (rough guess)"));
+      var f2 = el("div", "learn__fact learn__fact--load"); f2.appendChild(el("b", null, "…")); f2.appendChild(el("span", null, "open jobs on Freshroles ask for it"));
+      var f3 = el("div", "learn__fact learn__fact--load"); f3.appendChild(el("b", null, "…")); f3.appendChild(el("span", null, "more jobs you'd fully match"));
+      facts.append(f1, f2, f3); b.appendChild(facts);
+      var note = el("p", "muted learn__note", "Counting jobs…"); b.appendChild(note);
+      b.appendChild(el("h3", null, "Free ways to learn"));
+      var ul = el("ul", "learn__res");
+      info.res.forEach(function (r) { var li = el("li"), a = el("a", null, r[0]); a.href = r[1]; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); ul.appendChild(li); });
+      b.appendChild(ul);
+      b.appendChild(el("h3", null, "A project to prove it"));
+      b.appendChild(el("p", "learn__proj", info.project));
+      var ok = el("button", "btn btn--solid", "Got it"); ok.type = "button"; ok.addEventListener("click", closeModal); b.appendChild(ok);
+      S.loadJobs().then(function (D) {
+        if (!b.isConnected) return;
+        var d = S.demand(D, label, st.R ? S.haveTags(st.R, D.tags) : {}, S.myCountry());
+        [f2, f3].forEach(function (f) { f.classList.remove("learn__fact--load"); });
+        if (!d) { f2.remove(); f3.remove(); note.textContent = "We don't count this skill across the job list yet. Your bucket's jobs ask for it."; return; }
+        f2.querySelector("b").textContent = d.need.toLocaleString("en-US");
+        f2.querySelector("span").textContent = "of " + d.total.toLocaleString("en-US") + " open jobs on Freshroles ask for it" + (d.country ? " (" + d.here.toLocaleString("en-US") + " of them open to " + d.country + ")" : "");
+        if (d.has) { f3.querySelector("b").textContent = "✓"; f3.querySelector("span").textContent = "your resume already shows it"; }
+        else f3.querySelector("b").textContent = "+" + d.unlock.toLocaleString("en-US");
+        if (!d.has) f3.querySelector("span").textContent = "jobs where it's the only listed skill your resume is missing";
+        note.textContent = "Counted from the tech skills each posting names. Today your resume shows every listed skill for " + d.now.toLocaleString("en-US") + " jobs.";
+      }).catch(function () { if (b.isConnected) { f2.remove(); f3.remove(); note.textContent = ""; } });
+    });
+  }
+  S.learnModal = learnModal;
+
   function botAnswer(q) {
     var l = q.toLowerCase();
+    var lm = l.match(/(?:learn|master|study|get good at|how long (?:does it take )?(?:to learn )?)\s+([a-z0-9+#./ -]{1,30}?)(?:\?|$| in | fast| quickly)/);
+    if (lm) {
+      var sk = S.DICT.filter(function (d) { return d.names.some(function (n) { return n.toLowerCase() === lm[1].trim(); }); })[0];
+      if (sk) { setTimeout(function () { learnModal(sk.label); }, 600); var li = S.learnInfo(sk.label); return (li.days ? sk.label + ": " + S.weeks(li.days) + " to job-ready basics at 1–2 hours a day. " : "") + "I've opened free resources, a project idea and how many jobs ask for it."; }
+    }
     if (/what.*(missing|lack)|which skill|what should i add|what to add/.test(l)) {
       if (!st.match) return "Add a job to a bucket and pick it in \"Tailoring for\". Then I can tell you which of its skills your resume doesn't show.";
       var miss = st.match.filter(function (k) { return !k.has; }).map(function (k) { return k.label; });
@@ -1007,7 +1050,7 @@
     if (open) $("bot-q").focus();
   });
   $("bot-x").addEventListener("click", function () { $("bot").hidden = true; $("bot-btn").setAttribute("aria-expanded", "false"); });
-  ["What's missing for my jobs?", "Check my resume", "How long should it be?", "Do I need an account to apply?", "I'm a fresher, tips?"].forEach(function (q) {
+  ["What's missing for my jobs?", "Check my resume", "How long should it be?", "How do I learn SQL?", "Do I need an account to apply?", "I'm a fresher, tips?"].forEach(function (q) {
     var c = el("button", "chipq", q); c.type = "button"; c.addEventListener("click", function () { ask(q); }); $("bot-chips").appendChild(c);
   });
   $("bot-form").addEventListener("submit", function (e) { e.preventDefault(); var q = $("bot-q").value.trim(); if (q) ask(q); $("bot-q").value = ""; });

@@ -145,6 +145,7 @@
         company: company, title: r[F.title], location: r[F.location],
         flags: r[F.flags], regions: r[F.regions], level: r[F.level], cat: r[F.category],
         payMin: r[F.pay_min], payMax: r[F.pay_max], pay: r[F.pay], day: r[F.posted_day],
+        countries: F.countries != null && r[F.countries] ? r[F.countries] : [], ckey: d.company_keys[r[F.company]],
         tags: tags, url: r[F.url] || ((d.company_urls || [])[r[F.company]] || "").split("{id}").join(r[F.id]), exp: F.exp != null ? r[F.exp] : -1,
         small: !!(d.company_small && d.company_small[r[F.company]]),
         hay: (r[F.title] + " " + company + " " + tags.join(" ") + " " + r[F.location]).toLowerCase()
@@ -158,6 +159,7 @@
     jobs = toJobs(d);
 
     fillSelect("region", d.regions.map(function (n, i) { return [String(1 << i), n]; }));
+    countryOptions(d);
     fillSelect("level", d.levels.map(function (n, i) { return [String(i), n]; }).slice(1));
     fillSelect("cat", d.categories.map(function (n, i) { return [String(i), n]; }).slice(1).concat([["0", "Other"]]));
 
@@ -172,10 +174,53 @@
     });
 
     if (location.hash.indexOf("=") >= 0) readHash();
+    else if (myCountry() && hasOption("region", "c:" + myCountry())) $("region").value = "c:" + myCountry();
     run();
+    geoAsk();
     // remember this visit for the "new" badges next time, once they've been seen
     setTimeout(function () { store("fr_last_visit", today); }, 3000);
   }
+
+  // ---------- countries ----------
+  // a country's jobs: there, open worldwide, or remote and open to its whole region
+  function inCountry(j, ci, cr) { return j.countries.indexOf(ci) >= 0 || (j.regions & 128) || ((j.flags & 1) && !j.countries.length && (j.regions & cr)); }
+  function countryOptions(d) {
+    if (!d.countries) return;
+    var regs = d.country_regions || [];
+    var n = d.countries.map(function () { return 0; }), here = n.slice();
+    jobs.forEach(function (j) { j.countries.forEach(function (c) { here[c]++; }); });
+    d.countries.forEach(function (c, i) { if (here[i]) jobs.forEach(function (j) { if (inCountry(j, i, regs[i] || 0)) n[i]++; }); });
+    var g = document.createElement("optgroup"); g.label = "Countries";
+    d.countries.map(function (name, i) { return [name, n[i]]; }).filter(function (x, i) { return here[d.countries.indexOf(x[0])] > 0; })
+      .sort(function (a, b) { return b[1] - a[1]; })
+      .forEach(function (x) { var op = document.createElement("option"); op.value = "c:" + x[0]; op.textContent = x[0] + " (" + fmt(x[1]) + ")"; g.appendChild(op); });
+    $("region").appendChild(g);
+  }
+  function hasOption(id, v) { return !!$(id).querySelector('option[value="' + CSS.escape(v) + '"]'); }
+  function myCountry() { var c = rawGet("fr_country"); return c && c !== "none" ? c : ""; }
+  function rawGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  // a country from the browser's time zone; nothing is sent anywhere
+  var TZ = { "Asia/Kolkata": "India", "Asia/Calcutta": "India", "Europe/London": "United Kingdom", "Europe/Berlin": "Germany", "Europe/Paris": "France", "Europe/Amsterdam": "Netherlands", "Europe/Dublin": "Ireland", "Europe/Madrid": "Spain", "Europe/Lisbon": "Portugal", "Europe/Warsaw": "Poland", "Europe/Stockholm": "Sweden", "Europe/Copenhagen": "Denmark", "Europe/Oslo": "Norway", "Europe/Helsinki": "Finland", "Europe/Zurich": "Switzerland", "Europe/Rome": "Italy", "Europe/Vienna": "Austria", "Europe/Brussels": "Belgium", "Europe/Prague": "Czechia", "Europe/Bucharest": "Romania", "Europe/Athens": "Greece", "Europe/Tallinn": "Estonia", "Europe/Vilnius": "Lithuania", "Europe/Kyiv": "Ukraine", "Europe/Kiev": "Ukraine", "Europe/Budapest": "Hungary", "Europe/Belgrade": "Serbia", "Europe/Istanbul": "Turkey", "America/Toronto": "Canada", "America/Vancouver": "Canada", "America/Edmonton": "Canada", "America/Winnipeg": "Canada", "America/Halifax": "Canada", "America/Montreal": "Canada", "America/Mexico_City": "Mexico", "America/Sao_Paulo": "Brazil", "America/Argentina/Buenos_Aires": "Argentina", "America/Buenos_Aires": "Argentina", "America/Bogota": "Colombia", "America/Santiago": "Chile", "Asia/Singapore": "Singapore", "Asia/Tokyo": "Japan", "Asia/Seoul": "South Korea", "Asia/Shanghai": "China", "Asia/Hong_Kong": "Hong Kong", "Asia/Taipei": "Taiwan", "Asia/Manila": "Philippines", "Asia/Jakarta": "Indonesia", "Asia/Ho_Chi_Minh": "Vietnam", "Asia/Saigon": "Vietnam", "Asia/Kuala_Lumpur": "Malaysia", "Asia/Karachi": "Pakistan", "Asia/Dhaka": "Bangladesh", "Asia/Colombo": "Sri Lanka", "Asia/Jerusalem": "Israel", "Asia/Tel_Aviv": "Israel", "Asia/Dubai": "United Arab Emirates", "Asia/Riyadh": "Saudi Arabia", "Africa/Cairo": "Egypt", "Africa/Lagos": "Nigeria", "Africa/Nairobi": "Kenya", "Africa/Johannesburg": "South Africa", "Pacific/Auckland": "New Zealand" };
+  function guessCountry() {
+    var z = ""; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    if (TZ[z]) return TZ[z];
+    if (/^Australia\//.test(z)) return "Australia";
+    if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Juneau|Adak)|^Pacific\/Honolulu/.test(z)) return "United States";
+    return "";
+  }
+  function geoAsk() {
+    if (rawGet("fr_country") || location.hash.indexOf("=") >= 0) return;
+    var c = guessCountry();
+    if (!c || !hasOption("region", "c:" + c)) return;
+    $("geo-text").textContent = "Looking for jobs in " + c + "? We can show jobs there, plus remote jobs open to it.";
+    $("geo-yes").textContent = "Show " + c + " jobs";
+    $("geo").hidden = false;
+    $("geo-yes").onclick = function () { keep("fr_country", c); $("region").value = "c:" + c; $("geo").hidden = true; writeHash(); run(); };
+    $("geo-no").onclick = function () { keep("fr_country", "none"); $("geo").hidden = true; };
+  }
+  function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  // the last place picked is remembered: a country next visit, or nothing
+  $("region").addEventListener("change", function () { var v = $("region").value; keep("fr_country", v.indexOf("c:") === 0 ? v.slice(2) : "none"); $("geo").hidden = true; });
 
   function fillSelect(id, opts) {
     var sel = $(id);
@@ -211,7 +256,9 @@
   function run() {
     if (!data) return;
     var words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
-    var region = +$("region").value || 0;
+    var rv = $("region").value, country = rv.indexOf("c:") === 0 ? rv.slice(2) : "";
+    var region = country ? 0 : +rv || 0;
+    var ci = country && data.countries ? data.countries.indexOf(country) : -1, cr = (data.country_regions || [])[ci] || 0;
     var posted = +$("posted").value || 0;
     var level = $("level").value;
     var cat = $("cat").value;
@@ -229,6 +276,8 @@
       if (small && !j.small) return false;
       if (visa && !(j.flags & 2)) return false;
       if (region && !(j.regions & region) && !(j.regions & 128 && region !== 128)) return false;
+      // a country: jobs there, jobs open worldwide, and remote jobs open to its whole region
+      if (country && !inCountry(j, ci, cr)) return false;
       if (posted && j.day < today - posted) return false;
       if (fresh && j.day < today - 60) return false;
       if (level !== "" && j.level !== +level) return false;
@@ -273,6 +322,14 @@
   // ---------- one job ----------
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
+  // "Scale AI" -> "Sc", "Ninja Van" -> "NV", "Anthropic" -> "An", "1Password" -> "1P"
+  function initials(name) {
+    var w = name.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+    if (w.length > 1 && !/^(ai|inc|labs?|hq|io|app|co)$/i.test(w[1])) return (w[0].charAt(0) + w[1].charAt(0)).toUpperCase();
+    var s = w[0] || name;
+    var cap = s.slice(1).match(/[A-Z0-9]/);
+    return cap ? s.charAt(0).toUpperCase() + cap[0] : s.charAt(0).toUpperCase() + s.charAt(1).toLowerCase();
+  }
   function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
 
   function age(day) {
@@ -286,8 +343,16 @@
 
   function row(j) {
     var li = el("li", "job");
-    var logo = el("div", "job__logo", j.company.charAt(0));
-    logo.style.background = "hsl(" + hue(j.company) + " 45% 38%)";
+    var logo = el("div", "job__logo", initials(j.company));
+    var h = hue(j.company);
+    logo.style.background = "linear-gradient(135deg, hsl(" + h + " 62% 52%), hsl(" + ((h + 40) % 360) + " 58% 36%))";
+    var lf = window.FR_LOGOS && window.FR_LOGOS[j.ckey];
+    if (lf) {
+      var img = document.createElement("img");
+      img.src = "logos/" + lf; img.alt = ""; img.loading = "lazy"; img.width = 28; img.height = 28;
+      img.onerror = function () { img.remove(); logo.classList.remove("job__logo--img"); };
+      logo.classList.add("job__logo--img"); logo.appendChild(img);
+    }
     logo.setAttribute("aria-hidden", "true");
 
     var title = el("h3", "job__title");
@@ -391,6 +456,7 @@
   });
   $("tag-chip").addEventListener("click", function () { $("tag").value = ""; run(); });
   $("reset").addEventListener("click", function () {
+    keep("fr_country", "none");
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
     toggles.forEach(function (k) { $(k).checked = false; });
     run();

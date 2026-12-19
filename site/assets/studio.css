@@ -416,3 +416,19 @@
   .cv__entry, .cv__bullets li { break-inside: avoid; }
   .cv__h { break-after: avoid; }
 }
+
+/* learning a missing skill */
+.ask__learn { flex-basis: 100%; text-align: left; font-size: 12.5px; margin-top: 2px; }
+.learn__facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 6px; }
+.learn__fact { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--panel2); animation: fadein .35s ease both; }
+.learn__fact:nth-child(2) { animation-delay: .06s; } .learn__fact:nth-child(3) { animation-delay: .12s; }
+.learn__fact b { display: block; font-size: 20px; color: var(--accent); line-height: 1.2; }
+.learn__fact span { font-size: 12.5px; color: var(--muted); }
+.learn__fact--load b { opacity: .4; animation: pulse 1s ease-in-out infinite alternate; }
+.learn__note { font-size: 12.5px; }
+.learn__res { margin: 6px 0 12px; padding-left: 18px; }
+.learn__res li { margin: 5px 0; }
+.learn__proj { background: var(--panel2); border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; margin: 6px 0 14px; }
+#modal-body h3 { font-size: 14px; margin: 14px 0 4px; }
+@keyframes pulse { to { opacity: .9; } }
+@media (max-width: 560px) { .learn__facts { grid-template-columns: 1fr; } }
