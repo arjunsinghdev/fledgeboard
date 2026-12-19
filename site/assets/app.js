@@ -182,20 +182,19 @@
   }
 
   // ---------- countries ----------
-  var CREGION = {}; // country name -> its region bit
+  // a country's jobs: there, open worldwide, or remote and open to its whole region
+  function inCountry(j, ci, cr) { return j.countries.indexOf(ci) >= 0 || (j.regions & 128) || ((j.flags & 1) && !j.countries.length && (j.regions & cr)); }
   function countryOptions(d) {
     if (!d.countries) return;
-    var n = d.countries.map(function () { return 0; });
-    jobs.forEach(function (j) { j.countries.forEach(function (c) { n[c]++; }); });
+    var regs = d.country_regions || [];
+    var n = d.countries.map(function () { return 0; }), here = n.slice();
+    jobs.forEach(function (j) { j.countries.forEach(function (c) { here[c]++; }); });
+    d.countries.forEach(function (c, i) { if (here[i]) jobs.forEach(function (j) { if (inCountry(j, i, regs[i] || 0)) n[i]++; }); });
     var g = document.createElement("optgroup"); g.label = "Countries";
-    d.countries.map(function (name, i) { return [name, n[i]]; }).filter(function (x) { return x[1] > 0; })
+    d.countries.map(function (name, i) { return [name, n[i]]; }).filter(function (x, i) { return here[d.countries.indexOf(x[0])] > 0; })
       .sort(function (a, b) { return b[1] - a[1]; })
       .forEach(function (x) { var op = document.createElement("option"); op.value = "c:" + x[0]; op.textContent = x[0] + " (" + fmt(x[1]) + ")"; g.appendChild(op); });
     $("region").appendChild(g);
-    // the region each country sits in, from where its jobs are
-    var votes = {};
-    jobs.forEach(function (j) { if (j.countries.length === 1) { var c = d.countries[j.countries[0]]; votes[c] = votes[c] || {}; votes[c][j.regions & 127] = (votes[c][j.regions & 127] || 0) + 1; } });
-    Object.keys(votes).forEach(function (c) { var best = 0, bn = 0; Object.keys(votes[c]).forEach(function (r) { if (+r && votes[c][r] > bn && !(r & (r - 1))) { best = +r; bn = votes[c][r]; } }); CREGION[c] = best; });
   }
   function hasOption(id, v) { return !!$(id).querySelector('option[value="' + CSS.escape(v) + '"]'); }
   function myCountry() { var c = rawGet("fr_country"); return c && c !== "none" ? c : ""; }
@@ -259,7 +258,7 @@
     var words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
     var rv = $("region").value, country = rv.indexOf("c:") === 0 ? rv.slice(2) : "";
     var region = country ? 0 : +rv || 0;
-    var ci = country && data.countries ? data.countries.indexOf(country) : -1, cr = CREGION[country] || 0;
+    var ci = country && data.countries ? data.countries.indexOf(country) : -1, cr = (data.country_regions || [])[ci] || 0;
     var posted = +$("posted").value || 0;
     var level = $("level").value;
     var cat = $("cat").value;
@@ -278,7 +277,7 @@
       if (visa && !(j.flags & 2)) return false;
       if (region && !(j.regions & region) && !(j.regions & 128 && region !== 128)) return false;
       // a country: jobs there, jobs open worldwide, and remote jobs open to its whole region
-      if (country && j.countries.indexOf(ci) < 0 && !(j.regions & 128) && !((j.flags & 1) && !j.countries.length && (j.regions & cr))) return false;
+      if (country && !inCountry(j, ci, cr)) return false;
       if (posted && j.day < today - posted) return false;
       if (fresh && j.day < today - 60) return false;
       if (level !== "" && j.level !== +level) return false;
@@ -323,7 +322,7 @@
   // ---------- one job ----------
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  // "Scale AI" -> "SA", "Anthropic" -> "An", "1Password" -> "1P"
+  // "Scale AI" -> "Sc", "Ninja Van" -> "NV", "Anthropic" -> "An", "1Password" -> "1P"
   function initials(name) {
     var w = name.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
     if (w.length > 1 && !/^(ai|inc|labs?|hq|io|app|co)$/i.test(w[1])) return (w[0].charAt(0) + w[1].charAt(0)).toUpperCase();
@@ -457,6 +456,7 @@
   });
   $("tag-chip").addEventListener("click", function () { $("tag").value = ""; run(); });
   $("reset").addEventListener("click", function () {
+    keep("fr_country", "none");
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
     toggles.forEach(function (k) { $(k).checked = false; });
     run();

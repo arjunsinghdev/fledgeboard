@@ -59,6 +59,7 @@ type Dataset struct {
 	Categories   []string `json:"categories"`
 	Regions      []string `json:"regions"`
 	Countries    []string `json:"countries"`
+	CountryRegs  []int    `json:"country_regions"` // region bits whose remote jobs are open to each country
 	Tags         []string `json:"tags"`
 	Jobs         [][]any  `json:"jobs"`
 	Stats        Stats    `json:"stats"`
@@ -236,7 +237,7 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 	today := int(now.Unix() / 86400)
 	d := &Dataset{
 		Version: 1, Generated: now.Unix(), Fields: Fields,
-		Levels: extract.LevelNames, Categories: extract.CategoryNames, Regions: extract.RegionNames, Countries: extract.CountryNames,
+		Levels: extract.LevelNames, Categories: extract.CategoryNames, Regions: extract.RegionNames, Countries: extract.CountryNames, CountryRegs: extract.CountryRegions,
 	}
 	for _, t := range extract.Techs {
 		d.Tags = append(d.Tags, t.Label)

@@ -999,9 +999,10 @@
         [f2, f3].forEach(function (f) { f.classList.remove("learn__fact--load"); });
         if (!d) { f2.remove(); f3.remove(); note.textContent = "We don't count this skill across the job list yet. Your bucket's jobs ask for it."; return; }
         f2.querySelector("b").textContent = d.need.toLocaleString("en-US");
-        f2.querySelector("span").textContent = "of " + d.total.toLocaleString("en-US") + " open jobs on Freshroles ask for it" + (d.country ? " (" + d.here.toLocaleString("en-US") + " in " + d.country + " or open worldwide)" : "");
-        f3.querySelector("b").textContent = "+" + d.unlock.toLocaleString("en-US");
-        f3.querySelector("span").textContent = "jobs where it's the only listed skill your resume is missing";
+        f2.querySelector("span").textContent = "of " + d.total.toLocaleString("en-US") + " open jobs on Freshroles ask for it" + (d.country ? " (" + d.here.toLocaleString("en-US") + " of them open to " + d.country + ")" : "");
+        if (d.has) { f3.querySelector("b").textContent = "✓"; f3.querySelector("span").textContent = "your resume already shows it"; }
+        else f3.querySelector("b").textContent = "+" + d.unlock.toLocaleString("en-US");
+        if (!d.has) f3.querySelector("span").textContent = "jobs where it's the only listed skill your resume is missing";
         note.textContent = "Counted from the tech skills each posting names. Today your resume shows every listed skill for " + d.now.toLocaleString("en-US") + " jobs.";
       }).catch(function () { if (b.isConnected) { f2.remove(); f3.remove(); note.textContent = ""; } });
     });

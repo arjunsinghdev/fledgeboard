@@ -26,6 +26,17 @@ func TestJobCountries(t *testing.T) {
 		{[]string{"Remote"}, []string{}},
 		{[]string{"Dublin, Ireland", "Dublin, Ireland"}, []string{"Ireland"}},
 		{[]string{"Tel Aviv"}, []string{"Israel"}},
+		{[]string{"Vienna, VA"}, []string{"United States"}},
+		{[]string{"Dublin, OH"}, []string{"United States"}},
+		{[]string{"Melbourne, FL"}, []string{"United States"}},
+		{[]string{"Birmingham, AL"}, []string{"United States"}},
+		{[]string{"London, ON"}, []string{"Canada"}},
+		{[]string{"Albuquerque, New Mexico"}, []string{"United States"}},
+		{[]string{"Sydney, New South Wales, Australia"}, []string{"Australia"}},
+		{[]string{"Porto Alegre, Brazil"}, []string{"Brazil"}},
+		{[]string{"Lucknow, IN"}, []string{"India"}},
+		{[]string{"Delhi, IN"}, []string{"India"}},
+		{[]string{"Munich, DE"}, []string{"Germany"}},
 	}
 	for _, c := range cases {
 		if got := name(c.locs...); !reflect.DeepEqual(got, c.want) {

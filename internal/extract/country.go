@@ -5,7 +5,7 @@ import "regexp"
 // Country is one country a job can be in.
 type Country struct {
 	Name   string
-	Region int // the region bit it belongs to
+	Region int // region bits whose remote jobs are open to it
 	re     *regexp.Regexp
 }
 
@@ -14,8 +14,8 @@ type Country struct {
 var Countries = []Country{
 	{"United States", RegionUS, nil},
 	{"Canada", RegionCanada, nil},
-	{"United Kingdom", RegionUK, nil},
-	{"India", RegionIndia, nil},
+	{"United Kingdom", RegionUK | RegionEurope, nil},
+	{"India", RegionIndia | RegionAPAC, nil},
 	{"Germany", RegionEurope, words(`germany|deutschland|berlin|munich|m[üu]nchen|hamburg|frankfurt|cologne|k[öo]ln|stuttgart|d[üu]sseldorf|leipzig|dresden|karlsruhe|nuremberg|n[üu]rnberg`)},
 	{"France", RegionEurope, words(`france|paris|lyon|marseille|toulouse|lille|nantes|bordeaux|nice|sophia antipolis`)},
 	{"Netherlands", RegionEurope, words(`netherlands|amsterdam|rotterdam|the hague|utrecht|eindhoven|delft`)},
@@ -69,6 +69,15 @@ var Countries = []Country{
 	{"South Africa", 0, words(`south africa|cape town|johannesburg|durban`)},
 }
 
+// CountryRegions lists Countries' region bits, for the dataset.
+var CountryRegions = func() []int {
+	out := make([]int, len(Countries))
+	for i, c := range Countries {
+		out[i] = c.Region
+	}
+	return out
+}()
+
 // CountryNames lists Countries' names, for the dataset.
 var CountryNames = func() []string {
 	out := make([]string, len(Countries))
@@ -99,6 +108,9 @@ func JobCountries(locations []string) []int {
 				add(i)
 			}
 		}
+		// a US or Canadian city that shares a foreign city's name
+		l = reProvince.ReplaceAllString(reStateSure.ReplaceAllString(l, " "), " ")
+		l = reNotCountry.ReplaceAllString(l, "")
 		for i, c := range Countries {
 			if c.re != nil && c.re.MatchString(l) {
 				add(i)

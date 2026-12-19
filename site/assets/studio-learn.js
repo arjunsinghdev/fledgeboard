@@ -95,7 +95,7 @@
       var F = {}; d.fields.forEach(function (f, i) { F[f] = i; });
       var tags = d.tags.map(function (t) { return t.toLowerCase(); });
       return {
-        tags: tags, countries: d.countries || [],
+        tags: tags, countries: d.countries || [], regs: d.country_regions || [],
         jobs: d.jobs.map(function (r) { return { t: (r[F.tags] || []).map(function (i) { return tags[i]; }), c: F.countries != null ? r[F.countries] || [] : [], g: r[F.regions], f: r[F.flags] }; })
       };
     }).catch(function (e) { jobsP = null; throw e; });
@@ -119,11 +119,12 @@
       if (!j.t.length) return;
       var miss = 0, asks = false;
       for (var i = 0; i < j.t.length; i++) { if (j.t[i] === t) asks = true; else if (!have[j.t[i]]) miss++; }
-      var inHere = ci >= 0 && (j.c.indexOf(ci) >= 0 || (j.g & 128));
-      if (asks) { need++; if (inHere) here++; if (!miss) unlock++; }
+      // the same rule as the job search's country filter
+      var inHere = ci >= 0 && (j.c.indexOf(ci) >= 0 || (j.g & 128) || ((j.f & 1) && !j.c.length && (j.g & (D.regs[ci] || 0))));
+      if (asks) { need++; if (inHere) here++; if (!miss) { if (have[t]) now++; else unlock++; } }
       else if (!miss) now++;
     });
-    return { need: need, here: here, now: now, unlock: unlock, total: D.jobs.length, country: ci >= 0 ? country : "" };
+    return { need: need, here: here, now: now, unlock: unlock, has: !!have[t], total: D.jobs.length, country: ci >= 0 ? country : "" };
   };
   S.myCountry = function () { try { var c = localStorage.getItem("fr_country"); return c && c !== "none" ? c : ""; } catch (e) { return ""; } };
 })();

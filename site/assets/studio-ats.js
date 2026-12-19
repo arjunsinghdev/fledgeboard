@@ -22,7 +22,7 @@
     // AI and analysis
     "Machine learning|ML", "Deep learning", "PyTorch", "TensorFlow", "scikit-learn|sklearn", "Pandas", "NumPy", "LLMs|LLM|large language models", "NLP|natural language processing",
     "Computer vision", "RAG|retrieval-augmented generation", "Prompt engineering", "Statistics|statistical analysis", "A/B testing|experimentation", "Regression", "Forecasting",
-    "Excel|Microsoft Excel|MS Excel", "Power BI|PowerBI", "Tableau", "Looker", "Google Sheets", "Data visualization|data visualisation", "Dashboards|dashboard", "SAS", "SPSS", "Alteryx",
+    "Excel|Microsoft Excel|MS Excel", "PowerPoint|PPT", "Power BI|PowerBI", "Tableau", "Looker", "Google Sheets", "Data visualization|data visualisation", "Dashboards|dashboard", "SAS", "SPSS", "Alteryx",
     // product, design, business
     "Figma", "Sketch", "Adobe XD", "Photoshop", "Illustrator", "UX research|user research", "Wireframing|wireframes", "Prototyping", "Design systems|design system", "Accessibility|WCAG",
     "Product management", "Roadmap|roadmaps", "Agile", "Scrum", "Jira", "Confluence", "Stakeholder management|stakeholders", "Project management", "PMP",

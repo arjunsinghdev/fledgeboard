@@ -119,7 +119,7 @@ var regionRules = []struct {
 	{RegionCanada, regexp.MustCompile(`, (?:ON|BC|QC|AB|MB|NS)\b`)}, // ", CA" is California
 	{RegionUK, words(`united kingdom|uk|u\.k\.|england|scotland|wales|london|manchester|edinburgh|glasgow|bristol|leeds|birmingham|belfast|oxford|cambridge, uk`)},
 	{RegionEurope, words(`europe|eu|emea|germany|berlin|munich|m[üu]nchen|hamburg|frankfurt|cologne|france|paris|lyon|netherlands|amsterdam|rotterdam|ireland|dublin|spain|madrid|barcelona|valencia|portugal|lisbon|porto|poland|warsaw|krak[oó]w|wroc[lł]aw|sweden|stockholm|gothenburg|denmark|copenhagen|norway|oslo|finland|helsinki|switzerland|z[üu]rich|geneva|lausanne|italy|milan|rome|austria|vienna|belgium|brussels|czech|prague|romania|bucharest|cluj|greece|athens|estonia|tallinn|latvia|riga|lithuania|vilnius|ukraine|kyiv|hungary|budapest|serbia|belgrade|croatia|zagreb|bulgaria|sofia|luxembourg|slovakia|slovenia|cyprus|malta|iceland`)},
-	{RegionIndia, words(`india|bangalore|bengaluru|mumbai|delhi|new delhi|gurgaon|gurugram|noida|hyderabad|pune|chennai|kolkata|ahmedabad|jaipur|kochi|coimbatore|indore|chandigarh`)},
+	{RegionIndia, words(`india|bangalore|bengaluru|mumbai|delhi|new delhi|gurgaon|gurugram|noida|hyderabad|pune|chennai|kolkata|ahmedabad|jaipur|kochi|coimbatore|indore|chandigarh|lucknow|visakhapatnam|vizag|thiruvananthapuram|trivandrum|nagpur|bhubaneswar|mysore|mysuru|mangalore|mangaluru|surat|vadodara|kanpur|patna|ranchi|guwahati|dehradun|madurai|vijayawada|bhopal|navi mumbai|thane|gandhinagar|nashik|raipur`)},
 	{RegionLatAm, words(`latam|latin america|south america|mexico|m[eé]xico|cdmx|guadalajara|brazil|brasil|s[ãa]o paulo|rio de janeiro|argentina|buenos aires|colombia|bogot[aá]|medell[ií]n|chile|santiago|peru|lima|uruguay|montevideo|costa rica|panama|ecuador|dominican`)},
 	{RegionAPAC, words(`apac|asia|singapore|japan|tokyo|osaka|australia|sydney|melbourne|brisbane|perth|korea|seoul|hong kong|china|shanghai|beijing|shenzhen|taiwan|taipei|philippines|manila|indonesia|jakarta|vietnam|ho chi minh|hanoi|malaysia|kuala lumpur|thailand|bangkok|new zealand|auckland|wellington|pakistan|bangladesh|sri lanka|nepal`)},
 	{RegionAnywhere, words(`anywhere|worldwide|global|remote[- ]first,? anywhere|work from anywhere|all locations`)},
@@ -130,10 +130,39 @@ var regionRules = []struct {
 // location names no other region.
 var reState = regexp.MustCompile(`, (?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b`)
 
+// reStateSure is a US state code that is no country code, or a state name
+// that a foreign-city rule could misread.
+var reStateSure = regexp.MustCompile(`[\p{L} .'-]*, (?:AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|ID|IL|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b|(?i)\bnew mexico\b`)
+
+// reProvince is a Canadian province code: "London, ON" is in Canada.
+var reProvince = regexp.MustCompile(`[\p{L} .'-]*, (?:ON|BC|QC|AB|MB|NS)\b`)
+
+// reNotCountry are place names holding another place's name.
+var reNotCountry = regexp.MustCompile(`(?i)\bnew (?:mexico|south wales)\b|\bporto alegre\b`)
+
 // Regions returns the region bits mentioned by a job's locations.
 func Regions(locations []string) int {
 	mask := 0
 	for _, l := range locations {
+		// "Vienna, VA", "Dublin, OH", "Birmingham, AL" are in the US
+		// the city before a state code is the state's, not a foreign one
+		if reStateSure.MatchString(l) {
+			mask |= RegionUS
+			l = reStateSure.ReplaceAllString(l, " ")
+		}
+		if reProvince.MatchString(l) {
+			mask |= RegionCanada
+			l = reProvince.ReplaceAllString(l, " ")
+		}
+		l = reNotCountry.ReplaceAllStringFunc(l, func(s string) string {
+			if len(s) > 10 && (s[4] == 's' || s[4] == 'S') {
+				return "Australia"
+			}
+			if s[0] == 'p' || s[0] == 'P' {
+				return "Brazil"
+			}
+			return "United States"
+		})
 		m := 0
 		for _, r := range regionRules {
 			if r.re.MatchString(l) {
