@@ -59,7 +59,20 @@
 
   // Resume Studio is on once accounts are set up (or on a developer's own machine)
   var studio = !!(CFG.firebase && CFG.firebase.apiKey) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  if (studio) { $("nav-studio").hidden = false; document.body.classList.add("has-studio"); }
+  // Resume Studio leaves the first name of whoever is logged in on this browser
+  function me() { var n = rawGet("fr_signed"); return n == null ? null : n; }
+  if (studio) {
+    $("nav-studio").hidden = false; document.body.classList.add("has-studio");
+    $("promo").hidden = false;
+    var who = me();
+    if (who != null) {
+      $("me").hidden = false; $("me").textContent = (who || "✓").charAt(0).toUpperCase(); $("me").title = who ? "Logged in as " + who : "Logged in";
+      $("promo-cta").firstChild.nodeValue = "Open Resume Studio ";
+      $("promo-cta").href = "resume/";
+      $("promo-fine").textContent = who ? "Welcome back, " + who + "." : "Welcome back.";
+      $("pill-a").href = "resume/";
+    } else $("signin").hidden = false;
+  }
 
   // ---------- dark / light ----------
   // index.html sets data-theme before the first paint; this keeps the button in step
@@ -68,22 +81,13 @@
     root.setAttribute("data-theme", t);
     $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t === "light" ? "#f7f8f6" : "#0b0d0c";
+    if (meta) meta.content = t === "light" ? "#f6f7f3" : "#0b0d0c";
     if (remember) { try { localStorage.setItem("fr_theme", t); } catch (e) {} }
   }
   setTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
   $("theme").addEventListener("click", function () {
     setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light", true);
   });
-  // follow the system setting until the visitor picks one
-  if (window.matchMedia) {
-    var mq = matchMedia("(prefers-color-scheme: light)");
-    var follow = function (e) {
-      var chosen; try { chosen = localStorage.getItem("fr_theme"); } catch (x) {}
-      if (chosen !== "light" && chosen !== "dark") setTheme(e.matches ? "light" : "dark", false);
-    };
-    if (mq.addEventListener) mq.addEventListener("change", follow); else if (mq.addListener) mq.addListener(follow);
-  }
 
   // ---------- skeleton while loading ----------
   for (var i = 0; i < 6; i++) { var li = document.createElement("li"); li.className = "skeleton"; $("results").appendChild(li); }
@@ -95,12 +99,27 @@
     .then(function (s) { if (s && !data) showStats(s); })
     .catch(function () {});
 
+  // numbers count up the first time they show
+  var counted = {};
+  function countTo(id, n) {
+    var e = $(id), first = !(id in counted);
+    counted[id] = n;
+    if (!first || !window.requestAnimationFrame || matchMedia("(prefers-reduced-motion: reduce)").matches) { e.textContent = fmt(n); return; }
+    var t0 = 0;
+    requestAnimationFrame(function step(t) {
+      if (counted[id] !== n) return; // newer numbers arrived
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 900);
+      e.textContent = fmt(Math.round(n * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    });
+  }
   function showStats(s) {
-    $("s-jobs").textContent = fmt(s.jobs);
-    $("s-new").textContent = fmt(s.new_24h);
-    $("s-pay").textContent = fmt(s.with_pay);
-    $("s-visa").textContent = fmt(s.visa_yes);
-    $("s-fresher").textContent = s.fresher != null ? fmt(s.fresher) : "–";
+    countTo("s-jobs", s.jobs);
+    countTo("s-new", s.new_24h);
+    countTo("s-pay", s.with_pay);
+    countTo("s-visa", s.visa_yes);
+    if (s.fresher != null) countTo("s-fresher", s.fresher); else $("s-fresher").textContent = "–";
     $("h-companies").textContent = fmt(s.companies);
     if (!previewed) $("count").textContent = "Loading " + fmt(s.jobs) + " jobs…";
   }
@@ -146,11 +165,26 @@
         flags: r[F.flags], regions: r[F.regions], level: r[F.level], cat: r[F.category],
         payMin: r[F.pay_min], payMax: r[F.pay_max], pay: r[F.pay], day: r[F.posted_day],
         countries: F.countries != null && r[F.countries] ? r[F.countries] : [], ckey: d.company_keys[r[F.company]],
+        type: jobType(r[F.title], r[F.level]),
         tags: tags, url: r[F.url] || ((d.company_urls || [])[r[F.company]] || "").split("{id}").join(r[F.id]), exp: F.exp != null ? r[F.exp] : -1,
         small: !!(d.company_small && d.company_small[r[F.company]]),
         hay: (r[F.title] + " " + company + " " + tags.join(" ") + " " + r[F.location]).toLowerCase()
       };
     });
+  }
+
+  // job type from the title: postings rarely say "full-time" in it, so that is the rest
+  function jobType(title, level) {
+    if (level === 1 || /\bintern(ship)?s?\b|\bco-?op\b|apprentice|\btrainee\b|\bwerkstudent/i.test(title)) return "intern";
+    if (/part[- ]time/i.test(title)) return "part";
+    if (/\bcontract(or)?\b(?!\s+(operations|onboarding|management|manager|negotiat|admin|specialist|analyst|lifecycle|counsel|attorney|lawyer))|freelanc|\btemp(orary)?\b|fixed[- ]term|\bseasonal\b/i.test(title)) return "contract";
+    return "full";
+  }
+  // years asked; when a posting doesn't say, its level stands in
+  function expOk(j, v) {
+    if (v === 6) return j.exp >= 5 || (j.exp < 0 && j.level >= 4);
+    if (j.exp >= 0) return j.exp <= v;
+    return j.level === 1 || j.level === 2 || (v >= 3 && j.level === 3);
   }
 
   function init(d) {
@@ -228,7 +262,7 @@
   }
 
   // ---------- state <-> URL ----------
-  var controls = ["q", "tag", "region", "posted", "level", "cat", "pay", "mode", "sort"];
+  var controls = ["q", "tag", "region", "posted", "level", "cat", "type", "exp", "pay", "mode", "sort"];
   var toggles = ["fresher", "small", "visa", "fresh", "saved"];
 
   function readHash() {
@@ -265,6 +299,7 @@
     var pay = +$("pay").value || 0;
     var mode = $("mode").value, visa = $("visa").checked, fresh = $("fresh").checked, onlySaved = $("saved").checked;
     var fresher = $("fresher").checked, small = $("small").checked, tag = $("tag").value;
+    var type = $("type").value, exp = +$("exp").value || 0;
     $("tag-chip").hidden = !tag;
     $("tag-chip").textContent = "Skill: " + tag + " ✕";
 
@@ -282,6 +317,8 @@
       if (fresh && j.day < today - 60) return false;
       if (level !== "" && j.level !== +level) return false;
       if (cat !== "" && j.cat !== +cat) return false;
+      if (type && j.type !== type) return false;
+      if (exp && !expOk(j, exp)) return false;
       if (pay === 1 && !j.payMax) return false;
       if (pay > 1 && j.payMax < pay) return false;
       if (onlySaved && !saved[j.key]) return false;
@@ -291,7 +328,8 @@
     if ($("sort").value === "pay") shown.sort(function (a, b) { return b.payMax - a.payMax || b.day - a.day; });
 
     skills();
-    ["region", "posted", "level", "cat", "pay", "mode"].forEach(function (k) { $(k).classList.toggle("is-set", $(k).value !== ""); });
+    ["region", "posted", "level", "cat", "type", "exp", "pay", "mode"].forEach(function (k) { $(k).classList.toggle("is-set", $(k).value !== ""); });
+    filterCount();
     var companies = {};
     shown.forEach(function (j) { companies[j.company] = 1; });
     $("count").innerHTML = "";
@@ -359,6 +397,8 @@
     var a = el("a", null, j.title);
     a.href = /^https:\/\//.test(j.url) ? j.url : "#";
     a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", function (e) { applyGate(e, j); });
+    a.addEventListener("auxclick", function (e) { if (e.button === 1) applyGate(e, j); }); // middle-click opens a tab too
     title.appendChild(a);
     if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "job__new", "NEW"));
 
@@ -402,6 +442,114 @@
     li.append(logo, title, side, meta, tags);
     return li;
   }
+
+  // ---------- applying: 3 jobs free, then a free account ----------
+  var FREE = 3;
+  function applied() { return load("fr_applied", {}); }
+  function applyGate(e, j) {
+    if (!studio || me() != null) return;
+    var done = applied();
+    if (done[j.key]) return; // reopening one already counted
+    var n = Object.keys(done).length;
+    if (n >= FREE) { e.preventDefault(); openGate(j); return; }
+    done[j.key] = Date.now(); store("fr_applied", done);
+    var left = FREE - n - 1;
+    toast(left > 0 ? left + (left === 1 ? " free application left. " : " free applications left. ") + "Sign up free for unlimited." : "That was your last free application. Sign up free to keep applying.");
+  }
+  var gateFrom = null;
+  function openGate(j) {
+    var q = j && /^(greenhouse|lever|ashby)\//.test(j.key) ? "&job=" + encodeURIComponent(j.key) : "";
+    $("gatem-signup").href = "resume/#signup" + q;
+    $("gatem-login").href = "resume/#login" + q;
+    gateFrom = document.activeElement;
+    $("gatem").hidden = false;
+    $("gatem-signup").focus();
+  }
+  function closeGate() { $("gatem").hidden = true; if (gateFrom && gateFrom.focus) gateFrom.focus(); }
+  $("gatem-x").addEventListener("click", closeGate);
+  $("gatem").addEventListener("click", function (e) { if (e.target === $("gatem")) closeGate(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!$("gatem").hidden) closeGate();
+  });
+  $("gatem").addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = $("gatem").querySelectorAll("a[href], button"), first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  // ---------- the Studio pill: shows once the Studio card has scrolled away ----------
+  if (studio && rawGet("fr_pill") !== "off") {
+    var pillOn = function () {
+      var r = $("promo").getBoundingClientRect();
+      $("pill").hidden = !(r.bottom < 0 && window.pageYOffset > 900);
+    };
+    window.addEventListener("scroll", pillOn, { passive: true });
+    $("pill-x").addEventListener("click", function () { keep("fr_pill", "off"); $("pill").hidden = true; window.removeEventListener("scroll", pillOn); });
+  }
+
+  // ---------- the filter bar folds while scrolling the results ----------
+  var search = document.querySelector(".search");
+  function filterCount() {
+    var n = 0;
+    ["region", "posted", "level", "cat", "type", "exp", "pay", "mode", "tag"].forEach(function (k) { if ($(k).value) n++; });
+    ["fresher", "small", "visa", "fresh", "saved"].forEach(function (k) { if ($(k).checked) n++; });
+    $("filters-n").hidden = !n; $("filters-n").textContent = n;
+  }
+  function fold() {
+    var top = $("results").getBoundingClientRect().top, head = $("finder-top").getBoundingClientRect().top;
+    var on = search.classList.contains("is-compact");
+    if (!on && head < -160 && top < 200) setCompact(true);
+    else if (on && head > -40) setCompact(false);
+  }
+  // folding changes the bar's height; a bottom margin makes up the difference, so
+  // the results don't move, the browser doesn't re-anchor the scroll, and the bar
+  // can't flip back and forth on its own
+  var fullH = 0;
+  function keepSlot() { search.style.marginBottom = search.classList.contains("is-compact") ? (fullH - search.offsetHeight) + "px" : ""; }
+  function setCompact(on) {
+    if (on) fullH = search.offsetHeight;
+    if (!on && search.contains(document.activeElement) && document.activeElement === $("filters")) $("q").focus({ preventScroll: true });
+    search.classList.toggle("is-compact", on);
+    $("filters").hidden = !on;
+    if (!on) openFilters(false);
+    keepSlot();
+  }
+  window.addEventListener("scroll", fold, { passive: true });
+  function openFilters(open) {
+    search.classList.toggle("is-open", open);
+    $("filters").setAttribute("aria-expanded", open ? "true" : "false");
+    $("filters-t").textContent = open ? "Hide filters" : "More filters";
+    keepSlot();
+  }
+  $("filters").addEventListener("click", function () { openFilters(!search.classList.contains("is-open")); });
+
+  // ---------- sections ease in as they scroll into view ----------
+  if ("IntersectionObserver" in window) {
+    root.classList.add("js-reveal");
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("is-in"); io.unobserve(x.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"), function (e) { io.observe(e); });
+  }
+
+  // ---------- what the help bot can use ----------
+  window.FR = {
+    ready: function () { return !!data; },
+    data: function () { return data; },
+    jobs: function () { return jobs; },
+    inCountry: inCountry,
+    studio: studio,
+    signedIn: function () { return me() != null; },
+    freeLeft: function () { return Math.max(0, FREE - Object.keys(applied()).length); },
+    go: function (hash) {
+      $("gatem").hidden = true;
+      if (location.hash === hash) { readHash(); run(); } else location.hash = hash;
+      setTimeout(function () { $("finder-top").scrollIntoView({ behavior: "smooth" }); }, 60);
+    },
+    toast: function (m) { toast(m); }
+  };
 
   // ---------- "what to put on your resume" ----------
   function skills() {
@@ -468,6 +616,7 @@
     keep("fr_country", "none");
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
     toggles.forEach(function (k) { $(k).checked = false; });
+    $("tag").value = "";
     run();
   });
   $("share").addEventListener("click", function () {

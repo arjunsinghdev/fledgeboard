@@ -20,7 +20,12 @@ async function sdk() {
 }
 
 // calls back with {uid, email, name} or null whenever the login changes
-export async function start(cb, onErr) {
+// the job page only needs to know someone is logged in here, and their first name
+function hint(u) {
+  try { if (u) localStorage.setItem("fr_signed", (u.name || "").split(" ")[0]); else localStorage.removeItem("fr_signed"); } catch (e) {}
+}
+export async function start(cb0, onErr) {
+  const cb = (u) => { hint(u); cb0(u); };
   if (mode === "firebase") {
     const f = await sdk();
     f.A.onAuthStateChanged(f.auth, (u) => { user = u ? { uid: u.uid, email: u.email, name: u.displayName || "", verified: u.emailVerified } : null; cb(user); });
