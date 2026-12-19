@@ -259,7 +259,8 @@
     $("results").appendChild(frag);
     rendered = end;
     $("more").hidden = rendered >= shown.length;
-    $("more").textContent = "Show more jobs (" + fmt(shown.length - rendered) + " left)";
+    var left = shown.length - rendered;
+    $("more").textContent = "Show more jobs (" + fmt(left) + (left === 1 ? " job" : " jobs") + " left)";
   }
 
   // a button, not endless scrolling, so the page has a bottom to reach

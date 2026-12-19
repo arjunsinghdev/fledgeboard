@@ -184,6 +184,7 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; z-index: 30; }
 
 @media (max-width: 640px) {
+  .top__nav { gap: 12px; }
   .top__nav a[data-scroll] { display: none; }
   .search { position: static; }
   .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
