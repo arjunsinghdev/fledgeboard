@@ -12,5 +12,12 @@ window.FRESHROLES = {
   // (Project settings → Your apps). These values are public by design; the
   // Firestore rules in firebase/firestore.rules keep each user's data private.
   // Empty = Resume Studio stays hidden.
-  firebase: {}
+  firebase: {
+    apiKey: "AIzaSyCK_cm-KnnK2v5j-Bib6LyU4-yt94ybfeg",
+    authDomain: "freshroles-9b3d7.firebaseapp.com",
+    projectId: "freshroles-9b3d7",
+    storageBucket: "freshroles-9b3d7.firebasestorage.app",
+    messagingSenderId: "42440373543",
+    appId: "1:42440373543:web:f805236a5e9abfa4b2e502"
+  }
 };
