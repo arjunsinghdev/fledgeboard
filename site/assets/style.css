@@ -189,7 +189,7 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
 @media (max-width: 640px) {
   .top__nav { gap: 12px; }
   .top__nav a[data-scroll] { display: none; }
-  .top__nav a[href*="github.com"]:not(:only-child) { display: none; }
+  .has-studio .top__nav a[href*="github.com"] { display: none; }
   .search { position: static; }
   .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
   .search__bar { flex-direction: column; }

@@ -7,7 +7,8 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var here = document.currentScript.src;
 
-  var st = { user: null, R: null, src: null, tpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, version: null, asked: false };
+  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null }; }
+  var st = blank();
   var A = null; // the auth module
 
   // ---------- theme (same switch as the job page) ----------
@@ -28,6 +29,7 @@
   // ---------- modal ----------
   function modal(build) {
     var m = $("modal"), body = $("modal-body");
+    body.parentNode.classList.remove("modal__box--wide");
     body.textContent = ""; build(body); m.hidden = false;
     var f = body.querySelector("input, button, select, textarea"); if (f) f.focus();
   }
@@ -110,6 +112,7 @@
   }).catch(function (e) { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-off").textContent = "Couldn't load login (" + e.message + "). Check your connection and refresh."; $("gate-cta").hidden = true; });
 
   function onUser(u) {
+    if (!st.user || !u || st.user.uid !== u.uid) { pending = null; clearTimeout(saveSoon.t); var keepJobs = st.jobs; st = blank(); st.jobs = keepJobs; $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = ""; }
     st.user = u;
     $("gate").hidden = !!u; $("app").hidden = !u; $("acct").hidden = !u; $("bot-btn").hidden = !u;
     if (!u) { $("gate-cta").hidden = false; return; }
@@ -120,19 +123,23 @@
   }
 
   function loadAll() {
-    Promise.all([A.get("data/resume"), A.list("versions")]).then(function (r) {
+    var who = st.user && st.user.uid;
+    Promise.all([A.get("data/resume"), A.list("versions"), A.get("data/answers")]).then(function (r) {
+      if (!st.user || st.user.uid !== who) return;
       st.buckets = r[1].filter(function (v) { return v.kind === "bucket"; }).map(function (v) { var b = JSON.parse(v.json); b.id = v.id; return b; });
       st.buckets.sort(function (a, b) { return (a.made || 0) - (b.made || 0); });
       var d = r[0];
       if (d && d.json) {
         var x = JSON.parse(d.json);
-        st.base = x.R; st.R = clone(x.R); st.tpl = st.baseTpl = x.tpl || "mit"; st.paper = x.paper || "letter"; st.answers = x.answers || {};
-        st.src = { kind: x.kind, warn: x.warn || {}, pages: x.pages, chars: x.chars };
-        if (x.kind === "docx") A.get("data/original").then(function (o) {
-          if (!o || !o.b64) return;
-          return S.readFile(new File([b64ToBuf(o.b64)], o.name || "resume.docx")).then(function (src) { st.src.files = src.files; st.src.xml = src.xml; st.src.lines = src.lines; });
+        st.base = x.R; st.R = clone(x.R); st.tpl = st.baseTpl = x.tpl || "mit"; st.paper = x.paper || "letter";
+        var mine = { kind: x.kind, warn: x.warn || {}, pages: x.pages, chars: x.chars, id: x.srcId };
+        st.src = mine;
+        if (x.kind === "docx" && x.srcId) A.get("data/original").then(function (o) {
+          if (!o || !o.b64 || o.srcId !== x.srcId) return;
+          return S.readFile(new File([b64ToBuf(o.b64)], o.name || "resume.docx")).then(function (src) { mine.files = src.files; mine.xml = src.xml; mine.lines = src.lines; });
         }).catch(function () {});
       }
+      if (r[2] && r[2].json) st.answers = JSON.parse(r[2].json);
       pickupHash();
       showResume();
       drawBuckets();
@@ -201,11 +208,13 @@
     var R = S.parse(src);
     if (!R.sections.length) { toast("We couldn't find any sections. Check that the file has headings like Experience and Education."); }
     S.bind(src, R);
-    freshBase();
-    st.src = src; st.base = R; st.R = clone(R); st.history = []; st.skipped = {}; st.answers = {};
+    flush(); freshBase();
+    src.id = "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    st.src = src; st.base = R; st.R = clone(R); st.history = []; st.skipped = {};
     st.tpl = st.baseTpl = src.kind === "docx" ? "own" : "mit";
     saveBase();
-    if (src.kind === "docx" && f && f.size < 700000) f.arrayBuffer().then(function (b) { return A.put("data/original", { name: f.name, b64: bufToB64(b) }); }).catch(function () {});
+    if (src.kind === "docx" && f && f.size < 700000) f.arrayBuffer().then(function (b) { return A.put("data/original", { name: f.name, b64: bufToB64(b), srcId: src.id }); }).catch(function () {});
+    else A.del("data/original").catch(function () {});
     showResume();
     celebrate();
   }
@@ -291,7 +300,8 @@
         sec("education", "entries", "Education").entries.push(edu);
       }
       R.sections.forEach(function (s) { if (s.type === "entries") s.entries = s.entries.filter(function (e) { return e.title || e.org || e.bullets.length; }); });
-      freshBase();
+      flush(); freshBase();
+      A.del("data/original").catch(function () {});
       st.src = { kind: "new", warn: {}, pages: null, chars: 9999 }; st.base = R; st.R = clone(R); st.tpl = st.baseTpl = fresher ? "fresher" : "modern"; st.history = []; st.answers = {};
       box.hidden = true;
       saveBase(); showResume(); setEdit(true);
@@ -345,8 +355,6 @@
       });
       b.appendChild(g);
       b.parentNode.classList.add("modal__box--wide");
-      var off = function () { b.parentNode.classList.remove("modal__box--wide"); };
-      $("modal").addEventListener("click", function h(e) { if ($("modal").hidden) { off(); $("modal").removeEventListener("click", h); } });
       setTimeout(function () { b.parentNode.scrollTop = 0; }, 0);
     });
   }
@@ -361,17 +369,22 @@
   $("target").addEventListener("change", function () { st.target = $("target").value; retarget(); });
   $("add-job").addEventListener("click", function () { tab("buckets"); $("job-link").focus(); });
 
+  var retargetN = 0;
   function retarget() {
+    flush();
+    var n = ++retargetN;
     var b = bucket(st.target);
     st.R = b && b.R ? clone(b.R) : clone(st.base);
     st.tpl = b ? (b.tpl || st.baseTpl || st.tpl) : (st.baseTpl || st.tpl);
     st.history = []; st.skipped = {};
     $("version").textContent = b ? "Version for " + b.name : "Main resume";
+    $("reset-v").hidden = !b; $("reset-sep").hidden = !b;
     fillTemplates();
     st.kws = null; st.match = null;
     if (!b || !b.jobs.length) { analyse(); return; }
     $("match-card").hidden = false; $("match-sum").textContent = "Reading the job" + (b.jobs.length > 1 ? "s" : "") + "…"; $("kw").textContent = "";
-    Promise.all(b.jobs.map(function (j) { return fetchJob(j.key).catch(function () { return null; }); })).then(function (list) {
+    Promise.all(b.jobs.map(function (j) { return j.board === "text" ? Promise.resolve(j.text ? j : null) : fetchJob(j.key).catch(function () { return null; }); })).then(function (list) {
+      if (n !== retargetN) return;
       var got = list.filter(Boolean);
       var all = {}, level = 9;
       got.forEach(function (j) {
@@ -410,7 +423,7 @@
     if (st.match) {
       $("match-card").hidden = false;
       var have = st.match.filter(function (k) { return k.has; }).length;
-      $("match-for").textContent = b.name;
+      $("match-for").textContent = b ? b.name : "this job";
       $("match-sum").textContent = "Your resume shows " + have + " of the " + st.match.length + " skills " + (st.jobsRead > 1 ? "these " + st.jobsRead + " jobs ask for" : "this job asks for") + ". This is a count, not a magic score: an ATS ranks on the words the recruiter searches for, and these are the likely ones.";
       var kw = $("kw"); kw.textContent = "";
       st.match.forEach(function (k) {
@@ -434,10 +447,10 @@
       [["yes", "Yes, add it"], ["learning", "Learning it"], ["no", "No"]].forEach(function (x) {
         var btn = el("button", "btn btn--sm" + (x[0] === "yes" ? " btn--solid" : ""), x[1]); btn.type = "button";
         btn.addEventListener("click", function () {
-          st.answers[k.label] = x[0];
-          if (x[0] === "yes") { snapshot(); S.addSkill(st.R, k.label); toast(k.label + " added to your skills. Add a bullet that shows where you used it, if you can."); draw(); }
+          st.answers[k.label] = x[0]; saveAnswers();
+          if (x[0] === "yes") { snapshot(); S.addSkill(st.R, k.label); toast(k.label + " added to your skills. Add a bullet that shows where you used it, if you can."); draw(); saveSoon(); }
           else if (x[0] === "learning") toast("Not added. Mention it in interviews or a project once you've built something with it.");
-          li.classList.add("is-gone"); setTimeout(function () { analyse(); }, 250); saveSoon();
+          li.classList.add("is-gone"); setTimeout(function () { analyse(); }, 250);
         });
         g.appendChild(btn);
       });
@@ -538,7 +551,7 @@
       if (st.R.sections.some(function (s) { return s.key === x[0]; })) return;
       addSec.appendChild(mini(x[2], "Add " + x[2], function () { snapshot(); st.R.sections.push({ id: x[0] + "-" + Math.random().toString(36).slice(2, 7), key: x[0], type: x[1], title: x[2], text: x[1] === "text" ? "" : "", entries: x[1] === "entries" ? [{ title: "Title", org: "", where: "", dates: "", bullets: [{ t: "" }] }] : [], items: x[1] === "list" ? [{ label: "", value: "" }] : [] }); draw(); }));
     });
-    var c = el("p", "cv__contact edrow"); c.appendChild(mini("+ contact (email, phone, link)", "Add contact", function () { snapshot(); st.R.contact.push("new"); draw(); }));
+    var c = el("p", "cv__contact edrow"); c.appendChild(mini("+ contact (email, phone, link)", "Add contact", function () { snapshot(); st.R.contact.push("new"); if (st.R.contactIds) st.R.contactIds.push(-1); draw(); }));
     cv.querySelector(".cv__head").appendChild(c);
     cv.appendChild(addSec);
   }
@@ -554,10 +567,11 @@
     var v = n.textContent.replace(/\s+/g, " ").trim(), p = n.dataset.f.split(":");
     if (n.dataset.before === n.textContent) return;
     n.dataset.before = n.textContent;
+    snapshot();
     var R = st.R;
     if (p[0] === "name") R.name = v;
     else if (p[0] === "headline") R.headline = v === "Headline (optional)" ? "" : v;
-    else if (p[0] === "contact") { if (v) R.contact[+p[1]] = v; else { R.contact.splice(+p[1], 1); draw(); } }
+    else if (p[0] === "contact") { if (v) R.contact[+p[1]] = v; else { R.contact.splice(+p[1], 1); if (R.contactIds) R.contactIds.splice(+p[1], 1); draw(); } }
     else if (p[0] === "s") {
       var s = S.find(R, p[1]); if (!s) return;
       if (p[2] === "title") s.title = v;
@@ -578,23 +592,37 @@
   function snapshot() { st.history.push(JSON.stringify(st.R)); if (st.history.length > 40) st.history.shift(); $("undo").disabled = false; }
   $("undo").addEventListener("click", function () { if (!st.history.length) return; st.R = JSON.parse(st.history.pop()); draw(); analyse(); saveSoon(); });
   $("reset-v").addEventListener("click", function () {
-    var b = bucket(st.target);
-    snapshot(); st.R = clone(st.base); if (b) { delete b.R; saveBucket(b); }
-    draw(); analyse(); toast(b ? "Back to your main resume for this bucket." : "Back to your uploaded resume.");
+    var b = bucket(st.target); if (!b) return;
+    flush(); snapshot(); st.R = clone(st.base); delete b.R; saveBucket(b);
+    draw(); analyse(); toast("Back to your main resume for this bucket. Undo brings your changes back.");
   });
   $("replace").addEventListener("click", function () { $("work").hidden = true; $("start").hidden = false; $("create").hidden = true; });
 
   // ---------- saving ----------
-  function saveSoon() { clearTimeout(saveSoon.t); saveSoon.t = setTimeout(save, 800); $("saved").textContent = "Saving…"; }
-  function save() {
-    var b = bucket(st.target), p;
-    if (b) { b.R = st.R; b.tpl = st.tpl; p = saveBucket(b); }
-    else { st.base = clone(st.R); p = saveBase(); }
+  // remembers which version the change belongs to, so switching quickly can't misfile it
+  var pending = null;
+  function saveSoon() {
+    pending = { target: st.target, R: st.R, tpl: st.tpl };
+    clearTimeout(saveSoon.t); saveSoon.t = setTimeout(flush, 800); $("saved").textContent = "Saving…";
+  }
+  function flush() {
+    clearTimeout(saveSoon.t);
+    var w = pending; pending = null;
+    if (!w || !st.user) return;
+    var b = bucket(w.target), p;
+    if (w.target && !b) return;
+    if (b) {
+      // a bucket keeps its own copy only once it differs from the main resume
+      if (JSON.stringify(w.R) === JSON.stringify(st.base)) delete b.R; else b.R = clone(w.R);
+      b.tpl = w.tpl; p = saveBucket(b);
+    } else { st.base = clone(w.R); st.baseTpl = w.tpl; p = saveBase(); }
     Promise.resolve(p).then(function () { $("saved").textContent = "Saved"; }, function (e) { $("saved").textContent = "Not saved: " + e.message; });
   }
+  window.addEventListener("pagehide", flush);
+  function saveAnswers() { A.put("data/answers", { json: JSON.stringify(st.answers) }).catch(function () {}); }
   function saveBase() {
     var s = st.src || {};
-    return A.put("data/resume", { json: JSON.stringify({ R: st.base, tpl: st.baseTpl || st.tpl, paper: st.paper, answers: st.answers, kind: s.kind, warn: s.warn, pages: s.pages, chars: s.chars }) });
+    return A.put("data/resume", { json: JSON.stringify({ R: st.base, tpl: st.baseTpl || st.tpl, paper: st.paper, kind: s.kind, warn: s.warn, pages: s.pages, chars: s.chars, srcId: s.id || null }) });
   }
 
   // ---------- downloads ----------
@@ -605,9 +633,13 @@
       var bk = bucket(st.target), suffix = bk ? " - " + bk.name.replace(/[^\w\- ]+/g, "") : "";
       var opts = el("div", "dlopts");
       var tpl = S.TEMPLATES.filter(function (t) { return t.id === st.tpl; })[0];
-      if (st.src.kind === "docx" && st.src.xml) opts.appendChild(dlopt("Word (.docx), your own format", "Your file with the accepted changes, same fonts and layout. To make a PDF: open it in Word or Google Docs → File → Download / Save as → PDF.", function () {
-        S.download(S.exportDocx(st.src, st.R), name + suffix + ".docx"); after();
-      }));
+      if (st.src.kind === "docx" && st.src.xml) {
+        var ex = S.exportDocx(st.src, st.R);
+        opts.appendChild(dlopt("Word (.docx), your own format", "Your file with your changes, same fonts and layout. To make a PDF: open it in Word or Google Docs → File → Download / Save as → PDF.", function () {
+          S.download(S.exportDocx(st.src, st.R).blob, name + suffix + ".docx"); after();
+        }));
+        if (ex.gaps.length) opts.appendChild(el("p", "fine warnline", "Not in the Word file: " + ex.gaps.slice(0, 5).join("; ") + (ex.gaps.length > 5 ? "…" : "") + ". Add those in Word yourself, or use a PDF template below, which has everything."));
+      }
       else if (st.src.kind === "docx") opts.appendChild(el("p", "fine", "Your original Word file isn't stored in this session (it was over 700 KB), so it can't be rebuilt. Upload it again to download in your own format."));
       opts.appendChild(dlopt("PDF" + (st.tpl === "own" ? " (MIT-style classic look)" : " (" + tpl.name + ")"), "A text PDF that every ATS can read. Your browser's print window opens: choose \"Save as PDF\" as the printer.", function () {
         S.print(st.R, st.tpl === "own" ? "mit" : st.tpl, st.paper, name + suffix); closeModal(); setTimeout(after, 1200);
@@ -738,7 +770,12 @@
   function bucket(id) { return st.buckets.filter(function (b) { return b.id === id; })[0]; }
   function newBucket(name) { var b = { id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name, jobs: [], made: Date.now() }; st.buckets.push(b); return b; }
   function saveBucket(b) { var c = Object.assign({}, b); delete c.id; return A.put("versions/" + b.id, { kind: "bucket", json: JSON.stringify(c) }); }
-  function dropBucket(b) { st.buckets.splice(st.buckets.indexOf(b), 1); if (st.target === b.id) st.target = ""; return A.del("versions/" + b.id); }
+  function dropBucket(b) {
+    flush();
+    st.buckets.splice(st.buckets.indexOf(b), 1);
+    if (st.target === b.id) { st.target = ""; drawTarget(); if (st.R) retarget(); }
+    return A.del("versions/" + b.id);
+  }
 
   $("job-form").addEventListener("submit", function (e) {
     e.preventDefault();

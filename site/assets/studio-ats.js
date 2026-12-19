@@ -211,7 +211,7 @@
     R.sections.forEach(function (s) {
       if (s.key !== "other") return;
       var t = s.title.toLowerCase(), guess = /journey|career|history|work/.test(t) ? "experience" : /stack|toolbox|know|expert/.test(t) ? "skills" : /built|made|portfolio/.test(t) ? "projects" : /stud|school|learn/.test(t) ? "education" : null;
-      if (!guess) return;
+      if (!guess || (guess === "skills" && s.type !== "list") || R.sections.some(function (x) { return x.key === guess; })) return;
       push({ kind: "heading", title: "Rename \"" + s.title + "\" to \"" + STD[guess] + "\"", why: "ATS look for standard headings to know what each section is.", before: s.title, after: STD[guess],
         apply: function (R) { var x = find(R, s.id); if (x) { x.title = STD[guess]; x.key = guess; x.type = guess === "skills" ? x.type : x.type; } } });
     });
@@ -319,7 +319,7 @@
 
   // adds a skill the user says they have, to the first skills list
   S.addSkill = function (R, label) {
-    var s = R.sections.filter(function (x) { return x.key === "skills"; })[0];
+    var s = R.sections.filter(function (x) { return x.key === "skills" && x.type === "list"; })[0];
     if (!s) { s = { id: "skills-" + Math.random().toString(36).slice(2, 7), key: "skills", type: "list", title: "Skills", items: [], entries: [], text: "" }; R.sections.push(s); }
     if (s.type !== "list") return;
     var it = s.items.filter(function (i) { return /tool|tech|framework|software|platform|skill/i.test(i.label); })[0] ||

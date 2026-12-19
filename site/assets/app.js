@@ -59,7 +59,7 @@
 
   // Resume Studio is on once accounts are set up (or on a developer's own machine)
   var studio = !!(CFG.firebase && CFG.firebase.apiKey) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  if (studio) $("nav-studio").hidden = false;
+  if (studio) { $("nav-studio").hidden = false; document.body.classList.add("has-studio"); }
 
   // ---------- dark / light ----------
   // index.html sets data-theme before the first paint; this keeps the button in step

@@ -223,7 +223,7 @@
   }
 
   S.parse = function (src) {
-    var lines = src.lines, R = { name: "", headline: "", contact: [], sections: [], kind: src.kind };
+    var lines = src.lines, R = { name: "", headline: "", contact: [], contactP: [], sections: [], kind: src.kind };
     var i = 0;
     // header block: everything before the first heading
     var head = [];
@@ -231,14 +231,15 @@
     head.forEach(function (l, k) {
       var bits = splitHeader(l.t), rest = [];
       bits.forEach(function (b) {
-        if (EMAIL.test(b) || URL.test(b) || (PHONE.test(b) && b.replace(/\D/g, "").length >= 8 && b.replace(/\D/g, "").length <= 15)) R.contact.push(b);
+        if (EMAIL.test(b) || URL.test(b) || (PHONE.test(b) && b.replace(/\D/g, "").length >= 8 && b.replace(/\D/g, "").length <= 15)) { R.contact.push(b); R.contactP.push(l.p); }
         else rest.push(b);
       });
       if (!rest.length) return;
-      var txt = rest.join(" · ");
+      var txt = rest.length === bits.length ? l.t.trim() : rest.join(" · ");
       if (!R.name && txt.length <= 40 && !/\d/.test(txt)) { R.name = txt; R.nameP = l.p; }
+      else if (rest.length === 1 && /^[A-Z][\w .'-]{1,30},\s*[A-Z][\w .'-]{1,30}$/.test(txt) && !/\b(?:engineer|analyst|developer|manager|designer|student|intern|scientist|consultant|lead)\b/i.test(txt)) { R.contact.push(txt); R.contactP.push(l.p); }
       else if (!R.headline && txt.length <= 90 && k <= 3) { R.headline = txt; R.headlineP = l.p; }
-      else if (txt.length <= 40 && /,/.test(txt) && !R.contact.some(function (c) { return c === txt; })) R.contact.push(txt);
+      else if (txt.length <= 40 && /,/.test(txt) && !R.contact.some(function (c) { return c === txt; })) { R.contact.push(txt); R.contactP.push(l.p); }
       else { // a summary with no heading
         if (!R.sections.length) R.sections.push({ key: "summary", type: "text", title: "Summary", text: "", ps: [] });
         var sm = R.sections[0]; sm.text = (sm.text ? sm.text + " " : "") + txt; sm.ps.push(l.p);
@@ -247,7 +248,7 @@
     (src.links || []).forEach(function (u) {
       var short = u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
       if (/^mailto:/.test(u) || R.contact.some(function (c) { return c.toLowerCase().indexOf(short.toLowerCase()) >= 0 || short.toLowerCase().indexOf(c.toLowerCase().replace(/^https?:\/\/(www\.)?/, "")) >= 0; })) return;
-      if (/linkedin|github|behance|dribbble|portfolio|\.dev|\.me|\.io/i.test(u)) R.contact.push(short);
+      if (/linkedin|github|behance|dribbble|portfolio|\.dev|\.me|\.io/i.test(u)) { R.contact.push(short); R.contactP.push(null); }
     });
 
     var sec = null, ent = null, last = null;
@@ -257,7 +258,7 @@
       var raw = l.t, isB = l.bullet || BUL.test(raw), t = raw.replace(BUL, "").trim();
       if (sec.type === "text") { sec.text = (sec.text ? sec.text + " " : "") + t; sec.ps.push(l.p); continue; }
       if (sec.type === "list") {
-        if (last && !isB && /^[a-z(&]/.test(t)) { last.value += " " + t; continue; }
+        if (last && !isB && /^[a-z(&]/.test(t)) { last.value += " " + t; last.more = (last.more || []).concat(l.p); continue; }
         var c = t.match(/^([^:]{2,40}):\s*(.+)$/);
         last = c ? { label: c[1].trim(), value: c[2].trim(), p: l.p } : { label: "", value: t, p: l.p };
         sec.items.push(last);
@@ -306,22 +307,56 @@
   };
 
   // ---------- writing changes back into the user's own Word file ----------
-  function setParaText(p, next) {
-    var ts = Array.prototype.slice.call(p.getElementsByTagNameNS(W, "t"));
-    var old = ts.map(function (t) { return t.textContent; }).join("");
+  // A paragraph's text is split at its tabs (right-aligned dates sit after a
+  // tab). Each tab-separated part is changed inside its own text runs, so tabs
+  // and the formatting of untouched words stay where they were.
+  function segments(p) {
+    var segs = [[]];
+    var walk = function (n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType !== 1) continue;
+        if (c.namespaceURI === W && c.localName === "t") segs[segs.length - 1].push({ node: c, text: c.textContent, fixed: false });
+        else if (c.namespaceURI === W && (c.localName === "tab" || c.localName === "ptab")) segs.push([]);
+        else if (c.namespaceURI === W && (c.localName === "br" || c.localName === "cr")) segs[segs.length - 1].push({ node: c, text: " ", fixed: true });
+        else if (!(c.namespaceURI === W && (c.localName === "pPr" || c.localName === "rPr" || c.localName === "instrText" || c.localName === "delText"))) walk(c);
+      }
+    };
+    walk(p);
+    return segs;
+  }
+  function setSeg(toks, next) {
+    var old = toks.map(function (k) { return k.text; }).join("");
     if (old === next) return;
-    if (!ts.length) return;
+    var free = toks.filter(function (k) { return !k.fixed; });
+    if (!free.length) return false;
     var a = 0; while (a < old.length && a < next.length && old[a] === next[a]) a++;
     var b = 0; while (b < old.length - a && b < next.length - a && old[old.length - 1 - b] === next[next.length - 1 - b]) b++;
-    var from = a, to = old.length - b, ins = next.slice(a, next.length - b), pos = 0, done = false;
-    ts.forEach(function (t) {
-      var s = t.textContent, st = pos, en = pos + s.length; pos = en;
+    var from = a, to = old.length - b, ins = next.slice(a, next.length - b), pos = 0, home = null;
+    toks.forEach(function (k) {
+      var st = pos, en = pos + k.text.length; pos = en;
+      if (k.fixed) return;
+      if (!home && from <= en) home = { k: k, at: Math.max(0, from - st) };
       var cutA = Math.max(from, st), cutB = Math.min(to, en);
-      var keepL = s.slice(0, Math.max(0, cutA - st)), keepR = s.slice(Math.max(0, cutB - st));
-      if (cutA > cutB) { keepL = s; keepR = ""; }
-      var mid = "";
-      if (!done && from >= st && from <= en) { mid = ins; done = true; }
-      if (cutA <= cutB || mid) { t.textContent = keepL + mid + (cutA <= cutB ? keepR : ""); t.setAttributeNS("http://www.w3.org/XML/1998/namespace", "xml:space", "preserve"); }
+      if (cutA < cutB) { k.text = k.text.slice(0, cutA - st) + "\u0000".repeat(cutB - cutA) + k.text.slice(cutB - st); }
+    });
+    if (!home) home = { k: free[free.length - 1], at: free[free.length - 1].text.length };
+    home.k.text = home.k.text.slice(0, home.at) + ins + home.k.text.slice(home.at);
+    free.forEach(function (k) {
+      k.node.textContent = k.text.replace(/\u0000/g, "");
+      k.node.setAttributeNS("http://www.w3.org/XML/1998/namespace", "xml:space", "preserve");
+    });
+    return true;
+  }
+  function setParaText(p, next) {
+    var segs = segments(p), parts = next.split("\t");
+    if (parts.length > segs.length) parts = parts.slice(0, segs.length - 1).concat(parts.slice(segs.length - 1).join(" "));
+    while (parts.length < segs.length) parts.push("");
+    segs.forEach(function (toks, k) {
+      if (setSeg(toks, parts[k]) === false && parts[k]) {
+        // a part with no text run of its own: borrow the nearest run
+        var any = segs.filter(function (s) { return s.some(function (x) { return !x.fixed; }); })[0];
+        if (any) { var x = any.filter(function (y) { return !y.fixed; })[0]; x.node.textContent += (k ? " " : "") + parts[k]; }
+      }
     });
   }
   S.setParaText = setParaText;
@@ -337,103 +372,175 @@
     nodes.forEach(function (n) { n.parentNode.removeChild(n); });
     marks.forEach(function (m, k) { m.parentNode.insertBefore(order[k], m); m.parentNode.removeChild(m); });
   }
+  function after(ref, n) { ref.parentNode.insertBefore(n, ref.nextSibling); return n; }
+  function drop(n) { if (n && n.parentNode) n.parentNode.removeChild(n); }
 
-  // writes the model into a copy of the original document and returns the .docx
+  // Writes the model into a copy of the original document. Returns the .docx
+  // and "gaps": changes a Word file can't take (they show in the PDF instead).
   S.exportDocx = function (src, R) {
-    var xml = src.xml.cloneNode(true);
+    var xml = src.xml.cloneNode(true), gaps = [];
     var paras = Array.prototype.slice.call(xml.getElementsByTagNameNS(W, "p"));
-    var P = function (i) { return paras[i]; };
+    var P = function (i) { return i == null ? null : paras[i]; };
     var orig = {};
     src.lines.forEach(function (l) { orig[l.p] = l.t; });
-    var set = function (i, text) { if (i != null && P(i) && orig[i] !== text) setParaText(P(i), text); };
+    var O = R.orig || {};
+    var lead = function (i) { return ((orig[i] || "").match(BUL) || [""])[0]; };
+    var set = function (i, text) { if (P(i) && orig[i] !== text) setParaText(P(i), text); };
+    var bulletTmpl = null;
+    R.sections.forEach(function (s) { (s.entries || []).forEach(function (e) { (e.origPs || []).forEach(function (i) { if (!bulletTmpl && P(i)) bulletTmpl = P(i); }); }); });
+    var clone = function (tmpl, text) { var n = tmpl.cloneNode(true); setParaText(n, text); return n; };
 
-    if (R.nameP != null) set(R.nameP, R.name);
-    if (R.headlineP != null) set(R.headlineP, R.headline);
-    var body = xml.getElementsByTagNameNS(W, "body")[0];
+    // header: name, headline and contact details, changed inside their own lines
+    var edits = {};
+    var change = function (p, from, to) { if (p == null || from === to) return; (edits[p] = edits[p] || []).push([from, to]); };
+    if (R.nameP != null && O.name != null) change(R.nameP, O.name, R.name);
+    if (R.headlineP != null && O.headline != null) change(R.headlineP, O.headline, R.headline);
+    var ids = R.contactIds || [];
+    (O.contact || []).forEach(function (c, k) {
+      var j = ids.indexOf(k);
+      if (O.contactP[k] == null) { if (j < 0) gaps.push("removing " + c); else if (R.contact[j] !== c) gaps.push("changing " + c); return; }
+      change(O.contactP[k], c, j < 0 ? null : R.contact[j]);
+    });
+    var lastContactP = (O.contactP || []).filter(function (p) { return p != null; }).pop();
+    R.contact.forEach(function (c, j) {
+      if (ids[j] != null && ids[j] >= 0) return;
+      if (lastContactP != null) change(lastContactP, "", c); else gaps.push("adding " + c);
+    });
+    Object.keys(edits).forEach(function (p) {
+      var line = orig[p];
+      edits[p].forEach(function (e) {
+        if (e[0] === "") { line = line.replace(/\s+$/, "") + " | " + e[1]; return; }
+        var at = line.indexOf(e[0]);
+        if (at < 0) { gaps.push("changing \"" + e[0] + "\""); return; }
+        if (e[1] == null) { // removed: take a separator with it
+          var before = line.slice(0, at).replace(/\s*(?:\||•|·|,|\t)\s*$/, ""), rest = line.slice(at + e[0].length);
+          if (before === line.slice(0, at)) rest = rest.replace(/^\s*(?:\||•|·|,)\s*/, "");
+          line = before + (before && rest && !/^\s/.test(rest) && !/^\t/.test(rest) ? " " : "") + rest;
+        } else line = line.slice(0, at) + e[1] + line.slice(at + e[0].length);
+      });
+      set(+p, line);
+    });
 
     R.sections.forEach(function (s) {
-      if (s.hp != null && orig[s.hp] != null) {
-        var o = orig[s.hp], core = o.replace(/[:\s]+$/, "");
-        set(s.hp, s.title + o.slice(core.length));
-      }
-      if (s.type === "text" && s.ps && s.ps.length) {
+      if (s.hp == null) { if (!(s.ps && s.ps.length)) gaps.push("the new section \"" + s.title + "\""); }
+      else if (orig[s.hp] != null) { var o = orig[s.hp], core = o.replace(/[:\s]+$/, ""); set(s.hp, s.title + o.slice(core.length)); }
+      if (s.type === "text" && s.ps && s.ps.length && s.text !== s.origText) {
         set(s.ps[0], s.text);
-        s.ps.slice(1).forEach(function (i) { var n = P(i); if (n && n.parentNode) n.parentNode.removeChild(n); });
+        s.ps.slice(1).forEach(function (i) { drop(P(i)); });
       }
+      // list lines
+      var keepItems = {}, prevItem = null, itemTmpl = null;
+      (s.items || []).forEach(function (it) { if (it.p != null) { keepItems[it.p] = 1; if (!itemTmpl) itemTmpl = P(it.p); } });
+      (s.origItems || []).forEach(function (o) { if (!keepItems[o.p]) { drop(P(o.p)); (o.more || []).forEach(function (i) { drop(P(i)); }); } });
       (s.items || []).forEach(function (it) {
-        if (it.p == null) return;
-        var o = orig[it.p] || "", lead = (o.match(BUL) || [""])[0];
-        set(it.p, lead + (it.label ? it.label + ": " : "") + it.value);
+        var text = (it.label ? it.label + ": " : "") + it.value;
+        if (it.p != null && P(it.p)) {
+          set(it.p, lead(it.p) + text);
+          (it.more || []).forEach(function (i) { drop(P(i)); });
+          prevItem = P(it.p);
+        } else if (itemTmpl) {
+          var src0 = prevItem || itemTmpl, l0 = (paraText(src0).match(BUL) || [""])[0];
+          var n = clone(src0, l0 + text);
+          if (prevItem) after(prevItem, n); else itemTmpl.parentNode.insertBefore(n, itemTmpl);
+          prevItem = n;
+        } else gaps.push("the line \"" + text.slice(0, 40) + "\"");
       });
+      // entries
+      var keepE = {};
+      (s.entries || []).forEach(function (e) { if (e.hp && e.hp.length) keepE[e.hp[0]] = 1; });
+      (s.origEntries || []).forEach(function (o) { if (!keepE[o.hp[0]]) o.ps.forEach(function (i) { drop(P(i)); }); });
+      var end = P(s.hp), tmplE = null;
+      (s.entries || []).forEach(function (e) { if (!tmplE && e.hp && e.hp.length && e.orig) tmplE = e; });
       (s.entries || []).forEach(function (e) {
-        // header lines: swap each changed field inside the original line
-        (e.hp || []).forEach(function (i, k) {
-          var line = orig[i]; if (line == null) return;
-          var o = e.orig || {}, next = line;
-          ["title", "org", "where", "dates"].forEach(function (f) { if (o[f] && e[f] !== o[f] && next.indexOf(o[f]) >= 0) next = next.replace(o[f], e[f]); });
-          set(i, next);
-        });
-        // bullets: text, order, added and removed
+        var heads = [];
+        if (e.hp && e.hp.length) {
+          e.hp.forEach(function (i) {
+            var line = orig[i]; if (line == null) return;
+            var o = e.orig || {}, next = line;
+            ["title", "org", "where", "dates"].forEach(function (f) { if (o[f] && e[f] !== o[f] && next.indexOf(o[f]) >= 0) next = next.replace(o[f], e[f]); });
+            set(i, next);
+            if (P(i)) heads.push(P(i));
+          });
+        } else if (tmplE && end) {
+          // a new entry: copy the look of an existing one
+          var o = tmplE.orig;
+          tmplE.hp.forEach(function (i) {
+            var line = orig[i]; if (line == null || !P(i)) return;
+            ["title", "org", "where", "dates"].forEach(function (f) { if (o[f]) line = line.replace(o[f], e[f] || ""); });
+            end = after(end, clone(P(i), line.replace(/\s*,\s*(?=\t|$)/, "")));
+            heads.push(end);
+          });
+        } else { gaps.push("the new entry \"" + (e.title || e.org) + "\""); return; }
+        if (heads.length) end = heads[heads.length - 1];
         var bound = e.bullets.filter(function (b) { return b.p != null && P(b.p); });
         bound.forEach(function (b) {
-          var o = orig[b.p] || "", lead = (o.match(BUL) || [""])[0];
-          set(b.p, lead + b.t);
-          (b.more || []).forEach(function (j) { var n = P(j); if (n && n.parentNode) n.parentNode.removeChild(n); });
+          set(b.p, lead(b.p) + b.t);
+          (b.more || []).forEach(function (j) { drop(P(j)); });
         });
         var slots = (e.origPs || []).filter(function (i) { return P(i) && P(i).parentNode; }).map(P);
         var now = bound.map(function (b) { return P(b.p); });
-        // removed bullets
-        slots.forEach(function (n) { if (now.indexOf(n) < 0) n.parentNode.removeChild(n); });
+        slots.forEach(function (n) { if (now.indexOf(n) < 0) drop(n); });
         var keep = slots.filter(function (n) { return now.indexOf(n) >= 0; });
         if (keep.length === now.length && keep.some(function (n, k) { return n !== now[k]; })) reorder(keep, now);
-        // added bullets: copy the paragraph before them
         var prev = now.length ? now[now.length - 1] : null;
+        if (prev) end = prev;
         e.bullets.forEach(function (b) {
           if (b.p != null && P(b.p)) { prev = P(b.p); return; }
-          var tmpl = prev || slots[0];
-          if (!tmpl) return;
-          var n = tmpl.cloneNode(true), o = paraText(tmpl), lead = (o.match(BUL) || [""])[0];
-          setParaText(n, lead + b.t);
-          tmpl.parentNode.insertBefore(n, tmpl.nextSibling);
-          prev = n;
+          var tmpl = prev || bulletTmpl;
+          if (!tmpl || !end) { gaps.push("a new bullet"); return; }
+          var l0 = (paraText(tmpl).match(BUL) || [""])[0];
+          prev = after(prev || end, clone(tmpl, l0 + b.t));
+          end = prev;
         });
       });
     });
 
-    // section order: move whole blocks, heading to the next heading
+    // sections: removed ones go, the rest move as whole blocks (heading to next heading)
+    var body = xml.getElementsByTagNameNS(W, "body")[0];
     var heads = R.srcOrder || [];
     var nowOrder = R.sections.map(function (s) { return s.hp; }).filter(function (p) { return p != null && heads.indexOf(p) >= 0; });
-    if (nowOrder.join() !== heads.filter(function (p) { return nowOrder.indexOf(p) >= 0; }).join()) {
+    if (nowOrder.join() !== heads.join()) {
       var kids = Array.prototype.slice.call(body.childNodes).filter(function (n) { return n.nodeType === 1 && n.localName !== "sectPr"; });
       var startOf = heads.map(function (p) { return kids.indexOf(block(paras, p)); });
       var groups = {};
       heads.forEach(function (p, k) {
-        var a = startOf[k], b = k + 1 < heads.length ? startOf[k + 1] : kids.length;
+        var a = startOf[k], next = startOf.slice(k + 1).filter(function (x) { return x > a; })[0];
+        var b = next != null ? next : kids.length;
         groups[p] = a >= 0 && b > a ? kids.slice(a, b) : [];
       });
-      var anchor = kids[startOf[0]];
-      var mark = xml.createComment("sections");
+      var first = startOf.filter(function (x) { return x >= 0; }).sort(function (a, b) { return a - b; })[0];
+      var anchor = kids[first];
       if (anchor) {
+        var mark = xml.createComment("sections");
         anchor.parentNode.insertBefore(mark, anchor);
-        heads.forEach(function (p) { groups[p].forEach(function (n) { n.parentNode.removeChild(n); }); });
-        nowOrder.concat(heads.filter(function (p) { return nowOrder.indexOf(p) < 0; })).forEach(function (p) {
-          groups[p].forEach(function (n) { mark.parentNode.insertBefore(n, mark); });
-        });
-        mark.parentNode.removeChild(mark);
+        heads.forEach(function (p) { groups[p].forEach(drop); });
+        nowOrder.forEach(function (p) { groups[p].forEach(function (n) { mark.parentNode.insertBefore(n, mark); }); });
+        drop(mark);
       }
     }
 
     var out = new TextEncoder().encode(new XMLSerializer().serializeToString(xml));
-    return zip(src.files.map(function (f) { return f.name === "word/document.xml" ? { name: f.name, data: out } : f; }));
+    var blob = zip(src.files.map(function (f) { return f.name === "word/document.xml" ? { name: f.name, data: out } : f; }));
+    return { blob: blob, gaps: gaps.filter(function (g, i) { return gaps.indexOf(g) === i; }) };
   };
 
   // remember what came from the file, so the export can tell what changed
   S.bind = function (src, R) {
     R.srcOrder = R.sections.map(function (s) { return s.hp; }).filter(function (p) { return p != null; });
+    R.orig = { name: R.name, headline: R.headline, contact: R.contact.slice(), contactP: (R.contactP || []).slice() };
+    R.contactIds = R.contact.map(function (c, k) { return k; });
     R.sections.forEach(function (s) {
+      s.origText = s.text;
+      s.origItems = (s.items || []).filter(function (i) { return i.p != null; }).map(function (i) { return { p: i.p, more: i.more || [] }; });
+      s.origEntries = [];
       (s.entries || []).forEach(function (e) {
         e.orig = { title: e.title, org: e.org, where: e.where, dates: e.dates };
         e.origPs = e.bullets.map(function (b) { return b.p; }).filter(function (p) { return p != null; });
+        if (e.hp && e.hp.length) {
+          var all = e.hp.slice();
+          e.bullets.forEach(function (b) { if (b.p != null) all.push(b.p); (b.more || []).forEach(function (m) { all.push(m); }); });
+          s.origEntries.push({ hp: e.hp.slice(), ps: all });
+        }
       });
     });
   };
