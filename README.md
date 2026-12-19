@@ -2,7 +2,7 @@
 
 **Every tech job, straight from the source.** Freshroles reads the careers pages of hundreds of tech companies every day and puts every open role in one fast, free search.
 
-**→ [arjunsingh-glitch.github.io/freshroles](https://arjunsingh-glitch.github.io/freshroles/)**
+**→ [arjunsinghdev.github.io/freshroles](https://arjunsinghdev.github.io/freshroles/)**
 
 ![Freshroles](site/assets/og.png)
 

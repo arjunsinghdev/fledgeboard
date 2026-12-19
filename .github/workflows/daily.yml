@@ -45,7 +45,7 @@ jobs:
         # Keeps the first-seen day of jobs whose board gives no posting date.
         run: |
           mkdir -p site/data
-          curl -sfL -o site/data/jobs.json https://arjunsingh-glitch.github.io/freshroles/data/jobs.json || rm -f site/data/jobs.json
+          curl -sfL -o site/data/jobs.json https://arjunsinghdev.github.io/freshroles/data/jobs.json || rm -f site/data/jobs.json
       - name: Crawl
         run: go run ./cmd/freshroles crawl -workers 12
       - uses: actions/upload-pages-artifact@v3

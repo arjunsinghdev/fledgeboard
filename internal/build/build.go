@@ -14,8 +14,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/arjunsingh-glitch/freshroles/internal/ats"
-	"github.com/arjunsingh-glitch/freshroles/internal/extract"
+	"github.com/arjunsinghdev/freshroles/internal/ats"
+	"github.com/arjunsinghdev/freshroles/internal/extract"
 )
 
 // Company is one tracked careers page.
