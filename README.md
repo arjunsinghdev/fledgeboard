@@ -47,7 +47,7 @@ To add companies, append names to `companies/candidates.txt` and run `go run ./c
 
 ## Support
 
-Freshroles is free and stays free. If it helped you, you can tip me with [PayPal](https://paypal.me/ArjunSingh437), or with UPI from India (`arjunonline17@oksbi`). It's completely optional; sharing the link helps just as much.
+Freshroles is free and stays free. If it helped you, you can tip me with [PayPal](https://paypal.me/ArjunSingh437), or with UPI from India (`arjunonline17@okhdfcbank`). It's completely optional; sharing the link helps just as much.
 
 ## License
 

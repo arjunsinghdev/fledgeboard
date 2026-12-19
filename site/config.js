@@ -3,7 +3,7 @@
 // section is hidden.
 window.FRESHROLES = {
   paypal: "https://paypal.me/ArjunSingh437",
-  upiId: "arjunonline17@oksbi",
+  upiId: "arjunonline17@okhdfcbank",
   upiName: "Arjun Singh",
   authorUrl: "https://arjunsinghdev.github.io",
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no visitor counting.
