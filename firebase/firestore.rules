@@ -17,7 +17,8 @@ service cloud.firestore {
     }
     match /users/{uid}/feedback/{id} {
       allow read, delete: if mine(uid);
-      allow create: if mine(uid) && request.resource.data.size() <= 4 && request.resource.data.text.size() <= 1000;
+      allow create: if mine(uid) && request.resource.data.size() <= 4
+        && (!('text' in request.resource.data) || (request.resource.data.text is string && request.resource.data.text.size() <= 1000));
     }
   }
 }

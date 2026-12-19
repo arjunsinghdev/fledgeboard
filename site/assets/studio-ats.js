@@ -186,7 +186,7 @@
   // names grouped under one skill that are not the same skill
   var NOT_SAME = { "c#|.net": 1, "c#|dotnet": 1, "spring boot|spring": 1, "etl|elt": 1, "react|react.js": 0, "statistics|statistical analysis": 0, "a/b testing|experimentation": 1, "node.js|node": 0, "machine learning|ml": 0, "spark|apache spark": 0, "rails|ruby on rails": 0 };
   // a two-digit year: '98 is 1998, '21 is 2021
-  function year(y) { if (y.length !== 2) return y; var n = +y, now = new Date().getFullYear() % 100; return (n > now + 1 ? "19" : "20") + y; }
+  function year(y) { if (y.length !== 2) return y; var n = +y, now = new Date().getFullYear() % 100; return (n > now + 10 ? "19" : "20") + y; }
   var MNUM = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function normDate(d) {
     var one = function (x) {

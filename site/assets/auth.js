@@ -20,13 +20,13 @@ async function sdk() {
 }
 
 // calls back with {uid, email, name} or null whenever the login changes
-export async function start(cb) {
+export async function start(cb, onErr) {
   if (mode === "firebase") {
     const f = await sdk();
     f.A.onAuthStateChanged(f.auth, (u) => { user = u ? { uid: u.uid, email: u.email, name: u.displayName || "", verified: u.emailVerified } : null; cb(user); });
     authCb = cb;
     // a Google sign-in that fell back to a full-page redirect lands here
-    f.A.getRedirectResult(f.auth).catch(() => {});
+    f.A.getRedirectResult(f.auth).catch((e) => { if (onErr) onErr(nice(e)); });
   } else if (mode === "mock") {
     user = JSON.parse(localStorage.getItem("fr_mock_user") || "null");
     mockCb = cb; cb(user);
@@ -55,7 +55,7 @@ export async function signUp(email, pw, name) {
   const f = await sdk();
   try {
     const r = await f.A.createUserWithEmailAndPassword(f.auth, email, pw);
-    if (name) { await f.A.updateProfile(r.user, { displayName: name }); if (user && user.uid === r.user.uid && authCb) { user = Object.assign({}, user, { name }); authCb(user); } }
+    if (name) { await f.A.updateProfile(r.user, { displayName: name }); if (user && user.uid === r.user.uid && authCb) { user = Object.assign({}, user, { name }); authCb(user); } } // the page only refreshes the greeting
     try { await f.A.sendEmailVerification(r.user); } catch (e) { /* the account still works */ }
   } catch (e) { throw nice(e); }
 }
@@ -67,10 +67,12 @@ export async function signIn(email, pw) {
 export async function google() {
   if (mode === "mock") return mockSet({ uid: "dev-google", email: "dev@example.com", name: "Dev User", verified: true });
   const f = await sdk();
+  // Google refuses to sign in inside apps' own browsers
+  if (/FBAN|FBAV|Instagram|LinkedInApp|Line\/|Twitter|; wv\)/.test(navigator.userAgent)) throw new Error("Google login doesn't work inside this app's browser. Open the page in Chrome or Safari (menu → Open in browser), or sign up with email.");
   const p = new f.A.GoogleAuthProvider();
   try { await f.A.signInWithPopup(f.auth, p); } catch (e) {
     // in-app browsers (LinkedIn, Instagram) and some phones can't open the popup
-    if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment" || e.code === "auth/web-storage-unsupported")) return f.A.signInWithRedirect(f.auth, p);
+    if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment" || e.code === "auth/web-storage-unsupported")) { try { return await f.A.signInWithRedirect(f.auth, p); } catch (e2) { throw nice(e2); } }
     throw nice(e);
   }
 }
@@ -124,8 +126,9 @@ export async function list(coll) {
 export async function deleteAll() {
   if (mode === "firebase") {
     // Firebase only deletes an account soon after a login; check before deleting any data
-    const f = await sdk(), last = Date.parse(f.auth.currentUser && f.auth.currentUser.metadata.lastSignInTime || 0);
-    if (!last || Date.now() - last > 4 * 60 * 1000) throw new Error("For your safety, log out and log in again, then delete. Nothing was deleted.");
+    // both times come from the server, so a wrong device clock doesn't matter
+    const f = await sdk(), tok = f.auth.currentUser && await f.auth.currentUser.getIdTokenResult(true);
+    if (!tok || Date.parse(tok.issuedAtTime) - Date.parse(tok.authTime) > 4 * 60 * 1000) throw new Error("For your safety, log out and log in again, then delete. Nothing was deleted.");
   }
   for (const c of ["versions", "feedback", "data"]) for (const d of await list(c)) await del(c + "/" + d.id);
   if (mode === "mock") return mockSet(null);

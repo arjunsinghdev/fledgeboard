@@ -46,9 +46,9 @@ jobs:
           # Without it, failing boards drop off and undated jobs all look new,
           # so retry, and stop if the live site has data we couldn't read.
           url=https://arjunsinghdev.github.io/freshroles/data/jobs.json
-          if ! curl -sfL --retry 5 --retry-all-errors --retry-delay 10 -o site/data/jobs.json "$url"; then
+          if ! curl -sfL --retry 5 --retry-connrefused --retry-delay 10 -o site/data/jobs.json "$url"; then
             rm -f site/data/jobs.json
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$url" || true)
             if [ "$code" != "404" ]; then echo "yesterday's data exists but couldn't be read (HTTP $code)"; exit 1; fi
           fi
       - name: Crawl

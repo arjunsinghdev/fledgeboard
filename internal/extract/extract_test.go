@@ -285,3 +285,29 @@ func TestAnalystSkills(t *testing.T) {
 		}
 	}
 }
+
+func TestReviewCases(t *testing.T) {
+	for _, c := range []struct {
+		title string
+		want  int
+	}{{"Senior PCBA Design Engineer", 12}, {"ASIC Design Engineer", 12}, {"Product Designer", 4}, {"Product Manager, Hardware", 5}, {"IT Support Technician", 8}} {
+		if got := Category(c.title, ""); got != c.want {
+			t.Errorf("Category(%q) = %d, want %d", c.title, got, c.want)
+		}
+	}
+	if Visa("We are happy to sponsor your conference attendance.") == VisaYes {
+		t.Error("conference sponsorship read as visa")
+	}
+	if Visa("We are able to sponsor U.S. work visas.") != VisaYes {
+		t.Error("U.S. work visas missed")
+	}
+	if Fresher(LevelMid, -1, "You will mentor new grads and interns.") {
+		t.Error("mentoring new grads made the job fresher-friendly")
+	}
+	if !Fresher(LevelMid, -1, "We hire and train recent graduates.") {
+		t.Error("welcoming text lost")
+	}
+	if p := MakePay(400000, 600000, "INR", "year"); p == nil {
+		t.Error("INR fresher salary dropped")
+	}
+}

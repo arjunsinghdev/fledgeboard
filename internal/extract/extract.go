@@ -69,7 +69,8 @@ var categoryRules = []struct {
 	{3, regexp.MustCompile(`(?i)\b(sales|revenue|revenue operations|rev ?ops) analyst`)},
 	{6, regexp.MustCompile(`(?i)\bsales\b|account executive|\b[sb]dr\b|business development|account manager|solutions? (engineer|consultant|architect)|pre-?sales|partnerships?|\bAE\b|revenue|deal desk`)},
 	{3, regexp.MustCompile(`(?i)\bdata\b|analytics|\b(business|product|marketing|reporting|insights?|bi|growth|pricing|strategy|supply chain|mis) analyst|\bscientist\b|\bbi\b|business intelligence|statistic`)},
-	{12, regexp.MustCompile(`(?i)hardware|mechanical|electrical|manufacturing|\brf\b|asic|fpga|silicon|technician|robotics hardware|supply chain engineer|\bpcba?\b|\bcad\b|physical design|\brtl\b|avionics|design verification`)},
+	// design work on hardware, before "design" catches it
+	{12, regexp.MustCompile(`(?i)(?:mechanical|electrical|hardware|pcba?|asic|fpga|chip|circuit|rf|analog|silicon|avionics|cad) design|physical design|design verification|\bpcba?\b|\bcad\b|\brtl\b|\basic\b|\bfpga\b`)},
 	{4, regexp.MustCompile(`(?i)design|\bux\b|\bui\b|user research|illustrat|creative director`)},
 	{5, regexp.MustCompile(`(?i)product manager|product owner|product lead|head of product|product director|director,? product|vp,? product|program manager|\btpm\b|product operations`)},
 	{7, regexp.MustCompile(`(?i)marketing|\bgrowth\b|content|\bbrand\b|\bseo\b|communications|\bpr\b|social media|demand gen|community|copywrit|events?\b|lifecycle`)},
@@ -135,7 +136,7 @@ var reState = regexp.MustCompile(`, (?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN
 // province ("London, ON") is in that country, whatever foreign city shares its
 // name. The city is at most three words, so "Paris and San Francisco, CA"
 // keeps Paris. "DE" and "IN" are left out: they are also country codes.
-const city = `(?:[\p{L}.'-]+ ){0,2}[\p{L}.'-]+`
+const city = `(?:\p{Lu}[\p{L}.'-]* ){0,2}\p{Lu}[\p{L}.'-]*` // capitalised words, so "or", "and" and "-" end it
 
 var (
 	reStateSure = regexp.MustCompile(city + `, (?:(?:AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|ID|IL|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b|(?:Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\b)|\bUS-[A-Z]{2}-` + city)
@@ -230,7 +231,7 @@ var (
 	reVisaNo = regexp.MustCompile(`(?i)(?:not|unable to|cannot|can't|can ?not|won't|will not|do not|does not|don't|are not able to|is not able to|no longer|isn't able to)\s+(?:\w+\s+){0,4}sponsor|no (?:visa |immigration |employment |work )?sponsorship|sponsorship (?:is |will )?(?:not|unavailable)|without (?:the need for |requiring |needing )?(?:current or future |future |any |visa |employer |company )*(?:visa |immigration |employment )?sponsorship|not (?:eligible|available) for (?:visa |immigration )?sponsorship|(?:visa|immigration) sponsorship (?:is )?not (?:available|offered|provided|possible)`)
 	// phrases that contain "not ... sponsor" but do not refuse it
 	reVisaNeutral = regexp.MustCompile(`(?i)whether or not|with or without|regardless of|do not worry|don't worry|not required to|even if you (?:need|require)|if you (?:need|require|will need)[^.]{0,40}sponsor[^.]{0,40}(?:we|let us|please)`)
-	reVisaYes     = regexp.MustCompile(`(?i)(?:visa|immigration|h-?1b|work permit|relocation and visa|employment) (?:sponsorship|support|assistance|transfer)s? (?:is |are |will be )?(?:available|offered|provided|possible|included|considered)|(?:we|company|employer) (?:can|will|do|does|are able to|is able to|are happy to|is happy to|are open to|offer to) (?:\w+\s+){0,2}sponsor[^.]{0,60}(?:visa|h-?1b|work (?:permit|authori[sz]ation)|immigration|green card)|(?:offer|offers|provide|provides|including|include|includes|with|plus) (?:\w+\s+){0,3}(?:visa|immigration|h-?1b) (?:sponsorship|support|assistance)|sponsorship (?:is )?available|open to sponsoring|willing to sponsor|h-?1b (?:sponsorship|transfers?) (?:welcome|available|supported)`)
+	reVisaYes     = regexp.MustCompile(`(?i)(?:visa|immigration|h-?1b|work permit|relocation and visa|employment) (?:sponsorship|support|assistance|transfer)s? (?:is |are |will be )?(?:available|offered|provided|possible|included|considered)|(?:we|company|employer) (?:can|will|do|does|are able to|is able to|are happy to|is happy to|are open to|offer to) (?:\w+\s+){0,2}sponsor(?:U\.S\.|[^.]){0,60}(?:visa|h-?1b|work (?:permit|authori[sz]ation)|immigration|green card)|(?:offer|offers|provide|provides|including|include|includes|with|plus) (?:\w+\s+){0,3}(?:visa|immigration|h-?1b) (?:sponsorship|support|assistance)|sponsorship (?:is )?available|open to sponsoring|willing to sponsor|h-?1b (?:sponsorship|transfers?) (?:welcome|available|supported)`)
 )
 
 // Visa reads whether the posting says the company sponsors work visas.
@@ -490,7 +491,7 @@ var (
 	reNotBarBefore = regexp.MustCompile(`(?i)\b(?:over the (?:next|last|past)|next|in the (?:next|last|past)|for (?:the )?(?:last|past)|a)\s+$`)
 	reFresher      = regexp.MustCompile(`(?i)\bfreshers?\b|recent(?:ly)? graduat|new grads?\b|no (?:prior |previous )?(?:work )?experience (?:is )?(?:required|necessary|needed)|entry[- ]level`)
 	reNegated      = regexp.MustCompile(`(?i)\b(?:not|n't|no longer)\s+(?:\w+\s+){0,3}$`)
-	reAbout        = regexp.MustCompile(`(?i)\b(?:mentor|manag|support|lead|coach|train|onboard|guid|teach|supervis)\w*\s+(?:\w+\s+){0,3}$`)
+	reAbout        = regexp.MustCompile(`(?i)\b(?:mentor|manag|lead|coach|supervis)\w*\s+(?:\w+\s+){0,3}$`)
 	numWords       = map[string]int{"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 )
 

@@ -7,7 +7,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var here = document.currentScript.src;
 
-  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null }; }
+  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null, blocked: true, loadedFor: null }; }
   var st = blank();
   var A = null; // the auth module
 
@@ -120,15 +120,17 @@
   });
 
   // ---------- start ----------
-  import(new URL("auth.js?v=2", here).href).then(function (mod) {
+  import(new URL("auth.js?v=3", here).href).then(function (mod) {
     A = mod;
     if (A.mode === "off") { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-cta").hidden = true; return; }
     if (A.mode === "mock") $("devnote").hidden = false;
-    return A.start(onUser);
+    return A.start(onUser, function (e) { toast(e.message); });
   }).catch(function (e) { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-off").textContent = "Couldn't load login (" + e.message + "). Check your connection and refresh."; $("gate-cta").hidden = true; });
 
   function onUser(u) {
+    if (u && st.user && st.user.uid === u.uid && st.loadedFor === u.uid) { st.user = u; greet(u); return; } // e.g. the name was just set
     if (!st.user || !u || st.user.uid !== u.uid) {
+      if (!$("modal").hidden) closeModal(); // a dialog for the last person must not act on the next
       pending = null; clearTimeout(saveSoon.t); retargetN++; var keepJobs = st.jobs; st = blank(); st.jobs = keepJobs;
       $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = "";
       // nothing the last person typed stays on screen
@@ -139,12 +141,15 @@
     st.user = u;
     $("gate").hidden = !!u; $("app").hidden = !u; $("acct").hidden = !u; $("bot-btn").hidden = !u;
     if (!u) { $("gate-cta").hidden = false; return; }
-    $("acct").textContent = (u.name || u.email || "?").charAt(0).toUpperCase();
-    $("acct").title = u.email;
-    $("hello").textContent = "Hi" + (u.name ? ", " + u.name.split(" ")[0] : "") + " 👋";
+    greet(u);
     loadAll();
   }
 
+  function greet(u) {
+    $("acct").textContent = (u.name || u.email || "?").charAt(0).toUpperCase();
+    $("acct").title = u.email;
+    $("hello").textContent = "Hi" + (u.name ? ", " + u.name.split(" ")[0] : "") + " 👋";
+  }
   function loadAll() {
     var who = st.user && st.user.uid;
     Promise.all([A.get("data/resume"), A.list("versions"), A.get("data/answers")]).then(function (r) {
@@ -163,7 +168,7 @@
         }).catch(function () {});
       }
       if (r[2] && r[2].json) st.answers = JSON.parse(r[2].json);
-      st.blocked = false;
+      st.blocked = false; st.loadedFor = who;
       pickupHash();
       showResume();
       drawBuckets();
@@ -174,7 +179,7 @@
       var box = $("loadfail") || el("div", "loadfail"); box.id = "loadfail"; box.textContent = "";
       box.appendChild(el("p", null, "Couldn't load your saved resume (" + e.message + "). Nothing was changed."));
       var again = el("button", "btn btn--solid", "Try again"); again.type = "button";
-      again.addEventListener("click", function () { box.remove(); $("start").hidden = false; st.blocked = false; loadAll(); });
+      again.addEventListener("click", function () { box.remove(); $("start").hidden = false; loadAll(); });
       box.appendChild(again); $("app").insertBefore(box, $("app").firstChild);
     });
   }
@@ -432,12 +437,14 @@
 
   var retargetN = 0;
   function retarget() {
+    var a = document.activeElement; if (a && a.dataset && a.dataset.f && paper.contains(a)) { commit(a); a.blur(); }
     flush();
     var n = ++retargetN;
     var b = bucket(st.target);
     st.R = b && b.R ? clone(b.R) : clone(st.base);
     st.tpl = b ? (b.tpl || st.baseTpl || st.tpl) : (st.baseTpl || st.tpl);
     st.history = []; st.skipped = {};
+    draw(); // so nothing is typed into the old version's preview
     $("version").textContent = b ? "Version for " + b.name : "Main resume";
     $("reset-v").hidden = !b; $("reset-sep").hidden = !b;
     fillTemplates();
@@ -540,8 +547,8 @@
       }
       var row = el("div", "row");
       var ok = el("button", "btn btn--sm btn--solid", "Accept"), no = el("button", "btn btn--sm", "Skip"); ok.type = no.type = "button";
-      ok.addEventListener("click", function () { if (c.classList.contains("is-gone")) return; ok.disabled = no.disabled = true; snapshot(); s.apply(st.R); c.classList.add("is-gone"); setTimeout(function () { draw(); analyse(); saveSoon(); }, 220); });
-      no.addEventListener("click", function () { if (c.classList.contains("is-gone")) return; ok.disabled = no.disabled = true; st.skipped[key(s)] = 1; c.classList.add("is-gone"); setTimeout(analyse, 220); });
+      ok.addEventListener("click", function () { if (c.classList.contains("is-gone")) return; ok.disabled = no.disabled = true; sg = sg.filter(function (x) { return x !== s; }); snapshot(); s.apply(st.R); c.classList.add("is-gone"); setTimeout(function () { draw(); analyse(); saveSoon(); }, 220); });
+      no.addEventListener("click", function () { if (c.classList.contains("is-gone")) return; ok.disabled = no.disabled = true; sg = sg.filter(function (x) { return x !== s; }); st.skipped[key(s)] = 1; c.classList.add("is-gone"); setTimeout(analyse, 220); });
       row.append(ok, no); c.appendChild(row); box.appendChild(c);
     });
     $("sug-all").hidden = sg.length < 2;
@@ -627,7 +634,9 @@
     cv.querySelector(".cv__head").appendChild(c);
     cv.appendChild(addSec);
   }
-  function mini(t, label, fn) { var b = el("button", "mini", t); b.type = "button"; b.title = label; b.setAttribute("aria-label", label); b.contentEditable = "false"; b.addEventListener("mousedown", function (e) { e.preventDefault(); }); b.addEventListener("click", fn); return b; }
+  function mini(t, label, fn) { var b = el("button", "mini", t); b.type = "button"; b.title = label; b.setAttribute("aria-label", label); b.contentEditable = "false"; b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () { var a = document.activeElement; if (a && a.dataset && a.dataset.f && paper.contains(a)) commit(a); fn(); });
+    return b; }
   function focusLast(id, k) { var n = paper.querySelectorAll('[data-f^="s:' + id + ':e:' + k + ':b:"]'); if (n.length) n[n.length - 1].focus(); }
   function move(s, d) { var i = st.R.sections.indexOf(s), j = i + d; if (j < 0 || j >= st.R.sections.length) return; snapshot(); st.R.sections.splice(i, 1); st.R.sections.splice(j, 0, s); draw(); analyse(); saveSoon(); }
   function addBullet(path) {
