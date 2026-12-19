@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume Studio · Freshroles</title>
   <meta name="description" content="Check your resume the way an ATS reads it, see which skills your target jobs ask for, and take only the changes you want. Free.">
-  <meta name="theme-color" content="#0b0d0c">
+  <meta name="theme-color" content="#f6f7f3">
   <script>
     (function () {
       var t; try { t = localStorage.getItem("fr_theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      if (t !== "light" && t !== "dark") t = "light";
       document.documentElement.setAttribute("data-theme", t);
       var m = document.querySelector('meta[name="theme-color"]');
       if (m) m.content = t === "light" ? "#f7f8f6" : "#0b0d0c";
@@ -19,7 +19,7 @@
   <meta property="og:title" content="Resume Studio · Freshroles">
   <meta property="og:description" content="An honest ATS check and keyword match for the jobs you want. Free.">
   <meta property="og:image" content="https://arjunsinghdev.github.io/freshroles/assets/og.png">
-  <link rel="stylesheet" href="../assets/style.css?v=20">
+  <link rel="stylesheet" href="../assets/style.css?v=21">
   <link rel="stylesheet" href="../assets/studio.css?v=4">
   <style id="print-page"></style>
 </head>
@@ -205,6 +205,6 @@
   <script src="../assets/studio-ats.js?v=5"></script>
   <script src="../assets/studio-render.js?v=2"></script>
   <script src="../assets/studio-learn.js?v=2"></script>
-  <script src="../assets/studio-ui.js?v=8"></script>
+  <script src="../assets/studio-ui.js?v=9"></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Freshroles · every tech job, straight from the company</title>
-  <meta name="description" content="Search open jobs at hundreds of tech companies, read daily from their own careers pages. Filter by salary, visa sponsorship, remote and new-grad roles. Free, no signup.">
-  <meta name="theme-color" content="#0b0d0c">
+  <meta name="description" content="Search open jobs at hundreds of tech companies, read daily from their own careers pages. Filter by salary, visa sponsorship, remote and new-grad roles. Free to search, no signup.">
+  <meta name="theme-color" content="#f6f7f3">
   <script>
     // pick the theme before the first paint, so the page never flashes the wrong colours
     (function () {
       var t; try { t = localStorage.getItem("fr_theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      if (t !== "light" && t !== "dark") t = "light";
       document.documentElement.setAttribute("data-theme", t);
       var m = document.querySelector('meta[name="theme-color"]');
       if (m) m.content = t === "light" ? "#f7f8f6" : "#0b0d0c";
@@ -24,7 +24,7 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/freshroles/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/freshroles/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=20">
+  <link rel="stylesheet" href="assets/style.css?v=21">
 </head>
 <body>
   <header class="top">
@@ -33,8 +33,9 @@
       <nav class="top__nav">
         <a href="#how" data-scroll>How it works</a>
         <a href="resume/" id="nav-studio" class="top__studio" hidden>Resume Studio</a>
-        <a href="https://github.com/arjunsinghdev/freshroles" target="_blank" rel="noopener">GitHub</a>
         <a class="tip tip--small" id="tip-top" href="#support" hidden aria-label="Support">☕ <span class="tip__label">Support</span></a>
+        <a href="resume/#signup" class="signin" id="signin" hidden>Sign up</a>
+        <a href="resume/" class="me" id="me" hidden aria-label="Your account in Resume Studio"></a>
         <button class="theme" id="theme" type="button" aria-label="Switch to light mode">
           <svg class="theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
           <svg class="theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
@@ -46,8 +47,8 @@
   <main>
     <section class="hero">
       <h1>Every job at <span id="h-companies">hundreds of</span> tech companies, <em>straight from the source.</em></h1>
-      <p class="hero__sub">Read every day from each company's own careers page. No reposts, no recruiters, no signup. Salary, visa sponsorship and remote, pulled from the posting itself.</p>
-      <ul class="stats" id="stats" aria-live="polite">
+      <p class="hero__sub">Read every day from each company's own careers page. No reposts, no recruiters. Search without an account. Salary, visa sponsorship and remote, pulled from the posting itself.</p>
+      <ul class="stats" id="stats" data-reveal>
         <li><b id="s-jobs">–</b> open roles</li>
         <li><b id="s-new">–</b> posted since yesterday</li>
         <li><b id="s-pay">–</b> show the salary</li>
@@ -60,14 +61,43 @@
         <a href="#q=analyst&amp;cat=3">Data analyst (SQL, Excel, Power BI)</a>
         <a href="#q=analyst&amp;cat=3&amp;mode=remote">Remote data analyst</a>
         <a href="#region=16&amp;fresher=1&amp;mode=onsite">Fresher jobs in India, on-site</a>
-        <a href="#tag=Power+BI">Power BI roles</a>
+        <a href="#level=1">Internships</a>
         <a href="#region=1&amp;fresher=1&amp;cat=1">New-grad software, US</a>
         <a href="#visa=1">Sponsors visas</a>
+        <a href="#region=128">Remote, open worldwide</a>
       </nav>
     </section>
 
+    <section class="promo" id="promo" hidden data-reveal aria-labelledby="promo-h">
+      <div class="promo__text">
+        <p class="promo__eyebrow"><span class="promo__new">New</span> Resume Studio · free</p>
+        <h2 id="promo-h">Upload your resume once. <em>Get a version made for each job.</em></h2>
+        <ul class="promo__list">
+          <li>See what an applicant tracking system actually reads</li>
+          <li>The exact skills your target jobs ask for, and how long each takes to learn</li>
+          <li>Unlimited applications, with a resume tailored to each one</li>
+        </ul>
+        <a class="promo__cta" id="promo-cta" href="resume/#signup">Sign up free <span aria-hidden="true">→</span></a>
+        <p class="promo__fine" id="promo-fine">Takes 20 seconds. Your resume stays private.</p>
+      </div>
+      <div class="promo__art" aria-hidden="true">
+        <div class="pa">
+          <div class="pa__paper">
+            <i class="pa__name"></i><i class="pa__l pa__l--s"></i>
+            <b class="pa__h"></b><i class="pa__l"></i><i class="pa__l pa__l--hl"></i><i class="pa__l pa__l--m"></i>
+            <b class="pa__h"></b><i class="pa__l pa__l--m"></i><i class="pa__l pa__l--hl pa__l--hl2"></i><i class="pa__l"></i>
+            <b class="pa__h"></b><i class="pa__l pa__l--s"></i>
+            <span class="pa__scan"></span>
+          </div>
+          <div class="pa__chip pa__chip--1">✓ Readable by ATS</div>
+          <div class="pa__chip pa__chip--2"><s>SQL</s> <s>Power BI</s> <s>Python</s></div>
+          <div class="pa__chip pa__chip--3">Match <b class="pa__meter"><span></span></b> <b class="pa__pct"><i>42%</i><i>68%</i><i>91%</i></b></div>
+        </div>
+      </div>
+    </section>
+
     <!-- the search bar sticks only while the results are on screen -->
-    <div class="finder">
+    <div class="finder" id="finder-top">
     <section class="search" aria-label="Search jobs">
       <div class="search__bar">
         <input id="q" type="search" placeholder="Job title, company or skill: “backend go”, “stripe”, “designer”" autocomplete="off" aria-label="Search">
@@ -76,14 +106,14 @@
         </select>
       </div>
       <div class="chips" role="group" aria-label="Filters">
-        <select id="posted" class="chip" aria-label="Posted">
+        <select id="posted" class="chip chip--key" aria-label="Posted">
           <option value="">Any date</option>
           <option value="1">Since yesterday</option>
           <option value="3">Last 3 days</option>
           <option value="7">Last week</option>
           <option value="30">Last month</option>
         </select>
-        <select id="level" class="chip" aria-label="Level"><option value="">Any level</option></select>
+        <select id="level" class="chip chip--key" aria-label="Level"><option value="">Any level</option></select>
         <select id="cat" class="chip" aria-label="Role"><option value="">Any role</option></select>
         <select id="pay" class="chip" aria-label="Salary">
           <option value="">Any salary</option>
@@ -94,19 +124,35 @@
           <option value="200000">$200k+</option>
           <option value="250000">$250k+</option>
         </select>
-        <select id="mode" class="chip" aria-label="Workplace">
+        <select id="type" class="chip" aria-label="Job type">
+          <option value="">Any job type</option>
+          <option value="full">Full-time</option>
+          <option value="intern">Internship</option>
+          <option value="contract">Contract / temporary</option>
+          <option value="part">Part-time</option>
+        </select>
+        <select id="exp" class="chip" aria-label="Experience asked">
+          <option value="">Any experience</option>
+          <option value="1">0–1 years</option>
+          <option value="2">Up to 2 years</option>
+          <option value="3">Up to 3 years</option>
+          <option value="5">Up to 5 years</option>
+          <option value="6">5+ years</option>
+        </select>
+        <select id="mode" class="chip chip--key" aria-label="Workplace">
           <option value="">Any workplace</option>
           <option value="remote">Remote</option>
           <option value="onsite">On-site or hybrid</option>
         </select>
         <input type="hidden" id="tag">
         <button type="button" class="chip chip--on" id="tag-chip" hidden title="Clear the skill filter"></button>
-        <label class="chip chip--toggle"><input type="checkbox" id="fresher"> Fresher-friendly (0–1 yrs)</label>
+        <label class="chip chip--toggle chip--key"><input type="checkbox" id="fresher"> Fresher-friendly (0–1 yrs)</label>
         <label class="chip chip--toggle" title="Young startups and small teams: fewer applicants per role, and founders often read every application"><input type="checkbox" id="small"> Startups &amp; small teams</label>
         <label class="chip chip--toggle"><input type="checkbox" id="visa"> Sponsors visas</label>
         <label class="chip chip--toggle"><input type="checkbox" id="fresh"> Hide 60+ day old</label>
         <label class="chip chip--toggle"><input type="checkbox" id="saved"> ★ Saved</label>
         <button class="chip chip--ghost" id="reset" type="button">Reset</button>
+        <button class="chip chip--filters" id="filters" type="button" aria-expanded="false" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3"/></svg> <span id="filters-t">More filters</span> <b id="filters-n" hidden></b></button>
       </div>
       <div class="geo" id="geo" hidden>
         <span class="geo__globe" aria-hidden="true">🌍</span>
@@ -121,7 +167,7 @@
             <option value="new">Newest</option>
             <option value="pay">Highest pay</option>
           </select>
-          <button class="chip chip--solid" id="share" type="button">Copy link to this search</button>
+          <button class="chip chip--share" id="share" type="button" title="Copies a link that opens this exact search, with every filter, so you can send it to a friend or bookmark it"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/></svg> Share this search</button>
         </div>
       </div>
     </section>
@@ -140,29 +186,29 @@
     </section>
     </div>
 
-    <section class="how" id="how">
+    <section class="how" id="how" data-reveal>
       <h2>How it works</h2>
       <div class="how__grid">
         <div>
-          <h3>Straight from the company</h3>
+          <h3><span class="how__n">1</span> Straight from the company</h3>
           <p>Most tech companies post jobs through Greenhouse, Lever or Ashby. All three publish each company's openings as public data. Freshroles reads them every day, so every listing links to the company's own application page.</p>
         </div>
         <div>
-          <h3>Salary</h3>
+          <h3><span class="how__n">2</span> Salary</h3>
           <p>US pay-transparency laws mean many postings now include a range. Freshroles reads the range from the posting text or the job board's salary field. Pay in other currencies is converted roughly for filtering, but shown as written.</p>
         </div>
         <div>
-          <h3>Visa sponsorship</h3>
+          <h3><span class="how__n">3</span> Visa sponsorship</h3>
           <p>“Sponsors visas” means the posting says so. Postings that say they <em>can't</em> sponsor are marked too. Most postings say nothing either way, so always confirm with the company.</p>
         </div>
         <div>
-          <h3>Get new jobs automatically</h3>
+          <h3><span class="how__n">4</span> Get new jobs automatically</h3>
           <p>Subscribe in any RSS reader, or turn a feed into email with a free service like Blogtrottr:</p>
           <ul class="feeds" id="feeds"></ul>
         </div>
       </div>
     </section>
-    <section class="support" id="support" hidden>
+    <section class="support" id="support" hidden data-reveal>
       <h2>Keep Freshroles free</h2>
       <p class="support__lede">No ads, no paid tier, no selling your data. If Freshroles helped you, a small tip keeps it running. It's completely optional, and sharing the link helps just as much.</p>
       <div class="support__grid">
@@ -185,15 +231,42 @@
   </main>
 
   <footer class="foot">
-    <p>Built by <a id="author" href="https://arjunsinghdev.github.io" target="_blank" rel="noopener">Arjun Singh</a>. Free and open source. <span id="updated"></span></p>
+    <p>Built by <a id="author" href="https://arjunsinghdev.github.io" target="_blank" rel="noopener">Arjun Singh</a>. Free to use. <span id="updated"></span></p>
     <p><a id="tip-bottom" href="#support" hidden>☕ Support Freshroles</a></p>
-    <p class="foot__note">Not affiliated with any company listed. Jobs come from each company's public job board and link to the original posting. Salary, visa and other details are read automatically and can be wrong or out of date, so check the company's page before you apply. A company that wants its jobs removed can <a href="https://github.com/arjunsinghdev/freshroles/issues" target="_blank" rel="noopener">open an issue</a>. Searching jobs needs no account and sets no cookies; visits are counted anonymously.</p>
+    <p class="foot__note">Not affiliated with any company listed. Jobs come from each company's public job board and link to the original posting. Salary, visa and other details are read automatically and can be wrong or out of date, so check the company's page before you apply. A company that wants its jobs removed can <a href="https://arjunsinghdev.github.io" target="_blank" rel="noopener">contact Arjun</a>. Searching jobs needs no account and sets no cookies; visits are counted anonymously.</p>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <div class="gatem" id="gatem" hidden>
+    <div class="gatem__box" role="dialog" aria-modal="true" aria-labelledby="gatem-h">
+      <button class="gatem__x" id="gatem-x" type="button" aria-label="Close">×</button>
+      <p class="gatem__icon" aria-hidden="true">🚀</p>
+      <h2 id="gatem-h">You've used your 3 free applications</h2>
+      <p class="gatem__lede">Sign up free to keep applying. First upload your resume: we'll show what each job asks for and make a version that fits.</p>
+      <ul class="gatem__list">
+        <li>Unlimited applications</li>
+        <li>An ATS check of your resume</li>
+        <li>A tailored resume for each job, downloaded as PDF or Word</li>
+      </ul>
+      <a class="promo__cta gatem__cta" id="gatem-signup" href="resume/#signup">Sign up free and add my resume <span aria-hidden="true">→</span></a>
+      <p class="gatem__alt">Have an account? <a id="gatem-login" href="resume/#login">Log in</a></p>
+    </div>
+  </div>
+
+  <div class="pill" id="pill" hidden><a class="pill__a" id="pill-a" href="resume/#signup"><span class="pill__spark" aria-hidden="true">✨</span> Tailor your resume free</a><button class="pill__x" id="pill-x" type="button" aria-label="Hide the Resume Studio button">×</button></div>
+
+  <button class="hb-btn" id="hb-btn" type="button" aria-label="Ask Sprout, the help bot" aria-expanded="false" aria-controls="hb"><span class="hb-btn__face" aria-hidden="true">🌱</span><span class="hb-btn__hi" id="hb-hi">Need help?</span></button>
+  <div class="hb" id="hb" hidden role="dialog" aria-label="Sprout, the help bot">
+    <div class="hb__head"><span class="hb__av" aria-hidden="true">🌱</span><div><b>Sprout</b><span>Answers about Freshroles and the job market · not an AI</span></div><button class="hb__x" id="hb-x" type="button" aria-label="Close">×</button></div>
+    <div class="hb__log" id="hb-log" aria-live="polite"></div>
+    <div class="hb__chips" id="hb-chips"></div>
+    <form class="hb__form" id="hb-form"><input id="hb-q" placeholder="Ask anything: remote jobs, visas, how to apply…" aria-label="Your question" autocomplete="off"><button type="submit">Ask</button></form>
+  </div>
+
   <script src="config.js?v=8"></script>
   <script src="logos/logos.js?v=2"></script>
-  <script src="assets/app.js?v=21"></script>
+  <script src="assets/app.js?v=22"></script>
+  <script src="assets/bot.js?v=1"></script>
 </body>
 </html>

@@ -15,10 +15,10 @@
   function setTheme(t, remember) {
     document.documentElement.setAttribute("data-theme", t);
     $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#f7f8f6" : "#0b0d0c";
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#f6f7f3" : "#0b0d0c";
     if (remember) try { localStorage.setItem("fr_theme", t); } catch (e) {}
   }
-  setTheme(document.documentElement.getAttribute("data-theme") || "dark");
+  setTheme(document.documentElement.getAttribute("data-theme") || "light");
   $("theme").addEventListener("click", function () { setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light", true); });
 
   function toast(msg) {
@@ -120,7 +120,7 @@
   });
 
   // ---------- start ----------
-  import(new URL("auth.js?v=3", here).href).then(function (mod) {
+  import(new URL("auth.js?v=4", here).href).then(function (mod) {
     A = mod;
     if (A.mode === "off") { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-cta").hidden = true; return; }
     if (A.mode === "mock") $("devnote").hidden = false;
@@ -140,8 +140,16 @@
     }
     st.user = u;
     $("gate").hidden = !!u; $("app").hidden = !u; $("acct").hidden = !u; $("bot-btn").hidden = !u;
-    if (!u) { $("gate-cta").hidden = false; return; }
+    if (!u) {
+      $("gate-cta").hidden = false;
+      // sent from the job page's "Sign up" or "Log in": open that form once
+      var want = location.hash.match(/^#(signup|login)\b/);
+      if (want && !onUser.asked) { onUser.asked = true; authForm(want[1]); }
+      return;
+    }
     greet(u);
+    if (/^#signup\b/.test(location.hash)) loadAll.welcome = true;
+    if (/^#(signup|login)\b/.test(location.hash) && !/job=/.test(location.hash)) history.replaceState(null, "", location.pathname);
     loadAll();
   }
 
@@ -171,6 +179,8 @@
       st.blocked = false; st.loadedFor = who;
       pickupHash();
       showResume();
+      if (loadAll.welcome && !st.base) toast("Welcome! Add your resume first: upload it or paste the text.");
+      loadAll.welcome = false;
       drawBuckets();
     }).catch(function (e) {
       if (!st.user || st.user.uid !== who) return;
