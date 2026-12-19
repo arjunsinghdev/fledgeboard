@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume Studio · Freshroles</title>
+  <meta name="description" content="Check your resume the way an ATS reads it, see which skills your target jobs ask for, and take only the changes you want. Free.">
+  <meta name="theme-color" content="#0b0d0c">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem("fr_theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = window.matchMedia && matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === "light" ? "#f7f8f6" : "#0b0d0c";
+    })();
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Resume Studio · Freshroles">
+  <meta property="og:description" content="An honest ATS check and keyword match for the jobs you want. Free.">
+  <meta property="og:image" content="https://arjunsinghdev.github.io/freshroles/assets/og.png">
+  <link rel="stylesheet" href="../assets/style.css?v=18">
+  <link rel="stylesheet" href="../assets/studio.css?v=2">
+  <style id="print-page"></style>
+</head>
+<body class="studio-page">
+  <header class="top">
+    <div class="top__in">
+      <a class="logo" href="../" aria-label="Freshroles home"><span class="logo__dot"></span>freshroles</a>
+      <nav class="top__nav">
+        <a href="../">Jobs</a>
+        <a href="./" class="is-here" aria-current="page">Resume Studio</a>
+        <button class="acct" id="acct" type="button" aria-label="Your account" hidden>?</button>
+        <button class="theme" id="theme" type="button" aria-label="Switch to light mode">
+          <svg class="theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
+          <svg class="theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="studio">
+    <p class="devnote" id="devnote" hidden>Developer mode: no Firebase config, so accounts are fake and stored in this browser only.</p>
+
+    <!-- logged out -->
+    <section class="gate" id="gate" hidden>
+      <div class="gate__text">
+        <p class="eyebrow"><span class="logo__dot"></span> Resume Studio · free</p>
+        <h1>Make your resume fit the job. <em>Honestly.</em></h1>
+        <p class="gate__lede">Upload your resume or build one. See what an ATS actually reads, which skills your target jobs ask for, and take only the changes you want. Nothing is made up.</p>
+        <ul class="gate__list">
+          <li><b>ATS check first.</b> Plain pass or fix, no fake score.</li>
+          <li><b>Your format stays.</b> Upload a Word file and get it back with your changes. Templates are optional.</li>
+          <li><b>One resume per job bucket.</b> Data jobs, software jobs: each gets its own version.</li>
+          <li><b>Every change waits for your OK.</b> We ask before adding any skill.</li>
+        </ul>
+        <div class="gate__cta" id="gate-cta">
+          <button class="btn btn--solid btn--lg" id="gate-signup" type="button">Sign up free</button>
+          <button class="btn btn--lg" id="gate-login" type="button">Log in</button>
+        </div>
+        <p class="gate__off" id="gate-off" hidden>Resume Studio opens soon. The <a href="../">job search</a> stays free, no account needed.</p>
+      </div>
+      <div class="gate__art" aria-hidden="true">
+        <div class="demo">
+          <div class="demo__paper">
+            <i class="demo__name"></i><i class="demo__line demo__line--short"></i>
+            <b class="demo__h"></b><i class="demo__line"></i><i class="demo__line demo__hl"></i><i class="demo__line demo__line--mid"></i>
+            <b class="demo__h"></b><i class="demo__line demo__line--mid"></i><i class="demo__line demo__hl demo__hl--2"></i><i class="demo__line"></i>
+            <b class="demo__h"></b><i class="demo__line demo__line--short"></i>
+          </div>
+          <div class="demo__chip demo__chip--1">✓ Readable by ATS</div>
+          <div class="demo__chip demo__chip--2">SQL · Power BI · Python</div>
+          <div class="demo__chip demo__chip--3">Have you used dbt? <u>Yes</u> <u>No</u></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- logged in -->
+    <section class="app" id="app" hidden>
+      <div class="app__bar">
+        <h1 class="app__hello" id="hello">Hi</h1>
+        <div class="tabs" role="tablist">
+          <button class="tab is-on" data-tab="resume" role="tab" aria-selected="true" type="button">My resume</button>
+          <button class="tab" data-tab="buckets" role="tab" aria-selected="false" type="button">Job buckets</button>
+          <button class="tab" data-tab="apply" role="tab" aria-selected="false" type="button">Apply</button>
+        </div>
+      </div>
+
+      <div class="tabpane" id="tab-resume">
+        <div class="start" id="start">
+          <label class="startcard drop" id="drop">
+            <input type="file" id="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" hidden>
+            <span class="startcard__ic" aria-hidden="true">⬆</span>
+            <b>Upload your resume</b>
+            <span>PDF or Word (.docx). Word keeps your exact design when you download.</span>
+            <span class="startcard__btn">Choose a file</span>
+            <span class="drop__msg" id="drop-msg" role="status"></span>
+          </label>
+          <div class="startcard">
+            <span class="startcard__ic" aria-hidden="true">✦</span>
+            <b>Create one</b>
+            <span>Pick your role, level and skills, fill in the basics, and we lay it out for you.</span>
+            <button class="startcard__btn" id="create-go" type="button">Start building</button>
+          </div>
+          <details class="pastebox">
+            <summary>Or paste your resume as text</summary>
+            <textarea class="field field--area" id="paste" rows="8" placeholder="Paste the whole resume here"></textarea>
+            <button class="btn btn--solid" id="paste-go" type="button">Use this text</button>
+          </details>
+        </div>
+        <div class="create" id="create" hidden></div>
+
+        <div class="work" id="work" hidden>
+          <div class="work__side">
+            <div class="card target">
+              <label for="target">Tailoring for</label>
+              <div class="row">
+                <select class="field field--sel" id="target"></select>
+                <button class="btn btn--sm" id="add-job" type="button">+ Add jobs</button>
+              </div>
+            </div>
+            <div class="card">
+              <h2>ATS check <span class="badge" id="ats-sum"></span></h2>
+              <ul class="checks" id="checks"></ul>
+            </div>
+            <div class="card" id="match-card" hidden>
+              <h2>Skills for <span id="match-for"></span></h2>
+              <p class="muted" id="match-sum"></p>
+              <div class="kws" id="kw"></div>
+              <p class="legend"><span class="kw kw--proof">in a bullet</span> <span class="kw kw--listed">skills list only</span> <span class="kw kw--miss">missing</span></p>
+              <p class="muted" id="kw-tip"></p>
+            </div>
+            <div class="card" id="ask-card" hidden>
+              <h2>Do you know these?</h2>
+              <p class="muted">The jobs ask for them and your resume doesn't mention them. We only add what you say yes to.</p>
+              <ul class="asks" id="ask"></ul>
+            </div>
+            <div class="card">
+              <h2>Suggestions <span class="badge" id="sug-n"></span></h2>
+              <p class="muted">Optional. Each one keeps your facts: it only rewords or reorders what's there.</p>
+              <button class="btn btn--sm" id="sug-all" type="button" hidden>Accept all</button>
+              <div class="sugs" id="sugs"></div>
+            </div>
+          </div>
+
+          <div class="work__main">
+            <div class="toolbar">
+              <span class="version" id="version">Main resume</span>
+              <span class="saved" id="saved" role="status"></span>
+              <div class="toolbar__row">
+                <button class="btn btn--sm" id="edit" type="button" aria-pressed="false">✎ Edit</button>
+                <button class="btn btn--sm" id="undo" type="button" disabled>Undo</button>
+                <select class="field field--sel field--sm" id="tpl" aria-label="Template"></select>
+                <button class="btn btn--sm btn--ghost" id="tpl-all" type="button">See all looks</button>
+                <select class="field field--sel field--sm" id="paper-size" aria-label="Paper size"><option value="letter">US Letter</option><option value="a4">A4</option></select>
+                <button class="btn btn--sm btn--solid" id="dl" type="button">Download</button>
+              </div>
+              <p class="fine" id="tpl-note"></p>
+              <p class="edit-tip" id="edit-tip" hidden>Click any text to change it. Enter in a bullet adds the next one. Empty a bullet to remove it.</p>
+            </div>
+            <div class="paper-wrap" id="paper-wrap"><div class="paper" id="paper"></div></div>
+            <p class="pages" id="pages"></p>
+            <p class="fine row"><button class="linkbtn" id="reset-v" type="button" hidden>Start over from my main resume</button><span id="reset-sep" hidden> · </span><button class="linkbtn" id="replace" type="button">Upload a different resume</button></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabpane" id="tab-buckets" hidden>
+        <div class="card">
+          <h2>Group the jobs you want into buckets</h2>
+          <p class="muted">Paste a job link from Greenhouse, Lever or Ashby (every job on Freshroles is one), or paste a job description. Each bucket gets its own resume version.</p>
+          <form class="jobform" id="job-form">
+            <textarea class="field" id="job-link" rows="1" placeholder="https://job-boards.greenhouse.io/… or the job description"></textarea>
+            <select class="field field--sel" id="job-bucket" aria-label="Bucket"></select>
+            <button class="btn btn--solid" id="job-add" type="submit">Add</button>
+          </form>
+          <p class="form__err" id="job-msg" role="alert"></p>
+          <p class="row"><button class="btn btn--sm" id="import-stars" type="button">Import the jobs I starred<span id="stars-n"></span></button> <a class="linkbtn" href="../">Find jobs on Freshroles</a></p>
+        </div>
+        <p class="bucket-sum" id="bucket-sum"></p>
+        <div class="buckets" id="buckets"></div>
+      </div>
+
+      <div class="tabpane" id="tab-apply" hidden>
+        <p class="muted apply__lede">How each company's application works, what it asks, and your details ready to copy. You always submit on the company's own page.</p>
+        <div id="apply"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden><div class="modal__box" role="dialog" aria-modal="true"><button class="modal__x" type="button" aria-label="Close">×</button><div id="modal-body"></div></div></div>
+
+  <button class="bot-btn" id="bot-btn" type="button" aria-label="Ask Sprout, the helper bot" aria-expanded="false" aria-controls="bot" hidden><span class="bot-bubble" id="bot-bubble">Ask me!</span></button>
+  <div class="bot" id="bot" hidden role="dialog" aria-label="Sprout, the helper bot">
+    <div class="bot__head"><b>Sprout</b><span class="muted">simple helper · not an AI</span><button class="bot__x" id="bot-x" type="button" aria-label="Close">×</button></div>
+    <div class="bot__log" id="bot-log" aria-live="polite"></div>
+    <div class="bot__chips" id="bot-chips"></div>
+    <form class="bot__form" id="bot-form"><input class="field" id="bot-q" placeholder="Ask about ATS, length, applying…" aria-label="Your question" autocomplete="off"><button class="btn btn--solid" type="submit">Ask</button></form>
+  </div>
+
+  <div id="print-root"></div>
+
+  <script src="../config.js?v=7"></script>
+  <script src="../assets/studio-parse.js?v=3"></script>
+  <script src="../assets/studio-ats.js?v=2"></script>
+  <script src="../assets/studio-render.js?v=1"></script>
+  <script src="../assets/studio-ui.js?v=3"></script>
+</body>
+</html>

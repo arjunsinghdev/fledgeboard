@@ -57,6 +57,10 @@
   }
   if (CFG.authorUrl) $("author").href = CFG.authorUrl;
 
+  // Resume Studio is on once accounts are set up (or on a developer's own machine)
+  var studio = !!(CFG.firebase && CFG.firebase.apiKey) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  if (studio) { $("nav-studio").hidden = false; document.body.classList.add("has-studio"); }
+
   // ---------- dark / light ----------
   // index.html sets data-theme before the first paint; this keeps the button in step
   var root = document.documentElement;
@@ -311,6 +315,11 @@
     if (j.small) tags.appendChild(el("span", "tag", "Startup / small team"));
     if (today - j.day > 60) tags.appendChild(el("span", "tag tag--stale", "Open 60+ days"));
     j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+    if (studio && /^(greenhouse|lever|ashby)\//.test(j.key)) {
+      var tl = el("a", "job__tailor", "Tailor my resume");
+      tl.href = "resume/#job=" + encodeURIComponent(j.key);
+      tags.appendChild(tl);
+    }
 
     var side = el("div", "job__side");
     side.appendChild(el("span", "job__age", age(j.day)));
