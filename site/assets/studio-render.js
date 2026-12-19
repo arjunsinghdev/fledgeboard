@@ -108,9 +108,12 @@
     var t = document.title;
     document.title = title || t;
     document.body.classList.add("is-printing");
-    var done = function () { document.body.classList.remove("is-printing"); document.title = t; window.removeEventListener("afterprint", done); };
-    window.addEventListener("afterprint", done);
-    setTimeout(function () { window.print(); setTimeout(done, 1500); }, 60);
+    var t0 = Date.now(), over = false;
+    var done = function () { if (over) return; over = true; document.body.classList.remove("is-printing"); document.title = t; window.removeEventListener("afterprint", later); };
+    // phones return from print() at once and may fire afterprint early: keep the print view up a while
+    var later = function () { setTimeout(done, Math.max(0, 5000 - (Date.now() - t0))); };
+    window.addEventListener("afterprint", later);
+    setTimeout(function () { window.print(); setTimeout(done, 120000); }, 60);
   };
 
   S.download = function (blob, name) {

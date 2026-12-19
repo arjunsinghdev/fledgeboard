@@ -69,6 +69,8 @@ var categoryRules = []struct {
 	{3, regexp.MustCompile(`(?i)\b(sales|revenue|revenue operations|rev ?ops) analyst`)},
 	{6, regexp.MustCompile(`(?i)\bsales\b|account executive|\b[sb]dr\b|business development|account manager|solutions? (engineer|consultant|architect)|pre-?sales|partnerships?|\bAE\b|revenue|deal desk`)},
 	{3, regexp.MustCompile(`(?i)\bdata\b|analytics|\b(business|product|marketing|reporting|insights?|bi|growth|pricing|strategy|supply chain|mis) analyst|\bscientist\b|\bbi\b|business intelligence|statistic`)},
+	// design work on hardware, before "design" catches it
+	{12, regexp.MustCompile(`(?i)(?:mechanical|electrical|hardware|pcba?|asic|fpga|chip|circuit|rf|analog|silicon|avionics|cad) design|physical design|design verification|\bpcba?\b|\bcad\b|\brtl\b|\basic\b|\bfpga\b`)},
 	{4, regexp.MustCompile(`(?i)design|\bux\b|\bui\b|user research|illustrat|creative director`)},
 	{5, regexp.MustCompile(`(?i)product manager|product owner|product lead|head of product|product director|director,? product|vp,? product|program manager|\btpm\b|product operations`)},
 	{7, regexp.MustCompile(`(?i)marketing|\bgrowth\b|content|\bbrand\b|\bseo\b|communications|\bpr\b|social media|demand gen|community|copywrit|events?\b|lifecycle`)},
@@ -114,7 +116,7 @@ var regionRules = []struct {
 	re  *regexp.Regexp
 }{
 	{RegionUS, words(`united states|usa|u\.s\.a?\.?|san francisco|sf bay|bay area|new york|nyc|seattle|austin|boston|chicago|los angeles|denver|boulder|atlanta|miami|washington,? d\.?c\.?|palo alto|mountain view|sunnyvale|san jose|san mateo|menlo park|redwood city|oakland|portland|philadelphia|pittsburgh|salt lake|dallas|houston|phoenix|san diego|minneapolis|detroit|raleigh|durham|nashville|columbus|cincinnati|st\.? louis|kansas city|las vegas|irvine|santa monica|culver city|brooklyn|cambridge, ma|somerville|arlington, va|reston|baltimore|charlotte|tampa|orlando|madison|ann arbor|lehi|provo|scottsdale|tempe|sacramento|hawthorne|el segundo|bellevue|redmond|kirkland|jersey city|hoboken|stamford|princeton|new haven|richmond|herndon|mclean`)},
-	{RegionUS, regexp.MustCompile(`(?:^|[\s(,/-])US(?:$|[\s),/-])`)},
+	{RegionUS, regexp.MustCompile(`(?:^|[\s(,/-])US(?:$|[\s),/-])|(?i)\bU\.S\.(?:A\.)?`)},
 	{RegionCanada, words(`canada|toronto|vancouver|montr[eé]al|ottawa|calgary|edmonton|waterloo|kitchener|winnipeg|halifax|quebec`)},
 	{RegionCanada, regexp.MustCompile(`, (?:ON|BC|QC|AB|MB|NS)\b`)}, // ", CA" is California
 	{RegionUK, words(`united kingdom|uk|u\.k\.|england|scotland|wales|london|manchester|edinburgh|glasgow|bristol|leeds|birmingham|belfast|oxford|cambridge, uk`)},
@@ -130,47 +132,63 @@ var regionRules = []struct {
 // location names no other region.
 var reState = regexp.MustCompile(`, (?:AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b`)
 
-// reStateSure is a US state code that is no country code, or a state name
-// that a foreign-city rule could misread.
-var reStateSure = regexp.MustCompile(`[\p{L} .'-]*, (?:AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|ID|IL|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b|(?i)\bnew mexico\b`)
+// A city followed by a US state ("Vienna, VA", "Dublin, Ohio") or a Canadian
+// province ("London, ON") is in that country, whatever foreign city shares its
+// name. The city is at most three words, so "Paris and San Francisco, CA"
+// keeps Paris. "DE" and "IN" are left out: they are also country codes.
+const city = `(?:\p{Lu}[\p{L}.'-]* ){0,2}\p{Lu}[\p{L}.'-]*` // capitalised words, so "or", "and" and "-" end it
 
-// reProvince is a Canadian province code: "London, ON" is in Canada.
-var reProvince = regexp.MustCompile(`[\p{L} .'-]*, (?:ON|BC|QC|AB|MB|NS)\b`)
+var (
+	reStateSure = regexp.MustCompile(city + `, (?:(?:AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|ID|IL|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b|(?:Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming)\b)|\bUS-[A-Z]{2}-` + city)
+	reProvince  = regexp.MustCompile(city + `, (?:ON|BC|QC|AB|MB|NS|Ontario|British Columbia|Quebec|Québec|Alberta|Manitoba|Nova Scotia)\b`)
+	// place names that hold another place's name
+	reNotCountry = regexp.MustCompile(`(?i)\bnew (?:mexico|south wales|england)\b|\bporto alegre\b`)
+	reNotWorld   = regexp.MustCompile(`(?i)north america|americas|global offices?|\b(?:in|across) (?:the )?(?:state|country)`)
+	notCountry   = map[string]string{"new mexico": "United States", "new england": "United States", "new south wales": "Australia", "porto alegre": "Brazil"}
+	// a Canadian city before ", CA" means Canada, not California ("Toronto, CA")
+	reCanadaCity = regexp.MustCompile(`(?i)\b(?:toronto|vancouver|montr[eé]al|ottawa|calgary|edmonton|waterloo|kitchener|winnipeg|halifax|quebec)\b`)
+)
 
-// reNotCountry are place names holding another place's name.
-var reNotCountry = regexp.MustCompile(`(?i)\bnew (?:mexico|south wales)\b|\bporto alegre\b`)
+// placeOnly takes US and Canadian cities out of a location and says which of
+// the two countries it named, so the rest is read for other places.
+func placeOnly(l string) (rest string, us, ca bool) {
+	l = reStateSure.ReplaceAllStringFunc(l, func(s string) string {
+		if strings.HasSuffix(s, ", CA") && reCanadaCity.MatchString(s) {
+			ca = true
+			return " "
+		}
+		us = true
+		return " "
+	})
+	l = reProvince.ReplaceAllStringFunc(l, func(string) string { ca = true; return " " })
+	l = reNotCountry.ReplaceAllStringFunc(l, func(s string) string { return notCountry[strings.ToLower(s)] })
+	return l, us, ca
+}
 
 // Regions returns the region bits mentioned by a job's locations.
 func Regions(locations []string) int {
 	mask := 0
 	for _, l := range locations {
-		// "Vienna, VA", "Dublin, OH", "Birmingham, AL" are in the US
-		// the city before a state code is the state's, not a foreign one
-		if reStateSure.MatchString(l) {
+		l, us, ca := placeOnly(l)
+		if us {
 			mask |= RegionUS
-			l = reStateSure.ReplaceAllString(l, " ")
 		}
-		if reProvince.MatchString(l) {
+		if ca {
 			mask |= RegionCanada
-			l = reProvince.ReplaceAllString(l, " ")
 		}
-		l = reNotCountry.ReplaceAllStringFunc(l, func(s string) string {
-			if len(s) > 10 && (s[4] == 's' || s[4] == 'S') {
-				return "Australia"
-			}
-			if s[0] == 'p' || s[0] == 'P' {
-				return "Brazil"
-			}
-			return "United States"
-		})
 		m := 0
 		for _, r := range regionRules {
 			if r.re.MatchString(l) {
 				m |= r.bit
 			}
 		}
-		if m == 0 && reState.MatchString(l) {
+		if m == 0 && !us && !ca && reState.MatchString(l) {
 			m = RegionUS
+		}
+		// "U.S. Anywhere", "Remote - USA, All locations", "Global - North America"
+		// are anywhere in one place, not anywhere in the world
+		if m&RegionAnywhere != 0 && (us || ca || m&^RegionAnywhere != 0 || reNotWorld.MatchString(l)) {
+			m &^= RegionAnywhere
 		}
 		mask |= m
 	}
@@ -213,7 +231,7 @@ var (
 	reVisaNo = regexp.MustCompile(`(?i)(?:not|unable to|cannot|can't|can ?not|won't|will not|do not|does not|don't|are not able to|is not able to|no longer|isn't able to)\s+(?:\w+\s+){0,4}sponsor|no (?:visa |immigration |employment |work )?sponsorship|sponsorship (?:is |will )?(?:not|unavailable)|without (?:the need for |requiring |needing )?(?:current or future |future |any |visa |employer |company )*(?:visa |immigration |employment )?sponsorship|not (?:eligible|available) for (?:visa |immigration )?sponsorship|(?:visa|immigration) sponsorship (?:is )?not (?:available|offered|provided|possible)`)
 	// phrases that contain "not ... sponsor" but do not refuse it
 	reVisaNeutral = regexp.MustCompile(`(?i)whether or not|with or without|regardless of|do not worry|don't worry|not required to|even if you (?:need|require)|if you (?:need|require|will need)[^.]{0,40}sponsor[^.]{0,40}(?:we|let us|please)`)
-	reVisaYes     = regexp.MustCompile(`(?i)(?:visa|immigration|h-?1b|work permit|relocation and visa|employment) (?:sponsorship|support|assistance|transfer)s? (?:is |are |will be )?(?:available|offered|provided|possible|included|considered)|(?:we|company|employer) (?:can|will|do|does|are able to|is able to|are happy to|is happy to|are open to|offer to) (?:\w+\s+){0,2}sponsor|(?:offer|offers|provide|provides|including|include|includes|with|plus) (?:\w+\s+){0,3}(?:visa|immigration|h-?1b) (?:sponsorship|support|assistance)|sponsorship (?:is )?available|open to sponsoring|willing to sponsor|h-?1b (?:sponsorship|transfers?) (?:welcome|available|supported)`)
+	reVisaYes     = regexp.MustCompile(`(?i)(?:visa|immigration|h-?1b|work permit|relocation and visa|employment) (?:sponsorship|support|assistance|transfer)s? (?:is |are |will be )?(?:available|offered|provided|possible|included|considered)|(?:we|company|employer) (?:can|will|do|does|are able to|is able to|are happy to|is happy to|are open to|offer to) (?:\w+\s+){0,2}sponsor(?:U\.S\.|[^.]){0,60}(?:visa|h-?1b|work (?:permit|authori[sz]ation)|immigration|green card)|(?:offer|offers|provide|provides|including|include|includes|with|plus) (?:\w+\s+){0,3}(?:visa|immigration|h-?1b) (?:sponsorship|support|assistance)|sponsorship (?:is )?available|open to sponsoring|willing to sponsor|h-?1b (?:sponsorship|transfers?) (?:welcome|available|supported)`)
 )
 
 // Visa reads whether the posting says the company sponsors work visas.
@@ -249,10 +267,10 @@ var perYear = map[string]float64{"year": 1, "month": 12, "week": 52, "day": 260,
 
 var symbols = map[string]string{"$": "USD", "US$": "USD", "USD": "USD", "£": "GBP", "GBP": "GBP", "€": "EUR", "EUR": "EUR", "CA$": "CAD", "C$": "CAD", "CAD": "CAD", "A$": "AUD", "AUD": "AUD", "S$": "SGD", "SGD": "SGD", "₹": "INR", "INR": "INR", "CHF": "CHF"}
 
-const money = `(US\$|CA\$|C\$|A\$|S\$|USD|CAD|GBP|EUR|AUD|SGD|INR|CHF|\$|£|€|₹)\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?([kK])?`
+const money = `(US\$|CA\$|C\$|A\$|S\$|USD|CAD|GBP|EUR|AUD|SGD|INR|CHF|\$|£|€|₹)\s?(\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?([kK])?`
 
 var (
-	rePayRange    = regexp.MustCompile(money + `\s*(?:[-–—]|to)\s*` + `(US\$|CA\$|C\$|A\$|S\$|USD|CAD|GBP|EUR|AUD|SGD|INR|CHF|\$|£|€|₹)?\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?([kK])?` + `(?:\s*(USD|CAD|GBP|EUR|AUD|SGD))?([^\n$£€₹]{0,30})`)
+	rePayRange    = regexp.MustCompile(money + `\s*(?:[-–—]|to)\s*` + `(US\$|CA\$|C\$|A\$|S\$|USD|CAD|GBP|EUR|AUD|SGD|INR|CHF|\$|£|€|₹)?\s?(\d{1,2}(?:,\d{2})+,\d{3}(?:\.\d+)?|\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?([kK])?` + `(?:\s*(USD|CAD|GBP|EUR|AUD|SGD))?([^\n$£€₹]{0,30})`)
 	reHourly      = regexp.MustCompile(`(?i)/\s?h(ou)?r|per hour|hourly|an hour`)
 	reMonthly     = regexp.MustCompile(`(?i)/\s?mo(nth)?\b|per month|monthly|a month`)
 	reMillion     = regexp.MustCompile(`(?i)^\s*(m\b|mm\b|million|billion|bn\b|b\b)`)
@@ -368,7 +386,11 @@ func MakePay(lo, hi float64, currency, interval string) *Pay {
 	if lo == hi {
 		p.Text = format(hi, currency, interval)
 	}
-	if p.MaxUSD < 8000 || p.MaxUSD > 1000000 { // not a salary
+	floor := 8000
+	if currency == "INR" {
+		floor = 2500 // ₹2-3 LPA fresher salaries are real salaries
+	}
+	if p.MaxUSD < floor || p.MaxUSD > 1000000 { // not a salary
 		return nil
 	}
 	return p
@@ -469,6 +491,7 @@ var (
 	reNotBarBefore = regexp.MustCompile(`(?i)\b(?:over the (?:next|last|past)|next|in the (?:next|last|past)|for (?:the )?(?:last|past)|a)\s+$`)
 	reFresher      = regexp.MustCompile(`(?i)\bfreshers?\b|recent(?:ly)? graduat|new grads?\b|no (?:prior |previous )?(?:work )?experience (?:is )?(?:required|necessary|needed)|entry[- ]level`)
 	reNegated      = regexp.MustCompile(`(?i)\b(?:not|n't|no longer)\s+(?:\w+\s+){0,3}$`)
+	reAbout        = regexp.MustCompile(`(?i)\b(?:mentor|manag|lead|coach|supervis)\w*\s+(?:\w+\s+){0,3}$`)
 	numWords       = map[string]int{"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 )
 
@@ -521,7 +544,7 @@ func Fresher(level, years int, text string) bool {
 	}
 	for _, loc := range reFresher.FindAllStringIndex(text, 5) {
 		before := text[max(0, loc[0]-40):loc[0]]
-		if !reNegated.MatchString(before) { // "this is not an entry-level role"
+		if !reNegated.MatchString(before) && !reAbout.MatchString(before) { // "this is not an entry-level role", "you'll mentor new grads"
 			return true
 		}
 	}

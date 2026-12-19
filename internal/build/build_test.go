@@ -148,4 +148,12 @@ func TestCompanyURLPatternRoundTrip(t *testing.T) {
 			t.Errorf("carried job %s: %q", j.ID, j.URL)
 		}
 	}
+	// a board that is gone takes its jobs with it
+	if _, j := Build([]Result{{Company: gh, Err: ats.ErrBoardNotFound}}, prev, now); len(j) != 0 {
+		t.Errorf("gone board kept %d jobs", len(j))
+	}
+	// a board failing for longer than MaxCarryDays stops being carried
+	if _, j := Build([]Result{{Company: gh, Err: errors.New("down")}}, prev, now.AddDate(0, 0, MaxCarryDays+1)); len(j) != 0 {
+		t.Errorf("stale board kept %d jobs", len(j))
+	}
 }

@@ -1,6 +1,7 @@
 // Resume Studio: reading resumes. Turns a PDF, Word file or pasted text into
 // the resume model, and writes changes back into the user's own Word file.
-// Everything runs in the browser; files are never uploaded anywhere.
+// Reading runs in the browser. When signed in, the resume and (for Word files
+// under 700 KB) a copy of the file are saved to the user's own account.
 (function () {
   "use strict";
   var S = window.FRS = window.FRS || {};
@@ -74,6 +75,7 @@
         if (c.namespaceURI === W && c.localName === "t") s += c.textContent;
         else if (c.namespaceURI === W && (c.localName === "tab" || c.localName === "ptab")) s += "\t";
         else if (c.namespaceURI === W && (c.localName === "br" || c.localName === "cr")) s += " ";
+        else if (c.localName === "drawing" || c.localName === "pict" || c.localName === "Fallback" || c.localName === "txbxContent" || c.localName === "AlternateContent") continue; // text boxes are their own paragraphs
         else if (!(c.namespaceURI === W && (c.localName === "pPr" || c.localName === "rPr" || c.localName === "instrText" || c.localName === "delText"))) walk(c);
       }
     };
@@ -88,9 +90,11 @@
     return inflate(doc).then(function (bytes) {
       var raw = new TextDecoder().decode(bytes), decl = (raw.match(/^\uFEFF?(<\?xml[^>]*\?>)/) || [])[1];
       var xml = new DOMParser().parseFromString(raw, "application/xml");
+      if (xml.getElementsByTagName("parsererror").length) throw new Error("this Word file is damaged. Open it in Word, save it again and upload that");
       var paras = Array.prototype.slice.call(xml.getElementsByTagNameNS(W, "p"));
       var lines = [], warn = {};
       paras.forEach(function (p, i) {
+        for (var up = p.parentNode; up; up = up.parentNode) if (up.localName === "Fallback") return; // a second copy of a text box
         var t = paraText(p).replace(/\u00a0/g, " ");
         if (!t.trim()) return;
         var bullet = p.getElementsByTagNameNS(W, "numPr").length > 0;
@@ -319,6 +323,7 @@
         if (c.namespaceURI === W && c.localName === "t") segs[segs.length - 1].push({ node: c, text: c.textContent, fixed: false });
         else if (c.namespaceURI === W && (c.localName === "tab" || c.localName === "ptab")) { var s = []; s.tab = c; segs.push(s); }
         else if (c.namespaceURI === W && (c.localName === "br" || c.localName === "cr")) segs[segs.length - 1].push({ node: c, text: " ", fixed: true });
+        else if (c.localName === "drawing" || c.localName === "pict" || c.localName === "Fallback" || c.localName === "txbxContent" || c.localName === "AlternateContent") continue; // text boxes are their own paragraphs
         else if (!(c.namespaceURI === W && (c.localName === "pPr" || c.localName === "rPr" || c.localName === "instrText" || c.localName === "delText"))) walk(c);
       }
     };
@@ -428,7 +433,7 @@
     (R.origLoose || []).forEach(function (o) { if (!R.sections.some(function (s) { return s.id === o.id; })) o.ps.forEach(function (i) { drop(P(i)); }); });
     R.sections.forEach(function (s) {
       if (s.hp == null) { if (!(s.ps && s.ps.length)) gaps.push("the new section \"" + s.title + "\""); }
-      else if (orig[s.hp] != null) { var o = orig[s.hp], core = o.replace(/[:\s]+$/, ""); set(s.hp, s.title + o.slice(core.length)); }
+      else if (orig[s.hp] != null && s.title !== s.origTitle) { var o = orig[s.hp], core = o.replace(/[:\s]+$/, ""); set(s.hp, s.title + o.slice(core.length)); }
       if (s.type === "text" && s.ps && s.ps.length && s.text !== s.origText) {
         set(s.ps[0], s.text);
         s.ps.slice(1).forEach(function (i) { drop(P(i)); });
@@ -485,6 +490,7 @@
         if (heads.length) end = heads[heads.length - 1];
         var bound = e.bullets.filter(function (b) { return b.p != null && P(b.p); });
         bound.forEach(function (b) {
+          if (b.origT != null && b.t === b.origT) return; // untouched: leave it exactly as it was
           set(b.p, lead(b.p) + b.t);
           (b.more || []).forEach(function (j) { drop(P(j)); });
         });
@@ -544,7 +550,8 @@
     R.contactIds = R.contact.map(function (c, k) { return k; });
     R.origLoose = R.sections.filter(function (s) { return s.hp == null && s.ps && s.ps.length; }).map(function (s) { return { id: s.id, ps: s.ps.slice() }; });
     R.sections.forEach(function (s) {
-      s.origText = s.text;
+      s.origText = s.text; s.origTitle = s.title;
+      (s.entries || []).forEach(function (e) { e.bullets.forEach(function (b) { b.origT = b.t; }); });
       s.origItems = (s.items || []).filter(function (i) { return i.p != null; }).map(function (i) { return { p: i.p, more: i.more || [] }; });
       (s.items || []).forEach(function (i) { i.orig = { label: i.label, value: i.value }; });
       s.origEntries = [];

@@ -10,8 +10,8 @@
 /* light theme: picked with the header button, or the system setting by default */
 :root[data-theme="light"] {
   --bg: #f7f8f6; --panel: #ffffff; --panel2: #f1f3f0; --line: #e2e6e2;
-  --text: #121614; --muted: #5d6a63; --accent: #0f9f5a; --accent-ink: #ffffff;
-  --warn: #a86a00; --bad: #b4302f; --blue: #2758c9;
+  --text: #121614; --muted: #5d6a63; --accent: #0a7a45; --accent-ink: #ffffff;
+  --warn: #8a5600; --bad: #b4302f; --blue: #2758c9;
   --glass: rgba(247, 248, 246, .88); --glow: rgba(15, 159, 90, .09);
   color-scheme: light;
 }
@@ -41,7 +41,7 @@ a { color: inherit; }
 .logo__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); animation: pulse 2.4s ease-in-out infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 6%, transparent); } }
 .top__nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
-.top__nav a { color: var(--muted); text-decoration: none; }
+.top__nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .top__nav a:hover { color: var(--text); }
 .top__nav .top__studio { color: var(--accent); font-weight: 600; }
 .job__tailor { font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 2px 4px; margin-left: 2px; }
@@ -164,7 +164,7 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
 .foot p { margin: 0; }
 .foot .foot__note { flex-basis: 100%; font-size: 13px; line-height: 1.5; }
 .foot a { color: var(--text); }
-.tip { display: inline-block; text-decoration: none; background: #ffdd00; color: #1a1400 !important; font-weight: 600; border-radius: 999px; padding: 8px 14px; }
+.tip { display: inline-block; white-space: nowrap; text-decoration: none; background: #ffdd00; color: #1a1400 !important; font-weight: 600; border-radius: 999px; padding: 8px 14px; }
 .tip--small { padding: 4px 10px; font-size: 13px; }
 
 /* support */
@@ -248,3 +248,4 @@ select.chip { appearance: none; -webkit-appearance: none; padding-right: 26px;
 .job__logo--img { background: #fff !important; color: transparent; text-shadow: none; overflow: hidden; position: relative; }
 .job__logo--img img { width: 28px; height: 28px; object-fit: contain; position: absolute; inset: 0; margin: auto; }
 @media (max-width: 640px) { .job__logo { font-size: 13px; } }
+@media (max-width: 360px) { .tip--small .tip__label { display: none; } }

@@ -7,6 +7,7 @@ package build
 import (
 	"encoding/json"
 	"encoding/xml"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -53,6 +54,7 @@ type Dataset struct {
 	Companies    []string `json:"companies"`
 	Keys         []string `json:"company_keys"`  // ats/board of each company, for the next run
 	CompanyJobs  []int    `json:"company_jobs"`  // open roles per company
+	CompanySeen  []int    `json:"company_seen"`  // last day each company's board was read, for carry-over
 	CompanySmall []bool   `json:"company_small"` // startups and small teams: fewer applicants per role
 	CompanyURLs  []string `json:"company_urls"`  // each company's job link with "{id}" for the job id; a job whose url is "" uses it
 	Levels       []string `json:"levels"`
@@ -150,12 +152,13 @@ func companyURLs(companies int, jobs []Job) []string {
 type Previous struct {
 	Days   map[string]int   // company key + "#" + job id -> posted day
 	Boards map[string][]Job // company key -> its jobs
+	Seen   map[string]int   // company key -> last day its board was read
 	Total  int
 }
 
 // EmptyPrevious is used on the first run.
 func EmptyPrevious() Previous {
-	return Previous{Days: map[string]int{}, Boards: map[string][]Job{}}
+	return Previous{Days: map[string]int{}, Boards: map[string][]Job{}, Seen: map[string]int{}}
 }
 
 // LoadPrevious reads an earlier dataset. A missing file gives an empty one.
@@ -174,9 +177,15 @@ func LoadPrevious(path string) (Previous, error) {
 		URLs   []string `json:"company_urls"`
 		Tags   []string `json:"tags"`
 		Jobs   [][]any  `json:"jobs"`
+		Seen   []int    `json:"company_seen"`
 	}
 	if err := json.Unmarshal(b, &d); err != nil {
 		return prev, fmt.Errorf("previous dataset: %w", err)
+	}
+	for i, k := range d.Keys {
+		if i < len(d.Seen) {
+			prev.Seen[k] = d.Seen[i]
+		}
 	}
 	col := map[string]int{}
 	for i, f := range d.Fields {
@@ -232,6 +241,9 @@ func LoadPrevious(path string) (Previous, error) {
 	return prev, nil
 }
 
+// MaxCarryDays is how long a failing board keeps its last jobs on the site.
+const MaxCarryDays = 3
+
 // Build makes the dataset from every board's jobs.
 func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 	today := int(now.Unix() / 86400)
@@ -249,13 +261,22 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 
 	var jobs []Job
 	for _, r := range results {
+		if errors.Is(r.Err, ats.ErrBoardNotFound) {
+			continue // the board is gone (the company moved): its jobs go too
+		}
 		if r.Err != nil {
 			d.Stats.FailedBoards++
-			// a temporary failure should not wipe a company off the site
-			if old := prev.Boards[r.Company.Key()]; len(old) > 0 {
+			// a temporary failure should not wipe a company off the site, but
+			// a board failing for days should not keep dead links up either
+			seen, ok := prev.Seen[r.Company.Key()]
+			if !ok {
+				seen = today - 1 // data from before company_seen existed
+			}
+			if old := prev.Boards[r.Company.Key()]; len(old) > 0 && today-seen <= MaxCarryDays {
 				ci := len(d.Companies)
 				d.Companies = append(d.Companies, r.Company.Name)
 				d.Keys = append(d.Keys, r.Company.Key())
+				d.CompanySeen = append(d.CompanySeen, seen)
 				for _, j := range old {
 					j.Company = ci
 					jobs = append(jobs, j)
@@ -270,6 +291,7 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 		ci := len(d.Companies)
 		d.Companies = append(d.Companies, r.Company.Name)
 		d.Keys = append(d.Keys, r.Company.Key())
+		d.CompanySeen = append(d.CompanySeen, today)
 		for _, j := range r.Jobs {
 			if j.Title == "" || !strings.HasPrefix(j.URL, "https://") {
 				continue

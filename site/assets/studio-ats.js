@@ -183,14 +183,18 @@
   S.strengthen = strengthen;
 
   var MONTHS = { jan: "Jan", feb: "Feb", mar: "Mar", apr: "Apr", may: "May", jun: "Jun", jul: "Jul", aug: "Aug", sep: "Sep", oct: "Oct", nov: "Nov", dec: "Dec" };
+  // names grouped under one skill that are not the same skill
+  var NOT_SAME = { "c#|.net": 1, "c#|dotnet": 1, "spring boot|spring": 1, "etl|elt": 1, "react|react.js": 0, "statistics|statistical analysis": 0, "a/b testing|experimentation": 1, "node.js|node": 0, "machine learning|ml": 0, "spark|apache spark": 0, "rails|ruby on rails": 0 };
+  // a two-digit year: '98 is 1998, '21 is 2021
+  function year(y) { if (y.length !== 2) return y; var n = +y, now = new Date().getFullYear() % 100; return (n > now + 10 ? "19" : "20") + y; }
   var MNUM = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   function normDate(d) {
     var one = function (x) {
       x = x.trim();
       var m = x.match(/^([A-Za-z]{3})[a-z]*\.?,?\s*'?(\d{2,4})$/);
-      if (m && MONTHS[m[1].toLowerCase()]) return MONTHS[m[1].toLowerCase()] + " " + (m[2].length === 2 ? "20" + m[2] : m[2]);
+      if (m && MONTHS[m[1].toLowerCase()]) return MONTHS[m[1].toLowerCase()] + " " + year(m[2]);
       m = x.match(/^(\d{1,2})\/(\d{2,4})$/);
-      if (m && +m[1] >= 1 && +m[1] <= 12) return MNUM[+m[1]] + " " + (m[2].length === 2 ? "20" + m[2] : m[2]);
+      if (m && +m[1] >= 1 && +m[1] <= 12) return MNUM[+m[1]] + " " + year(m[2]);
       if (/^(present|current|now|ongoing|till date|today)$/i.test(x)) return "Present";
       return x;
     };
@@ -246,6 +250,7 @@
         if (new RegExp("(?:^|[^A-Za-z0-9_+#.])" + jobName.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&") + "(?![A-Za-z0-9_+#])", "i").test(t)) return;
         var other = d.names.slice(1).filter(function (n) { return new RegExp("(?:^|[^A-Za-z0-9_+#.])" + n.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&") + "(?![A-Za-z0-9_+#])", "i").test(t); })[0];
         if (!other || other.length > jobName.length + 12) return;
+        if (NOT_SAME[jobName.toLowerCase() + "|" + other.toLowerCase()]) return; // related, not the same skill: that's a Yes/No question
         push({ kind: "spell", title: "Use the job's word: " + jobName, why: "The posting says \"" + jobName + "\", your resume says \"" + other + "\". Some ATS only match the exact word, so write both.", before: other, after: jobName + " (" + other + ")",
           apply: function (R) { replaceWord(R, other, jobName + " (" + other + ")"); } });
       });
@@ -281,13 +286,14 @@
       });
 
       // 7. summary that names the matching skills you already have
-      var top = has.filter(function (k) { return k.must && !soft(k); }).slice(0, 3).map(function (k) { return k.label; });
+      // only skills your experience or projects show, not ones that are only listed
+      var top = has.filter(function (k) { return k.must && k.proof && !soft(k); }).slice(0, 3).map(function (k) { return k.label; });
       var sum = R.sections.filter(function (s) { return s.key === "summary"; })[0];
       if (top.length >= 2) {
         var line = "Experienced with " + list(top) + ".";
         if (sum && !top.every(function (t) { return sum.text.toLowerCase().indexOf(t.toLowerCase()) >= 0; })) {
           var next = sum.text.replace(/\s+$/, "") + (/[.!]$/.test(sum.text.trim()) ? " " : ". ") + line;
-          push({ kind: "summary", title: "Name the job's key skills in your summary", why: "Your resume already shows " + list(top) + ". Saying it up front helps both the ATS and the recruiter. Only these words are added.", before: sum.text, after: next,
+          push({ kind: "summary", title: "Name the job's key skills in your summary", why: "Your experience and projects already show " + list(top) + ". Saying it up front helps both the ATS and the recruiter. Only these words are added.", before: sum.text, after: next,
             apply: function (R) { var x = find(R, sum.id); if (x) x.text = next; } });
         }
       }

@@ -7,7 +7,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var here = document.currentScript.src;
 
-  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null }; }
+  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null, blocked: true, loadedFor: null }; }
   var st = blank();
   var A = null; // the auth module
 
@@ -27,15 +27,30 @@
   }
 
   // ---------- modal ----------
+  var opener = null;
   function modal(build) {
     var m = $("modal"), body = $("modal-body");
+    if (m.hidden) opener = document.activeElement;
     body.parentNode.classList.remove("modal__box--wide");
     body.textContent = ""; build(body); m.hidden = false;
+    var h = body.querySelector("h2"); if (h) { h.id = "modal-h"; body.parentNode.setAttribute("aria-labelledby", "modal-h"); } else body.parentNode.removeAttribute("aria-labelledby");
     var f = body.querySelector("input, button, select, textarea"); if (f) f.focus();
   }
-  function closeModal() { $("modal").hidden = true; }
+  function closeModal() { $("modal").hidden = true; if (opener && opener.focus && document.body.contains(opener)) opener.focus(); opener = null; }
   $("modal").addEventListener("click", function (e) { if (e.target === $("modal") || e.target.classList.contains("modal__x")) closeModal(); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("modal").hidden) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (!$("modal").hidden) closeModal();
+    else if (!$("bot").hidden) { $("bot").hidden = true; $("bot-btn").setAttribute("aria-expanded", "false"); $("bot-btn").focus(); }
+  });
+  // keeps Tab inside an open dialog
+  $("modal").addEventListener("keydown", function (e) {
+    if (e.key !== "Tab") return;
+    var f = Array.prototype.filter.call($("modal").querySelectorAll("a[href], button, input, select, textarea"), function (x) { return !x.disabled && x.offsetParent; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
 
   // ---------- login ----------
   function authForm(kind) {
@@ -67,7 +82,7 @@
       if (kind === "login") { alt.append(link("Forgot password?", function () { authForm("reset"); }), " · ", "New here? ", link("Sign up", function () { authForm("signup"); })); }
       else alt.append(kind === "signup" ? "Have an account? " : "", link(kind === "signup" ? "Log in" : "Back to log in", function () { authForm("login"); }));
       b.appendChild(alt);
-      if (kind === "signup") b.appendChild(el("p", "fine", "By signing up you agree that we store your resume text in your account so you can come back to it. Delete it any time from the account menu."));
+      if (kind === "signup") b.appendChild(el("p", "fine", "By signing up you agree that we store your resume in your account (its text, and a copy of your Word file if you upload one, so it can be rebuilt in your own format). Only you can read it. Delete it any time from the account menu."));
     });
     function showErr(x) { var e = $("modal-body").querySelector(".form__err"); if (e) e.textContent = x.message; }
   }
@@ -97,31 +112,44 @@
       var del = el("button", "btn btn--wide btn--danger", "Delete my account and data"); del.type = "button";
       del.addEventListener("click", function () {
         if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Click again to delete everything. This can't be undone."; return; }
-        busy(del, A.deleteAll()).then(function () { closeModal(); toast("Your account and data are deleted."); }, function (e) { del.textContent = e.message; });
+        pending = null; clearTimeout(saveSoon.t); st.blocked = true;
+        busy(del, A.deleteAll()).then(function () { closeModal(); toast("Your account and data are deleted."); }, function (e) { st.blocked = false; del.textContent = e.message; });
       });
       b.append(out, del);
     });
   });
 
   // ---------- start ----------
-  import(new URL("auth.js?v=1", here).href).then(function (mod) {
+  import(new URL("auth.js?v=3", here).href).then(function (mod) {
     A = mod;
     if (A.mode === "off") { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-cta").hidden = true; return; }
     if (A.mode === "mock") $("devnote").hidden = false;
-    return A.start(onUser);
+    return A.start(onUser, function (e) { toast(e.message); });
   }).catch(function (e) { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-off").textContent = "Couldn't load login (" + e.message + "). Check your connection and refresh."; $("gate-cta").hidden = true; });
 
   function onUser(u) {
-    if (!st.user || !u || st.user.uid !== u.uid) { pending = null; clearTimeout(saveSoon.t); retargetN++; var keepJobs = st.jobs; st = blank(); st.jobs = keepJobs; $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = ""; }
+    if (u && st.user && st.user.uid === u.uid && st.loadedFor === u.uid) { st.user = u; greet(u); return; } // e.g. the name was just set
+    if (!st.user || !u || st.user.uid !== u.uid) {
+      if (!$("modal").hidden) closeModal(); // a dialog for the last person must not act on the next
+      pending = null; clearTimeout(saveSoon.t); retargetN++; var keepJobs = st.jobs; st = blank(); st.jobs = keepJobs;
+      $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = "";
+      // nothing the last person typed stays on screen
+      ["paste", "job-link"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+      $("drop-msg").textContent = ""; $("bot-log").textContent = ""; $("bot").hidden = true;
+      if ($("loadfail")) $("loadfail").remove();
+    }
     st.user = u;
     $("gate").hidden = !!u; $("app").hidden = !u; $("acct").hidden = !u; $("bot-btn").hidden = !u;
     if (!u) { $("gate-cta").hidden = false; return; }
-    $("acct").textContent = (u.name || u.email || "?").charAt(0).toUpperCase();
-    $("acct").title = u.email;
-    $("hello").textContent = "Hi" + (u.name ? ", " + u.name.split(" ")[0] : "") + " 👋";
+    greet(u);
     loadAll();
   }
 
+  function greet(u) {
+    $("acct").textContent = (u.name || u.email || "?").charAt(0).toUpperCase();
+    $("acct").title = u.email;
+    $("hello").textContent = "Hi" + (u.name ? ", " + u.name.split(" ")[0] : "") + " 👋";
+  }
   function loadAll() {
     var who = st.user && st.user.uid;
     Promise.all([A.get("data/resume"), A.list("versions"), A.get("data/answers")]).then(function (r) {
@@ -140,10 +168,20 @@
         }).catch(function () {});
       }
       if (r[2] && r[2].json) st.answers = JSON.parse(r[2].json);
+      st.blocked = false; st.loadedFor = who;
       pickupHash();
       showResume();
       drawBuckets();
-    }).catch(function (e) { toast("Couldn't load your data: " + e.message); });
+    }).catch(function (e) {
+      if (!st.user || st.user.uid !== who) return;
+      // looks like an empty account otherwise, and the next upload would overwrite the real one
+      st.blocked = true; $("start").hidden = true; $("work").hidden = true;
+      var box = $("loadfail") || el("div", "loadfail"); box.id = "loadfail"; box.textContent = "";
+      box.appendChild(el("p", null, "Couldn't load your saved resume (" + e.message + "). Nothing was changed."));
+      var again = el("button", "btn btn--solid", "Try again"); again.type = "button";
+      again.addEventListener("click", function () { box.remove(); $("start").hidden = false; loadAll(); });
+      box.appendChild(again); $("app").insertBefore(box, $("app").firstChild);
+    });
   }
 
   // a job sent from the job list (#job=greenhouse/acme/123)
@@ -159,7 +197,7 @@
         if (!b) { b = newBucket(guessBucket(j.title)); }
         b.jobs.push(slim(j)); saveBucket(b);
       }
-      st.target = b.id; drawBuckets();
+      st.target = b.id; drawBuckets(); drawTarget();
       if (st.R) retarget();
       toast("Added \"" + j.title + "\" to the bucket " + b.name);
     }, function (e) { toast("Couldn't read that job: " + e.message); });
@@ -191,8 +229,13 @@
   function take(f) {
     if (f.size > 8e6) { toast("That file is over 8 MB. Use a smaller PDF or Word file."); return; }
     drop.classList.add("is-busy"); $("drop-msg").textContent = "Reading " + f.name + "…";
-    S.readFile(f).then(function (src) { drop.classList.remove("is-busy"); $("drop-msg").textContent = ""; useSource(src, f); }, function (e) {
-      drop.classList.remove("is-busy"); $("drop-msg").textContent = "Couldn't read it: " + e.message + ".";
+    var who = st.user && st.user.uid;
+    S.readFile(f).then(function (src) {
+      drop.classList.remove("is-busy"); $("drop-msg").textContent = "";
+      if (!st.user || st.user.uid !== who) return;
+      useSource(src, f);
+    }, function (e) {
+      drop.classList.remove("is-busy"); $("drop-msg").textContent = "Couldn't read it: " + readErr(e) + ".";
     });
   }
 
@@ -204,16 +247,39 @@
     if (had.length) toast("Your buckets will be tailored again from the new resume.");
   }
 
-  function useSource(src, f) {
+  function readErr(e) {
+    var m = (e && e.message) || "unknown error";
+    if (/password/i.test(m)) return "the PDF is password-protected. Remove the password (open it and print to PDF) and upload that";
+    if (/import|fetch|network|load/i.test(m)) return "the PDF reader couldn't load. Check your connection, or upload the Word file instead";
+    return m;
+  }
+  function useSource(src, f, sure) {
+    if (st.blocked) { toast("Your saved resume hasn't loaded yet. Try again first."); return; }
     var R = S.parse(src);
-    if (!R.sections.length) { toast("We couldn't find any sections. Check that the file has headings like Experience and Education."); }
+    // nothing usable: keep what's saved instead of replacing it with a blank
+    if (!R.sections.length || (src.chars != null && src.chars < 250)) {
+      var msg = src.chars != null && src.chars < 250 ? "We could read almost no text in this file. It may be a scanned image. Export it again as a text PDF (Word or Google Docs: File → Download → PDF), or upload the .docx." : "We couldn't find any sections. Check that the file has headings like Experience and Education.";
+      $("drop-msg").textContent = msg; toast("Nothing was changed. " + msg.split(".")[0] + "."); return;
+    }
+    var tailored = st.buckets.filter(function (b) { return b.R; }).length;
+    if (st.base && tailored && !sure) {
+      modal(function (b) {
+        b.appendChild(el("h2", "modal__title", "Replace your resume?"));
+        b.appendChild(el("p", "modal__lede", tailored + (tailored === 1 ? " bucket has" : " buckets have") + " its own tailored version. They'll be tailored again from the new resume, and the old versions can't be brought back."));
+        var go = el("button", "btn btn--solid", "Replace"), no = el("button", "btn", "Keep my current resume"); go.type = no.type = "button";
+        go.addEventListener("click", function () { closeModal(); useSource(src, f, true); }); no.addEventListener("click", closeModal);
+        var row = el("div", "row"); row.append(go, no); b.appendChild(row);
+      });
+      return;
+    }
+    var who = st.user && st.user.uid;
     S.bind(src, R);
     flush(); freshBase();
     src.id = "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     st.src = src; st.base = R; st.R = clone(R); st.history = []; st.skipped = {};
     st.tpl = st.baseTpl = src.kind === "docx" ? "own" : "mit";
-    saveBase();
-    if (src.kind === "docx" && f && f.size < 700000) f.arrayBuffer().then(function (b) { return A.put("data/original", { name: f.name, b64: bufToB64(b), srcId: src.id }); }).catch(function () {});
+    status(saveBase());
+    if (src.kind === "docx" && f && f.size < 700000) f.arrayBuffer().then(function (b) { if (!st.user || st.user.uid !== who) return; return A.put("data/original", { name: f.name, b64: bufToB64(b), srcId: src.id }); }).catch(function () { src.storeFailed = true; });
     else A.del("data/original").catch(function () {});
     showResume();
     celebrate();
@@ -304,7 +370,7 @@
       A.del("data/original").catch(function () {});
       st.src = { kind: "new", warn: {}, pages: null, chars: 9999 }; st.base = R; st.R = clone(R); st.tpl = st.baseTpl = fresher ? "fresher" : "modern"; st.history = []; st.answers = {};
       box.hidden = true;
-      saveBase(); showResume(); setEdit(true);
+      status(saveBase()); showResume(); setEdit(true);
       toast("Done. Click any text in the preview to change it.");
     });
   }
@@ -336,7 +402,7 @@
   }
   $("tpl").addEventListener("change", function () { st.tpl = $("tpl").value; if (!st.target) st.baseTpl = st.tpl; fillTemplates(); draw(); saveSoon(); });
   $("tpl-all").addEventListener("click", function () { gallery(); });
-  $("paper-size").addEventListener("change", function () { st.paper = $("paper-size").value; draw(); saveSoon(); });
+  $("paper-size").addEventListener("change", function () { st.paper = $("paper-size").value; draw(); saveSoon(); if (st.target) status(saveBase()); });
 
   function gallery() {
     modal(function (b) {
@@ -371,12 +437,14 @@
 
   var retargetN = 0;
   function retarget() {
+    var a = document.activeElement; if (a && a.dataset && a.dataset.f && paper.contains(a)) { commit(a); a.blur(); }
     flush();
     var n = ++retargetN;
     var b = bucket(st.target);
     st.R = b && b.R ? clone(b.R) : clone(st.base);
     st.tpl = b ? (b.tpl || st.baseTpl || st.tpl) : (st.baseTpl || st.tpl);
     st.history = []; st.skipped = {};
+    draw(); // so nothing is typed into the old version's preview
     $("version").textContent = b ? "Version for " + b.name : "Main resume";
     $("reset-v").hidden = !b; $("reset-sep").hidden = !b;
     fillTemplates();
@@ -437,7 +505,8 @@
     } else $("match-card").hidden = !(b && b.jobs.length);
 
     // questions
-    var qs = S.questions(st.match).filter(function (k) { return !st.answers[k.label]; });
+    // "yes" elsewhere but missing in this version: ask again so it can be added here too
+    var qs = S.questions(st.match).filter(function (k) { return !st.answers[k.label] || st.answers[k.label] === "yes"; });
     $("ask-card").hidden = !qs.length;
     var ask = $("ask"); ask.textContent = "";
     qs.forEach(function (k) {
@@ -447,6 +516,8 @@
       [["yes", "Yes, add it"], ["learning", "Learning it"], ["no", "No"]].forEach(function (x) {
         var btn = el("button", "btn btn--sm" + (x[0] === "yes" ? " btn--solid" : ""), x[1]); btn.type = "button";
         btn.addEventListener("click", function () {
+          if (li.classList.contains("is-gone")) return; // a double click
+          Array.prototype.forEach.call(li.querySelectorAll("button"), function (y) { y.disabled = true; });
           st.answers[k.label] = x[0]; saveAnswers();
           if (x[0] === "yes") { snapshot(); S.addSkill(st.R, k.label); toast(k.label + " added to your skills. Add a bullet that shows where you used it, if you can."); draw(); saveSoon(); }
           else learnModal(k.label, x[0]);
@@ -476,12 +547,12 @@
       }
       var row = el("div", "row");
       var ok = el("button", "btn btn--sm btn--solid", "Accept"), no = el("button", "btn btn--sm", "Skip"); ok.type = no.type = "button";
-      ok.addEventListener("click", function () { snapshot(); s.apply(st.R); c.classList.add("is-gone"); setTimeout(function () { draw(); analyse(); saveSoon(); }, 220); });
-      no.addEventListener("click", function () { st.skipped[key(s)] = 1; c.classList.add("is-gone"); setTimeout(analyse, 220); });
+      ok.addEventListener("click", function () { if (c.classList.contains("is-gone")) return; ok.disabled = no.disabled = true; sg = sg.filter(function (x) { return x !== s; }); snapshot(); s.apply(st.R); c.classList.add("is-gone"); setTimeout(function () { draw(); analyse(); saveSoon(); }, 220); });
+      no.addEventListener("click", function () { if (c.classList.contains("is-gone")) return; ok.disabled = no.disabled = true; sg = sg.filter(function (x) { return x !== s; }); st.skipped[key(s)] = 1; c.classList.add("is-gone"); setTimeout(analyse, 220); });
       row.append(ok, no); c.appendChild(row); box.appendChild(c);
     });
     $("sug-all").hidden = sg.length < 2;
-    $("sug-all").onclick = function () { snapshot(); sg.forEach(function (s) { s.apply(st.R); }); draw(); analyse(); saveSoon(); toast("Applied " + sg.length + " suggestions. Undo brings them back."); };
+    $("sug-all").onclick = function () { if (!sg.length) return; var all = sg; sg = []; snapshot(); all.forEach(function (s) { s.apply(st.R); }); draw(); analyse(); saveSoon(); toast("Applied " + all.length + " suggestions. Undo brings them back."); };
     draw();
   }
   function key(s) { return s.kind + ":" + s.title + ":" + (s.before || "").slice(0, 40); }
@@ -490,6 +561,8 @@
   var paper = $("paper");
   function draw() {
     if (!st.R) return;
+    var a = document.activeElement;
+    if (a && a.dataset && a.dataset.f && paper.contains(a)) commit(a); // keep what's being typed
     paper.textContent = "";
     var tpl = st.tpl === "own" ? "own" : st.tpl;
     var cv = S.render(st.R, tpl, { edit: st.editing });
@@ -502,6 +575,9 @@
   function fit() {
     var wrap = $("paper-wrap"); if (!wrap.offsetWidth) return;
     var P = S.PAPER[st.paper], sc = Math.min(1, wrap.clientWidth / P[0]);
+    // on a phone the shrunk page is too small to edit: edit at full size and scroll sideways
+    if (st.editing && sc < .7) sc = 1;
+    wrap.style.overflowX = sc === 1 && wrap.clientWidth < P[0] ? "auto" : "";
     paper.style.width = P[0] + "px"; paper.style.transform = "scale(" + sc + ")";
     var h = Math.max(P[1], paper.scrollHeight);
     wrap.style.height = h * sc + "px";
@@ -524,7 +600,8 @@
   function editable(cv) {
     Array.prototype.forEach.call(cv.querySelectorAll("[data-f]"), function (n) {
       n.contentEditable = "true"; n.spellcheck = true;
-      n.addEventListener("focus", function () { n.dataset.before = n.textContent; });
+      n.addEventListener("focus", function () { n.dataset.before = n.textContent; n.dataset.snapped = ""; });
+      n.addEventListener("input", function () { clearTimeout(n.t); n.t = setTimeout(function () { commit(n, true); }, 400); });
       n.addEventListener("keydown", function (e) {
         if (e.key === "Enter" && /:b:\d+$/.test(n.dataset.f)) { e.preventDefault(); commit(n); addBullet(n.dataset.f); }
         else if (e.key === "Enter") { e.preventDefault(); n.blur(); }
@@ -557,7 +634,9 @@
     cv.querySelector(".cv__head").appendChild(c);
     cv.appendChild(addSec);
   }
-  function mini(t, label, fn) { var b = el("button", "mini", t); b.type = "button"; b.title = label; b.setAttribute("aria-label", label); b.contentEditable = "false"; b.addEventListener("mousedown", function (e) { e.preventDefault(); }); b.addEventListener("click", fn); return b; }
+  function mini(t, label, fn) { var b = el("button", "mini", t); b.type = "button"; b.title = label; b.setAttribute("aria-label", label); b.contentEditable = "false"; b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () { var a = document.activeElement; if (a && a.dataset && a.dataset.f && paper.contains(a)) commit(a); fn(); });
+    return b; }
   function focusLast(id, k) { var n = paper.querySelectorAll('[data-f^="s:' + id + ':e:' + k + ':b:"]'); if (n.length) n[n.length - 1].focus(); }
   function move(s, d) { var i = st.R.sections.indexOf(s), j = i + d; if (j < 0 || j >= st.R.sections.length) return; snapshot(); st.R.sections.splice(i, 1); st.R.sections.splice(j, 0, s); draw(); analyse(); saveSoon(); }
   function addBullet(path) {
@@ -565,11 +644,14 @@
     snapshot(); s.entries[k].bullets.splice(j + 1, 0, { t: "" }); draw();
     var n = paper.querySelector('[data-f="s:' + p[1] + ':e:' + k + ':b:' + (j + 1) + '"]'); if (n) n.focus();
   }
-  function commit(n) {
+  // live: while typing, so nothing is lost if the tab closes; an emptied field is removed only on blur
+  function commit(n, live) {
+    clearTimeout(n.t);
     var v = n.textContent.replace(/\s+/g, " ").trim(), p = n.dataset.f.split(":");
     if (n.dataset.before === n.textContent) return;
+    if (live && !v) return;
     n.dataset.before = n.textContent;
-    snapshot();
+    if (!n.dataset.snapped) { snapshot(); n.dataset.snapped = live ? "1" : ""; }
     var R = st.R;
     if (p[0] === "name") R.name = v;
     else if (p[0] === "headline") R.headline = v === "Headline (optional)" ? "" : v;
@@ -610,7 +692,7 @@
   function flush() {
     clearTimeout(saveSoon.t);
     var w = pending; pending = null;
-    if (!w || !st.user) return;
+    if (!w || !st.user || st.blocked) return;
     var b = bucket(w.target), p;
     if (w.target && !b) return;
     if (b) {
@@ -620,9 +702,17 @@
     } else { st.base = clone(w.R); st.baseTpl = w.tpl; p = saveBase(); }
     Promise.resolve(p).then(function () { $("saved").textContent = "Saved"; }, function (e) { $("saved").textContent = "Not saved: " + e.message; });
   }
-  window.addEventListener("pagehide", flush);
+  function leaving() { var a = document.activeElement; if (a && a.dataset && a.dataset.f && paper.contains(a)) commit(a, true); flush(); }
+  window.addEventListener("pagehide", leaving);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") leaving(); });
+  // every write says whether it worked
+  function status(p) {
+    $("saved").textContent = "Saving…";
+    return Promise.resolve(p).then(function (v) { $("saved").textContent = "Saved"; return v; }, function (e) { $("saved").textContent = "Not saved: " + ((e && e.message) || "error") + ". Check your connection."; toast("Not saved. Check your connection and try again."); });
+  }
   function saveAnswers() { A.put("data/answers", { json: JSON.stringify(st.answers) }).catch(function () {}); }
   function saveBase() {
+    if (st.blocked) return Promise.reject(new Error("your saved resume hasn't loaded"));
     var s = st.src || {};
     return A.put("data/resume", { json: JSON.stringify({ R: st.base, tpl: st.baseTpl || st.tpl, paper: st.paper, kind: s.kind, warn: s.warn, pages: s.pages, chars: s.chars, srcId: s.id || null }) });
   }
@@ -638,12 +728,13 @@
       if (st.src.kind === "docx" && st.src.xml) {
         var ex; try { ex = S.exportDocx(st.src, st.R); } catch (e) { ex = { gaps: ["your changes (the Word file couldn't be rebuilt: " + e.message + ")"] }; }
         opts.appendChild(dlopt("Word (.docx), your own format", "Your file with your changes, same fonts and layout. To make a PDF: open it in Word or Google Docs → File → Download / Save as → PDF.", function () {
-          S.download(S.exportDocx(st.src, st.R).blob, name + suffix + ".docx"); after();
+          try { S.download(S.exportDocx(st.src, st.R).blob, name + suffix + ".docx"); after(); }
+          catch (e) { toast("The Word file couldn't be rebuilt (" + e.message + "). Use a PDF below instead."); }
         }));
         if (ex.gaps.length) opts.appendChild(el("p", "fine warnline", "Not in the Word file: " + ex.gaps.slice(0, 5).join("; ") + (ex.gaps.length > 5 ? "…" : "") + ". Add those in Word yourself, or use a PDF template below, which has everything."));
       }
-      else if (st.src.kind === "docx") opts.appendChild(el("p", "fine", "Your original Word file isn't stored in this session (it was over 700 KB), so it can't be rebuilt. Upload it again to download in your own format."));
-      opts.appendChild(dlopt("PDF" + (st.tpl === "own" ? " (MIT-style classic look)" : " (" + tpl.name + ")"), "A text PDF that every ATS can read. Your browser's print window opens: choose \"Save as PDF\" as the printer.", function () {
+      else if (st.src.kind === "docx") opts.appendChild(el("p", "fine", st.src.files === undefined && st.src.id && !st.src.storeFailed ? "Your original Word file is still loading, or wasn't stored (files over 700 KB aren't). Wait a moment and open Download again, or upload the file again." : "Your original Word file isn't stored, so it can't be rebuilt in your own format. Upload it again to get the Word download."));
+      opts.appendChild(dlopt("PDF" + (st.tpl === "own" ? " (MIT-style classic look)" : " (" + tpl.name + ")"), "A text PDF that every ATS can read. Your browser's print window opens: choose \"Save as PDF\" (on iPhone: Share → Save to Files).", function () {
         S.print(st.R, st.tpl === "own" ? "mit" : st.tpl, st.paper, name + suffix); closeModal(); setTimeout(after, 1200);
       }));
       opts.appendChild(dlopt("Plain text", "For application forms that ask you to paste your resume.", function () {
@@ -771,7 +862,7 @@
   // ---------- buckets ----------
   function bucket(id) { return st.buckets.filter(function (b) { return b.id === id; })[0]; }
   function newBucket(name) { var b = { id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name, jobs: [], made: Date.now() }; st.buckets.push(b); return b; }
-  function saveBucket(b) { var c = Object.assign({}, b); delete c.id; return A.put("versions/" + b.id, { kind: "bucket", json: JSON.stringify(c) }); }
+  function saveBucket(b) { if (st.blocked) return Promise.reject(new Error("your saved data hasn't loaded")); var c = Object.assign({}, b); delete c.id; return A.put("versions/" + b.id, { kind: "bucket", json: JSON.stringify(c) }); }
   function dropBucket(b) {
     flush();
     st.buckets.splice(st.buckets.indexOf(b), 1);
@@ -785,7 +876,7 @@
     var k = boardOf(v);
     var go = $("job-add");
     if (!k) {
-      if (v.length > 300) { var j = { key: "text/" + Date.now(), board: "text", title: v.split("\n")[0].slice(0, 80), company: "Pasted job", text: v }; st.jobs[j.key] = j; addTo(j); }
+      if (v.length > 300) { var j = { key: "text/" + Date.now(), board: "text", title: v.split("\n")[0].slice(0, 80), company: "Pasted job", text: v.slice(0, 30000) }; st.jobs[j.key] = j; addTo(j); }
       else $("job-msg").textContent = "That link isn't a Greenhouse, Lever or Ashby job. Paste the job description text instead (the whole thing).";
       return;
     }
@@ -798,7 +889,7 @@
     else if (sel === "__new") { b = newBucket("New bucket " + (st.buckets.length + 1)); toast("Click the bucket's name to rename it."); }
     else b = bucket(sel);
     if (b.jobs.some(function (x) { return x.key === j.key; })) { toast("Already in " + b.name); return; }
-    b.jobs.push(slim(j)); saveBucket(b);
+    b.jobs.push(slim(j)); status(saveBucket(b));
     $("job-link").value = "";
     drawBuckets(); drawTarget();
     toast("Added to " + b.name);
@@ -844,7 +935,7 @@
       var ul = el("ul", "bjobs");
       b.jobs.forEach(function (j, k) {
         var li = el("li");
-        var a = el("a", null, j.title); a.href = j.url || "#"; a.target = "_blank"; a.rel = "noopener";
+        var a = el("a", null, j.title); a.href = web(j.url); a.target = "_blank"; a.rel = "noopener";
         li.append(a, el("span", "muted", " · " + j.company));
         var mv = el("select", "mini-sel"); mv.setAttribute("aria-label", "Move to bucket");
         var o0 = el("option", null, "Move…"); o0.value = ""; mv.appendChild(o0);
@@ -913,7 +1004,7 @@
         qbox.appendChild(ul);
       }).catch(function () {});
       var row = el("div", "row");
-      var open = el("a", "btn btn--solid", "Open the application ↗"); open.href = j.board === "ashby" && j.url ? j.url.replace(/\/?$/, "/application") : (j.url || "#"); open.target = "_blank"; open.rel = "noopener";
+      var open = el("a", "btn btn--solid", "Open the application ↗"); open.href = web(j.board === "ashby" && j.url ? j.url.replace(/\/?$/, "/application") : j.url); open.target = "_blank"; open.rel = "noopener";
       var done = el("button", "btn", j.applied ? "Not applied yet" : "I applied"); done.type = "button";
       done.addEventListener("click", function () { j.applied = j.applied ? null : Date.now(); saveBucket(b); drawApply(); if (j.applied) toast("Nice! Check your email for the confirmation (and spam)."); });
       row.append(open, done); body.appendChild(row);
@@ -997,7 +1088,7 @@
         if (!b.isConnected) return;
         var d = S.demand(D, label, st.R ? S.haveTags(st.R, D.tags) : {}, S.myCountry());
         [f2, f3].forEach(function (f) { f.classList.remove("learn__fact--load"); });
-        if (!d) { f2.remove(); f3.remove(); note.textContent = "We don't count this skill across the job list yet. Your bucket's jobs ask for it."; return; }
+        if (!d) { f2.remove(); f3.remove(); note.textContent = st.match ? "We don't count this skill across the job list yet. Your bucket's jobs ask for it." : "We don't count this skill across the job list yet."; return; }
         f2.querySelector("b").textContent = d.need.toLocaleString("en-US");
         f2.querySelector("span").textContent = "of " + d.total.toLocaleString("en-US") + " open jobs on Freshroles ask for it" + (d.country ? " (" + d.here.toLocaleString("en-US") + " of them open to " + d.country + ")" : "");
         if (d.has) { f3.querySelector("b").textContent = "✓"; f3.querySelector("span").textContent = "your resume already shows it"; }
@@ -1067,6 +1158,7 @@
     var c = el("div", "confetti"); for (var i = 0; i < 18; i++) { var p = el("i"); p.style.setProperty("--x", (Math.random() * 2 - 1).toFixed(2)); p.style.setProperty("--d", (i * 25) + "ms"); p.style.setProperty("--h", Math.floor(Math.random() * 360)); c.appendChild(p); }
     document.body.appendChild(c); setTimeout(function () { c.remove(); }, 1600);
   }
+  function web(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
   function clone(x) { return x ? JSON.parse(JSON.stringify(x)) : x; }
   function bufToB64(b) { var u = new Uint8Array(b), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
   function b64ToBuf(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; }
