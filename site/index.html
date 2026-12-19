@@ -12,6 +12,8 @@
       var t; try { t = localStorage.getItem("fr_theme"); } catch (e) {}
       if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.content = t === "dark" ? "#141110" : "#ffffff";
     })();
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -23,7 +25,7 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/freshroles/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/freshroles/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=14">
+  <link rel="stylesheet" href="assets/style.css?v=15">
 </head>
 <body>
   <header class="top">
