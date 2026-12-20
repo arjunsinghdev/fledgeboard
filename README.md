@@ -10,7 +10,7 @@ Fledgeboard was called Freshroles until December 2026. It was renamed because an
 
 ## Why
 
-Job boards are full of reposts, expired listings and recruiter spam, and most hide the two things people filter on first: **pay** and **visa sponsorship**. But most companies hire through software such as Greenhouse, Lever, Ashby or SmartRecruiters, which publishes each company's openings as public data. Fledgeboard reads that data directly, every day.
+Job boards are full of reposts, expired listings and recruiter spam, and most hide the two things people filter on first: **pay** and **visa sponsorship**. But most companies hire through software such as Greenhouse, Lever, Ashby, Teamtailor or Keka, which publishes each company's openings as public data. Fledgeboard reads that data directly, every day.
 
 - **Straight from the company.** Every listing opens the company's own application page.
 - **What the jobs ask for.** For any search, the page shows the skills those jobs name most, so you know what to learn and what to put on your resume.
@@ -20,7 +20,7 @@ Job boards are full of reposts, expired listings and recruiter spam, and most hi
 - **Freshers, remote, YC startups, small teams.** One tap each.
 - **Plain-words search.** "remote python intern india" is read as a search for python with remote, internship and India as filters.
 - **Shareable searches.** Every filter is in the URL.
-- **Alerts without an account.** RSS feeds for new jobs.
+- **Alerts without an account.** Save a search and the site shows what's new in it on your next visit. For email, there is an RSS feed for every country, every kind of job and both together (`site/feeds/index.json` lists them); a free service such as Blogtrottr turns one into a daily email.
 - **Pip, the helper.** Ask "how many startups are hiring?" and then just "in India": it counts today's jobs and remembers what the conversation is about. It is rules and counting, not an AI, and nothing leaves the browser.
 
 ## How it works
@@ -30,13 +30,20 @@ companies/companies.json ──► crawl (Go, 12 boards at a time) ──► ext
         ▲                    Greenhouse · Lever · Ashby           level, role, region,     site/feeds/*.xml
    discover (finds each       SmartRecruiters · Pinpoint           remote, visa, salary, tech
    company's job board)       Workable · Recruitee · Personio
+                              Teamtailor · Keka · Kula · Gem
+                              Breezy · Rippling · Recruiterbox
+                              BambooHR
 ```
 
 - **Go, no dependencies.** One command crawls every board, extracts the fields with tested rules, and writes a compact dataset and RSS feeds.
 - **Static site.** The browser downloads the dataset and filters it locally, so searches are instant and hosting is free. The data comes in pieces, newest first: `meta.json` describes the dataset, `jobs-0.json` holds the newest 2,000 jobs and each later file 10,000 more, so results show before everything has arrived. Pieces that hold only jobs open for more than 60 days are fetched when someone asks for those jobs. `jobs.json` is the whole dataset in one file.
 - **GitHub Actions** runs the tests, the crawl and the deploy every day. Yesterday's published `jobs.json` is the only state. It keeps the first-seen date of jobs whose board gives none, so no database is needed.
-- **SmartRecruiters** lists jobs without their text, so each posting is read once (up to 12,000 a run) and remembered; until then a job shows without salary or skills, marked "Details not read yet".
+- **SmartRecruiters, Kula, Breezy, Rippling and BambooHR** list jobs without their text, so each posting is read once (up to 6,000 a run for each system) and remembered; until then a job shows without salary or skills, marked "Details not read yet".
 - A board that fails for a day keeps yesterday's jobs on the site. If more than 20% of boards fail, or the job count drops below 70% of yesterday's, nothing is published and the old data stays up.
+
+## Interview practice
+
+[Fledgeboard Interview](https://fledgeboard-interview.web.app) is a separate, free site where Pip interviews you out loud, from your resume and a job, and then shows what to fix. Each Greenhouse, Lever and Ashby job here links to it with "Practise the interview". It is not part of this repository.
 
 ## Resume tools
 

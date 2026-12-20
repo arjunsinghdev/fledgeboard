@@ -206,7 +206,7 @@ select.chip { padding-right: 8px; max-width: 100%; }
 .job__logo { position: relative; }
 .job__logo--img { background: #fff !important; border: 1px solid var(--line); color: transparent; }
 .job__logo img { position: absolute; inset: 0; margin: auto; width: 30px; height: 30px; object-fit: contain; }
-.job__title { grid-area: title; margin: 0; font-size: 1.04rem; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
+.job__title { grid-area: title; margin: 0; overflow-wrap: anywhere; font-size: 1.04rem; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
 .job__title a { text-decoration: none; }
 /* the whole card opens the posting */
 .job__title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
@@ -234,6 +234,7 @@ select.chip { padding-right: 8px; max-width: 100%; }
 .tag--fresher { background: var(--tint); color: var(--accent); }
 .tag--stale { color: var(--warn); }
 .job__tailor { position: relative; z-index: 1; margin-left: auto; padding: 2px 4px; color: var(--muted); font-size: .8rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .2s; }
+.job__tailor--iv { margin-left: 4px; }
 .job__tailor:hover { color: var(--accent); text-decoration-color: currentColor; }
 .job__age2 { display: none; }
 @media (hover: none) { .job__go { display: none; } }
@@ -259,6 +260,18 @@ select.chip { padding-right: 8px; max-width: 100%; }
 .skill:hover { border-color: var(--accent); }
 .skill span { position: relative; }
 .skill__pct { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 550; }
+.alerts__list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
+.alerts__list li { display: flex; align-items: center; gap: 4px; }
+.alerts__go { flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 8px; margin-left: -8px; border: 0; border-radius: 8px; background: none; color: var(--text); font-size: .88rem; text-align: left; cursor: pointer; }
+.alerts__go:hover { background: var(--panel2); }
+.alerts__t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.alerts__n { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .75rem; font-weight: 700; }
+.alerts__n.is-zero { background: none; color: var(--muted); font-weight: 500; padding: 2px 0; }
+.alerts__x { flex: none; width: 26px; height: 26px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 1.05rem; cursor: pointer; }
+.alerts__x:hover { background: var(--panel2); color: var(--text); }
+.alertbtn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.alertbtn .ic { width: 16px; height: 16px; vertical-align: -3px; stroke-width: 2.2; }
+.alertbtn:hover .ic--bell .ic__a { transform-origin: top; animation: ring .7s ease-in-out; }
 .hiring__list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
 .hiring__list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: 8px; background: none; text-align: left; font-size: .9rem; cursor: pointer; }
 .hiring__list button:hover { background: var(--panel2); color: var(--accent); }
@@ -272,8 +285,8 @@ select.chip { padding-right: 8px; max-width: 100%; }
   .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
   .filters, .list, .side { grid-area: auto; }
   .side { display: contents; }
-  .filters { order: 1; } .skills { order: 2; } .list { order: 3; } .hiring { order: 4; }
-  .skills, .hiring { margin-top: 12px; }
+  .filters { order: 1; } .alerts { order: 2; } .skills { order: 3; } .list { order: 4; } .hiring { order: 5; }
+  .alerts, .skills, .hiring { margin-top: 12px; }
   .skills { padding: 14px; }
   .skills .panel__lede, .skills .panel__fine { display: none; }
   .skills h2 { margin-bottom: 10px; font-size: .93rem; }
@@ -285,7 +298,7 @@ select.chip { padding-right: 8px; max-width: 100%; }
   .job__age { display: none; }
   .job__age2 { display: inline; }
   .bar { flex-direction: column; align-items: flex-start; gap: 2px; }
-  .bar__right { margin-left: -8px; }
+  .bar__right { margin-left: -8px; flex-wrap: wrap; max-width: calc(100% + 8px); }
   .job__logo { width: 40px; height: 40px; border-radius: 10px; }
 }
 
@@ -298,6 +311,9 @@ select.chip { padding-right: 8px; max-width: 100%; }
 .how__grid .ic { width: 40px; height: 40px; padding: 9px; border-radius: 11px; background: var(--tint); color: var(--accent); }
 .how__grid h3 { margin: 12px 0 6px; font-size: 1.02rem; }
 .how__grid p { margin: 0; color: var(--muted); font-size: .93rem; }
+.feedpick { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.feedpick select { flex: 1 1 140px; min-width: 0; }
+.feedpick__out { display: flex; align-items: center; gap: 10px; flex-basis: 100%; font-size: .88rem; }
 .feeds { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .feeds a { display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: .82rem; text-decoration: none; }
 .feeds a:hover { border-color: var(--accent); color: var(--accent); }
