@@ -1,6 +1,7 @@
 // Package ats reads open roles from the public job-board APIs that
-// Greenhouse, Lever and Ashby publish for companies to embed their careers
-// pages. They need no key and return only what the company already shows.
+// Greenhouse, Lever, Ashby, Workable and Recruitee publish for companies to
+// embed their careers pages. They need no key and return only what the
+// company already shows.
 package ats
 
 import (
@@ -12,6 +13,7 @@ import (
 	"io"
 	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -54,21 +56,39 @@ type Client struct {
 	Greenhouse string
 	Lever      string
 	Ashby      string
+	Workable   string
+	Recruitee  string // "{board}" is replaced by the board: each company has its own host
+
+	// Retries is how often a request refused with 429 or 503 is tried again;
+	// RetryWait is the pause when the server names none.
+	Retries   int
+	RetryWait time.Duration
+
+	mu   sync.Mutex
+	next map[string]time.Time // per host: when the next request may start
 }
+
+// hostGap spaces out requests to one host, so a crawl of thousands of small
+// boards stays polite however many workers run.
+const hostGap = 60 * time.Millisecond
 
 // NewClient returns a client with production URLs.
 func NewClient() *Client {
 	return &Client{
 		HTTP:       &http.Client{Timeout: 60 * time.Second},
-		UserAgent:  "freshroles/1.0 (+https://github.com/arjunsinghdev/freshroles)",
+		UserAgent:  "fledgeboard/1.0 (+https://github.com/arjunsinghdev/fledgeboard)",
 		Greenhouse: "https://boards-api.greenhouse.io",
 		Lever:      "https://api.lever.co",
 		Ashby:      "https://api.ashbyhq.com",
+		Workable:   "https://apply.workable.com",
+		Recruitee:  "https://{board}.recruitee.com",
+		Retries:    3,
+		RetryWait:  5 * time.Second,
 	}
 }
 
 // Supported lists the provider names Provider accepts.
-var Supported = []string{"greenhouse", "lever", "ashby"}
+var Supported = []string{"greenhouse", "lever", "ashby", "workable", "recruitee"}
 
 // Provider returns the provider with that name.
 func (c *Client) Provider(name string) (Provider, error) {
@@ -79,6 +99,10 @@ func (c *Client) Provider(name string) (Provider, error) {
 		return lever{c}, nil
 	case "ashby":
 		return ashby{c}, nil
+	case "workable":
+		return workable{c}, nil
+	case "recruitee":
+		return recruitee{c}, nil
 	}
 	return nil, fmt.Errorf("unknown ATS %q (supported: %s)", name, strings.Join(Supported, ", "))
 }
@@ -86,25 +110,85 @@ func (c *Client) Provider(name string) (Provider, error) {
 const maxBody = 96 << 20 // one huge board cannot exhaust memory
 
 func (c *Client) getJSON(ctx context.Context, url string, into any) error {
+	for attempt := 0; ; attempt++ {
+		wait, err := c.getOnce(ctx, url, into)
+		if wait == 0 || attempt >= c.Retries {
+			return err
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(wait):
+		}
+	}
+}
+
+// pace waits for this host's turn. Recruitee gives every company its own
+// host, so its boards never queue behind each other.
+func (c *Client) pace(ctx context.Context, host string) error {
+	c.mu.Lock()
+	if c.next == nil {
+		c.next = map[string]time.Time{}
+	}
+	now := time.Now()
+	at := c.next[host]
+	if at.Before(now) {
+		at = now
+	}
+	c.next[host] = at.Add(hostGap)
+	c.mu.Unlock()
+	if d := at.Sub(now); d > 0 {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(d):
+		}
+	}
+	return nil
+}
+
+// getOnce makes one request. A non-zero wait means the server asked us to
+// slow down and the request is worth trying again after that long.
+func (c *Client) getOnce(ctx context.Context, url string, into any) (wait time.Duration, err error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
-		return err
+		return 0, err
 	}
 	req.Header.Set("Accept", "application/json")
 	req.Header.Set("User-Agent", c.UserAgent)
+	if err := c.pace(ctx, req.URL.Host); err != nil {
+		return 0, err
+	}
 	resp, err := c.HTTP.Do(req)
 	if err != nil {
-		return err
+		return 0, err
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode == http.StatusNotFound {
-		return ErrBoardNotFound
+		return 0, ErrBoardNotFound
 	}
 	if resp.StatusCode != http.StatusOK {
 		b, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
-		return fmt.Errorf("GET %s: %s: %s", url, resp.Status, strings.TrimSpace(string(b)))
+		err = fmt.Errorf("GET %s: %s: %s", url, resp.Status, strings.TrimSpace(string(b)))
+		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
+			wait = c.RetryWait
+			if s, e := strconv.Atoi(resp.Header.Get("Retry-After")); e == nil && s > 0 {
+				wait = time.Duration(min(s, 20)) * time.Second
+			}
+			if wait <= 0 {
+				wait = time.Millisecond
+			}
+			// the whole host is asking for a pause, not just this board:
+			// every worker's next request to it waits too
+			c.mu.Lock()
+			if until := time.Now().Add(wait); c.next[req.URL.Host].Before(until) {
+				c.next[req.URL.Host] = until
+			}
+			c.mu.Unlock()
+		}
+		return wait, err
 	}
-	return json.NewDecoder(io.LimitReader(resp.Body, maxBody)).Decode(into)
+	return 0, json.NewDecoder(io.LimitReader(resp.Body, maxBody)).Decode(into)
 }
 
 // ---------- Greenhouse ----------
@@ -334,23 +418,193 @@ func ashbyInterval(s string) string {
 	return "year"
 }
 
+// ---------- Workable ----------
+
+type workable struct{ c *Client }
+
+func (workable) Name() string { return "workable" }
+
+func (w workable) Fetch(ctx context.Context, board string) ([]Job, error) {
+	var out struct {
+		Jobs []struct {
+			Title          string `json:"title"`
+			Shortcode      string `json:"shortcode"`
+			EmploymentType string `json:"employment_type"`
+			Telecommuting  bool   `json:"telecommuting"`
+			Department     string `json:"department"`
+			Function       string `json:"function"`
+			URL            string `json:"url"`
+			PublishedOn    string `json:"published_on"`
+			Country        string `json:"country"`
+			City           string `json:"city"`
+			State          string `json:"state"`
+			Locations      []struct {
+				Country string `json:"country"`
+				City    string `json:"city"`
+				Region  string `json:"region"`
+				Hidden  bool   `json:"hidden"`
+			} `json:"locations"`
+			Description string `json:"description"`
+		} `json:"jobs"`
+	}
+	url := fmt.Sprintf("%s/api/v1/widget/accounts/%s?details=true", w.c.Workable, pathEscape(board))
+	if err := w.c.getJSON(ctx, url, &out); err != nil {
+		return nil, err
+	}
+	jobs := make([]Job, 0, len(out.Jobs))
+	for _, j := range out.Jobs {
+		locs := []string{place(j.City, j.State, j.Country)}
+		for _, l := range j.Locations {
+			if !l.Hidden {
+				locs = append(locs, place(l.City, l.Region, l.Country))
+			}
+		}
+		dept := j.Department
+		if dept == "" {
+			dept = j.Function
+		}
+		jobs = append(jobs, Job{
+			ID: j.Shortcode, Title: strings.TrimSpace(j.Title), Department: CleanDepartment(dept),
+			Locations: dedupe(locs), Remote: j.Telecommuting, Employment: j.EmploymentType,
+			URL: j.URL, Description: HTMLToText(j.Description), PostedAt: parseDay(j.PublishedOn),
+		})
+	}
+	return jobs, nil
+}
+
+// ---------- Recruitee ----------
+
+type recruitee struct{ c *Client }
+
+func (recruitee) Name() string { return "recruitee" }
+
+func (r recruitee) Fetch(ctx context.Context, board string) ([]Job, error) {
+	var out struct {
+		Offers []struct {
+			ID             int64  `json:"id"`
+			Title          string `json:"title"`
+			Status         string `json:"status"`
+			Department     string `json:"department"`
+			Location       string `json:"location"`
+			Remote         bool   `json:"remote"`
+			EmploymentType string `json:"employment_type_code"`
+			CareersURL     string `json:"careers_url"`
+			Description    string `json:"description"`
+			Requirements   string `json:"requirements"`
+			PublishedAt    string `json:"published_at"`
+			Locations      []struct {
+				City    string `json:"city"`
+				State   string `json:"state"`
+				Country string `json:"country"`
+			} `json:"locations"`
+			Salary *struct {
+				Min      any    `json:"min"` // a number, a numeric string or null
+				Max      any    `json:"max"`
+				Period   string `json:"period"`
+				Currency string `json:"currency"`
+			} `json:"salary"`
+		} `json:"offers"`
+	}
+	// the board is part of the host name, which a "." or "_" cannot be in
+	if strings.ContainsAny(board, "._") {
+		return nil, ErrBoardNotFound
+	}
+	url := strings.ReplaceAll(r.c.Recruitee, "{board}", pathEscape(board)) + "/api/offers/"
+	if err := r.c.getJSON(ctx, url, &out); err != nil {
+		return nil, err
+	}
+	jobs := make([]Job, 0, len(out.Offers))
+	for _, j := range out.Offers {
+		if j.Status != "" && j.Status != "published" {
+			continue
+		}
+		locs := []string{j.Location}
+		for _, l := range j.Locations {
+			locs = append(locs, place(l.City, l.State, l.Country))
+		}
+		job := Job{
+			ID: fmt.Sprint(j.ID), Title: strings.TrimSpace(j.Title), Department: CleanDepartment(j.Department),
+			Locations: dedupe(locs), Remote: j.Remote, Employment: j.EmploymentType, URL: j.CareersURL,
+			Description: strings.TrimSpace(HTMLToText(j.Description) + "\n" + HTMLToText(j.Requirements)),
+			PostedAt:    parseDay(j.PublishedAt),
+		}
+		if s := j.Salary; s != nil {
+			lo, hi := number(s.Min), number(s.Max)
+			if hi > 0 && s.Currency != "" {
+				job.Salary = &Salary{Min: lo, Max: hi, Currency: strings.ToUpper(s.Currency), Interval: leverInterval(strings.ToLower(s.Period))}
+			}
+		}
+		jobs = append(jobs, job)
+	}
+	return jobs, nil
+}
+
+func number(v any) float64 {
+	switch n := v.(type) {
+	case float64:
+		return n
+	case string:
+		f, _ := strconv.ParseFloat(strings.TrimSpace(n), 64)
+		return f
+	}
+	return 0
+}
+
+// place joins the parts of a location that are set: "Paris, Île-de-France, France".
+func place(parts ...string) string {
+	var out []string
+	for _, p := range parts {
+		if p = strings.TrimSpace(p); p != "" {
+			out = append(out, p)
+		}
+	}
+	return strings.Join(out, ", ")
+}
+
+// parseDay reads the dates Workable ("2026-05-29") and Recruitee
+// ("2026-12-15 10:26:39 UTC") use.
+func parseDay(s string) time.Time {
+	for _, layout := range []string{"2006-01-02 15:04:05 MST", "2006-01-02"} {
+		if t, err := time.Parse(layout, s); err == nil {
+			return t.UTC()
+		}
+	}
+	return parseTime(s)
+}
+
 // ---------- detection ----------
 
+// Probed lists the providers Detect asks about a guessed board name. Workable
+// is left out because it throttles clients that ask for boards that do not
+// exist, and Recruitee because its short names mostly belong to a namesake
+// (clay.recruitee.com is a hotel group, not the software company). A board on
+// either has to be named: "workable:acme" in a candidates file.
+var Probed = []string{"greenhouse", "lever", "ashby"}
+
 // Detect finds which provider hosts a board. Companies that switched ATS
-// often leave an old, nearly empty board behind, so every provider is asked
-// and the board with the most jobs wins. It returns the jobs it read too.
+// often leave an old, nearly empty board behind, so every provider in Probed
+// is asked and the board with the most jobs wins. It returns the jobs it read too.
 func (c *Client) Detect(ctx context.Context, board string) (string, []Job, error) {
+	return c.DetectOn(ctx, Probed, board)
+}
+
+// DetectOn is Detect over the providers named.
+func (c *Client) DetectOn(ctx context.Context, providers []string, board string) (string, []Job, error) {
 	type hit struct {
 		jobs []Job
 		err  error
 	}
-	hits := make([]hit, len(Supported))
+	hits := make([]hit, len(providers))
 	var wg sync.WaitGroup
-	for i, name := range Supported {
+	for i, name := range providers {
 		wg.Add(1)
 		go func(i int, name string) {
 			defer wg.Done()
-			p, _ := c.Provider(name)
+			p, err := c.Provider(name)
+			if err != nil {
+				hits[i] = hit{nil, err}
+				return
+			}
 			jobs, err := p.Fetch(ctx, board)
 			hits[i] = hit{jobs, err}
 		}(i, name)
@@ -370,7 +624,7 @@ func (c *Client) Detect(ctx context.Context, board string) (string, []Job, error
 		}
 	}
 	if best >= 0 {
-		return Supported[best], hits[best].jobs, nil
+		return providers[best], hits[best].jobs, nil
 	}
 	if lastErr != nil {
 		return "", nil, lastErr

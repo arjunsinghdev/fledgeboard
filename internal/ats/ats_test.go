@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 func fake(t *testing.T) *Client {
@@ -30,10 +31,45 @@ func fake(t *testing.T) *Client {
 			{"compensationType":"Salary","interval":"1 YEAR","currencyCode":"USD","minValue":150000,"maxValue":180000}]}},
 			{"id":"a2","title":"Hidden","isListed":false}]}`))
 	})
+	mux.HandleFunc("/api/v1/widget/accounts/acme", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("details") != "true" {
+			t.Error("descriptions not requested")
+		}
+		w.Write([]byte(`{"name":"Acme","jobs":[{"title":" ML Engineer ","shortcode":"81B46579FE","employment_type":"Full-time",
+			"telecommuting":true,"department":"","function":"Engineering","url":"https://apply.workable.com/j/81B46579FE",
+			"published_on":"2026-05-29","country":"France","city":"Paris","state":"Île-de-France",
+			"locations":[{"country":"France","city":"Paris","region":"Île-de-France","hidden":false},
+			{"country":"Spain","city":"Madrid","region":"","hidden":false},{"country":"Peru","city":"Lima","hidden":true}],
+			"description":"<p>We use <b>PyTorch</b></p>"}]}`))
+	})
+	mux.HandleFunc("/recruitee/acme/api/offers/", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"offers":[{"id":2867588,"title":"Branch Manager","status":"published","department":"Operations",
+			"location":"Paris, France","remote":false,"employment_type_code":"fulltime_permanent",
+			"careers_url":"https://careers.acme.com/o/branch-manager","description":"<p>Lead the branch</p>",
+			"requirements":"<ul><li>5 years</li></ul>","published_at":"2026-12-15 10:26:39 UTC",
+			"locations":[{"city":"Paris","state":"","country":"France"},{"city":"Lyon","state":"","country":"France"}],
+			"salary":{"min":"50000","max":70000,"period":"year","currency":"eur"}},
+			{"id":2,"title":"No pay","status":"published","careers_url":"https://careers.acme.com/o/no-pay",
+			"salary":{"min":null,"max":null,"period":null,"currency":null}},
+			{"id":3,"title":"Closed","status":"archived"}]}`))
+	})
+	slow := 0
+	mux.HandleFunc("/v1/boards/busy/jobs", func(w http.ResponseWriter, r *http.Request) {
+		if slow++; slow < 3 {
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.Write([]byte(`{"jobs":[{"id":1,"title":"Late","absolute_url":"https://boards.greenhouse.io/busy/jobs/1"}]}`))
+	})
+	mux.HandleFunc("/v1/boards/down/jobs", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusTooManyRequests)
+	})
 	srv := httptest.NewServer(mux)
 	t.Cleanup(srv.Close)
 	c := NewClient()
-	c.Greenhouse, c.Lever, c.Ashby = srv.URL, srv.URL, srv.URL
+	c.Greenhouse, c.Lever, c.Ashby, c.Workable = srv.URL, srv.URL, srv.URL, srv.URL
+	c.Recruitee = srv.URL + "/recruitee/{board}"
+	c.RetryWait = time.Millisecond
 	return c
 }
 
@@ -69,8 +105,59 @@ func TestProviders(t *testing.T) {
 		t.Errorf("ashby salary: %+v", s)
 	}
 
+	wk, _ := c.Provider("workable")
+	jobs, err = wk.Fetch(ctx, "acme")
+	if err != nil || len(jobs) != 1 {
+		t.Fatal(jobs, err)
+	}
+	if j := jobs[0]; j.ID != "81B46579FE" || j.Title != "ML Engineer" || !j.Remote || j.Department != "Engineering" ||
+		j.Description != "We use PyTorch" || j.PostedAt.Format("2006-01-02") != "2026-05-29" ||
+		len(j.Locations) != 2 || j.Locations[0] != "Paris, Île-de-France, France" || j.Locations[1] != "Madrid, Spain" {
+		t.Errorf("workable: %+v", j)
+	}
+
+	rc, _ := c.Provider("recruitee")
+	jobs, err = rc.Fetch(ctx, "acme")
+	if err != nil || len(jobs) != 2 {
+		t.Fatalf("closed offers must be skipped: %v %v", jobs, err)
+	}
+	if j := jobs[0]; j.ID != "2867588" || j.URL != "https://careers.acme.com/o/branch-manager" || j.Remote ||
+		j.Description != "Lead the branch\n5 years" || j.PostedAt.Format("2006-01-02 15:04") != "2026-12-15 10:26" ||
+		len(j.Locations) != 2 || j.Salary == nil || j.Salary.Min != 50000 || j.Salary.Max != 70000 || j.Salary.Currency != "EUR" || j.Salary.Interval != "year" {
+		t.Errorf("recruitee: %+v %+v", j, j.Salary)
+	}
+	if jobs[1].Salary != nil {
+		t.Errorf("recruitee: null salary read as %+v", jobs[1].Salary)
+	}
+	for _, p := range []Provider{wk, rc} {
+		if _, err := p.Fetch(ctx, "nobody"); !errors.Is(err, ErrBoardNotFound) {
+			t.Errorf("%s: want not found, got %v", p.Name(), err)
+		}
+	}
+
+	if _, err := rc.Fetch(ctx, "a.b_c"); !errors.Is(err, ErrBoardNotFound) {
+		t.Errorf("recruitee: a name that cannot be a host is no board, got %v", err)
+	}
+
+	// a board that says "slow down" is tried again; one that keeps saying it fails
+	if jobs, err = gh.Fetch(ctx, "busy"); err != nil || len(jobs) != 1 {
+		t.Errorf("429 then 200: %v %v", jobs, err)
+	}
+	if _, err = gh.Fetch(ctx, "down"); err == nil || errors.Is(err, ErrBoardNotFound) {
+		t.Errorf("429 every time must be an error, not a missing board: %v", err)
+	}
+
 	if _, err := gh.Fetch(ctx, "nobody"); !errors.Is(err, ErrBoardNotFound) {
 		t.Errorf("want not found, got %v", err)
+	}
+	if name, _, err := c.DetectOn(ctx, Supported, "acme"); err != nil || name != "recruitee" {
+		t.Errorf("the board with the most jobs wins: %q %v", name, err)
+	}
+	if name, _, err := c.DetectOn(ctx, []string{"workable"}, "acme"); err != nil || name != "workable" {
+		t.Errorf("detect on one provider: %q %v", name, err)
+	}
+	if _, _, err := c.DetectOn(ctx, []string{"workable", "lever"}, "nobody"); !errors.Is(err, ErrBoardNotFound) {
+		t.Errorf("detect, no board: %v", err)
 	}
 	name, _, err := c.Detect(ctx, "acme")
 	if err != nil || name != "greenhouse" && name != "lever" && name != "ashby" {

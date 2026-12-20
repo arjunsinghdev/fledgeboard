@@ -195,6 +195,32 @@ func Regions(locations []string) int {
 	return mask
 }
 
+// reWorldwide is a location that says the job can be done from anywhere,
+// which also makes it remote. "Global" and "All locations" do not say that.
+var reWorldwide = regexp.MustCompile(`(?i)\b(?:anywhere|worldwide)\b`)
+
+// Worldwide settles RegionAnywhere against whether the job is remote. A
+// location that says "anywhere" or "worldwide" makes the job remote (unless
+// it is hybrid or on-site); a job that is not remote is not open worldwide,
+// whatever "Global" or "All locations" in its location meant.
+func Worldwide(regions int, remote bool, locations []string) (int, bool) {
+	if regions&RegionAnywhere == 0 {
+		return regions, remote
+	}
+	if !remote {
+		for _, l := range locations {
+			if reWorldwide.MatchString(l) && !reNotWorld.MatchString(l) && !reHybrid.MatchString(l) && !reOnsite.MatchString(l) {
+				remote = true
+				break
+			}
+		}
+	}
+	if !remote {
+		regions &^= RegionAnywhere
+	}
+	return regions, remote
+}
+
 var (
 	reRemote      = regexp.MustCompile(`(?i)\bremote\b|work from home|\bwfh\b|distributed`)
 	reHybrid      = regexp.MustCompile(`(?i)\bhybrid\b`)

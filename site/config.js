@@ -1,7 +1,7 @@
 // Settings you can change without touching the app.
 // Leave a value empty to hide that option; with both empty, the Support
 // section is hidden.
-window.FRESHROLES = {
+window.FLEDGEBOARD = {
   paypal: "https://paypal.me/ArjunSingh437",
   upiId: "arjunonline17@okhdfcbank",
   upiName: "Arjun Singh",
