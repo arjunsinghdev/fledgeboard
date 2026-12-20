@@ -133,10 +133,13 @@
   getJSON("data/meta.json")
     .then(function (m) {
       setup(m);
-      var n = (m.chunks || []).length, at = 0;
+      var n = (m.chunks || []).length, at = 0, got = [];
+      // the first piece alone, so results show as early as possible; then the
+      // rest are asked for together and added in order as they arrive
+      function ask(i) { return (got[i] = got[i] || getJSON("data/jobs-" + i + ".json")); }
       (function next() {
         if (at >= n) { finish(); return; }
-        getJSON("data/jobs-" + at + ".json").then(function (c) {
+        ask(at).then(function (c) {
           // a piece from another day's run (the site was updated mid-load) would put
           // jobs under the wrong companies: start over once, then give up on the rest
           if (c.generated && c.generated !== m.generated) {
@@ -144,6 +147,7 @@
             if (!tried) { location.reload(); return; }
             broken = true; finish(); return;
           }
+          if (at === 0) for (var i = 1; i < n; i++) ask(i).catch(function () {});
           at++; add(c.jobs); next();
         }).catch(function () { broken = true; finish(); });
       })();
