@@ -9,6 +9,7 @@ exist.
 | `candidates.txt` | companies picked by hand | this repository |
 | `yc.txt` | every Y Combinator company still running, from [yc-oss/api](https://github.com/yc-oss/api); written by `fledgeboard yc` | public directory |
 | `remote.txt` | companies that hire remotely, from [remoteintech/remote-jobs](https://github.com/remoteintech/remote-jobs) | ISC |
+| `india.txt` | Indian startups and product companies, picked by hand | this repository |
 | `smartrecruiters.txt` | large employers on SmartRecruiters, each checked by hand | this repository |
 | [kalil0321/ats-scrapers](https://github.com/kalil0321/ats-scrapers) `ats-companies/*.csv` | board names for Greenhouse, Ashby, Lever and Pinpoint | code MIT, data CC0 1.0 |
 

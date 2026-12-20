@@ -206,7 +206,7 @@
     "board": "3lateral"
   },
   {
-    "name": "3MG Roofing & Solar",
+    "name": "3MG Roofing \u0026 Solar",
     "ats": "greenhouse",
     "board": "3mgroofing"
   },
@@ -388,7 +388,7 @@
     "board": "aputah"
   },
   {
-    "name": "A&C Plastics",
+    "name": "A\u0026C Plastics",
     "ats": "greenhouse",
     "board": "acplastics"
   },
@@ -711,12 +711,12 @@
     "board": "accesssoftek"
   },
   {
-    "name": "Access Systems - Operations & Service",
+    "name": "Access Systems - Operations \u0026 Service",
     "ats": "greenhouse",
     "board": "accesssystemsserviceops"
   },
   {
-    "name": "Access Systems - Sales & Administration",
+    "name": "Access Systems - Sales \u0026 Administration",
     "ats": "greenhouse",
     "board": "accesssystemsadminsales"
   },
@@ -1030,7 +1030,7 @@
     "board": "adamarchitecture"
   },
   {
-    "name": "adam&eveDDB New York",
+    "name": "adam\u0026eveDDB New York",
     "ats": "greenhouse",
     "board": "adamevenyc"
   },
@@ -1591,7 +1591,7 @@
     "board": "agomab"
   },
   {
-    "name": "Agresta, Storms & O’Leary, PC",
+    "name": "Agresta, Storms \u0026 O’Leary, PC",
     "ats": "ashby",
     "board": "aso-careers"
   },
@@ -1641,7 +1641,7 @@
     "board": "aisi"
   },
   {
-    "name": "ai&",
+    "name": "ai\u0026",
     "ats": "ashby",
     "board": "aiand"
   },
@@ -1981,7 +1981,7 @@
     "board": "akqa"
   },
   {
-    "name": "AKS Engineering & Forestry, LLC",
+    "name": "AKS Engineering \u0026 Forestry, LLC",
     "ats": "greenhouse",
     "board": "aksengineeringforestryllc"
   },
@@ -2067,7 +2067,7 @@
     "yc": true
   },
   {
-    "name": "Albert & Mackenzie, LLP",
+    "name": "Albert \u0026 Mackenzie, LLP",
     "ats": "greenhouse",
     "board": "albertmackenziellp"
   },
@@ -2163,7 +2163,7 @@
     "board": "algomarketing"
   },
   {
-    "name": "Alice & Bob",
+    "name": "Alice \u0026 Bob",
     "ats": "lever",
     "board": "alice-bob"
   },
@@ -3331,7 +3331,7 @@
     "board": "anthosfamilyoffice"
   },
   {
-    "name": "Anthos Fund & Asset Management",
+    "name": "Anthos Fund \u0026 Asset Management",
     "ats": "greenhouse",
     "board": "afam"
   },
@@ -3470,7 +3470,7 @@
     "board": "apcon"
   },
   {
-    "name": "APD Engineering & Architecture, PLLC",
+    "name": "APD Engineering \u0026 Architecture, PLLC",
     "ats": "pinpoint",
     "board": "apd"
   },
@@ -3563,6 +3563,11 @@
     "name": "Aplazo",
     "ats": "ashby",
     "board": "aplazo"
+  },
+  {
+    "name": "Apna",
+    "ats": "workable",
+    "board": "apna"
   },
   {
     "name": "Apolink",
@@ -3924,7 +3929,7 @@
     "board": "arcboatcompany"
   },
   {
-    "name": "Arc Hospice & Palliative Care",
+    "name": "Arc Hospice \u0026 Palliative Care",
     "ats": "greenhouse",
     "board": "archospice"
   },
@@ -4200,7 +4205,7 @@
     "board": "arizent"
   },
   {
-    "name": "Arizona Eye Institute & Cosmetic Laser Center",
+    "name": "Arizona Eye Institute \u0026 Cosmetic Laser Center",
     "ats": "greenhouse",
     "board": "azeyeinstitute"
   },
@@ -4210,7 +4215,7 @@
     "board": "arizonaliverhealth"
   },
   {
-    "name": "Ark Veterinary Hospital & Urgent Care",
+    "name": "Ark Veterinary Hospital \u0026 Urgent Care",
     "ats": "greenhouse",
     "board": "ark"
   },
@@ -4700,7 +4705,7 @@
     "board": "aspira"
   },
   {
-    "name": "Aspire Allergy & Sinus",
+    "name": "Aspire Allergy \u0026 Sinus",
     "ats": "pinpoint",
     "board": "aspireallergy"
   },
@@ -4710,7 +4715,7 @@
     "board": "aspirehealthalliance"
   },
   {
-    "name": "Aspire Living & Learning",
+    "name": "Aspire Living \u0026 Learning",
     "ats": "greenhouse",
     "board": "allinc"
   },
@@ -5364,7 +5369,7 @@
     "board": "augustus"
   },
   {
-    "name": "Auld & White Constructors",
+    "name": "Auld \u0026 White Constructors",
     "ats": "greenhouse",
     "board": "auldwhiteconstructors"
   },
@@ -5619,7 +5624,7 @@
     "board": "avenuesrecovery"
   },
   {
-    "name": "AvePoint New Grad & Intern",
+    "name": "AvePoint New Grad \u0026 Intern",
     "ats": "greenhouse",
     "board": "avptgrad"
   },
@@ -5956,12 +5961,12 @@
     "board": "blab"
   },
   {
-    "name": "B&S Site Development",
+    "name": "B\u0026S Site Development",
     "ats": "greenhouse",
     "board": "bssitedevelopment"
   },
   {
-    "name": "B&S Site Development - Field Roles",
+    "name": "B\u0026S Site Development - Field Roles",
     "ats": "greenhouse",
     "board": "bssitedevelopmentfield"
   },
@@ -6635,7 +6640,7 @@
     "board": "beegenius"
   },
   {
-    "name": "Bee Green Recycling & Supply, LLC",
+    "name": "Bee Green Recycling \u0026 Supply, LLC",
     "ats": "lever",
     "board": "beegreen"
   },
@@ -6853,7 +6858,7 @@
     "board": "bernard"
   },
   {
-    "name": "Bernstein Litowitz Berger & Grossmann LLP",
+    "name": "Bernstein Litowitz Berger \u0026 Grossmann LLP",
     "ats": "lever",
     "board": "blbglaw"
   },
@@ -7429,7 +7434,7 @@
     "board": "blablacar"
   },
   {
-    "name": "Black & White Zebra",
+    "name": "Black \u0026 White Zebra",
     "ats": "lever",
     "board": "Black-White-Zebra"
   },
@@ -7791,7 +7796,7 @@
     "board": "bluestreamfiber"
   },
   {
-    "name": "Blue Valley Heating, Cooling & Plumbing",
+    "name": "Blue Valley Heating, Cooling \u0026 Plumbing",
     "ats": "greenhouse",
     "board": "bluevalley"
   },
@@ -7958,7 +7963,7 @@
     "board": "bobyard"
   },
   {
-    "name": "Body & Soul Studios",
+    "name": "Body \u0026 Soul Studios",
     "ats": "ashby",
     "board": "bodysoul"
   },
@@ -8218,7 +8223,7 @@
     "board": "bounteous"
   },
   {
-    "name": "Bovenizer & Baker Orthodontics",
+    "name": "Bovenizer \u0026 Baker Orthodontics",
     "ats": "greenhouse",
     "board": "bovenizerandbakerorthodontics"
   },
@@ -8816,7 +8821,7 @@
     "board": "bkln"
   },
   {
-    "name": "Brooklyn Sports & Entertainment",
+    "name": "Brooklyn Sports \u0026 Entertainment",
     "ats": "greenhouse",
     "board": "bseglobal"
   },
@@ -9043,7 +9048,7 @@
     "board": "bureau"
   },
   {
-    "name": "Burgess & Niple",
+    "name": "Burgess \u0026 Niple",
     "ats": "greenhouse",
     "board": "burgessniple"
   },
@@ -9513,7 +9518,7 @@
     "board": "cancernavigator"
   },
   {
-    "name": "Cancos Tile & Stone",
+    "name": "Cancos Tile \u0026 Stone",
     "ats": "greenhouse",
     "board": "cancostileandstone"
   },
@@ -9549,7 +9554,7 @@
     "board": "candidly"
   },
   {
-    "name": "Cannabis & Glass",
+    "name": "Cannabis \u0026 Glass",
     "ats": "greenhouse",
     "board": "cannabisandglass"
   },
@@ -10656,7 +10661,7 @@
     "board": "chamelio"
   },
   {
-    "name": "Champion & Nash HVAC",
+    "name": "Champion \u0026 Nash HVAC",
     "ats": "greenhouse",
     "board": "championnashhvac"
   },
@@ -10785,12 +10790,12 @@
     "board": "charliehealthclinical"
   },
   {
-    "name": "Charlie Health Engineering, Product & Design",
+    "name": "Charlie Health Engineering, Product \u0026 Design",
     "ats": "greenhouse",
     "board": "charliehealthepd"
   },
   {
-    "name": "Charlie Health Strategy & Operations",
+    "name": "Charlie Health Strategy \u0026 Operations",
     "ats": "greenhouse",
     "board": "charliehealthstrategyoperations"
   },
@@ -11073,7 +11078,7 @@
     "board": "ci-designinc"
   },
   {
-    "name": "CI&T",
+    "name": "CI\u0026T",
     "ats": "lever",
     "board": "ciandt"
   },
@@ -11545,7 +11550,7 @@
     "board": "clerk"
   },
   {
-    "name": "Cleveland Arts & Social Sciences Academy",
+    "name": "Cleveland Arts \u0026 Social Sciences Academy",
     "ats": "greenhouse",
     "board": "clevelandartssocialsciencesacademy"
   },
@@ -12120,12 +12125,12 @@
     "board": "cogstateinc"
   },
   {
-    "name": "Cohen & Steers",
+    "name": "Cohen \u0026 Steers",
     "ats": "greenhouse",
     "board": "cohensteers"
   },
   {
-    "name": "Cohen & Steers Summer Associate Program",
+    "name": "Cohen \u0026 Steers Summer Associate Program",
     "ats": "greenhouse",
     "board": "cnssummerassociates"
   },
@@ -12303,7 +12308,7 @@
     "board": "colovore"
   },
   {
-    "name": "Columbia Safety & Supply Family of Companies",
+    "name": "Columbia Safety \u0026 Supply Family of Companies",
     "ats": "pinpoint",
     "board": "gmesupply"
   },
@@ -12497,7 +12502,7 @@
     "board": "compass-surgical-partners"
   },
   {
-    "name": "Compassion UK & Ireland",
+    "name": "Compassion UK \u0026 Ireland",
     "ats": "pinpoint",
     "board": "compassionuk"
   },
@@ -12755,7 +12760,7 @@
     "board": "connectly"
   },
   {
-    "name": "Conner Strong & Buckelew",
+    "name": "Conner Strong \u0026 Buckelew",
     "ats": "greenhouse",
     "board": "connerstrongbuckelew"
   },
@@ -12765,17 +12770,17 @@
     "board": "connext-network"
   },
   {
-    "name": "Connor, Clark & Lunn Financial Group Ltd.",
+    "name": "Connor, Clark \u0026 Lunn Financial Group Ltd.",
     "ats": "greenhouse",
     "board": "cclfg"
   },
   {
-    "name": "Connor, Clark & Lunn Investment Management",
+    "name": "Connor, Clark \u0026 Lunn Investment Management",
     "ats": "greenhouse",
     "board": "cclim"
   },
   {
-    "name": "Connor, Clark & Lunn Private Capital Ltd.",
+    "name": "Connor, Clark \u0026 Lunn Private Capital Ltd.",
     "ats": "greenhouse",
     "board": "pcm"
   },
@@ -13107,7 +13112,7 @@
     "board": "cordance"
   },
   {
-    "name": "Cordell & Cordell",
+    "name": "Cordell \u0026 Cordell",
     "ats": "greenhouse",
     "board": "cordellcordell"
   },
@@ -13282,7 +13287,7 @@
     "board": "coterieinsurance"
   },
   {
-    "name": "Cottingham & Butler",
+    "name": "Cottingham \u0026 Butler",
     "ats": "greenhouse",
     "board": "cottinghambutlerinsuranceservicesinc"
   },
@@ -13735,7 +13740,7 @@
     "yc": true
   },
   {
-    "name": "Crowell & Moring",
+    "name": "Crowell \u0026 Moring",
     "ats": "greenhouse",
     "board": "crowellmoring"
   },
@@ -13815,7 +13820,7 @@
     "board": "chicagotradingreferral"
   },
   {
-    "name": "CTC Lateral - Website & LinkedIn",
+    "name": "CTC Lateral - Website \u0026 LinkedIn",
     "ats": "greenhouse",
     "board": "chicagotrading"
   },
@@ -14116,7 +14121,7 @@
     "board": "czinger"
   },
   {
-    "name": "D&M Auto Leasing",
+    "name": "D\u0026M Auto Leasing",
     "ats": "lever",
     "board": "dmautoleasing"
   },
@@ -14281,7 +14286,7 @@
     "board": "datsolutions"
   },
   {
-    "name": "Data & Society Research Institute",
+    "name": "Data \u0026 Society Research Institute",
     "ats": "greenhouse",
     "board": "datasocietyresearchinstitute"
   },
@@ -14440,7 +14445,7 @@
     "board": "davidchipperfieldarchitects"
   },
   {
-    "name": "David M. Maines & Associates",
+    "name": "David M. Maines \u0026 Associates",
     "ats": "greenhouse",
     "board": "dma"
   },
@@ -14450,7 +14455,7 @@
     "board": "davidzwirnergallery"
   },
   {
-    "name": "David&Goliath",
+    "name": "David\u0026Goliath",
     "ats": "lever",
     "board": "dng"
   },
@@ -14882,7 +14887,7 @@
     "board": "deltadentalofnewjerseyinc"
   },
   {
-    "name": "Delta Solutions & Strategies",
+    "name": "Delta Solutions \u0026 Strategies",
     "ats": "lever",
     "board": "deltasands"
   },
@@ -14922,7 +14927,7 @@
     "board": "dga"
   },
   {
-    "name": "Dempsey Uniform & Linen Supply",
+    "name": "Dempsey Uniform \u0026 Linen Supply",
     "ats": "lever",
     "board": "dempseyuniform-2"
   },
@@ -15033,7 +15038,7 @@
     "board": "designline"
   },
   {
-    "name": "Design Solutions & Integration",
+    "name": "Design Solutions \u0026 Integration",
     "ats": "lever",
     "board": "dsi"
   },
@@ -15499,7 +15504,7 @@
     "board": "distributed-spectrum"
   },
   {
-    "name": "Distributor Wire & Cable",
+    "name": "Distributor Wire \u0026 Cable",
     "ats": "ashby",
     "board": "distributor-wire-cable"
   },
@@ -15948,7 +15953,7 @@
     "board": "drreddyslaboratorieslimited"
   },
   {
-    "name": "Dr. Richard Izquierdo Health & Science Charter School",
+    "name": "Dr. Richard Izquierdo Health \u0026 Science Charter School",
     "ats": "greenhouse",
     "board": "drizquierdocharterschools"
   },
@@ -16003,7 +16008,7 @@
     "board": "dreemhealth"
   },
   {
-    "name": "Drees & Sommer",
+    "name": "Drees \u0026 Sommer",
     "ats": "smartrecruiters",
     "board": "DreesSommerSE"
   },
@@ -16160,7 +16165,7 @@
     "board": "dulcedo"
   },
   {
-    "name": "Dun & Bradstreet",
+    "name": "Dun \u0026 Bradstreet",
     "ats": "lever",
     "board": "dnb"
   },
@@ -16431,7 +16436,7 @@
     "board": "eastridgeacademy"
   },
   {
-    "name": "Eastwood & Cleef",
+    "name": "Eastwood \u0026 Cleef",
     "ats": "ashby",
     "board": "eastwoodcleef"
   },
@@ -18672,7 +18677,7 @@
     "board": "eztexting"
   },
   {
-    "name": "F. Schumacher & Co.",
+    "name": "F. Schumacher \u0026 Co.",
     "ats": "greenhouse",
     "board": "fschumacherco"
   },
@@ -18843,7 +18848,7 @@
     "board": "fama-technologies-inc"
   },
   {
-    "name": "Familiar Machines & Magic",
+    "name": "Familiar Machines \u0026 Magic",
     "ats": "ashby",
     "board": "familiarmachines"
   },
@@ -18878,7 +18883,7 @@
     "board": "fanatee"
   },
   {
-    "name": "Fanatics Betting & Gaming",
+    "name": "Fanatics Betting \u0026 Gaming",
     "ats": "greenhouse",
     "board": "fanaticsfbg"
   },
@@ -19087,7 +19092,7 @@
     "board": "feedzai"
   },
   {
-    "name": "Fehr & Peers",
+    "name": "Fehr \u0026 Peers",
     "ats": "lever",
     "board": "fehrandpeers"
   },
@@ -19214,12 +19219,12 @@
     "board": "fidelitone"
   },
   {
-    "name": "Fidelity & Guaranty Life Insurance Company",
+    "name": "Fidelity \u0026 Guaranty Life Insurance Company",
     "ats": "greenhouse",
     "board": "fidelityguarantylife"
   },
   {
-    "name": "Fidelity & Guaranty Life Internships",
+    "name": "Fidelity \u0026 Guaranty Life Internships",
     "ats": "greenhouse",
     "board": "fidelityguarantylifeinternships"
   },
@@ -20142,7 +20147,7 @@
     "board": "focusfinancialpartners"
   },
   {
-    "name": "Focus Partners Australia & Escala Partners",
+    "name": "Focus Partners Australia \u0026 Escala Partners",
     "ats": "greenhouse",
     "board": "focuspartnersaustralia"
   },
@@ -20421,7 +20426,7 @@
     "board": "fortifyhealth"
   },
   {
-    "name": "Fortis Fire & Safety",
+    "name": "Fortis Fire \u0026 Safety",
     "ats": "greenhouse",
     "board": "fortisfiresafety"
   },
@@ -20662,7 +20667,7 @@
     "board": "franklin-electric"
   },
   {
-    "name": "Frazier & Deeter",
+    "name": "Frazier \u0026 Deeter",
     "ats": "greenhouse",
     "board": "frazierdeeter"
   },
@@ -21256,7 +21261,7 @@
     "board": "galaxyservicepartners"
   },
   {
-    "name": "Galbraith's Landscaping & Lawn Care",
+    "name": "Galbraith's Landscaping \u0026 Lawn Care",
     "ats": "pinpoint",
     "board": "galbraithsinc"
   },
@@ -21413,7 +21418,7 @@
     "board": "gate"
   },
   {
-    "name": "Gateway Aesthetic Institute & Laser Center",
+    "name": "Gateway Aesthetic Institute \u0026 Laser Center",
     "ats": "greenhouse",
     "board": "gateway"
   },
@@ -21458,17 +21463,17 @@
     "board": "gausslabs"
   },
   {
-    "name": "Gavin de Becker & Associates",
+    "name": "Gavin de Becker \u0026 Associates",
     "ats": "greenhouse",
     "board": "gavindebeckerassociates"
   },
   {
-    "name": "Gavin de Becker & Associates (Pre-Qualified)",
+    "name": "Gavin de Becker \u0026 Associates (Pre-Qualified)",
     "ats": "greenhouse",
     "board": "gdbatfjcprequalified"
   },
   {
-    "name": "Gavin de Becker & Associates (Website)",
+    "name": "Gavin de Becker \u0026 Associates (Website)",
     "ats": "greenhouse",
     "board": "gavindebeckerassociatesindeed"
   },
@@ -21594,7 +21599,7 @@
     "board": "general"
   },
   {
-    "name": "General Intuition & Medal",
+    "name": "General Intuition \u0026 Medal",
     "ats": "ashby",
     "board": "generalintuition-medal"
   },
@@ -22040,7 +22045,7 @@
     "board": "applytoglazier"
   },
   {
-    "name": "GLC Advisors & Co., LLC",
+    "name": "GLC Advisors \u0026 Co., LLC",
     "ats": "greenhouse",
     "board": "glcadvisors"
   },
@@ -22445,7 +22450,7 @@
     "board": "goodpill"
   },
   {
-    "name": "Goodby Silverstein & Partners",
+    "name": "Goodby Silverstein \u0026 Partners",
     "ats": "greenhouse",
     "board": "goodbysilversteinpartners"
   },
@@ -22500,7 +22505,7 @@
     "board": "goodrx"
   },
   {
-    "name": "Goods & Services",
+    "name": "Goods \u0026 Services",
     "ats": "greenhouse",
     "board": "goodsservices"
   },
@@ -22555,7 +22560,7 @@
     "board": "gorgias"
   },
   {
-    "name": "Gorman & Bunch Orthodontics",
+    "name": "Gorman \u0026 Bunch Orthodontics",
     "ats": "greenhouse",
     "board": "gormanbunch"
   },
@@ -22643,7 +22648,7 @@
     "board": "grabagun"
   },
   {
-    "name": "Grabarz & Partner",
+    "name": "Grabarz \u0026 Partner",
     "ats": "greenhouse",
     "board": "grabarzfinanzserviceholdinggmbhcokg"
   },
@@ -22890,7 +22895,7 @@
     "board": "greenstarexteriors"
   },
   {
-    "name": "Green Tree School & Services",
+    "name": "Green Tree School \u0026 Services",
     "ats": "ashby",
     "board": "green-tree-school-and-services"
   },
@@ -23343,7 +23348,7 @@
     "yc": true
   },
   {
-    "name": "GW&K Investment Management, LLC",
+    "name": "GW\u0026K Investment Management, LLC",
     "ats": "greenhouse",
     "board": "gwkinvestmentmanagementllc"
   },
@@ -24026,7 +24031,7 @@
     "board": "hearingdogs"
   },
   {
-    "name": "Heart & Soil Supplements",
+    "name": "Heart \u0026 Soil Supplements",
     "ats": "ashby",
     "board": "heart-and-soil"
   },
@@ -24488,7 +24493,7 @@
     "board": "hillel"
   },
   {
-    "name": "Hiller Plumbing, Heating, Cooling & Electrical",
+    "name": "Hiller Plumbing, Heating, Cooling \u0026 Electrical",
     "ats": "lever",
     "board": "happyhiller"
   },
@@ -24654,7 +24659,7 @@
     "board": "hologram"
   },
   {
-    "name": "Holwell Shuster & Goldberg LLP",
+    "name": "Holwell Shuster \u0026 Goldberg LLP",
     "ats": "greenhouse",
     "board": "hsgllp"
   },
@@ -24724,7 +24729,7 @@
     "board": "hometap"
   },
   {
-    "name": "Hometown Tire Pros & Services Center",
+    "name": "Hometown Tire Pros \u0026 Services Center",
     "ats": "greenhouse",
     "board": "hometown"
   },
@@ -24914,7 +24919,7 @@
     "board": "hostinger"
   },
   {
-    "name": "Hot Topic & BoxLunch",
+    "name": "Hot Topic \u0026 BoxLunch",
     "ats": "lever",
     "board": "hottopic"
   },
@@ -25115,7 +25120,7 @@
     "board": "hughbaird"
   },
   {
-    "name": "Hughes Hubbard & Reed LLP",
+    "name": "Hughes Hubbard \u0026 Reed LLP",
     "ats": "greenhouse",
     "board": "hugheshubbardreedllp"
   },
@@ -25186,7 +25191,7 @@
     "board": "humanoid"
   },
   {
-    "name": "humans&",
+    "name": "humans\u0026",
     "ats": "ashby",
     "board": "humans-and"
   },
@@ -26514,7 +26519,7 @@
     "board": "integrators.cz"
   },
   {
-    "name": "Integrity Home Care & Hospice",
+    "name": "Integrity Home Care \u0026 Hospice",
     "ats": "greenhouse",
     "board": "ihc"
   },
@@ -27131,7 +27136,7 @@
     "board": "izea"
   },
   {
-    "name": "J&J Snack Foods",
+    "name": "J\u0026J Snack Foods",
     "ats": "greenhouse",
     "board": "jjsnackfoods"
   },
@@ -27454,27 +27459,27 @@
     "board": "jobvite"
   },
   {
-    "name": "Joe & the Juice",
+    "name": "Joe \u0026 the Juice",
     "ats": "greenhouse",
     "board": "jjfr"
   },
   {
-    "name": "Joe & the Juice / Denmark",
+    "name": "Joe \u0026 the Juice / Denmark",
     "ats": "greenhouse",
     "board": "jjdk"
   },
   {
-    "name": "Joe & the Juice / Germany",
+    "name": "Joe \u0026 the Juice / Germany",
     "ats": "greenhouse",
     "board": "jjde"
   },
   {
-    "name": "Joe & the Juice / Ireland",
+    "name": "Joe \u0026 the Juice / Ireland",
     "ats": "greenhouse",
     "board": "jjirl"
   },
   {
-    "name": "Joe & the Juice / United Kingdom",
+    "name": "Joe \u0026 the Juice / United Kingdom",
     "ats": "greenhouse",
     "board": "jjuk"
   },
@@ -27484,7 +27489,7 @@
     "board": "joelefrank"
   },
   {
-    "name": "John M. Corcoran & Company",
+    "name": "John M. Corcoran \u0026 Company",
     "ats": "greenhouse",
     "board": "johnmcorcorancompany"
   },
@@ -27534,7 +27539,7 @@
     "board": "jordanparkgroup"
   },
   {
-    "name": "Josh's Toys & Games",
+    "name": "Josh's Toys \u0026 Games",
     "ats": "lever",
     "board": "joshstoysandgames"
   },
@@ -27599,7 +27604,7 @@
     "board": "jubileechildcenter"
   },
   {
-    "name": "Judge & Priestley LLP",
+    "name": "Judge \u0026 Priestley LLP",
     "ats": "pinpoint",
     "board": "judge-priestley"
   },
@@ -27814,7 +27819,7 @@
     "board": "k-id"
   },
   {
-    "name": "K.L. Scott & Associates",
+    "name": "K.L. Scott \u0026 Associates",
     "ats": "greenhouse",
     "board": "klscottassociates"
   },
@@ -28386,7 +28391,7 @@
     "board": "kimballequipmentcompany"
   },
   {
-    "name": "Kimpton Seafire Resort & Spa",
+    "name": "Kimpton Seafire Resort \u0026 Spa",
     "ats": "greenhouse",
     "board": "seafireresortltd"
   },
@@ -30297,7 +30302,7 @@
     "yc": true
   },
   {
-    "name": "Linda Werner & Associates",
+    "name": "Linda Werner \u0026 Associates",
     "ats": "greenhouse",
     "board": "lindawernerassociates"
   },
@@ -30745,7 +30750,7 @@
     "board": "lolablankets"
   },
   {
-    "name": "London & Partners",
+    "name": "London \u0026 Partners",
     "ats": "pinpoint",
     "board": "londonandpartners"
   },
@@ -30870,7 +30875,7 @@
     "board": "loveholidays"
   },
   {
-    "name": "Lovejoy Veterinary Hospital & Urgent Care",
+    "name": "Lovejoy Veterinary Hospital \u0026 Urgent Care",
     "ats": "greenhouse",
     "board": "lovejoy"
   },
@@ -31142,7 +31147,7 @@
     "board": "lumosfiber"
   },
   {
-    "name": "Lumos & Associates",
+    "name": "Lumos \u0026 Associates",
     "ats": "greenhouse",
     "board": "lumosassociates"
   },
@@ -31943,7 +31948,7 @@
     "board": "mark43"
   },
   {
-    "name": "Marketdata&Match",
+    "name": "Marketdata\u0026Match",
     "ats": "greenhouse",
     "board": "marketdata"
   },
@@ -32004,7 +32009,7 @@
     "board": "marro"
   },
   {
-    "name": "Mars & Co - New York City Area",
+    "name": "Mars \u0026 Co - New York City Area",
     "ats": "greenhouse",
     "board": "marscousg"
   },
@@ -32014,7 +32019,7 @@
     "board": "marshallreddick"
   },
   {
-    "name": "Marshall Wace - Graduate & Associate roles",
+    "name": "Marshall Wace - Graduate \u0026 Associate roles",
     "ats": "greenhouse",
     "board": "mw-tech-grad"
   },
@@ -32431,7 +32436,7 @@
     "board": "mcmastercarr"
   },
   {
-    "name": "McNees Wallace & Nurick LLC",
+    "name": "McNees Wallace \u0026 Nurick LLC",
     "ats": "greenhouse",
     "board": "mcneeswallacenurickllc"
   },
@@ -32644,7 +32649,7 @@
     "board": "meili"
   },
   {
-    "name": "Meirowitz & Wasserberg, LLP",
+    "name": "Meirowitz \u0026 Wasserberg, LLP",
     "ats": "lever",
     "board": "Meirowitz-Wasserberg"
   },
@@ -33100,7 +33105,7 @@
     "board": "michaelanthonycontractingcorp"
   },
   {
-    "name": "Michael Bonsby HVAC, Plumbing & Electrical",
+    "name": "Michael Bonsby HVAC, Plumbing \u0026 Electrical",
     "ats": "greenhouse",
     "board": "bonsbyhvacplumbing"
   },
@@ -33135,7 +33140,7 @@
     "board": "microvision"
   },
   {
-    "name": "Mid-Atlantic Truck & Equipment",
+    "name": "Mid-Atlantic Truck \u0026 Equipment",
     "ats": "greenhouse",
     "board": "teammate"
   },
@@ -34082,7 +34087,7 @@
     "board": "monumental"
   },
   {
-    "name": "Monumental Sports & Entertainment",
+    "name": "Monumental Sports \u0026 Entertainment",
     "ats": "greenhouse",
     "board": "monumentalsports"
   },
@@ -34166,7 +34171,7 @@
     "yc": true
   },
   {
-    "name": "Morgan & Morgan, P.A. Summer Associates",
+    "name": "Morgan \u0026 Morgan, P.A. Summer Associates",
     "ats": "greenhouse",
     "board": "morganmorgansummer"
   },
@@ -34887,7 +34892,7 @@
     "board": "nationallifeinsurancecompany"
   },
   {
-    "name": "National Lutheran Communities & Services",
+    "name": "National Lutheran Communities \u0026 Services",
     "ats": "greenhouse",
     "board": "nationallutheraninc"
   },
@@ -34937,7 +34942,7 @@
     "board": "navi"
   },
   {
-    "name": "Navigate Power & Verde Solutions",
+    "name": "Navigate Power \u0026 Verde Solutions",
     "ats": "pinpoint",
     "board": "navigatepower"
   },
@@ -36407,7 +36412,7 @@
     "board": "ntt-data-aivista"
   },
   {
-    "name": "NTT DATA, Europe & LATAM, Branch in USA, Inc.",
+    "name": "NTT DATA, Europe \u0026 LATAM, Branch in USA, Inc.",
     "ats": "greenhouse",
     "board": "nttdatausa"
   },
@@ -36674,7 +36679,7 @@
     "board": "oasis"
   },
   {
-    "name": "Oasis Plumbing, Heating & Cooling",
+    "name": "Oasis Plumbing, Heating \u0026 Cooling",
     "ats": "greenhouse",
     "board": "oasisplumbingheatingcooling"
   },
@@ -38094,7 +38099,7 @@
     "board": "orderly"
   },
   {
-    "name": "Oregon Health & Science University Foundation",
+    "name": "Oregon Health \u0026 Science University Foundation",
     "ats": "greenhouse",
     "board": "ohsufoundation"
   },
@@ -38129,7 +38134,7 @@
     "board": "origisenergy"
   },
   {
-    "name": "Origis Energy O&M and Construction Technicians",
+    "name": "Origis Energy O\u0026M and Construction Technicians",
     "ats": "greenhouse",
     "board": "origisenergytechs"
   },
@@ -39431,7 +39436,7 @@
     "board": "payrails"
   },
   {
-    "name": "Payroll Software & Services Group",
+    "name": "Payroll Software \u0026 Services Group",
     "ats": "pinpoint",
     "board": "pssg"
   },
@@ -39859,7 +39864,7 @@
     "board": "perplexity"
   },
   {
-    "name": "Perr&Knight",
+    "name": "Perr\u0026Knight",
     "ats": "lever",
     "board": "perrknight"
   },
@@ -41444,7 +41449,7 @@
     "board": "pozy"
   },
   {
-    "name": "PP&Co",
+    "name": "PP\u0026Co",
     "ats": "greenhouse",
     "board": "ppco"
   },
@@ -42834,7 +42839,7 @@
     "board": "questanalytics"
   },
   {
-    "name": "Quest Defense Systems & Solutions, Inc.",
+    "name": "Quest Defense Systems \u0026 Solutions, Inc.",
     "ats": "greenhouse",
     "board": "questdefensesystemssolutionsinc"
   },
@@ -43580,7 +43585,7 @@
     "board": "RedBull"
   },
   {
-    "name": "Red Canyon Engineering & Software",
+    "name": "Red Canyon Engineering \u0026 Software",
     "ats": "lever",
     "board": "redcanyonsoftware"
   },
@@ -44093,7 +44098,7 @@
     "board": "renesaselectronics"
   },
   {
-    "name": "Renewal by Andersen Metro & Midwest",
+    "name": "Renewal by Andersen Metro \u0026 Midwest",
     "ats": "greenhouse",
     "board": "mooreholdingsllc"
   },
@@ -44492,7 +44497,7 @@
     "board": "revloncorporate"
   },
   {
-    "name": "Revlon Manufacturing & Distribution",
+    "name": "Revlon Manufacturing \u0026 Distribution",
     "ats": "greenhouse",
     "board": "revlonmanufacturing"
   },
@@ -44557,7 +44562,7 @@
     "board": "rfsmart"
   },
   {
-    "name": "RGD & Sons",
+    "name": "RGD \u0026 Sons",
     "ats": "greenhouse",
     "board": "rgd"
   },
@@ -44627,7 +44632,7 @@
     "board": "ribolifamilywines"
   },
   {
-    "name": "Richard Fleischman & Associates, Inc.",
+    "name": "Richard Fleischman \u0026 Associates, Inc.",
     "ats": "lever",
     "board": "rfa-2"
   },
@@ -44799,7 +44804,7 @@
     "board": "rise-collective"
   },
   {
-    "name": "Rise Counseling & Diagnostics",
+    "name": "Rise Counseling \u0026 Diagnostics",
     "ats": "greenhouse",
     "board": "riseforfamilies"
   },
@@ -45373,6 +45378,11 @@
     "board": "rubix"
   },
   {
+    "name": "Rubrik",
+    "ats": "greenhouse",
+    "board": "rubrik"
+  },
+  {
     "name": "Ruby Labs",
     "ats": "ashby",
     "board": "ruby-labs"
@@ -45563,7 +45573,7 @@
     "board": "rzr"
   },
   {
-    "name": "S&B USA",
+    "name": "S\u0026B USA",
     "ats": "greenhouse",
     "board": "sbusa"
   },
@@ -46057,7 +46067,7 @@
     "board": "sapro"
   },
   {
-    "name": "SAR Academy & SAR High School",
+    "name": "SAR Academy \u0026 SAR High School",
     "ats": "lever",
     "board": "sar"
   },
@@ -46465,12 +46475,12 @@
     "board": "scottsdaleair"
   },
   {
-    "name": "Scottsdale Gymnastics & Trampoline",
+    "name": "Scottsdale Gymnastics \u0026 Trampoline",
     "ats": "greenhouse",
     "board": "scottsdalegymnastics"
   },
   {
-    "name": "Scout & Co. Engineering",
+    "name": "Scout \u0026 Co. Engineering",
     "ats": "greenhouse",
     "board": "scoutandco"
   },
@@ -46585,7 +46595,7 @@
     "board": "seattleartmuseum"
   },
   {
-    "name": "Seattle Sounders FC & Seattle Reign FC",
+    "name": "Seattle Sounders FC \u0026 Seattle Reign FC",
     "ats": "greenhouse",
     "board": "seattlesoundersfc"
   },
@@ -47213,7 +47223,7 @@
     "board": "shakudo"
   },
   {
-    "name": "Shapiro Aesthetic Plastic Surgery & Skin Klinic",
+    "name": "Shapiro Aesthetic Plastic Surgery \u0026 Skin Klinic",
     "ats": "greenhouse",
     "board": "shapiroplasticsurgery"
   },
@@ -47479,7 +47489,7 @@
     "board": "sierraair"
   },
   {
-    "name": "Sierra Air Conditioning & Plumbing",
+    "name": "Sierra Air Conditioning \u0026 Plumbing",
     "ats": "greenhouse",
     "board": "sierrallc"
   },
@@ -49262,7 +49272,7 @@
     "board": "spencer"
   },
   {
-    "name": "SPF Screens & Awnings",
+    "name": "SPF Screens \u0026 Awnings",
     "ats": "greenhouse",
     "board": "spf"
   },
@@ -49386,7 +49396,7 @@
     "board": "spoileralert"
   },
   {
-    "name": "Sport & Spine Physical Therapy",
+    "name": "Sport \u0026 Spine Physical Therapy",
     "ats": "greenhouse",
     "board": "sportandspinephysicaltherapy"
   },
@@ -50283,7 +50293,7 @@
     "board": "strategicmissioncritical"
   },
   {
-    "name": "Strategy& Middle East",
+    "name": "Strategy\u0026 Middle East",
     "ats": "greenhouse",
     "board": "strategyandmiddleeast"
   },
@@ -50693,7 +50703,7 @@
     "board": "sunset-studios"
   },
   {
-    "name": "Sunshine Sachs Morgan & Lylis",
+    "name": "Sunshine Sachs Morgan \u0026 Lylis",
     "ats": "lever",
     "board": "sunshinesachs"
   },
@@ -50754,6 +50764,11 @@
     "board": "superannotate"
   },
   {
+    "name": "SuperApp",
+    "ats": "greenhouse",
+    "board": "superapp"
+  },
+  {
     "name": "Supercell",
     "ats": "ashby",
     "board": "supercell"
@@ -50789,7 +50804,7 @@
     "board": "sas"
   },
   {
-    "name": "Superior Animal Hospital & Boarding Suites",
+    "name": "Superior Animal Hospital \u0026 Boarding Suites",
     "ats": "greenhouse",
     "board": "superior"
   },
@@ -51160,7 +51175,7 @@
     "board": "sylvera"
   },
   {
-    "name": "Sylvester's Dock & Door Service",
+    "name": "Sylvester's Dock \u0026 Door Service",
     "ats": "greenhouse",
     "board": "sylvesters"
   },
@@ -51958,7 +51973,7 @@
     "board": "techno"
   },
   {
-    "name": "Technology & Product",
+    "name": "Technology \u0026 Product",
     "ats": "greenhouse",
     "board": "zeals"
   },
@@ -52506,7 +52521,7 @@
     "board": "texasairsystems"
   },
   {
-    "name": "Texas Car Title & Payday Loan Services, Inc",
+    "name": "Texas Car Title \u0026 Payday Loan Services, Inc",
     "ats": "greenhouse",
     "board": "texascartitleandpaydayloanservicesinc"
   },
@@ -52731,7 +52746,7 @@
     "board": "businessoffashion"
   },
   {
-    "name": "The Chartered Institute of Export & International Trade.",
+    "name": "The Chartered Institute of Export \u0026 International Trade.",
     "ats": "greenhouse",
     "board": "instituteofexportandinternationaltrade"
   },
@@ -53081,7 +53096,7 @@
     "board": "thepacgroup"
   },
   {
-    "name": "The Parker Skin & Aesthetic Clinic",
+    "name": "The Parker Skin \u0026 Aesthetic Clinic",
     "ats": "greenhouse",
     "board": "parkerskin"
   },
@@ -54782,7 +54797,7 @@
     "board": "trovy"
   },
   {
-    "name": "Trowers & Hamlins",
+    "name": "Trowers \u0026 Hamlins",
     "ats": "pinpoint",
     "board": "trowers"
   },
@@ -54873,7 +54888,7 @@
     "board": "trussworksinc"
   },
   {
-    "name": "Trust & Will",
+    "name": "Trust \u0026 Will",
     "ats": "greenhouse",
     "board": "trustwill"
   },
@@ -54948,7 +54963,7 @@
     "board": "ttecdigital"
   },
   {
-    "name": "TTEP UK & Ireland",
+    "name": "TTEP UK \u0026 Ireland",
     "ats": "pinpoint",
     "board": "epuki"
   },
@@ -55077,7 +55092,7 @@
     "board": "turncare"
   },
   {
-    "name": "Turner & Townsend",
+    "name": "Turner \u0026 Townsend",
     "ats": "smartrecruiters",
     "board": "turnertownsend"
   },
@@ -55243,7 +55258,7 @@
     "board": "tyreeanddangelo"
   },
   {
-    "name": "Tyson & Mendes LLP",
+    "name": "Tyson \u0026 Mendes LLP",
     "ats": "greenhouse",
     "board": "tysonmendesllp"
   },
@@ -55288,7 +55303,7 @@
     "board": "ubisoft2"
   },
   {
-    "name": "UChicago Energy & Environment Lab",
+    "name": "UChicago Energy \u0026 Environment Lab",
     "ats": "greenhouse",
     "board": "energyandenvironmentlab"
   },
@@ -55343,7 +55358,7 @@
     "board": "ultimagenomics"
   },
   {
-    "name": "Ultimate Heating & Air, Inc",
+    "name": "Ultimate Heating \u0026 Air, Inc",
     "ats": "greenhouse",
     "board": "ultimate"
   },
@@ -55927,7 +55942,7 @@
     "board": "usaforunhcr"
   },
   {
-    "name": "USA Mechanical & Energy Services",
+    "name": "USA Mechanical \u0026 Energy Services",
     "ats": "greenhouse",
     "board": "usamechasp"
   },
@@ -56013,7 +56028,7 @@
     "board": "valdera"
   },
   {
-    "name": "Valdes Architecture & Engineering",
+    "name": "Valdes Architecture \u0026 Engineering",
     "ats": "lever",
     "board": "valdeseng"
   },
@@ -56133,7 +56148,7 @@
     "board": "valthos"
   },
   {
-    "name": "van den Boom & Associates",
+    "name": "van den Boom \u0026 Associates",
     "ats": "ashby",
     "board": "vandenboomassociates"
   },
@@ -57495,7 +57510,7 @@
     "board": "vsapartners"
   },
   {
-    "name": "VSC Fire & Security",
+    "name": "VSC Fire \u0026 Security",
     "ats": "greenhouse",
     "board": "vscfiresecurityinc"
   },
@@ -57960,12 +57975,12 @@
     "board": "weekend"
   },
   {
-    "name": "Weeks & Gowen Physical Therapy",
+    "name": "Weeks \u0026 Gowen Physical Therapy",
     "ats": "greenhouse",
     "board": "wgphysicaltherapyjobs"
   },
   {
-    "name": "Wei, Wei & Co., LLP",
+    "name": "Wei, Wei \u0026 Co., LLP",
     "ats": "pinpoint",
     "board": "weiweico"
   },
@@ -58370,12 +58385,12 @@
     "board": "wiehlermechanical"
   },
   {
-    "name": "Wigan & Leigh College",
+    "name": "Wigan \u0026 Leigh College",
     "ats": "pinpoint",
     "board": "wigan-leigh-ac-uk"
   },
   {
-    "name": "Wight & Company",
+    "name": "Wight \u0026 Company",
     "ats": "greenhouse",
     "board": "wight"
   },
@@ -58751,7 +58766,7 @@
     "board": "woodrodgers"
   },
   {
-    "name": "Woodard & Curran",
+    "name": "Woodard \u0026 Curran",
     "ats": "lever",
     "board": "woodardcurran"
   },
@@ -59860,7 +59875,7 @@
     "board": "zola"
   },
   {
-    "name": "Zone & Co",
+    "name": "Zone \u0026 Co",
     "ats": "greenhouse",
     "board": "zonecompanysoftwareconsultingllc"
   },
