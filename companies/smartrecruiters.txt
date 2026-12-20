@@ -1,0 +1,128 @@
+# Large employers on SmartRecruiters, each checked by hand: the board exists,
+# has openings and names itself as this company. Staffing agencies, job
+# aggregators and franchise or store-staff boards are left out on purpose.
+# `fledgeboard discover -in companies/smartrecruiters.txt -merge` adds them.
+AbbVie | smartrecruiters:abbvie
+ABOUT YOU | smartrecruiters:aboutyougmbh
+Accion Labs | smartrecruiters:accionlabs2
+Accor | smartrecruiters:Accor
+AECOM | smartrecruiters:aecom2
+AFRY | smartrecruiters:afry
+ALTEN | smartrecruiters:alten
+Amgen | smartrecruiters:Amgen3
+Anton Paar | smartrecruiters:AntonPaar1
+Applus IDIADA | smartrecruiters:applusidiada1
+Arista Networks | smartrecruiters:aristanetworks
+Artelia | smartrecruiters:Artelia
+Assystem | smartrecruiters:assystem
+Aumovio | smartrecruiters:aumovio
+Avery Dennison | smartrecruiters:averydennison
+BayWa | smartrecruiters:BayWaAG
+BDO | smartrecruiters:BDO4
+Bertelsmann | smartrecruiters:Bertelsmann-Jobs
+BESIX | smartrecruiters:besix
+BEUMER Group | smartrecruiters:BEUMERGroup1
+Bosch | smartrecruiters:BoschGroup
+Bosch Home Comfort | smartrecruiters:bosch-homecomfort
+Boskalis | smartrecruiters:boskalis
+Canva | smartrecruiters:canva
+CBRE | smartrecruiters:CBRE-HV
+Cermati.com | smartrecruiters:cermaticom
+CERN | smartrecruiters:CERN
+Check Point Software Technologies | smartrecruiters:CheckPointSoftwareTechnologies2
+Clifford Chance | smartrecruiters:CliffordChance
+Coface | smartrecruiters:coface
+Colliers | smartrecruiters:Colliers
+Continental | smartrecruiters:continental
+Continental ContiTech | smartrecruiters:ContinentalGroupSectorContiTech
+Delivery Hero | smartrecruiters:deliveryhero
+Deloitte | smartrecruiters:deloitte6
+Deloitte Netherlands | smartrecruiters:deloittenetherlands
+Devoteam | smartrecruiters:devoteam
+Dr. Reddy's Laboratories | smartrecruiters:drreddyslaboratorieslimited
+Drees & Sommer | smartrecruiters:DreesSommerSE
+Egis | smartrecruiters:EgisGroup
+Endava | smartrecruiters:endava
+Entain | smartrecruiters:Entain
+Ergomed | smartrecruiters:Ergomed
+Eurofins | smartrecruiters:eurofins
+EVERSANA | smartrecruiters:eversana1
+Evolution | smartrecruiters:evolution
+Expeditors | smartrecruiters:expeditors
+Experian | smartrecruiters:experian
+Freshworks | smartrecruiters:freshworks
+Gerresheimer | smartrecruiters:gerresheimer
+Grab | smartrecruiters:grab
+Harvard University | smartrecruiters:HarvardUniversity
+Hitachi Solutions | smartrecruiters:hitachisolutions
+IFS | smartrecruiters:ifs1
+Iliad (Free) | smartrecruiters:Iliad-Free
+Inetum | smartrecruiters:inetum2
+Informa | smartrecruiters:informagroupplc
+Intuitive | smartrecruiters:intuitive
+JDE (Jacobs Douwe Egberts) | smartrecruiters:JACOBSDOUWEEGBERTS
+Keenfinity | smartrecruiters:keenfinity
+Konecranes | smartrecruiters:Konecranes
+KPMG Australia | smartrecruiters:kpmgaustralia1
+KPMG Nederland | smartrecruiters:KPMGNederland
+Lawrence Livermore National Laboratory | smartrecruiters:llnl
+LEONI | smartrecruiters:LEONI1
+LinkedIn | smartrecruiters:linkedin3
+Louis Dreyfus Company | smartrecruiters:louisdreyfuscompany
+Mattel | smartrecruiters:mattelinc
+Mazars | smartrecruiters:MAZARS
+Miratech | smartrecruiters:miratech1
+MSX International | smartrecruiters:msxinternational
+Nagarro | smartrecruiters:nagarro1
+NBCUniversal | smartrecruiters:nbcuniversal3
+NCS | smartrecruiters:NCS3
+Netcompany | smartrecruiters:netcompany1
+Nielsen | smartrecruiters:thenielsencompany
+NielsenIQ | smartrecruiters:nielseniq
+PA Consulting | smartrecruiters:paconsulting
+PSI CRO | smartrecruiters:psicro
+QIMA | smartrecruiters:qima
+R+V Versicherung | smartrecruiters:RVAllgemeineVersicherungenAG
+Ramboll | smartrecruiters:ramboll3
+Red Bull | smartrecruiters:RedBull
+Redcare Pharmacy | smartrecruiters:redcare-pharmacy
+Renesas Electronics | smartrecruiters:renesaselectronics
+Rentokil Initial | smartrecruiters:RentokilInitial1
+Rexel | smartrecruiters:rexel1
+Roland Berger | smartrecruiters:rolandberger
+Rotork | smartrecruiters:rotork1
+RR Donnelley | smartrecruiters:rrdonnelley
+Ryanair | smartrecruiters:RyanairGroupHoldings
+Scalian | smartrecruiters:Scalian
+Schwarz IT | smartrecruiters:SchwarzITKG1
+SGS | smartrecruiters:sgs
+Sia | smartrecruiters:sia
+Sika | smartrecruiters:SikaAG
+SIXT | smartrecruiters:sixt
+SMCP | smartrecruiters:SMCP
+Smiths Group | smartrecruiters:smithsgroup2
+SOCOTEC | smartrecruiters:Socotec
+Somfy | smartrecruiters:somfygroup
+Sopra Steria | smartrecruiters:SopraSteria1
+Sportradar | smartrecruiters:sportradar
+SQLI | smartrecruiters:sqli1
+Stäubli | smartrecruiters:staubligroup
+Stefanini | smartrecruiters:stefanini1
+Sutherland | smartrecruiters:sutherland
+Swiggy | smartrecruiters:Swiggy
+Syngenta Group | smartrecruiters:SyngentaGroup
+Talan | smartrecruiters:talan
+TBC Bank | smartrecruiters:TBCBANK
+Tieto | smartrecruiters:Tieto2
+Tipico | smartrecruiters:tipico
+TOMRA | smartrecruiters:tomra
+Turner & Townsend | smartrecruiters:turnertownsend
+Ubisoft | smartrecruiters:ubisoft2
+University Health Network | smartrecruiters:universityhealthnetwork
+Vattenfall | smartrecruiters:Vattenfall
+Version 1 | smartrecruiters:version1
+Wabtec | smartrecruiters:wabtec
+Wavestone | smartrecruiters:wavestone1
+Western Digital | smartrecruiters:westerndigital
+Wise | smartrecruiters:Wise
+WNS Global Services | smartrecruiters:wnsglobalservices144

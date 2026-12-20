@@ -37,8 +37,37 @@ func (c Company) Key() string { return c.ATS + "/" + c.Board }
 type Result struct {
 	Company Company
 	Jobs    []ats.Job
-	Err     error
+	// Rows are the jobs already read into dataset rows (see Rows). A crawl
+	// fills these as each board arrives and drops Jobs, so the text of a
+	// few hundred thousand postings is never all in memory at once.
+	Rows []Job
+	// Seen is the day the board was last read, when that was not today (a
+	// rebuild from the previous dataset); 0 means today.
+	Seen int
+	Err  error
 }
+
+// Rows reads one board's postings into dataset rows, as Build would.
+func Rows(jobs []ats.Job, companyKey string, prev Previous, now time.Time) []Job {
+	today := int(now.Unix() / 86400)
+	tagIndex := techIndex()
+	rows := make([]Job, 0, len(jobs))
+	for _, j := range jobs {
+		if j.Title == "" || !strings.HasPrefix(j.URL, "https://") {
+			continue
+		}
+		rows = append(rows, makeJob(j, 0, companyKey, prev, today, tagIndex))
+	}
+	return rows
+}
+
+var techIndex = sync.OnceValue(func() map[string]int {
+	m := map[string]int{}
+	for i, t := range extract.Techs {
+		m[t.Label] = i
+	}
+	return m
+})
 
 // Flags on a job.
 const (
@@ -46,6 +75,10 @@ const (
 	FlagVisaYes
 	FlagVisaNo
 	FlagFresher // open to people with 0-1 years of full-time experience
+	// FlagNoDetail: the posting's text has not been read yet (its board lists
+	// jobs without it, and the run's allowance ran out), so pay, visa,
+	// experience and tech are unknown rather than absent.
+	FlagNoDetail
 )
 
 // Dataset is the JSON file the site loads. Jobs are arrays, not objects, to
@@ -157,13 +190,23 @@ func companyURLs(companies int, jobs []Job) []string {
 type Previous struct {
 	Days   map[string]int   // company key + "#" + job id -> posted day
 	Boards map[string][]Job // company key -> its jobs
+	Rows   map[string]Job   // company key + "#" + job id -> its row
 	Seen   map[string]int   // company key -> last day its board was read
 	Total  int
+	// Generated is when that dataset was written, in Unix seconds.
+	Generated int64
 }
 
 // EmptyPrevious is used on the first run.
 func EmptyPrevious() Previous {
-	return Previous{Days: map[string]int{}, Boards: map[string][]Job{}, Seen: map[string]int{}}
+	return Previous{Days: map[string]int{}, Boards: map[string][]Job{}, Rows: map[string]Job{}, Seen: map[string]int{}}
+}
+
+// Read reports whether the text of that job was read on an earlier run, so
+// a board that charges a request per description need not be asked again.
+func (p Previous) Read(companyKey, id string) bool {
+	j, ok := p.Rows[companyKey+"#"+id]
+	return ok && j.Flags&FlagNoDetail == 0
 }
 
 // LoadPrevious reads an earlier dataset. A missing file gives an empty one.
@@ -177,16 +220,18 @@ func LoadPrevious(path string) (Previous, error) {
 		return prev, err
 	}
 	var d struct {
-		Fields []string `json:"fields"`
-		Keys   []string `json:"company_keys"`
-		URLs   []string `json:"company_urls"`
-		Tags   []string `json:"tags"`
-		Jobs   [][]any  `json:"jobs"`
-		Seen   []int    `json:"company_seen"`
+		Generated int64    `json:"generated"`
+		Fields    []string `json:"fields"`
+		Keys      []string `json:"company_keys"`
+		URLs      []string `json:"company_urls"`
+		Tags      []string `json:"tags"`
+		Jobs      [][]any  `json:"jobs"`
+		Seen      []int    `json:"company_seen"`
 	}
 	if err := json.Unmarshal(b, &d); err != nil {
 		return prev, fmt.Errorf("previous dataset: %w", err)
 	}
+	prev.Generated = d.Generated
 	for i, k := range d.Keys {
 		if i < len(d.Seen) {
 			prev.Seen[k] = d.Seen[i]
@@ -246,6 +291,7 @@ func LoadPrevious(path string) (Previous, error) {
 			}
 		}
 		prev.Days[key+"#"+j.ID] = j.PostedDay
+		prev.Rows[key+"#"+j.ID] = j
 		prev.Boards[key] = append(prev.Boards[key], j)
 		prev.Total++
 	}
@@ -265,10 +311,7 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 	for _, t := range extract.Techs {
 		d.Tags = append(d.Tags, t.Label)
 	}
-	tagIndex := map[string]int{}
-	for i, t := range d.Tags {
-		tagIndex[t] = i
-	}
+	tagIndex := techIndex()
 
 	type task struct {
 		job     ats.Job
@@ -302,13 +345,24 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 			}
 			continue
 		}
-		if len(r.Jobs) == 0 {
+		if len(r.Jobs) == 0 && len(r.Rows) == 0 {
 			continue
 		}
 		ci := len(d.Companies)
 		d.Companies = append(d.Companies, r.Company.Name)
 		d.Keys = append(d.Keys, r.Company.Key())
-		d.CompanySeen = append(d.CompanySeen, today)
+		if r.Seen > 0 {
+			d.CompanySeen = append(d.CompanySeen, r.Seen)
+		} else {
+			d.CompanySeen = append(d.CompanySeen, today)
+		}
+		for _, j := range r.Rows {
+			j.Company = ci
+			jobs = append(jobs, j)
+		}
+		if r.Rows != nil {
+			continue
+		}
 		for _, j := range r.Jobs {
 			if j.Title == "" || !strings.HasPrefix(j.URL, "https://") {
 				continue
@@ -413,6 +467,20 @@ func makeJob(j ats.Job, ci int, companyKey string, prev Previous, today int, tag
 	if remote {
 		job.Flags |= FlagRemote
 	}
+	key := companyKey + "#" + j.ID
+	old, read := prev.Rows[key]
+	read = read && old.Flags&FlagNoDetail == 0
+	switch {
+	case j.NoDetail && read:
+		// the text was read on an earlier run and not again today: what it
+		// said then still stands
+		job.Exp, job.Tags = old.Exp, append([]int{}, old.Tags...)
+		job.PayMin, job.PayMax, job.Pay = old.PayMin, old.PayMax, old.Pay
+		job.Flags |= old.Flags & (FlagVisaYes | FlagVisaNo | FlagFresher)
+		return dated(job, j, prev.Days[key], today)
+	case j.NoDetail:
+		job.Flags |= FlagNoDetail
+	}
 	job.Exp = extract.Experience(j.Description)
 	if extract.Fresher(job.Level, job.Exp, j.Title+"\n"+j.Description) {
 		job.Flags |= FlagFresher
@@ -438,24 +506,29 @@ func makeJob(j ats.Job, ci int, companyKey string, prev Previous, today int, tag
 	if pay != nil {
 		job.PayMin, job.PayMax, job.Pay = pay.MinUSD, pay.MaxUSD, pay.Text
 	}
-	key := companyKey + "#" + j.ID
-	switch {
-	case !j.PostedAt.IsZero():
-		job.PostedDay = int(j.PostedAt.Unix() / 86400)
-	case prev.Days[key] > 0:
-		job.PostedDay = prev.Days[key]
-	default:
-		job.PostedDay = today
-	}
-	if job.PostedDay > today {
-		job.PostedDay = today
-	}
 	tags := extract.TechTags(text)
 	for _, t := range limit(tags, 16) {
 		job.Tags = append(job.Tags, tagIndex[t])
 	}
 	if job.Tags == nil {
 		job.Tags = []int{}
+	}
+	return dated(job, j, prev.Days[key], today)
+}
+
+// dated sets the day a job was posted: the board's date, else the day it was
+// first seen here.
+func dated(job Job, j ats.Job, firstSeen, today int) Job {
+	switch {
+	case !j.PostedAt.IsZero():
+		job.PostedDay = int(j.PostedAt.Unix() / 86400)
+	case firstSeen > 0:
+		job.PostedDay = firstSeen
+	default:
+		job.PostedDay = today
+	}
+	if job.PostedDay > today {
+		job.PostedDay = today
 	}
 	return job
 }
@@ -510,8 +583,14 @@ func chunkSizes(n int) []int {
 // sees a meta that names a chunk not yet written.
 func writeChunks(dir string, d *Dataset) error {
 	sizes := chunkSizes(len(d.Jobs))
+	// the day of each chunk's newest job: jobs are sorted newest first, so
+	// the site can leave the chunks of long-open jobs until someone asks
+	newest := make([]int, len(sizes))
 	at := 0
 	for i, n := range sizes {
+		if n > 0 {
+			newest[i] = rowDay(d.Jobs[at])
+		}
 		// the stamp ties a piece to its meta.json: a page that loads while a
 		// deploy swaps the files must not mix two days (company numbers shift)
 		b, err := json.Marshal(struct {
@@ -541,11 +620,28 @@ func writeChunks(dir string, d *Dataset) error {
 		*Dataset
 		Jobs   *struct{} `json:"jobs,omitempty"` // leaves the rows out
 		Chunks []int     `json:"chunks"`
-	}{Dataset: &meta, Chunks: sizes})
+		Newest []int     `json:"chunk_newest"`
+	}{Dataset: &meta, Chunks: sizes, Newest: newest})
 	if err != nil {
 		return err
 	}
 	return os.WriteFile(filepath.Join(dir, "meta.json"), b, 0o644)
+}
+
+// rowDay is a row's posted day, whether the row was just built or read back
+// from yesterday's file.
+func rowDay(r []any) int {
+	const postedDay = 11 // see Job.row
+	if len(r) <= postedDay {
+		return 0
+	}
+	switch v := r[postedDay].(type) {
+	case int:
+		return v
+	case float64:
+		return int(v)
+	}
+	return 0
 }
 
 // FirstJobs is how many of the newest jobs go in first.json: one page of the site's list.

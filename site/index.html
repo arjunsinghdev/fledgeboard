@@ -26,7 +26,7 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/fledgeboard/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/fledgeboard/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=31">
+  <link rel="stylesheet" href="assets/style.css?v=32">
 </head>
 <body>
   <a class="skip" href="#results" data-scroll>Skip to the jobs</a>
@@ -247,20 +247,21 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <button class="hb-btn" id="hb-btn" type="button" aria-label="Open help" aria-expanded="false" aria-controls="hb">
-    <svg class="ic ic--chat" viewBox="0 0 24 24" aria-hidden="true"><path class="ic__a" d="M4 6.500A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.500v7a2.5 2.5 0 0 1-2.5 2.500H11l-4.5 3.500V16A2.5 2.5 0 0 1 4 13.500Z"/><path class="ic__b" d="M8.5 10h.01M12 10h.01M15.5 10h.01"/></svg>
-    <span class="hb-btn__hi" id="hb-hi">Questions?</span>
+  <button class="hb-btn" id="hb-btn" type="button" aria-label="Ask Pip, the job helper" aria-expanded="false" aria-controls="hb">
+    <span class="pip"></span>
+    <span class="hb-btn__hi" id="hb-hi">Ask Pip</span>
   </button>
-  <div class="hb" id="hb" hidden role="dialog" aria-label="Help">
-    <div class="hb__head"><div><b>Help</b><span>Answers from today's job data · not an AI</span></div><button class="hb__x" id="hb-x" type="button" aria-label="Close">×</button></div>
+  <div class="hb" id="hb" hidden role="dialog" aria-label="Pip, the job helper">
+    <div class="hb__head"><span class="pip"></span><div class="hb__who"><b>Pip</b><span>Counts today's jobs for you · not an AI</span></div><button class="hb__x" id="hb-x" type="button" aria-label="Close">×</button></div>
+    <div class="hb__ctx" id="hb-ctx" hidden></div>
     <div class="hb__log" id="hb-log" aria-live="polite"></div>
     <div class="hb__chips" id="hb-chips"></div>
-    <form class="hb__form" id="hb-form"><input id="hb-q" placeholder="Ask about jobs, skills, visas, pay…" aria-label="Your question" autocomplete="off"><button type="submit">Ask</button></form>
+    <form class="hb__form" id="hb-form"><input id="hb-q" placeholder="Ask about jobs, startups, skills, pay…" aria-label="Your question" autocomplete="off"><button type="submit">Ask</button></form>
   </div>
 
   <script src="config.js?v=9"></script>
   <script src="logos/logos.js?v=2"></script>
-  <script src="assets/app.js?v=31"></script>
-  <script src="assets/bot.js?v=3"></script>
+  <script src="assets/app.js?v=32"></script>
+  <script src="assets/bot.js?v=4"></script>
 </body>
 </html>
