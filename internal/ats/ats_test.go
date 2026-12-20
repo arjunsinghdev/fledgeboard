@@ -5,6 +5,8 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -69,6 +71,7 @@ func fake(t *testing.T) *Client {
 	c := NewClient()
 	c.Greenhouse, c.Lever, c.Ashby, c.Workable = srv.URL, srv.URL, srv.URL, srv.URL
 	c.Recruitee = srv.URL + "/recruitee/{board}"
+	c.SmartRecr, c.Personio, c.Pinpoint = srv.URL, srv.URL+"/personio/{board}", srv.URL+"/pinpoint/{board}"
 	c.RetryWait = time.Millisecond
 	return c
 }
@@ -175,5 +178,265 @@ func TestValidBoard(t *testing.T) {
 		if ValidBoard(s) {
 			t.Error(s)
 		}
+	}
+}
+
+// srFake serves a SmartRecruiters board of n postings, a page at a time, and
+// counts the description requests.
+func srFake(t *testing.T, n int) (*Client, *atomic.Int64) {
+	var details atomic.Int64
+	mux := http.NewServeMux()
+	mux.HandleFunc("/v1/companies/Big/postings", func(w http.ResponseWriter, r *http.Request) {
+		off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
+		if r.URL.Query().Get("limit") != "100" {
+			t.Errorf("page size: %s", r.URL.RawQuery)
+		}
+		out := `{"totalFound":` + strconv.Itoa(n) + `,"content":[`
+		for i := off; i < min(off+100, n); i++ {
+			if i > off {
+				out += ","
+			}
+			out += `{"id":"74400` + strconv.Itoa(i) + `","name":" Engineer ` + strconv.Itoa(i) + ` ","releasedDate":"2026-12-19T02:11:33.493Z",
+				"location":{"city":"Pune","country":"in","remote":true,"fullLocation":"Pune, MH, India"},
+				"department":{},"function":{"label":"Engineering"},"typeOfEmployment":{"label":"Full-time"},"experienceLevel":{"label":"Internship"}}`
+		}
+		w.Write([]byte(out + "]}"))
+	})
+	mux.HandleFunc("/v1/companies/Big/postings/", func(w http.ResponseWriter, r *http.Request) {
+		details.Add(1)
+		if r.URL.Path == "/v1/companies/Big/postings/744001" {
+			w.WriteHeader(http.StatusInternalServerError) // one description cannot be read
+			return
+		}
+		w.Write([]byte(`{"jobAd":{"sections":{"companyDescription":{"text":"<p>About us</p>"},
+			"jobDescription":{"text":"<p>Write <b>Go</b></p>"},"qualifications":{"text":"<ul><li>2 years</li></ul>"},
+			"additionalInformation":{"text":""}}}}`))
+	})
+	mux.HandleFunc("/v1/companies/Nobody/postings", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"offset":0,"limit":100,"totalFound":0,"content":[]}`))
+	})
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+	c := NewClient()
+	c.SmartRecr, c.RetryWait, c.Gap = srv.URL, time.Millisecond, 0
+	return c, &details
+}
+
+func TestSmartRecruiters(t *testing.T) {
+	ctx := context.Background()
+	c, details := srFake(t, 230)
+	p, _ := c.Provider("smartrecruiters")
+	dp, ok := p.(DetailProvider)
+	if !ok {
+		t.Fatal("smartrecruiters must read descriptions only where asked")
+	}
+
+	// a first read: every page, and every description but the one that fails
+	jobs, err := p.Fetch(ctx, "Big")
+	if err != nil || len(jobs) != 230 || details.Load() != 230 {
+		t.Fatalf("%d jobs, %d description requests, %v", len(jobs), details.Load(), err)
+	}
+	if j := jobs[0]; j.ID != "744000" || j.Title != "Engineer 0" || j.Description != "Write Go\n2 years" || j.NoDetail ||
+		!j.Remote || j.Department != "Engineering" || j.Employment != "Full-time, Internship" ||
+		j.URL != "https://jobs.smartrecruiters.com/Big/744000" || j.PostedAt.Format("2006-01-02") != "2026-12-19" ||
+		len(j.Locations) != 1 || j.Locations[0] != "Pune, MH, India" {
+		t.Errorf("first job: %+v", j)
+	}
+	if j := jobs[1]; !j.NoDetail || j.Description != "" {
+		t.Errorf("a description that cannot be read leaves the job listed without one: %+v", j)
+	}
+
+	// the next day only the jobs not read before cost a request
+	details.Store(0)
+	jobs, err = dp.FetchNew(ctx, "Big", func(id string) bool { return id != "744007" && id != "74400229" })
+	if err != nil || len(jobs) != 230 || details.Load() != 2 {
+		t.Fatalf("known jobs must not be read again: %d jobs, %d requests, %v", len(jobs), details.Load(), err)
+	}
+	if !jobs[0].NoDetail || jobs[7].NoDetail || jobs[229].NoDetail || jobs[7].Description == "" {
+		t.Errorf("only the new jobs carry a description: %v %v %v", jobs[0].NoDetail, jobs[7].NoDetail, jobs[229].NoDetail)
+	}
+
+	// one board may not use more than its share of a run
+	details.Store(0)
+	c.DetailCap = 30
+	if jobs, _ = p.Fetch(ctx, "Big"); details.Load() != 30 || jobs[29].NoDetail && jobs[28].NoDetail || !jobs[30].NoDetail {
+		t.Errorf("per-board cap: %d requests", details.Load())
+	}
+	// nor all boards together more than the run's allowance
+	details.Store(0)
+	c.DetailCap, c.DetailBudget = 0, 50
+	p.Fetch(ctx, "Big")
+	if details.Load() != 50 {
+		t.Errorf("run allowance: %d requests, want 50", details.Load())
+	}
+	if p.Fetch(ctx, "Big"); details.Load() != 50 {
+		t.Errorf("a spent allowance stays spent: %d requests", details.Load())
+	}
+	details.Store(0)
+	c.DetailBudget = -1
+	if jobs, err = p.Fetch(ctx, "Big"); err != nil || len(jobs) != 230 || details.Load() != 0 {
+		t.Errorf("no allowance: %d jobs, %d requests, %v", len(jobs), details.Load(), err)
+	}
+
+	if jobs, err := p.Fetch(ctx, "Nobody"); err != nil || len(jobs) != 0 {
+		t.Errorf("an unknown company is an empty board: %v %v", jobs, err)
+	}
+}
+
+func TestPersonioAndPinpoint(t *testing.T) {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/personio/acme/xml", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/xml")
+		w.Write([]byte(`<?xml version="1.0" encoding="UTF-8"?>
+<workzag-jobs>
+<position>
+    <id>2900893</id>
+    <office>Köln</office>
+    <additionalOffices><office>Berlin</office><office>Köln</office></additionalOffices>
+    <department>Data &amp; AI</department>
+    <name> Working Student Data Engineering (m/w/d) </name>
+    <jobDescriptions>
+        <jobDescription><name>Your tasks</name><value><![CDATA[<ul><li>Build pipelines in <b>Python</b></li></ul>]]></value></jobDescription>
+        <jobDescription><name>Empty</name><value><![CDATA[ ]]></value></jobDescription>
+    </jobDescriptions>
+    <employmentType>working_student</employmentType>
+    <seniority>entry-level</seniority>
+    <createdAt>2026-11-13T15:04:32+00:00</createdAt>
+</position>
+<position><id> </id><name>No id</name></position>
+</workzag-jobs>`))
+	})
+	mux.HandleFunc("/pinpoint/acme/postings.json", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte(`{"data":[{"id":"133034","title":" Support Lead ","url":"https://acme.pinpointhq.com/en/postings/00be0833",
+			"description":"<p>Help customers</p>","key_responsibilities":"<ul><li>Run the queue</li></ul>","skills_knowledge_expertise":null,
+			"benefits":"<p>Pension</p>","employment_type_text":"Full Time","workplace_type":"remote",
+			"compensation_minimum":60000.0,"compensation_maximum":70000.0,"compensation_currency":"gbp","compensation_frequency":"year","compensation_visible":true,
+			"job":{"department":{"name":"Support"}},"location":{"name":"Acme - Leeds","city":"Leeds","province":"West Yorkshire"}},
+			{"id":"133035","title":"Hidden pay","url":"https://acme.pinpointhq.com/en/postings/11","workplace_type":"onsite",
+			"compensation_minimum":10.0,"compensation_maximum":12.0,"compensation_currency":"USD","compensation_frequency":"hour","compensation_visible":false,
+			"job":{"department":null},"location":{"name":"HQ","city":null,"province":null}}]}`))
+	})
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+	c := NewClient()
+	c.Personio, c.Pinpoint = srv.URL+"/personio/{board}", srv.URL+"/pinpoint/{board}"
+	ctx := context.Background()
+
+	ps, _ := c.Provider("personio")
+	jobs, err := ps.Fetch(ctx, "acme")
+	if err != nil || len(jobs) != 1 {
+		t.Fatalf("a position without an id must be skipped: %v %v", jobs, err)
+	}
+	if j := jobs[0]; j.ID != "2900893" || j.Title != "Working Student Data Engineering (m/w/d)" || j.Department != "Data & AI" ||
+		j.Description != "Your tasks\nBuild pipelines in Python" || j.Employment != "working_student, entry-level" ||
+		j.URL != "https://acme.jobs.personio.de/job/2900893" || j.PostedAt.Format("2006-01-02") != "2026-11-13" ||
+		len(j.Locations) != 2 || j.Locations[0] != "Köln" || j.Locations[1] != "Berlin" {
+		t.Errorf("personio: %+v", j)
+	}
+
+	pp, _ := c.Provider("pinpoint")
+	jobs, err = pp.Fetch(ctx, "acme")
+	if err != nil || len(jobs) != 2 {
+		t.Fatal(jobs, err)
+	}
+	if j := jobs[0]; j.ID != "133034" || j.Title != "Support Lead" || !j.Remote || j.Department != "Support" ||
+		j.Description != "Help customers\nRun the queue\nPension" || j.Locations[0] != "Leeds, West Yorkshire" ||
+		j.Salary == nil || j.Salary.Min != 60000 || j.Salary.Max != 70000 || j.Salary.Currency != "GBP" || j.Salary.Interval != "year" {
+		t.Errorf("pinpoint: %+v %+v", j, j.Salary)
+	}
+	if j := jobs[1]; j.Salary != nil || j.Remote || j.Locations[0] != "HQ" {
+		t.Errorf("pinpoint: pay the company hides must stay hidden: %+v %+v", j, j.Salary)
+	}
+	for _, p := range []Provider{ps, pp} {
+		if _, err := p.Fetch(ctx, "nobody"); !errors.Is(err, ErrBoardNotFound) {
+			t.Errorf("%s: want not found, got %v", p.Name(), err)
+		}
+		if _, err := p.Fetch(ctx, "a.b_c"); !errors.Is(err, ErrBoardNotFound) {
+			t.Errorf("%s: a name that cannot be a host is no board, got %v", p.Name(), err)
+		}
+	}
+}
+
+// A host that refuses every request is left alone after GiveUp refusals in a
+// row, so a provider throttling all day cannot hold the run for hours.
+func TestHostDown(t *testing.T) {
+	var hits atomic.Int64
+	var ok atomic.Bool
+	mux := http.NewServeMux()
+	mux.HandleFunc("/v1/boards/", func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		if !ok.Load() {
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.Write([]byte(`{"jobs":[]}`))
+	})
+	srv := httptest.NewServer(mux)
+	t.Cleanup(srv.Close)
+	c := NewClient()
+	c.Greenhouse, c.RetryWait, c.Gap, c.Retries, c.GiveUp = srv.URL, time.Millisecond, 0, 1, 4
+	gh, _ := c.Provider("greenhouse")
+	ctx := context.Background()
+
+	// two boards, two requests each: refused, but the host is not given up on yet
+	for _, b := range []string{"a", "b"} {
+		if _, err := gh.Fetch(ctx, b); err == nil || errors.Is(err, ErrHostDown) || errors.Is(err, ErrBoardNotFound) {
+			t.Fatalf("board %s: %v", b, err)
+		}
+	}
+	if _, err := gh.Fetch(ctx, "c"); !errors.Is(err, ErrHostDown) || hits.Load() != 4 {
+		t.Fatalf("after 4 refusals the host is left alone: %v, %d requests", err, hits.Load())
+	}
+
+	// an answer in between starts the count again
+	c2 := NewClient()
+	c2.Greenhouse, c2.RetryWait, c2.Gap, c2.Retries, c2.GiveUp = srv.URL, time.Millisecond, 0, 1, 4
+	gh2, _ := c2.Provider("greenhouse")
+	gh2.Fetch(ctx, "a")
+	ok.Store(true)
+	if _, err := gh2.Fetch(ctx, "b"); err != nil {
+		t.Fatal(err)
+	}
+	ok.Store(false)
+	gh2.Fetch(ctx, "c")
+	if _, err := gh2.Fetch(ctx, "d"); errors.Is(err, ErrHostDown) {
+		t.Errorf("2 refusals, an answer, 2 refusals: not down yet, got %v", err)
+	}
+}
+
+// A run of server errors, or of no answer at all, is an outage too: without
+// this a provider answering 502 all day held every worker until the run
+// timed out, and nothing was published.
+func TestHostDownOnErrors(t *testing.T) {
+	var hits atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		w.WriteHeader(http.StatusBadGateway)
+	}))
+	t.Cleanup(srv.Close)
+	c := NewClient()
+	c.Greenhouse, c.RetryWait, c.Gap, c.Retries, c.GiveUp = srv.URL, time.Millisecond, 0, 1, 3
+	gh, _ := c.Provider("greenhouse")
+	ctx := context.Background()
+	for _, b := range []string{"a", "b", "c"} {
+		if _, err := gh.Fetch(ctx, b); err == nil || errors.Is(err, ErrHostDown) {
+			t.Fatalf("board %s: %v", b, err)
+		}
+	}
+	n := hits.Load()
+	if _, err := gh.Fetch(ctx, "d"); !errors.Is(err, ErrHostDown) || hits.Load() != n {
+		t.Fatalf("after %d server errors the host is left alone: %v, %d more requests", n, err, hits.Load()-n)
+	}
+
+	// a server that cannot be reached at all
+	dead := httptest.NewServer(http.NotFoundHandler())
+	dead.Close()
+	c2 := NewClient()
+	c2.Greenhouse, c2.RetryWait, c2.Gap, c2.Retries, c2.GiveUp = dead.URL, time.Millisecond, 0, 1, 2
+	gh2, _ := c2.Provider("greenhouse")
+	gh2.Fetch(ctx, "a")
+	gh2.Fetch(ctx, "b")
+	if _, err := gh2.Fetch(ctx, "c"); !errors.Is(err, ErrHostDown) {
+		t.Fatalf("an unreachable host is left alone: %v", err)
 	}
 }

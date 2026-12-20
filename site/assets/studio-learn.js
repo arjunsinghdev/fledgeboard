@@ -1,6 +1,6 @@
 /* Resume tools: how to learn a skill you don't have yet, and what it's worth.
    Time estimates are for job-ready basics at 1-2 hours a day, not mastery.
-   Every link here is free. Job counts come from the site's own jobs.json. */
+   Every link here is free. Job counts come from the site's own job data. */
 (function () {
   "use strict";
   var S = window.FRS = window.FRS || {};
@@ -91,7 +91,18 @@
   // ---------- demand, from the site's own job list ----------
   var jobsP = null;
   S.loadJobs = function () {
-    if (!jobsP) jobsP = fetch("../data/jobs.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    // the same pieces the job search loads: jobs posted in the last 60 days
+    var get = function (u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    if (!jobsP) jobsP = get("../data/meta.json").then(function (m) {
+      var n = (m.chunks || []).length, nw = m.chunk_newest, first = n, today = Math.floor(Date.now() / 864e5);
+      if (nw && nw.length === n) for (first = 1; first < n && nw[first] >= today - 60; first++);
+      var asks = []; for (var i = 0; i < first; i++) asks.push(get("../data/jobs-" + i + ".json"));
+      return Promise.all(asks).then(function (cs) {
+        m.jobs = [];
+        cs.forEach(function (c) { if (c.generated && c.generated !== m.generated) throw new Error("the job list changed while loading"); m.jobs = m.jobs.concat(c.jobs); });
+        return m;
+      });
+    }).then(function (d) {
       var F = {}; d.fields.forEach(function (f, i) { F[f] = i; });
       var tags = d.tags.map(function (t) { return t.toLowerCase(); });
       return {
@@ -120,7 +131,7 @@
       var miss = 0, asks = false;
       for (var i = 0; i < j.t.length; i++) { if (j.t[i] === t) asks = true; else if (!have[j.t[i]]) miss++; }
       // the same rule as the job search's country filter
-      var inHere = ci >= 0 && (j.c.indexOf(ci) >= 0 || (j.g & 128) || ((j.f & 1) && !j.c.length && (j.g & (D.regs[ci] || 0))));
+      var inHere = ci >= 0 && (j.c.indexOf(ci) >= 0 || ((j.f & 1) && ((j.g & 128) || (!j.c.length && (j.g & (D.regs[ci] || 0))))));
       if (asks) { need++; if (inHere) here++; if (!miss) { if (have[t]) now++; else unlock++; } }
       else if (!miss) now++;
     });

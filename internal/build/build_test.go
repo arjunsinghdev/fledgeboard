@@ -213,6 +213,7 @@ func TestWriteChunks(t *testing.T) {
 		Companies []string          `json:"companies"`
 		YC        []bool            `json:"company_yc"`
 		Chunks    []int             `json:"chunks"`
+		Newest    []int             `json:"chunk_newest"`
 		Stats     Stats             `json:"stats"`
 		Jobs      []json.RawMessage `json:"jobs"`
 	}
@@ -250,6 +251,11 @@ func TestWriteChunks(t *testing.T) {
 			t.Fatalf("chunk %d: %d rows, want %d (%v)", i, len(c.Jobs), n, err)
 		}
 		joined = append(joined, c.Jobs...)
+	}
+	// each chunk's newest day is its first row's, so the site can skip the old ones
+	if len(meta.Newest) != 2 || meta.Newest[0] != rowDay(joined[0]) || meta.Newest[1] != rowDay(joined[FirstChunk]) ||
+		meta.Newest[0] != int(now.Unix()/86400) || meta.Newest[1] >= meta.Newest[0] {
+		t.Errorf("chunk_newest %v", meta.Newest)
 	}
 	want, _ := json.Marshal(all.Jobs)
 	got, _ := json.Marshal(joined)
@@ -290,5 +296,75 @@ func TestWorldwideNeedsRemote(t *testing.T) {
 	}
 	if india.Match(Job{Flags: FlagFresher, Regions: 128}) || !india.Match(Job{Flags: FlagFresher | FlagRemote, Regions: 128}) || !india.Match(Job{Flags: FlagFresher, Regions: 16}) {
 		t.Error("India freshers feed: worldwide jobs count only when remote")
+	}
+}
+
+// A board that charges a request per description is read in full once; after
+// that a known job comes back without its text and keeps what was read.
+func TestDescriptionReadOnce(t *testing.T) {
+	now := time.Date(2026, 12, 18, 12, 0, 0, 0, time.UTC)
+	big := Company{Name: "Big", ATS: "smartrecruiters", Board: "Big"}
+	list := func(read ...bool) []ats.Job {
+		jobs := []ats.Job{
+			{ID: "7440001", Title: "Backend Engineer", Locations: []string{"Austin, TX, United States"}, URL: "https://jobs.smartrecruiters.com/Big/7440001",
+				Description: "Go and Kubernetes. 0-1 years of experience. $90,000 - $110,000 a year. Visa sponsorship is available.", PostedAt: now.Add(-72 * time.Hour)},
+			{ID: "7440002", Title: "Data Analyst", Locations: []string{"Pune, India"}, URL: "https://jobs.smartrecruiters.com/Big/7440002",
+				Description: "SQL and Python. 3+ years of experience.", PostedAt: now.Add(-24 * time.Hour)},
+		}
+		for i := range jobs {
+			if !read[i] {
+				jobs[i].Description, jobs[i].NoDetail = "", true
+			}
+		}
+		return jobs
+	}
+
+	// day 1: the allowance covers the first job only
+	d, jobs := Build([]Result{{Company: big, Jobs: list(true, false)}}, EmptyPrevious(), now)
+	by := map[string]Job{}
+	for _, j := range jobs {
+		by[j.ID] = j
+	}
+	first := by["7440001"]
+	if first.Flags&FlagNoDetail != 0 || first.Flags&FlagVisaYes == 0 || first.Flags&FlagFresher == 0 || first.PayMin != 90000 || len(first.Tags) < 2 || first.Exp != 0 {
+		t.Fatalf("read job: %+v", first)
+	}
+	if j := by["7440002"]; j.Flags&FlagNoDetail == 0 || j.Exp != -1 || len(j.Tags) != 0 {
+		t.Fatalf("a job not read yet must say so: %+v", j)
+	}
+	dir := t.TempDir()
+	if err := Write(dir, "https://example.test", d, jobs); err != nil {
+		t.Fatal(err)
+	}
+	prev, err := LoadPrevious(filepath.Join(dir, "data", "jobs.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !prev.Read(big.Key(), "7440001") || prev.Read(big.Key(), "7440002") || prev.Read(big.Key(), "nope") {
+		t.Fatalf("only the job whose text was read counts as read")
+	}
+
+	// day 2: the first is known (no text today), the second is read now; the
+	// crawl hands Build rows, not postings
+	rows := Rows(list(false, true), big.Key(), prev, now.Add(24*time.Hour))
+	_, jobs = Build([]Result{{Company: big, Rows: rows}}, prev, now.Add(24*time.Hour))
+	for _, j := range jobs {
+		by[j.ID] = j
+	}
+	if j := by["7440001"]; j.Flags != first.Flags || j.Pay != first.Pay || j.PayMax != first.PayMax || j.Exp != first.Exp ||
+		len(j.Tags) != len(first.Tags) || j.PostedDay != first.PostedDay {
+		t.Errorf("a known job keeps what its text said:\n got %+v\nwant %+v", j, first)
+	}
+	if j := by["7440002"]; j.Flags&FlagNoDetail != 0 || j.Exp != 3 || len(j.Tags) != 2 {
+		t.Errorf("a job read a day late: %+v", j)
+	}
+
+	// a rebuild from the stored rows reads nothing and keeps the day the
+	// board was last read
+	seen := prev.Seen[big.Key()]
+	d, jobs = Build([]Result{{Company: big, Rows: prev.Boards[big.Key()], Seen: seen}, {Company: Company{Name: "New", ATS: "lever", Board: "new"}, Rows: []Job{}}},
+		prev, time.Unix(prev.Generated, 0).Add(72*time.Hour))
+	if len(jobs) != 2 || len(d.Companies) != 1 || d.CompanySeen[0] != seen || seen == 0 {
+		t.Errorf("rebuild: %d jobs, companies %v, seen %v (want %d)", len(jobs), d.Companies, d.CompanySeen, seen)
 	}
 }

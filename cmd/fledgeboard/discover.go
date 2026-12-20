@@ -195,6 +195,7 @@ func discover(ctx context.Context, args []string) error {
 
 	client := ats.NewClient()
 	client.HTTP.Timeout = 40 * time.Second
+	client.DetailCap = 40 // enough postings to see whose board it is
 	var (
 		mu    sync.Mutex
 		found []build.Company
@@ -409,13 +410,10 @@ type ycCompany struct {
 // SmallTeam is the head count up to which a YC company counts as a small team.
 const SmallTeam = 50
 
-// LikelyHiring is the head count from which a YC company is looked up even
-// when YC's directory does not mark it as hiring: at that size most have a
-// job board, and only a board with open roles on it gets the company listed.
-const LikelyHiring = 25
-
-// ycCandidates turns the YC list into candidate lines: companies still
-// running that YC marks as hiring, its top companies, and the larger ones.
+// ycCandidates turns the YC list into candidate lines: every company still
+// running, whether or not YC's directory marks it as hiring. Only a board
+// with open roles on it, that the guards accept as the company's own, gets
+// one listed.
 func ycCandidates(list []ycCompany) []string {
 	var lines []string
 	seen := map[string]bool{}
@@ -425,9 +423,6 @@ func ycCandidates(list []ycCompany) []string {
 			continue
 		}
 		if c.Status != "Active" && c.Status != "Public" {
-			continue
-		}
-		if !c.IsHiring && !c.TopCompany && c.TeamSize < LikelyHiring {
 			continue
 		}
 		seen[strings.ToLower(name)] = true
@@ -532,9 +527,9 @@ func ycList(ctx context.Context, args []string) error {
 	if len(lines) < 100 {
 		return fmt.Errorf("only %d of %d YC companies qualify: the list looks wrong, keeping %s", len(lines), len(list), *out)
 	}
-	head := "# Y Combinator startups that are likely hiring, from YC's public directory\n" +
+	head := "# Y Combinator startups still running, from YC's public directory\n" +
 		"# (github.com/yc-oss/api). Written by `fledgeboard yc`; do not edit by hand.\n" +
 		"# Name | board slugs to try | marks. `fledgeboard discover -in companies/yc.txt -merge` adds them.\n"
-	log.Printf("%d of %d YC companies are running and likely hiring", len(lines), len(list))
+	log.Printf("%d of %d YC companies are still running", len(lines), len(list))
 	return os.WriteFile(*out, []byte(head+strings.Join(lines, "\n")+"\n"), 0o644)
 }

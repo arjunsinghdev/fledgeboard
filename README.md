@@ -10,7 +10,7 @@ Fledgeboard was called Freshroles until December 2026. It was renamed because an
 
 ## Why
 
-Job boards are full of reposts, expired listings and recruiter spam, and most hide the two things people filter on first: **pay** and **visa sponsorship**. But most tech companies hire through software such as Greenhouse, Lever or Ashby, which publishes each company's openings as public data. Fledgeboard reads that data directly, every day.
+Job boards are full of reposts, expired listings and recruiter spam, and most hide the two things people filter on first: **pay** and **visa sponsorship**. But most companies hire through software such as Greenhouse, Lever, Ashby or SmartRecruiters, which publishes each company's openings as public data. Fledgeboard reads that data directly, every day.
 
 - **Straight from the company.** Every listing opens the company's own application page.
 - **What the jobs ask for.** For any search, the page shows the skills those jobs name most, so you know what to learn and what to put on your resume.
@@ -21,19 +21,21 @@ Job boards are full of reposts, expired listings and recruiter spam, and most hi
 - **Plain-words search.** "remote python intern india" is read as a search for python with remote, internship and India as filters.
 - **Shareable searches.** Every filter is in the URL.
 - **Alerts without an account.** RSS feeds for new jobs.
+- **Pip, the helper.** Ask "how many startups are hiring?" and then just "in India": it counts today's jobs and remembers what the conversation is about. It is rules and counting, not an AI, and nothing leaves the browser.
 
 ## How it works
 
 ```
 companies/companies.json ──► crawl (Go, 12 boards at a time) ──► extract ──► site/data ──► GitHub Pages
         ▲                    Greenhouse · Lever · Ashby           level, role, region,     site/feeds/*.xml
-   discover (finds each       Workable · Recruitee                remote, visa, salary, tech
-   company's job board)
+   discover (finds each       SmartRecruiters · Pinpoint           remote, visa, salary, tech
+   company's job board)       Workable · Recruitee · Personio
 ```
 
 - **Go, no dependencies.** One command crawls every board, extracts the fields with tested rules, and writes a compact dataset and RSS feeds.
-- **Static site.** The browser downloads the dataset and filters it locally, so searches are instant and hosting is free. The data comes in pieces, newest first: `meta.json` describes the dataset, `jobs-0.json` holds the newest 2,000 jobs and each later file 10,000 more, so results show before everything has arrived. `jobs.json` is the whole dataset in one file.
+- **Static site.** The browser downloads the dataset and filters it locally, so searches are instant and hosting is free. The data comes in pieces, newest first: `meta.json` describes the dataset, `jobs-0.json` holds the newest 2,000 jobs and each later file 10,000 more, so results show before everything has arrived. Pieces that hold only jobs open for more than 60 days are fetched when someone asks for those jobs. `jobs.json` is the whole dataset in one file.
 - **GitHub Actions** runs the tests, the crawl and the deploy every day. Yesterday's published `jobs.json` is the only state. It keeps the first-seen date of jobs whose board gives none, so no database is needed.
+- **SmartRecruiters** lists jobs without their text, so each posting is read once (up to 12,000 a run) and remembered; until then a job shows without salary or skills, marked "Details not read yet".
 - A board that fails for a day keeps yesterday's jobs on the site. If more than 20% of boards fail, or the job count drops below 70% of yesterday's, nothing is published and the old data stays up.
 
 ## Resume tools
@@ -64,9 +66,10 @@ Fork it, then in **Settings → Pages** set **Source: GitHub Actions**. The work
 go run ./cmd/fledgeboard crawl        # read every board, write site/data and site/feeds
 go run ./cmd/fledgeboard serve        # http://127.0.0.1:8000
 go test ./...
+go run ./cmd/fledgeboard crawl -offline   # rebuild site/data from jobs.json for the companies still listed, without reading any board
 ```
 
-To add companies, append names to `companies/candidates.txt` and run `go run ./cmd/fledgeboard discover -merge`. It asks Greenhouse, Lever and Ashby for each company, keeps the board with the most jobs, and skips a board if its postings never name the company. A board on Workable or Recruitee has to be named, as `Name | workable:slug` or `Name | recruitee:slug`. `go run ./cmd/fledgeboard yc` writes the hiring Y Combinator companies to `companies/yc.txt` as candidates.
+Where the company list comes from, and the rules for adding a board, are in [`companies/SOURCES.md`](companies/SOURCES.md). To add companies, append names to `companies/candidates.txt` and run `go run ./cmd/fledgeboard discover -merge`. It asks Greenhouse, Lever and Ashby for each company, keeps the board with the most jobs, and skips a board if its postings never name the company. A board on Workable or Recruitee has to be named, as `Name | workable:slug` or `Name | recruitee:slug`. `go run ./cmd/fledgeboard yc` writes the hiring Y Combinator companies to `companies/yc.txt` as candidates.
 
 ## Support
 

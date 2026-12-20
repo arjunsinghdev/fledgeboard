@@ -11,8 +11,10 @@
 
   var data = null;       // the dataset without its jobs
   var jobs = [];         // decoded rows loaded so far, newest first
-  var total = 0;         // rows the dataset holds
-  var done = false;      // every piece has arrived
+  var total = 0;         // rows the page loads up front
+  var done = false;      // every piece the page needs has arrived (jobs posted in the last 60 days)
+  var allIn = false;     // the long-open jobs have arrived too
+  var loadRest = function () {}; // asks for them
   var broken = false;    // a piece failed to load
   var shown = [];        // current filtered + sorted list
   var rendered = 0;
@@ -134,23 +136,36 @@
     .then(function (m) {
       setup(m);
       var n = (m.chunks || []).length, at = 0, got = [];
-      // the first piece alone, so results show as early as possible; then the
-      // rest are asked for together and added in order as they arrive
+      // Pieces come newest first. The ones whose newest job is over 60 days old
+      // hold only jobs the page hides by default: they wait until someone asks.
+      var first = n, nw = m.chunk_newest;
+      if (nw && nw.length === n) for (first = 1; first < n && nw[first] >= today - OLD; first++);
+      var upTo = first, resting = false;
+      total = 0; for (var k = 0; k < first; k++) total += m.chunks[k]; // what the progress line counts towards
       function ask(i) { return (got[i] = got[i] || getJSON("data/jobs-" + i + ".json")); }
-      (function next() {
-        if (at >= n) { finish(); return; }
+      function fail() { broken = true; allIn = true; resting = false; finish(); }
+      function next() {
+        if (at >= upTo) { allIn = upTo >= n; resting = false; finish(); return; }
         ask(at).then(function (c) {
           // a piece from another day's run (the site was updated mid-load) would put
           // jobs under the wrong companies: start over once, then give up on the rest
           if (c.generated && c.generated !== m.generated) {
             var tried = false; try { tried = sessionStorage.getItem("fr_reload") === String(m.generated); sessionStorage.setItem("fr_reload", String(m.generated)); } catch (e) { tried = true; }
             if (!tried) { location.reload(); return; }
-            broken = true; finish(); return;
+            fail(); return;
           }
-          if (at === 0) for (var i = 1; i < n; i++) ask(i).catch(function () {});
+          // the first piece alone, so results show as early as possible; then
+          // the rest are asked for together and added in order as they arrive
+          if (at === 0 || at === first) for (var i = at + 1; i < upTo; i++) ask(i).catch(function () {});
           at++; add(c.jobs); next();
-        }).catch(function () { broken = true; finish(); });
-      })();
+        }).catch(fail);
+      }
+      loadRest = function () {
+        if (allIn || resting || broken || !done) { wantRest = !done; return; }
+        resting = true; upTo = n; next();
+      };
+      loading = function () { return resting; };
+      next();
     })
     .catch(function () {
       // a site built before the dataset was split has one file
@@ -206,8 +221,10 @@
     run(true);
   }
 
+  var wantRest = false, loading = function () { return false; };
   function finish() {
     done = true;
+    if (wantRest) { wantRest = false; loadRest(); }
     countryOptions(true);
     run(true);
     // remember this visit for the "new" badges next time, once they've been seen
@@ -359,6 +376,7 @@
     var type = u.intern ? "intern" : $("type").value, exp = +$("exp").value || 0;
     // old postings stay out unless asked for; saved ones and a chosen date range always show
     var withOld = $("old").checked || onlySaved, older = 0;
+    if (withOld && !allIn) loadRest();
 
     var out = [];
     for (var k = 0; k < jobs.length; k++) {
@@ -421,9 +439,9 @@
       else for (var s = 0; s < 4; s++) $("results").appendChild(el("li", "skeleton")); // nothing yet, and more is on the way
     }
     lastKey = key;
-    $("empty").hidden = shown.length > 0 || !(done || broken);
+    $("empty").hidden = shown.length > 0 || !(done || broken) || loading();
     if (!$("empty").hidden) {
-      $("empty-hint").textContent = older && !withOld ? fmt(older) + (older === 1 ? " older job matches." : " older jobs match.") + " Use “show them” above, or try fewer filters." : "Try fewer filters or a shorter search.";
+      $("empty-hint").textContent = !allIn && !withOld ? "Jobs open " + OLD + "+ days are not included: use the link above to add them, or try fewer filters." : older && !withOld ? fmt(older) + (older === 1 ? " older job matches." : " older jobs match.") + " Use “show them” above, or try fewer filters." : "Try fewer filters or a shorter search.";
       $("empty-reset").hidden = !any;
     }
   }
@@ -434,7 +452,17 @@
     var nco = Object.keys(companies).length;
     c.textContent = "";
     c.append(el("b", null, fmt(shown.length)), (shown.length === 1 ? " job" : " jobs") + " at " + fmt(nco) + (nco === 1 ? " company" : " companies"));
-    if (older && !$("saved").checked) {
+    if (!allIn && $("saved").checked) c.append(" · loading the rest of your saved jobs…");
+    else if (!allIn) {
+      // how many long-open jobs match isn't known until they are loaded
+      if (withOld) c.append(" · loading jobs open " + OLD + "+ days…");
+      else if (done) {
+        var ob = el("button", "textbtn", "show jobs open " + OLD + "+ days too");
+        ob.type = "button";
+        ob.addEventListener("click", function () { $("old").checked = true; run(); $("results").focus({ preventScroll: true }); });
+        c.append(" · ", ob);
+      }
+    } else if (older && !$("saved").checked) {
       var b = el("button", "textbtn", withOld ? "hide them" : "show them");
       b.type = "button";
       b.addEventListener("click", function () { $("old").checked = !withOld; run(); var nb = $("count").querySelector("button"); if (nb) nb.focus(); });
@@ -551,6 +579,7 @@
     if (j.small) tags.appendChild(el("span", "tag", "Small team"));
     if (today - j.day > OLD) tags.appendChild(el("span", "tag tag--stale", "Open " + OLD + "+ days"));
     j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+    if (j.flags & 16) { var nd = el("span", "tag tag--stale", "Details not read yet"); nd.title = "This posting's salary, skills and experience haven't been read yet. They appear within a few days."; tags.appendChild(nd); }
     if (/^(greenhouse|lever|ashby)\//.test(j.key)) {
       var tl = el("a", "job__tailor", "Compare with my resume");
       tl.href = "resume/#job=" + encodeURIComponent(j.key);

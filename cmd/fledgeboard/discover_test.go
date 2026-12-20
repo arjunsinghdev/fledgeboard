@@ -80,14 +80,13 @@ func TestYCCandidates(t *testing.T) {
 		{Name: "Tiny", Slug: "tiny", Website: "https://tiny.dev", Status: "Active", IsHiring: true, TeamSize: 4},
 		{Name: "Big | Co", Slug: "bigco", Status: "Public", TopCompany: true, TeamSize: 9000},
 		{Name: "Gone", Slug: "gone", Status: "Inactive", IsHiring: true},
-		{Name: "Quiet", Slug: "quiet", Status: "Active", TeamSize: LikelyHiring - 1},
-		{Name: "Sizable", Slug: "sizable", Status: "Active", TeamSize: LikelyHiring},
+		{Name: "Quiet", Slug: "quiet", Status: "Active", TeamSize: 3},
 		{Name: "tiny", Slug: "tiny-2", Status: "Active", IsHiring: true},
 	})
 	want := []string{
 		"Big Co | bigco, big-co | yc team=9000",
 		"Circuit Hub | circuithub, circuit-hub | yc team=58 site=circuit-hub.co.uk",
-		"Sizable | sizable | yc small team=25",
+		"Quiet | quiet | yc small team=3",
 		"Tiny | tiny | yc small team=4 site=tiny.dev",
 	}
 	if !reflect.DeepEqual(got, want) {

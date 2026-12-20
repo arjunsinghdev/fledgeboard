@@ -1,21 +1,24 @@
 // Package ats reads open roles from the public job-board APIs that
-// Greenhouse, Lever, Ashby, Workable and Recruitee publish for companies to
-// embed their careers pages. They need no key and return only what the
+// Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters, Personio
+// and Pinpoint publish for companies to embed their careers pages. They need no key and return only what the
 // company already shows.
 package ats
 
 import (
 	"context"
 	"encoding/json"
+	"encoding/xml"
 	"errors"
 	"fmt"
 	"html"
 	"io"
+	"net"
 	"net/http"
 	"regexp"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -31,6 +34,12 @@ type Job struct {
 	Description string    // plain text
 	PostedAt    time.Time // zero if the provider does not say
 	Salary      *Salary   // structured pay, when the provider has a field for it
+
+	// NoDetail says the description was not read: the job was already known
+	// from an earlier run, or this run's allowance of detail requests ran
+	// out. What a description tells (pay, visa, experience, tech) then has
+	// to come from the earlier run, or wait for a later one.
+	NoDetail bool
 }
 
 // Salary is a pay range as the posting states it.
@@ -46,8 +55,21 @@ type Provider interface {
 	Fetch(ctx context.Context, board string) ([]Job, error)
 }
 
+// DetailProvider is a provider whose list of jobs has no descriptions, so
+// each description costs one more request. FetchNew reads the description
+// only of jobs for which known says no; the rest come back with NoDetail set.
+// Its plain Fetch reads every description the client's allowance permits.
+type DetailProvider interface {
+	Provider
+	FetchNew(ctx context.Context, board string, known func(id string) bool) ([]Job, error)
+}
+
 // ErrBoardNotFound means the board does not exist on that provider.
 var ErrBoardNotFound = errors.New("job board not found")
+
+// ErrHostDown means a provider's site kept refusing requests (429 or 503) and is left
+// alone for the rest of the run. Trying again is pointless.
+var ErrHostDown = errors.New("host keeps refusing requests; left alone for this run")
 
 // Client holds the HTTP client and base URLs; tests point the URLs at a fake server.
 type Client struct {
@@ -58,19 +80,36 @@ type Client struct {
 	Ashby      string
 	Workable   string
 	Recruitee  string // "{board}" is replaced by the board: each company has its own host
+	SmartRecr  string
+	Personio   string // "{board}" as in Recruitee
+	Pinpoint   string // "{board}" as in Recruitee
+
+	// DetailCap is how many descriptions one board may have read in one run
+	// on a DetailProvider, and DetailBudget how many all boards together may
+	// (0: no limit; below 0: none at all). Jobs past either come back with NoDetail set and are
+	// read on a later run, so a first crawl of a huge board stays bounded.
+	DetailCap    int
+	DetailBudget int
+	details      atomic.Int64 // descriptions read so far
 
 	// Retries is how often a request refused with 429 or 503 is tried again;
 	// RetryWait is the pause when the server names none.
 	Retries   int
 	RetryWait time.Duration
+	// Gap spaces out requests to one host, so a crawl of thousands of small
+	// boards stays polite however many workers run.
+	Gap time.Duration
 
-	mu   sync.Mutex
-	next map[string]time.Time // per host: when the next request may start
+	// GiveUp is how many refusals in a row, with no answer in between, make
+	// a host count as down for the rest of the run (0: never). Without it a
+	// provider that throttles all day would hold every one of its boards
+	// through every retry, and the run would never end.
+	GiveUp int
+
+	mu      sync.Mutex
+	next    map[string]time.Time // per host: when the next request may start
+	refused map[string]int       // per site: refusals since its last answer
 }
-
-// hostGap spaces out requests to one host, so a crawl of thousands of small
-// boards stays polite however many workers run.
-const hostGap = 60 * time.Millisecond
 
 // NewClient returns a client with production URLs.
 func NewClient() *Client {
@@ -82,13 +121,19 @@ func NewClient() *Client {
 		Ashby:      "https://api.ashbyhq.com",
 		Workable:   "https://apply.workable.com",
 		Recruitee:  "https://{board}.recruitee.com",
+		SmartRecr:  "https://api.smartrecruiters.com",
+		Personio:   "https://{board}.jobs.personio.de",
+		Pinpoint:   "https://{board}.pinpointhq.com",
+		DetailCap:  2000,
 		Retries:    3,
 		RetryWait:  5 * time.Second,
+		Gap:        60 * time.Millisecond,
+		GiveUp:     40,
 	}
 }
 
 // Supported lists the provider names Provider accepts.
-var Supported = []string{"greenhouse", "lever", "ashby", "workable", "recruitee"}
+var Supported = []string{"greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters", "personio", "pinpoint"}
 
 // Provider returns the provider with that name.
 func (c *Client) Provider(name string) (Provider, error) {
@@ -103,6 +148,12 @@ func (c *Client) Provider(name string) (Provider, error) {
 		return workable{c}, nil
 	case "recruitee":
 		return recruitee{c}, nil
+	case "smartrecruiters":
+		return smartRecruiters{c}, nil
+	case "personio":
+		return personio{c}, nil
+	case "pinpoint":
+		return pinpoint{c}, nil
 	}
 	return nil, fmt.Errorf("unknown ATS %q (supported: %s)", name, strings.Join(Supported, ", "))
 }
@@ -110,9 +161,17 @@ func (c *Client) Provider(name string) (Provider, error) {
 const maxBody = 96 << 20 // one huge board cannot exhaust memory
 
 func (c *Client) getJSON(ctx context.Context, url string, into any) error {
+	return c.get(ctx, url, "application/json", func(r io.Reader) error { return json.NewDecoder(r).Decode(into) })
+}
+
+func (c *Client) getXML(ctx context.Context, url string, into any) error {
+	return c.get(ctx, url, "application/xml, text/xml", func(r io.Reader) error { return xml.NewDecoder(r).Decode(into) })
+}
+
+func (c *Client) get(ctx context.Context, url, accept string, decode func(io.Reader) error) error {
 	for attempt := 0; ; attempt++ {
-		wait, err := c.getOnce(ctx, url, into)
-		if wait == 0 || attempt >= c.Retries {
+		wait, err := c.getOnce(ctx, url, accept, decode)
+		if wait == 0 || attempt >= c.Retries || errors.Is(err, ErrHostDown) {
 			return err
 		}
 		select {
@@ -135,7 +194,7 @@ func (c *Client) pace(ctx context.Context, host string) error {
 	if at.Before(now) {
 		at = now
 	}
-	c.next[host] = at.Add(hostGap)
+	c.next[host] = at.Add(c.Gap)
 	c.mu.Unlock()
 	if d := at.Sub(now); d > 0 {
 		select {
@@ -147,30 +206,77 @@ func (c *Client) pace(ctx context.Context, host string) error {
 	return nil
 }
 
+// down reports whether a site has refused so often in a row that it is left
+// alone for the rest of the run.
+func (c *Client) down(site string) bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.GiveUp > 0 && c.refused[site] >= c.GiveUp
+}
+
+// site is the part of a host name its boards share: "acme.recruitee.com" and
+// "initech.recruitee.com" are one provider that throttles as one, though each
+// board is paced as its own host.
+func site(host string) string {
+	parts := strings.Split(host, ".")
+	if n := len(parts); n > 2 && net.ParseIP(host) == nil {
+		return strings.Join(parts[n-2:], ".")
+	}
+	return host
+}
+
+// answered records whether a site gave a real answer, for down.
+func (c *Client) answered(site string, ok bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.refused == nil {
+		c.refused = map[string]int{}
+	}
+	if ok {
+		c.refused[site] = 0
+	} else {
+		c.refused[site]++
+	}
+}
+
 // getOnce makes one request. A non-zero wait means the server asked us to
 // slow down and the request is worth trying again after that long.
-func (c *Client) getOnce(ctx context.Context, url string, into any) (wait time.Duration, err error) {
+func (c *Client) getOnce(ctx context.Context, url, accept string, decode func(io.Reader) error) (wait time.Duration, err error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)
 	if err != nil {
 		return 0, err
 	}
-	req.Header.Set("Accept", "application/json")
+	req.Header.Set("Accept", accept)
 	req.Header.Set("User-Agent", c.UserAgent)
-	if err := c.pace(ctx, req.URL.Host); err != nil {
+	host, site := req.URL.Host, site(req.URL.Hostname())
+	if c.down(site) {
+		return 0, fmt.Errorf("GET %s: %w", url, ErrHostDown)
+	}
+	if err := c.pace(ctx, host); err != nil {
 		return 0, err
+	}
+	if c.down(site) { // it went down while this request waited its turn
+		return 0, fmt.Errorf("GET %s: %w", url, ErrHostDown)
 	}
 	resp, err := c.HTTP.Do(req)
 	if err != nil {
+		if ctx.Err() == nil {
+			c.answered(site, false) // no answer at all: a site that is down often just hangs
+		}
 		return 0, err
 	}
 	defer resp.Body.Close()
+	throttled := resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable
+	// only a real answer (the board, or "no such board") shows the site is
+	// up: a run of 500s or 502s is an outage as much as a run of 429s
+	c.answered(site, resp.StatusCode == http.StatusOK || resp.StatusCode == http.StatusNotFound)
 	if resp.StatusCode == http.StatusNotFound {
 		return 0, ErrBoardNotFound
 	}
 	if resp.StatusCode != http.StatusOK {
 		b, _ := io.ReadAll(io.LimitReader(resp.Body, 300))
 		err = fmt.Errorf("GET %s: %s: %s", url, resp.Status, strings.TrimSpace(string(b)))
-		if resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable {
+		if throttled {
 			wait = c.RetryWait
 			if s, e := strconv.Atoi(resp.Header.Get("Retry-After")); e == nil && s > 0 {
 				wait = time.Duration(min(s, 20)) * time.Second
@@ -181,14 +287,14 @@ func (c *Client) getOnce(ctx context.Context, url string, into any) (wait time.D
 			// the whole host is asking for a pause, not just this board:
 			// every worker's next request to it waits too
 			c.mu.Lock()
-			if until := time.Now().Add(wait); c.next[req.URL.Host].Before(until) {
-				c.next[req.URL.Host] = until
+			if until := time.Now().Add(wait); c.next[host].Before(until) {
+				c.next[host] = until
 			}
 			c.mu.Unlock()
 		}
 		return wait, err
 	}
-	return 0, json.NewDecoder(io.LimitReader(resp.Body, maxBody)).Decode(into)
+	return 0, decode(io.LimitReader(resp.Body, maxBody))
 }
 
 // ---------- Greenhouse ----------
@@ -533,6 +639,268 @@ func (r recruitee) Fetch(ctx context.Context, board string) ([]Job, error) {
 			if hi > 0 && s.Currency != "" {
 				job.Salary = &Salary{Min: lo, Max: hi, Currency: strings.ToUpper(s.Currency), Interval: leverInterval(strings.ToLower(s.Period))}
 			}
+		}
+		jobs = append(jobs, job)
+	}
+	return jobs, nil
+}
+
+// ---------- SmartRecruiters ----------
+
+type smartRecruiters struct{ c *Client }
+
+func (smartRecruiters) Name() string { return "smartrecruiters" }
+
+func (s smartRecruiters) Fetch(ctx context.Context, board string) ([]Job, error) {
+	return s.FetchNew(ctx, board, nil)
+}
+
+// srPage is the most postings SmartRecruiters returns per request, and
+// srMaxPages stops a board that keeps answering from looping for ever.
+const (
+	srPage     = 100
+	srMaxPages = 400
+	srParallel = 4 // descriptions of one board read at once
+)
+
+// FetchNew pages through the board's postings. The list carries no text, so
+// the description of every job not known yet is read one request at a time,
+// within the client's allowance. A company SmartRecruiters has never heard of
+// answers like one with no openings: an empty list, not a 404.
+func (s smartRecruiters) FetchNew(ctx context.Context, board string, known func(id string) bool) ([]Job, error) {
+	type label struct {
+		Label string `json:"label"`
+	}
+	var jobs []Job
+	seen := map[string]bool{}
+	for page := 0; page < srMaxPages; page++ {
+		var out struct {
+			TotalFound int `json:"totalFound"`
+			Content    []struct {
+				ID       string `json:"id"`
+				Name     string `json:"name"`
+				Released string `json:"releasedDate"`
+				Location struct {
+					City    string `json:"city"`
+					Region  string `json:"region"`
+					Country string `json:"country"`
+					Remote  bool   `json:"remote"`
+					Full    string `json:"fullLocation"`
+				} `json:"location"`
+				Department label `json:"department"`
+				Function   label `json:"function"`
+				Employment label `json:"typeOfEmployment"`
+				Experience label `json:"experienceLevel"`
+			} `json:"content"`
+		}
+		url := fmt.Sprintf("%s/v1/companies/%s/postings?limit=%d&offset=%d", s.c.SmartRecr, pathEscape(board), srPage, page*srPage)
+		if err := s.c.getJSON(ctx, url, &out); err != nil {
+			return nil, err
+		}
+		for _, j := range out.Content {
+			if j.ID == "" || seen[j.ID] { // a posting published mid-read shifts the pages
+				continue
+			}
+			seen[j.ID] = true
+			loc := j.Location.Full
+			if loc == "" {
+				loc = place(j.Location.City, j.Location.Region, strings.ToUpper(j.Location.Country))
+			}
+			dept := j.Department.Label
+			if dept == "" {
+				dept = j.Function.Label
+			}
+			// "Internship" is an experience level here, not a kind of contract
+			employment := strings.Trim(j.Employment.Label+", "+j.Experience.Label, ", ")
+			jobs = append(jobs, Job{
+				ID: j.ID, Title: strings.TrimSpace(j.Name), Department: CleanDepartment(dept),
+				Locations: dedupe([]string{loc}), Remote: j.Location.Remote, Employment: employment,
+				URL:      "https://jobs.smartrecruiters.com/" + pathEscape(board) + "/" + pathEscape(j.ID),
+				PostedAt: parseTime(j.Released), NoDetail: true,
+			})
+		}
+		if len(out.Content) == 0 || (page+1)*srPage >= out.TotalFound {
+			break
+		}
+	}
+
+	var todo []int
+	for i := range jobs {
+		if known != nil && known(jobs[i].ID) {
+			continue
+		}
+		if s.c.DetailCap > 0 && len(todo) >= s.c.DetailCap {
+			break
+		}
+		todo = append(todo, i)
+	}
+	var wg sync.WaitGroup
+	next := make(chan int)
+	for w := 0; w < min(srParallel, len(todo)); w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := range next {
+				if ctx.Err() != nil {
+					continue
+				}
+				if s.c.DetailBudget < 0 || s.c.DetailBudget > 0 && s.c.details.Add(1) > int64(s.c.DetailBudget) {
+					continue
+				}
+				var out struct {
+					JobAd struct {
+						Sections map[string]struct {
+							Text string `json:"text"`
+						} `json:"sections"`
+					} `json:"jobAd"`
+				}
+				url := fmt.Sprintf("%s/v1/companies/%s/postings/%s", s.c.SmartRecr, pathEscape(board), pathEscape(jobs[i].ID))
+				if err := s.c.getJSON(ctx, url, &out); err != nil {
+					continue // the job stays listed; its text is read on a later run
+				}
+				var text []string
+				for _, k := range []string{"jobDescription", "qualifications", "additionalInformation"} {
+					if t := HTMLToText(out.JobAd.Sections[k].Text); t != "" {
+						text = append(text, t)
+					}
+				}
+				jobs[i].Description, jobs[i].NoDetail = strings.Join(text, "\n"), false
+			}
+		}()
+	}
+	for _, i := range todo {
+		next <- i
+	}
+	close(next)
+	wg.Wait()
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+	return jobs, nil
+}
+
+// ---------- Personio ----------
+
+type personio struct{ c *Client }
+
+func (personio) Name() string { return "personio" }
+
+// Fetch reads the XML feed Personio publishes for each careers page.
+func (p personio) Fetch(ctx context.Context, board string) ([]Job, error) {
+	var out struct {
+		Positions []struct {
+			ID         string   `xml:"id"`
+			Name       string   `xml:"name"`
+			Office     string   `xml:"office"`
+			Offices    []string `xml:"additionalOffices>office"`
+			Department string   `xml:"department"`
+			Employment string   `xml:"employmentType"`
+			Seniority  string   `xml:"seniority"`
+			Schedule   string   `xml:"schedule"`
+			CreatedAt  string   `xml:"createdAt"`
+			Texts      []struct {
+				Name  string `xml:"name"`
+				Value string `xml:"value"`
+			} `xml:"jobDescriptions>jobDescription"`
+		} `xml:"position"`
+	}
+	// the board is part of the host name, which a "." or "_" cannot be in
+	if strings.ContainsAny(board, "._") {
+		return nil, ErrBoardNotFound
+	}
+	base := strings.ReplaceAll(p.c.Personio, "{board}", pathEscape(board))
+	if err := p.c.getXML(ctx, base+"/xml", &out); err != nil {
+		return nil, err
+	}
+	jobs := make([]Job, 0, len(out.Positions))
+	for _, j := range out.Positions {
+		id := strings.TrimSpace(j.ID)
+		if id == "" {
+			continue
+		}
+		var text []string
+		for _, t := range j.Texts {
+			if v := HTMLToText(t.Value); v != "" {
+				text = append(text, strings.TrimSpace(t.Name)+"\n"+v)
+			}
+		}
+		// "intern", "trainee" or "working_student" is the contract; "entry-level" the seniority
+		employment := strings.Trim(strings.TrimSpace(j.Employment)+", "+strings.TrimSpace(j.Seniority), ", ")
+		jobs = append(jobs, Job{
+			ID: id, Title: strings.TrimSpace(j.Name), Department: CleanDepartment(j.Department),
+			Locations: dedupe(append([]string{j.Office}, j.Offices...)), Employment: employment,
+			URL:         "https://" + pathEscape(board) + ".jobs.personio.de/job/" + pathEscape(id),
+			Description: strings.Join(text, "\n"), PostedAt: parseTime(strings.TrimSpace(j.CreatedAt)),
+		})
+	}
+	return jobs, nil
+}
+
+// ---------- Pinpoint ----------
+
+type pinpoint struct{ c *Client }
+
+func (pinpoint) Name() string { return "pinpoint" }
+
+func (p pinpoint) Fetch(ctx context.Context, board string) ([]Job, error) {
+	var out struct {
+		Data []struct {
+			ID           string `json:"id"`
+			Title        string `json:"title"`
+			URL          string `json:"url"`
+			Description  string `json:"description"`
+			Duties       string `json:"key_responsibilities"`
+			Skills       string `json:"skills_knowledge_expertise"`
+			Benefits     string `json:"benefits"`
+			Employment   string `json:"employment_type_text"`
+			Workplace    string `json:"workplace_type"`
+			PayMin       any    `json:"compensation_minimum"`
+			PayMax       any    `json:"compensation_maximum"`
+			PayCurrency  string `json:"compensation_currency"`
+			PayFrequency string `json:"compensation_frequency"`
+			PayVisible   bool   `json:"compensation_visible"`
+			Job          struct {
+				Department struct {
+					Name string `json:"name"`
+				} `json:"department"`
+			} `json:"job"`
+			Location struct {
+				Name     string `json:"name"`
+				City     string `json:"city"`
+				Province string `json:"province"`
+			} `json:"location"`
+		} `json:"data"`
+	}
+	if strings.ContainsAny(board, "._") {
+		return nil, ErrBoardNotFound
+	}
+	base := strings.ReplaceAll(p.c.Pinpoint, "{board}", pathEscape(board))
+	if err := p.c.getJSON(ctx, base+"/postings.json", &out); err != nil {
+		return nil, err
+	}
+	jobs := make([]Job, 0, len(out.Data))
+	for _, j := range out.Data {
+		if j.ID == "" {
+			continue
+		}
+		var text []string
+		for _, t := range []string{j.Description, j.Duties, j.Skills, j.Benefits} {
+			if v := HTMLToText(t); v != "" {
+				text = append(text, v)
+			}
+		}
+		// an office's name ("Acme - Flint") is the fallback, not a place
+		loc := place(j.Location.City, j.Location.Province)
+		if loc == "" {
+			loc = j.Location.Name
+		}
+		job := Job{
+			ID: j.ID, Title: strings.TrimSpace(j.Title), Department: CleanDepartment(j.Job.Department.Name),
+			Locations: dedupe([]string{loc}), Remote: strings.EqualFold(j.Workplace, "remote"), Employment: j.Employment,
+			URL: j.URL, Description: strings.Join(text, "\n"),
+		}
+		if lo, hi := number(j.PayMin), max(number(j.PayMin), number(j.PayMax)); j.PayVisible && j.PayCurrency != "" && hi > 0 {
+			job.Salary = &Salary{Min: lo, Max: hi, Currency: strings.ToUpper(j.PayCurrency), Interval: strings.ToLower(j.PayFrequency)}
 		}
 		jobs = append(jobs, job)
 	}
