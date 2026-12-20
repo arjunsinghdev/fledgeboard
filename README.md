@@ -84,4 +84,4 @@ Fledgeboard is free and stays free. If it helped you, you can tip me with [PayPa
 
 ## License
 
-MIT. Job data belongs to the companies that posted it; Fledgeboard links back to every original posting. Fledgeboard is not affiliated with any company listed, and the extracted details (salary, visa, level) can be wrong, so check the original posting. Companies can ask for removal by opening an issue.
+All rights reserved: this code is private and may not be copied, changed or redistributed without permission. Job data belongs to the companies that posted it; Fledgeboard links back to every original posting. Fledgeboard is not affiliated with any company listed, and the extracted details (salary, visa, level) can be wrong, so check the original posting. Companies can ask for removal at https://github.com/arjunsinghdev/fledgeboard-feedback/issues.
