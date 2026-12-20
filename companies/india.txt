@@ -1,0 +1,575 @@
+# Indian startups and product companies (Bengaluru, Delhi NCR, Mumbai, Pune,
+# Hyderabad, Chennai), picked by hand. `fledgeboard discover -in companies/india.txt -merge`
+# keeps the ones whose board is on a system the crawler reads. Most of these
+# hire through systems it does not read yet (Kula, Keka, Darwinbox, Zoho
+# Recruit, MyNextHire, Freshteam) or their own sites, so few are found.
+# Porter and Zolo are left out: the boards of those names belong to a Seattle
+# and a Toronto company.
+Rubrik | rubrik
+SuperApp | superapp
+Aspora | aspora
+Apna | workable:apna
+Fi Money | epifi
+Razorpay
+Cashfree Payments
+Acko
+Plum
+Digantara
+AppsForBharat
+CleverTap
+Rocketlane
+Agnikul
+Appsmith
+Ather Energy
+PhonePe
+Zerodha
+Zepto
+Postman
+Licious
+Flipkart
+Ola Electric
+Ola
+Rapido
+Yulu
+BigBasket
+Myntra
+Udaan
+Zetwerk
+ShareChat
+Cult.fit
+Wakefit
+Shadowfax
+Ninjacart
+Jupiter
+Jar
+Navi
+Juspay
+smallcase
+Setu
+Khatabook
+KreditBee
+Rupeek
+Dezerv
+Hasura
+BrowserStack
+Chargebee
+MoEngage
+Whatfix
+Amagi
+Capillary Technologies
+LeadSquared
+Locus
+Yellow.ai
+Exotel
+Krutrim
+Ultrahuman
+Swiggy
+Zomato
+Blinkit
+Meesho
+CRED
+Groww
+Dream11
+Dunzo
+Unacademy
+BYJU'S
+Vedantu
+upGrad
+PhysicsWallah
+Scaler
+Simplilearn
+Great Learning
+Eruditus
+Cuemath
+Lenskart
+Nykaa
+Mamaearth
+boAt
+Sugar Cosmetics
+Purplle
+FirstCry
+Urban Company
+NoBroker
+Housing.com
+Square Yards
+MagicBricks
+OYO
+Treebo
+MakeMyTrip
+ixigo
+Cleartrip
+EaseMyTrip
+RedBus
+Paytm
+MobiKwik
+BharatPe
+Pine Labs
+PayU
+Slice
+Uni Cards
+OneCard
+Kreditbee
+Lendingkart
+Money View
+CASHe
+EarlySalary
+Fibe
+INDmoney
+Upstox
+Angel One
+Smallcase
+Scripbox
+Kuvera
+Policybazaar
+Paisabazaar
+Digit Insurance
+Turtlemint
+InsuranceDekho
+CarDekho
+Cars24
+Spinny
+Droom
+CarTrade
+Park+
+Delhivery
+Ecom Express
+Xpressbees
+Rivigo
+BlackBuck
+LetsTransport
+Shiprocket
+Pickrr
+ElasticRun
+Moglix
+OfBusiness
+Infra.Market
+Bizongo
+IndiaMART
+Udaan
+DealShare
+Country Delight
+Milkbasket
+Zetwerk
+Freshworks
+Zoho
+Druva
+Icertis
+Mindtickle
+Innovaccer
+Postman
+BrowserStack
+Darwinbox
+Keka
+Zenoti
+HighRadius
+Uniphore
+Kissflow
+Chargebee
+CleverTap
+WebEngage
+Netcore Cloud
+Haptik
+Gupshup
+Yellow.ai
+Observe.AI
+Sprinklr
+Hevo Data
+Atlan
+Sigmoid
+Tredence
+Fractal Analytics
+Mu Sigma
+LatentView
+Quantiphi
+Tiger Analytics
+Gramener
+SigNoz
+Hasura
+Appsmith
+ToolJet
+Plane
+Chatwoot
+Rocket.Chat
+Dozee
+Zluri
+Rattle
+Spendflo
+Fyle
+Clear
+ClearTax
+Khatabook
+OkCredit
+Vyapar
+Zoho
+RazorpayX
+Open Financial
+Zeta
+M2P Fintech
+Perfios
+Signzy
+IDfy
+HyperVerge
+Karza
+Decentro
+Setu
+Sarvam AI
+Krutrim
+CoRover
+Qure.ai
+Niramai
+SigTuple
+Pixxel
+Skyroot Aerospace
+Bellatrix Aerospace
+Dhruva Space
+ideaForge
+Garuda Aerospace
+Ather Energy
+Ola Electric
+Bounce
+Yulu
+Euler Motors
+River
+Ultraviolette
+Log9 Materials
+Exponent Energy
+Battery Smart
+Chargeup
+BluSmart
+Rapido
+Dunzo
+Magicpin
+Swiggy Instamart
+EatFit
+Rebel Foods
+Box8
+FreshToHome
+Licious
+Chaayos
+Blue Tokai
+Third Wave Coffee
+Sleepy Owl
+Wow! Momo
+Practo
+PharmEasy
+Tata 1mg
+Netmeds
+HealthifyMe
+Cure.fit
+MFine
+Pristyn Care
+Innovaccer
+Eka Care
+Even Healthcare
+Plum
+Onsurity
+Nova Benefits
+Loop Health
+Truemeds
+Medibuddy
+Zypp Electric
+Classplus
+Teachmint
+LEAD School
+Doubtnut
+Toppr
+Masai School
+Newton School
+AlmaBetter
+Coding Ninjas
+Crio.do
+InterviewBit
+HackerEarth
+HackerRank
+Unstop
+Internshala
+Apna
+WorkIndia
+Springworks
+Instahyre
+Cutshort
+Hirect
+BetterPlace
+Awign
+Vahan
+GigIndia
+Glance
+InMobi
+Dailyhunt
+VerSe Innovation
+Josh
+ShareChat
+Moj
+Koo
+Pocket FM
+Kuku FM
+Pratilipi
+STAGE
+Hotstar
+JioHotstar
+JioSaavn
+Gaana
+Games24x7
+MPL
+Mobile Premier League
+WinZO
+Zupee
+Nazara Technologies
+Junglee Games
+PlaySimple
+Moonfrog Labs
+Lokal
+Trell
+Meesho
+GlobalBees
+Mensa Brands
+The Good Glamm Group
+Bewakoof
+The Souled Store
+Snitch
+Bombay Shaving Company
+Pepperfry
+Urban Ladder
+Livspace
+HomeLane
+Infurnia
+Stanza Living
+NestAway
+Colive
+Airtel Digital
+Jio Platforms
+Tata Digital
+Tata CLiQ
+Reliance Retail
+JioMart
+Ajio
+Nykaa Fashion
+Zivame
+Clovia
+Licious
+Captain Fresh
+DeHaat
+AgroStar
+Ninjacart
+WayCool
+BharatAgri
+Gramophone
+Bijak
+Stellapps
+CropIn
+Fasal
+Absolute
+Arya.ag
+Oxyzo
+Vayana
+KredX
+Cashflo
+Progcap
+Jai Kisan
+Rupifi
+Khatabook
+Dukaan
+Shopflo
+GoKwik
+Simpl
+LazyPay
+ZestMoney
+Snapmint
+Kissht
+Stashfin
+Freo
+Niyo
+Jupiter Money
+Fampay
+Akudo
+Junio
+CoinDCX
+CoinSwitch
+WazirX
+Polygon
+Mudrex
+Zebpay
+Hike
+Rooter
+Loco
+Eloelo
+FRND
+Leap Scholar
+Yocket
+GyanDhan
+Propelld
+Jodo
+LEAP
+Skill-Lync
+Vedantu
+Cuemath
+BrightChamps
+PlanetSpark
+Whitehat Jr
+Scaler Academy
+Relevel
+Zuddl
+Airmeet
+Hubilo
+Rephrase.ai
+Murf AI
+Pepper Content
+Wingify
+VWO
+Adda247
+Testbook
+Oliveboard
+Embibe
+Exotel
+Knowlarity
+Ozonetel
+MyOperator
+Servify
+OnsiteGo
+Cashify
+Yaantra
+Spyne
+Vymo
+Leena AI
+Leadsquared
+SalesHandy
+Sell.Do
+NoPaperForms
+Meritto
+LogiNext
+FarEye
+Locus.sh
+Shipsy
+Pando
+Fretron
+Blowhorn
+Loadshare
+Locofast
+Fashinza
+Zyod
+Geniemode
+Bira 91
+Epigamia
+Licious
+Open Secret
+The Whole Truth
+Slurrp Farm
+Vahdam
+Yoga Bar
+Sleepyhead
+The Sleep Company
+Duroflex
+Atomberg
+Noise
+Fire-Boltt
+Zebronics
+Lava
+Dixon Technologies
+Tessolve
+Saankhya Labs
+Signalchip
+Mindgrove
+InCore Semiconductors
+Morphing Machines
+Agnit Semiconductors
+Netradyne
+Detect Technologies
+Zetwerk
+Ati Motors
+Addverb
+GreyOrange
+Systemantics
+CynLr
+Miko
+Emotix
+Tonbo Imaging
+Staqu
+Uncanny Vision
+Awiros
+Wobot
+Vernacular.ai
+Skit.ai
+Reverie
+Gnani.ai
+Avaamo
+Entropik
+Locobuzz
+Simplify360
+Germin8
+Tracxn
+Inc42
+YourStory
+Zinnov
+Razorpay Capital
+Zaggle
+EnKash
+Happay
+Volopay
+Kodo
+Karbon Card
+OPEN
+Refyne
+Jify
+KarmaLife
+Multipl
+Stable Money
+Wint Wealth
+Grip Invest
+Jiraaf
+Tap Invest
+Leap Finance
+Avanse
+Varthana
+Kinara Capital
+Aye Finance
+Vivriti Capital
+Northern Arc
+Lentra
+Finbox
+CreditVidya
+Credgenics
+SpoctoX
+Yubi
+CredAvenue
+TransBnk
+Castler
+Zwitch
+PayNearby
+Spice Money
+Fino
+Airpay
+Easebuzz
+Instamojo
+CCAvenue
+BillDesk
+Innoviti
+Mswipe
+Ezetap
+Pagarbook
+BukuWarung
+Bijnis
+Udaan Capital
+Zoomcar
+Revv
+Drivezy
+Vogo
+Chalo
+Shuttl
+Cityflo
+MoveInSync
+Routematic
+IntrCity
+AbhiBus
+Confirmtkt
+RailYatri
+Trainman
+Wego
+TravelTriangle
+Pickyourtrail
+Thrillophilia
+Headout
+SaffronStays
+Vista Rooms
+FabHotels
+Zostel
+goSTOPS
