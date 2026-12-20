@@ -39,6 +39,9 @@ func TestBrowsePages(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dir, "jobs", "role-design")); err == nil {
 		t.Error("a page with too few jobs must not be written")
 	}
+	if _, err := os.Stat(filepath.Join(dir, "jobs", "role-data-remote")); err == nil {
+		t.Error("remote variants are left out")
+	}
 	if _, err := os.Stat(stale); err == nil {
 		t.Error("a page left from an earlier day must go")
 	}

@@ -20,7 +20,7 @@ import (
 
 // MinPageJobs is how many jobs a browse page needs to be written: thinner
 // pages would only be noise for a search engine.
-const MinPageJobs = 5
+const MinPageJobs = 20
 
 // PageJobs is how many of the newest jobs a browse page lists.
 const PageJobs = 50
@@ -38,7 +38,7 @@ type page struct {
 	Title, Heading, Description, Canonical, Root, Search, Updated, Image string
 	N, Companies                                                         int
 	Jobs                                                                 []pageJob
-	Related, Countries, Roles                                            []pageLink
+	Related, Countries, Roles, Popular                                   []pageLink
 }
 
 func pageSlug(feedFile string) string { return strings.TrimSuffix(feedFile, ".xml") }
@@ -68,10 +68,23 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 		case "software-engineering.xml", "ai-ml.xml", "india-freshers.xml": // the same as a role or country page
 			continue
 		}
+		sl := pageSlug(f.File)
+		// remote-only variants mostly repeat the same worldwide jobs on every
+		// country's page; a search engine would see them as copies
+		if strings.HasSuffix(sl, "-remote") && sl != "remote" {
+			continue
+		}
+		// a country page lists jobs located there, not remote jobs open to
+		// everyone, which would make every country's page alike
+		match := f.Match
+		if c := countryOf(sl); c != "" {
+			ci := countryIndex(c)
+			match = func(j Job) bool { return f.Match(j) && hasCountry(j, ci) }
+		}
 		b := built{f: f}
 		seen := map[int]bool{}
 		for _, j := range jobs {
-			if !f.Match(j) {
+			if !match(j) {
 				continue
 			}
 			b.n++
@@ -87,7 +100,7 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 	}
 
 	// links between pages: countries, roles, and the same country's other kinds
-	var countries, roles []pageLink
+	var countries, roles, popular []pageLink
 	byCountry := map[string][]pageLink{}
 	for _, b := range pages {
 		s := pageSlug(b.f.File)
@@ -95,8 +108,10 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 		switch {
 		case isCountryPage(s):
 			countries = append(countries, l)
-		case strings.HasPrefix(s, "role-") && !strings.HasSuffix(s, "-remote"):
+		case strings.HasPrefix(s, "role-"):
 			roles = append(roles, l)
+		case !strings.HasPrefix(s, "country-"):
+			popular = append(popular, l)
 		}
 		if c := countryOf(s); c != "" {
 			byCountry[c] = append(byCountry[c], l)
@@ -152,7 +167,7 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 		Search:      "../",
 		Updated:     updated, Image: siteURL + "/assets/og.png",
 		N: d.Stats.Jobs, Companies: d.Stats.Companies,
-		Countries: countries, Roles: roles,
+		Countries: countries, Roles: roles, Popular: popular,
 	}
 	if err := renderPage(filepath.Join(root, "index.html"), idx); err != nil {
 		return err
@@ -162,7 +177,9 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 	old, _ := os.ReadDir(root)
 	for _, e := range old {
 		if e.IsDir() && !keep[e.Name()] {
-			os.RemoveAll(filepath.Join(root, e.Name()))
+			if err := os.RemoveAll(filepath.Join(root, e.Name())); err != nil {
+				return err
+			}
 		}
 	}
 
@@ -174,6 +191,24 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 	}
 	sm.WriteString("</urlset>\n")
 	return os.WriteFile(filepath.Join(dir, "sitemap.xml"), sm.Bytes(), 0o644)
+}
+
+func countryIndex(s string) int {
+	for i, n := range countrySlugs() {
+		if n == s {
+			return i
+		}
+	}
+	return -1
+}
+
+func hasCountry(j Job, ci int) bool {
+	for _, c := range j.Countries {
+		if c == ci {
+			return true
+		}
+	}
+	return false
 }
 
 // country-india, country-united-states: the country's own page, not a kind of job in it
@@ -294,12 +329,14 @@ footer { margin-top: 36px; color: var(--muted); font-size: .85rem; }
 <header class="top"><a class="brand" href="{{.Root}}">fledgeboard</a><a href="{{.Root}}jobs/">Browse</a></header>
 <h1>{{.Heading}}</h1>
 <p class="lede">{{comma .N}} open at {{comma .Companies}} companies, read on {{.Updated}} from each company's own careers page. Every job links to the company's own application page.</p>
-<a class="cta" href="{{.Search}}">Search and filter all {{comma .N}} on Fledgeboard &rarr;</a>
+<a class="cta" href="{{.Search}}">Search and filter these on Fledgeboard &rarr;</a>
 {{if .Jobs}}<h2>Newest</h2>
 <ol>{{range .Jobs}}
 <li class="job"><a href="{{.URL}}" rel="nofollow noopener" target="_blank">{{.Title}}</a>
 <div class="meta">{{.Company}}{{if .Location}} · {{.Location}}{{end}}{{if .Pay}} · {{.Pay}}{{end}} · {{.Age}}</div></li>{{end}}
 </ol>{{end}}
+{{if .Popular}}<h2>Popular</h2>
+<ul class="links">{{range .Popular}}<li><a href="{{.Href}}">{{.Text}} <span>{{comma .N}}</span></a></li>{{end}}</ul>{{end}}
 {{if .Related}}<h2>More in this country</h2>
 <ul class="links">{{range .Related}}<li><a href="{{.Href}}">{{.Text}} <span>{{comma .N}}</span></a></li>{{end}}</ul>{{end}}
 {{if .Roles}}<h2>By kind of job</h2>
