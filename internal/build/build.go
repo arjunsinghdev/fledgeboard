@@ -691,6 +691,9 @@ func Write(dir, siteURL string, d *Dataset, jobs []Job) error {
 		return err
 	}
 	all := append(append([]Feed{}, Feeds...), MoreFeeds()...)
+	if err := writePages(dir, siteURL, all, d, jobs); err != nil {
+		return err
+	}
 	type entry struct{ File, Title, Hash string }
 	var index []entry
 	for _, f := range all {

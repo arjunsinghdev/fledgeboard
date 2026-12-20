@@ -3,3 +3,5 @@
 /site/feeds/
 *.exe
 /fledgeboard
+/site/jobs/
+/site/sitemap.xml
