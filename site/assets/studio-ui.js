@@ -1,21 +1,26 @@
-// Resume Studio: the page. Login, upload or create, ATS check, job buckets,
-// suggestions, editing in the preview, downloads, apply help and the helper bot.
+// Resume tools: the page. Upload or create, the checks, job buckets,
+// suggestions, editing in the preview, downloads, apply help and the helper.
+// Nothing here needs an account: the resume is kept in this browser, and an
+// account only adds a copy that can be opened on another device (see auth.js).
 (function () {
   "use strict";
-  var S = window.FRS, CFG = window.FRESHROLES || {};
+  var S = window.FRS, CFG = window.FLEDGEBOARD || {};
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var here = document.currentScript.src;
 
-  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null, blocked: true, loadedFor: null }; }
+  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null, blocked: true }; }
   var st = blank();
-  var A = null; // the auth module
+  var A = null; // the auth module: accounts, and where the resume is stored
+  var epoch = 0; // goes up whenever the resume on screen is replaced by another copy
+  var syncing = false; // this browser's copy is being matched with the account: nothing is saved meanwhile
+  var startHash = location.hash;
 
   // ---------- theme (same switch as the job page) ----------
   function setTheme(t, remember) {
     document.documentElement.setAttribute("data-theme", t);
     $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === "light" ? "#f6f7f3" : "#0b0d0c";
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
     if (remember) try { localStorage.setItem("fr_theme", t); } catch (e) {}
   }
   setTheme(document.documentElement.getAttribute("data-theme") || "light");
@@ -55,8 +60,8 @@
   // ---------- login ----------
   function authForm(kind) {
     modal(function (b) {
-      b.appendChild(el("h2", "modal__title", kind === "signup" ? "Create your free account" : kind === "reset" ? "Reset your password" : "Welcome back"));
-      b.appendChild(el("p", "modal__lede", kind === "signup" ? "Your resumes are saved to your account, private to you. No spam, ever." : kind === "reset" ? "We'll email you a link to set a new password." : "Log in to open your resumes."));
+      b.appendChild(el("h2", "modal__title", kind === "signup" ? "Save your resume to an account" : kind === "reset" ? "Reset your password" : "Log in"));
+      b.appendChild(el("p", "modal__lede", kind === "signup" ? "Optional. Everything here works without one. An account keeps a private copy, so you can open your resume on another device." : kind === "reset" ? "We'll email you a link to set a new password." : "Open the resume saved in your account on this device."));
       if (kind !== "reset") {
         var g = el("button", "btn btn--google", "Continue with Google"); g.type = "button";
         g.prepend(googleIcon());
@@ -82,7 +87,7 @@
       if (kind === "login") { alt.append(link("Forgot password?", function () { authForm("reset"); }), " · ", "New here? ", link("Sign up", function () { authForm("signup"); })); }
       else alt.append(kind === "signup" ? "Have an account? " : "", link(kind === "signup" ? "Log in" : "Back to log in", function () { authForm("login"); }));
       b.appendChild(alt);
-      if (kind === "signup") b.appendChild(el("p", "fine", "By signing up you agree that we store your resume in your account (its text, and a copy of your Word file if you upload one, so it can be rebuilt in your own format). Only you can read it. Delete it any time from the account menu."));
+      if (kind === "signup") b.appendChild(el("p", "fine", "By signing up you agree that we store your resume in your account (its text, and a copy of your Word file if you upload one, so it can be rebuilt in your own format). Only you can read it. The resume in this browser is copied to the account. Delete it any time from the account menu."));
     });
     function showErr(x) { var e = $("modal-body").querySelector(".form__err"); if (e) e.textContent = x.message; }
   }
@@ -101,67 +106,153 @@
     return s;
   }
 
-  $("gate-signup").addEventListener("click", function () { authForm("signup"); });
-  $("gate-login").addEventListener("click", function () { authForm("login"); });
+  $("save-acct").addEventListener("click", function () { authForm("signup"); });
   $("acct").addEventListener("click", function () {
+    if (!st.user) return;
     modal(function (b) {
       b.appendChild(el("h2", "modal__title", st.user.name || "Your account"));
       b.appendChild(el("p", "modal__lede", st.user.email));
       var out = el("button", "btn btn--wide", "Log out"); out.type = "button";
-      out.addEventListener("click", function () { flush(); A.signOut().then(closeModal); });
+      out.addEventListener("click", function () { leaving(); A.signOut().then(closeModal); });
+      var wipe = el("button", "btn btn--wide", "Log out and remove my resume from this browser"); wipe.type = "button";
+      wipe.addEventListener("click", function () {
+        // the account may not have the latest copy (it couldn't be reached, or a choice was left open)
+        var safe = A.synced();
+        if (!safe && wipe.dataset.sure !== "1") { wipe.dataset.sure = "1"; wipe.textContent = "Your account doesn't have your latest resume. Click again to remove it from this browser anyway."; return; }
+        leaving(); onUser.quiet = true;
+        busy(wipe, A.signOut()).then(function () { A.clearLocal(); closeModal(); reload(); toast(safe ? "Logged out. Nothing is left in this browser; your account still has your resume." : "Logged out. Nothing is left in this browser."); }, function (e) { onUser.quiet = false; wipe.textContent = e.message; });
+      });
       var del = el("button", "btn btn--wide btn--danger", "Delete my account and data"); del.type = "button";
       del.addEventListener("click", function () {
-        if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Click again to delete everything. This can't be undone."; return; }
-        pending = null; clearTimeout(saveSoon.t); st.blocked = true;
-        busy(del, A.deleteAll()).then(function () { closeModal(); toast("Your account and data are deleted."); }, function (e) { st.blocked = false; del.textContent = e.message; });
+        if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Click again to delete everything, here and in your account. This can't be undone."; return; }
+        pending = null; clearTimeout(saveSoon.t); st.blocked = true; onUser.quiet = true;
+        busy(del, A.deleteAll()).then(function () { closeModal(); reload(); toast("Your account and data are deleted."); }, function (e) {
+          st.blocked = false; onUser.quiet = false; del.textContent = e.message;
+          if (!A.hasLocal()) reload(); // the data did go; only the account is left to delete
+        });
       });
-      b.append(out, del);
+      b.append(out, el("p", "fine", "Logging out leaves a copy of your resume in this browser, so you can keep working. On a shared computer, use the second button."), wipe, del);
     });
+  });
+  $("wipe").addEventListener("click", function () {
+    var w = $("wipe");
+    if (w.dataset.sure !== "1") { w.dataset.sure = "1"; w.textContent = "Click again to remove it. This can't be undone."; setTimeout(function () { w.dataset.sure = ""; w.textContent = "Remove my resume from this browser"; }, 6000); return; }
+    w.dataset.sure = ""; w.textContent = "Remove my resume from this browser";
+    pending = null; clearTimeout(saveSoon.t);
+    A.clearLocal(); reload(); toast("Removed. Nothing is stored in this browser now.");
   });
 
   // ---------- start ----------
-  import(new URL("auth.js?v=4", here).href).then(function (mod) {
+  var booted = false, bootTimer = 0;
+  import(new URL("auth.js?v=5", here).href).then(function (mod) {
     A = mod;
-    if (A.mode === "off") { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-cta").hidden = true; return; }
     if (A.mode === "mock") $("devnote").hidden = false;
+    header();
+    // someone was logged in here last time: wait for the login before showing this
+    // browser's copy, in case the account has a newer one from another device
+    var expect = false; try { expect = localStorage.getItem("fr_signed") != null; } catch (e) {}
+    if (!expect || A.mode === "off") boot();
+    else { veil(true); bootTimer = setTimeout(function () { if (!booted && !st.user) { veil(false); boot(); } }, 7000); }
     return A.start(onUser, function (e) { toast(e.message); });
-  }).catch(function (e) { $("gate").hidden = false; $("gate-off").hidden = false; $("gate-off").textContent = "Couldn't load login (" + e.message + "). Check your connection and refresh."; $("gate-cta").hidden = true; });
+  }).catch(function (e) {
+    if (booted) return;
+    $("start").hidden = true; veil(false);
+    var box = el("div", "loadfail"); box.appendChild(el("p", null, "This page couldn't finish loading (" + ((e && e.message) || "error") + "). Check your connection and refresh."));
+    $("app").insertBefore(box, $("app").firstChild);
+  });
+  function boot() { booted = true; clearTimeout(bootTimer); loadAll(); }
 
+  // greys the page out while this browser's copy is matched with the account
+  function veil(on) {
+    syncing = on;
+    $("app").classList.toggle("is-syncing", on);
+    $("syncing").hidden = !on;
+    if (on && document.activeElement && $("app").contains(document.activeElement)) document.activeElement.blur();
+  }
+
+  // the login changed. Logged out, nothing on screen changes: the resume lives in
+  // this browser. Logged in, this browser's copy is matched with the account once.
   function onUser(u) {
-    if (u && st.user && st.user.uid === u.uid && st.loadedFor === u.uid) { st.user = u; greet(u); return; } // e.g. the name was just set
-    if (!st.user || !u || st.user.uid !== u.uid) {
-      if (!$("modal").hidden) closeModal(); // a dialog for the last person must not act on the next
-      pending = null; clearTimeout(saveSoon.t); retargetN++; var keepJobs = st.jobs; st = blank(); st.jobs = keepJobs;
-      $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = "";
-      // nothing the last person typed stays on screen
-      ["paste", "job-link"].forEach(function (id) { if ($(id)) $(id).value = ""; });
-      $("drop-msg").textContent = ""; $("bot-log").textContent = ""; $("bot").hidden = true;
-      if ($("loadfail")) $("loadfail").remove();
-    }
-    st.user = u;
-    $("gate").hidden = !!u; $("app").hidden = !u; $("acct").hidden = !u; $("bot-btn").hidden = !u;
+    var was = st.user;
+    st.user = u; header();
+    if (u && was && was.uid === u.uid) return; // e.g. the name was just set
     if (!u) {
-      $("gate-cta").hidden = false;
+      if (!booted) { veil(false); boot(); }
+      else if (was && !onUser.quiet) { $("saved").textContent = ""; toast("Logged out. Your resume is still in this browser."); }
+      onUser.quiet = false;
       // sent from the job page's "Sign up" or "Log in": open that form once
-      var want = location.hash.match(/^#(signup|login)\b/);
-      if (want && !onUser.asked) { onUser.asked = true; authForm(want[1]); }
+      var want = startHash.match(/^#(signup|login)\b/);
+      if (want && !onUser.asked && A.mode !== "off") { onUser.asked = true; authForm(want[1]); }
       return;
     }
-    greet(u);
-    if (/^#signup\b/.test(location.hash)) loadAll.welcome = true;
+    onUser.asked = true;
     if (/^#(signup|login)\b/.test(location.hash) && !/job=/.test(location.hash)) history.replaceState(null, "", location.pathname);
-    loadAll();
+    if (!$("modal").hidden) closeModal(); // the login form
+    var live = booted; // logging in on a page already in use, not arriving logged in
+    if (booted) leaving(); // what is on screen goes into this browser's copy first
+    veil(true);
+    var uid = u.uid;
+    A.sync().then(function (r) {
+      if (!st.user || st.user.uid !== uid) return;
+      veil(false); header();
+      if (!booted) boot(); else if (r === "pull") reload(); else flush();
+      if (r === "conflict") choose();
+      else if (live && r === "push") toast("Saved to your account. Log in on another device to open it there.");
+      else if (live && r === "pull") toast("Opened the resume saved in your account.");
+      if (r !== "conflict" && st.R) $("saved").textContent = savedMsg();
+    }, function (e) {
+      if (!st.user || st.user.uid !== uid) return;
+      veil(false); if (!booted) boot(); else flush();
+      toast("Couldn't reach your account (" + ((e && e.message) || "error") + "). Your changes stay in this browser for now.");
+    });
+  }
+  // this browser and the account hold different resumes: only the user knows which is right
+  function choose() {
+    modal(function (b) {
+      b.appendChild(el("h2", "modal__title", "Which resume do you want to keep?"));
+      b.appendChild(el("p", "modal__lede", "The resume in this browser is not the one in your account (it may be from before you logged in, or from someone else who used this browser). The one you pick replaces the other; if your account is empty, picking it clears this browser."));
+      var err = el("p", "form__err"); err.setAttribute("role", "alert");
+      var mine = el("button", "btn btn--wide", "Keep the one in this browser"), theirs = el("button", "btn btn--wide", "Use the one in my account"); mine.type = theirs.type = "button";
+      var go = function (btn, keep) {
+        err.textContent = ""; leaving(); var e0 = epoch;
+        mine.disabled = theirs.disabled = true;
+        busy(btn, A.resolve(keep)).then(function () {
+          if (e0 !== epoch) return;
+          closeModal(); header();
+          if (keep === "account") { reload(); toast("Opened the resume saved in your account."); }
+          else { $("saved").textContent = savedMsg(); toast("Saved to your account."); }
+        }, function (e) { mine.disabled = theirs.disabled = false; err.textContent = "That didn't work: " + ((e && e.message) || "error"); });
+      };
+      mine.addEventListener("click", function () { go(mine, "browser"); });
+      theirs.addEventListener("click", function () { go(theirs, "account"); });
+      b.append(mine, theirs, err, el("p", "fine", "Not sure? Close this and keep working. Nothing is replaced, your changes stay in this browser, and you'll be asked again next time."));
+    });
   }
 
-  function greet(u) {
-    $("acct").textContent = (u.name || u.email || "?").charAt(0).toUpperCase();
-    $("acct").title = u.email;
-    $("hello").textContent = "Hi" + (u.name ? ", " + u.name.split(" ")[0] : "") + " 👋";
+  function header() {
+    var u = st.user;
+    $("acct").hidden = !u;
+    $("save-acct").hidden = !!u || !A || A.mode === "off";
+    $("wipe").hidden = !!u; $("wipe-sep").hidden = !!u;
+    if (u) { $("acct").textContent = (u.name || u.email || "?").charAt(0).toUpperCase(); $("acct").title = u.email || "Your account"; }
+    $("hello").textContent = u && u.name ? "Hi, " + u.name.split(" ")[0] : "Your resume";
+    $("where").textContent = !u ? "Kept in this browser only. No account needed." : A.where() === "account" ? "Kept in this browser and in your account." : "Kept in this browser. Not saved to your account yet.";
+  }
+  // a different copy of the resume takes over the page (the account's, or none)
+  function reload() {
+    epoch++; pending = null; clearTimeout(saveSoon.t); retargetN++;
+    var u = st.user, jobs = st.jobs; st = blank(); st.user = u; st.jobs = jobs;
+    $("work").hidden = true; $("create").hidden = true; $("start").hidden = false; $("paper").textContent = "";
+    ["paste", "job-link"].forEach(function (id) { if ($(id)) $(id).value = ""; });
+    $("drop-msg").textContent = ""; $("saved").textContent = "";
+    if ($("loadfail")) $("loadfail").remove();
+    editUi(); $("undo").disabled = true;
+    header(); loadAll();
   }
   function loadAll() {
-    var who = st.user && st.user.uid;
+    var e0 = epoch;
     Promise.all([A.get("data/resume"), A.list("versions"), A.get("data/answers")]).then(function (r) {
-      if (!st.user || st.user.uid !== who) return;
+      if (e0 !== epoch) return;
       st.buckets = r[1].filter(function (v) { return v.kind === "bucket"; }).map(function (v) { var b = JSON.parse(v.json); b.id = v.id; return b; });
       st.buckets.sort(function (a, b) { return (a.made || 0) - (b.made || 0); });
       var d = r[0];
@@ -176,18 +267,16 @@
         }).catch(function () {});
       }
       if (r[2] && r[2].json) st.answers = JSON.parse(r[2].json);
-      st.blocked = false; st.loadedFor = who;
+      st.blocked = false;
       pickupHash();
       showResume();
-      if (loadAll.welcome && !st.base) toast("Welcome! Add your resume first: upload it or paste the text.");
-      loadAll.welcome = false;
       drawBuckets();
     }).catch(function (e) {
-      if (!st.user || st.user.uid !== who) return;
-      // looks like an empty account otherwise, and the next upload would overwrite the real one
+      if (e0 !== epoch) return;
+      // looks like an empty page otherwise, and the next upload would overwrite the real one
       st.blocked = true; $("start").hidden = true; $("work").hidden = true;
       var box = $("loadfail") || el("div", "loadfail"); box.id = "loadfail"; box.textContent = "";
-      box.appendChild(el("p", null, "Couldn't load your saved resume (" + e.message + "). Nothing was changed."));
+      box.appendChild(el("p", null, "Couldn't open your saved resume (" + e.message + "). Nothing was changed."));
       var again = el("button", "btn btn--solid", "Try again"); again.type = "button";
       again.addEventListener("click", function () { box.remove(); $("start").hidden = false; loadAll(); });
       box.appendChild(again); $("app").insertBefore(box, $("app").firstChild);
@@ -199,8 +288,10 @@
     var m = location.hash.match(/job=([^&]+)/);
     if (!m) return;
     history.replaceState(null, "", location.pathname);
-    var key = decodeURIComponent(m[1]).replace("#", "/");
+    var key; try { key = decodeURIComponent(m[1]).replace("#", "/"); } catch (e) { return; } // a mangled link
+    var e0 = epoch;
     fetchJob(key).then(function (j) {
+      if (e0 !== epoch) return;
       var b = st.buckets.filter(function (b) { return b.jobs.some(function (x) { return x.key === key; }); })[0];
       if (!b) {
         b = st.buckets.filter(function (b) { return b.name === guessBucket(j.title); })[0];
@@ -208,8 +299,8 @@
         b.jobs.push(slim(j)); saveBucket(b);
       }
       st.target = b.id; drawBuckets(); drawTarget();
-      if (st.R) retarget();
-      toast("Added \"" + j.title + "\" to the bucket " + b.name);
+      if (st.R) { tab("resume"); retarget(); toast("Comparing your resume with \"" + j.title + "\""); }
+      else toast("Add your resume and it's compared with \"" + j.title + "\" straight away.");
     }, function (e) { toast("Couldn't read that job: " + e.message); });
   }
 
@@ -239,10 +330,10 @@
   function take(f) {
     if (f.size > 8e6) { toast("That file is over 8 MB. Use a smaller PDF or Word file."); return; }
     drop.classList.add("is-busy"); $("drop-msg").textContent = "Reading " + f.name + "…";
-    var who = st.user && st.user.uid;
+    var e0 = epoch;
     S.readFile(f).then(function (src) {
       drop.classList.remove("is-busy"); $("drop-msg").textContent = "";
-      if (!st.user || st.user.uid !== who) return;
+      if (e0 !== epoch) return;
       useSource(src, f);
     }, function (e) {
       drop.classList.remove("is-busy"); $("drop-msg").textContent = "Couldn't read it: " + readErr(e) + ".";
@@ -250,8 +341,8 @@
   }
 
   // a new main resume: tailored versions made from the old one no longer apply
+  // (the job being tailored for stays picked, so a job sent from the job list is compared right after the upload)
   function freshBase() {
-    st.target = "";
     var had = st.buckets.filter(function (b) { return b.R; });
     had.forEach(function (b) { delete b.R; delete b.tpl; saveBucket(b); });
     if (had.length) toast("Your buckets will be tailored again from the new resume.");
@@ -264,7 +355,7 @@
     return m;
   }
   function useSource(src, f, sure) {
-    if (st.blocked) { toast("Your saved resume hasn't loaded yet. Try again first."); return; }
+    if (st.blocked || syncing) { toast("Your saved resume is still loading. Try again in a moment."); return; }
     var R = S.parse(src);
     // nothing usable: keep what's saved instead of replacing it with a blank
     if (!R.sections.length || (src.chars != null && src.chars < 250)) {
@@ -282,17 +373,16 @@
       });
       return;
     }
-    var who = st.user && st.user.uid;
+    var e0 = epoch;
     S.bind(src, R);
     flush(); freshBase();
     src.id = "f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     st.src = src; st.base = R; st.R = clone(R); st.history = []; st.skipped = {};
     st.tpl = st.baseTpl = src.kind === "docx" ? "own" : "mit";
     status(saveBase());
-    if (src.kind === "docx" && f && f.size < 700000) f.arrayBuffer().then(function (b) { if (!st.user || st.user.uid !== who) return; return A.put("data/original", { name: f.name, b64: bufToB64(b), srcId: src.id }); }).catch(function () { src.storeFailed = true; });
+    if (src.kind === "docx" && f && f.size < 700000) f.arrayBuffer().then(function (b) { if (e0 !== epoch) return; return A.put("data/original", { name: f.name, b64: bufToB64(b), srcId: src.id }); }).catch(function (e) { if (!e || !e.browserOnly) src.storeFailed = true; });
     else A.del("data/original").catch(function () {});
     showResume();
-    celebrate();
   }
 
   // ---------- create from scratch ----------
@@ -337,7 +427,7 @@
     var g = el("div", "grid2");
     var f = {};
     [["name", "Full name"], ["headline", "Headline, e.g. Data Analyst"], ["email", "Email"], ["phone", "Phone"], ["city", "City, Country"], ["linkedin", "LinkedIn URL"]].forEach(function (x) { f[x[0]] = el("input", "field"); f[x[0]].placeholder = x[1]; f[x[0]].setAttribute("aria-label", x[1]); g.appendChild(f[x[0]]); });
-    if (st.user.name) f.name.value = st.user.name; if (st.user.email) f.email.value = st.user.email;
+    if (st.user && st.user.name) f.name.value = st.user.name; if (st.user && st.user.email) f.email.value = st.user.email;
     s3.appendChild(g);
     s3.appendChild(el("h3", null, "Latest education"));
     var g2 = el("div", "grid2");
@@ -417,7 +507,7 @@
   function gallery() {
     modal(function (b) {
       b.appendChild(el("h2", "modal__title", "Choose a look (optional)"));
-      b.appendChild(el("p", "modal__lede", "Every template is one column with plain text, so ATS read them all the same. Keep your own format if you like it."));
+      b.appendChild(el("p", "modal__lede", "Every template is one column of plain text, which is what resume software reads most reliably. Keep your own format if you like it."));
       var g = el("div", "gallery");
       S.TEMPLATES.forEach(function (t) {
         if (t.id === "own" && st.src.kind !== "docx") return;
@@ -460,7 +550,7 @@
     fillTemplates();
     st.kws = null; st.match = null;
     if (!b || !b.jobs.length) { analyse(); return; }
-    $("match-card").hidden = false; $("match-sum").textContent = "Reading the job" + (b.jobs.length > 1 ? "s" : "") + "…"; $("kw").textContent = "";
+    $("match-card").hidden = false; $("match-for").textContent = b.name; $("match-n").textContent = ""; $("match-sum").textContent = "Reading the job" + (b.jobs.length > 1 ? "s" : "") + "…"; $("match-note").textContent = ""; $("kw").textContent = ""; $("kw-tip").textContent = "";
     Promise.all(b.jobs.map(function (j) { return j.board === "text" ? Promise.resolve(j.text ? j : null) : fetchJob(j.key).catch(function () { return null; }); })).then(function (list) {
       if (n !== retargetN) return;
       var got = list.filter(Boolean);
@@ -483,26 +573,37 @@
   function analyse() {
     st.match = st.kws ? S.match(st.R, st.kws) : null;
     var b = bucket(st.target);
-    // checks
-    var cl = $("checks"); cl.textContent = "";
-    S.checks(st.src, st.R, { level: st.level }).forEach(function (c, i) {
-      var li = el("li", "check check--" + c.level);
-      li.style.animationDelay = i * 40 + "ms";
-      var ic = el("span", "check__ic", c.level === "ok" ? "✓" : c.level === "warn" ? "!" : "✕"); ic.setAttribute("aria-hidden", "true");
-      var tx = el("div"); tx.append(el("b", null, c.title), el("p", null, c.detail));
-      li.append(ic, tx); cl.appendChild(li);
-    });
-    var sum = S.checks(st.src, st.R, { level: st.level });
-    var bad = sum.filter(function (c) { return c.level !== "ok"; }).length;
-    $("ats-sum").textContent = bad ? bad + " thing" + (bad === 1 ? "" : "s") + " to fix" : "All good";
-    $("ats-sum").className = "badge " + (bad ? "badge--warn" : "badge--ok");
+    // checks: what software needs to read the file, then how it reads to a person. No score.
+    var all = S.checks(st.src, st.R, { level: st.level });
+    var drawChecks = function (listId, group) {
+      var cl = $(listId); cl.textContent = "";
+      var mine = all.filter(function (c) { return c.group === group; });
+      mine.forEach(function (c, i) {
+        var li = el("li", "check check--" + c.level);
+        li.style.animationDelay = i * 40 + "ms";
+        var ic = el("span", "check__ic", c.level === "ok" ? "✓" : c.level === "warn" ? "!" : "✕"); ic.setAttribute("aria-hidden", "true");
+        var tx = el("div"); tx.append(el("b", null, c.title), el("p", null, c.detail));
+        li.append(ic, el("span", "vh", c.level === "ok" ? "Fine: " : "To fix: "), tx); cl.appendChild(li);
+      });
+      return mine;
+    };
+    var read = drawChecks("checks", "read"), write = drawChecks("wchecks", "write");
+    var fix = read.filter(function (c) { return c.level !== "ok"; }).length;
+    $("read-sum").textContent = fix ? fix + " thing" + (fix === 1 ? "" : "s") + " to fix" : "Yes";
+    $("read-sum").className = "badge " + (fix ? "badge--warn" : "badge--ok");
+    var tips = write.filter(function (c) { return c.level !== "ok"; }).length;
+    $("write-card").hidden = !write.length;
+    $("write-sum").textContent = tips ? tips + " tip" + (tips === 1 ? "" : "s") : "Looks good";
+    $("write-sum").className = "badge " + (tips ? "badge--warn" : "badge--ok");
 
     // keywords
     if (st.match) {
       $("match-card").hidden = false;
       var have = st.match.filter(function (k) { return k.has; }).length;
       $("match-for").textContent = b ? b.name : "this job";
-      $("match-sum").textContent = "Your resume shows " + have + " of the " + st.match.length + " skills " + (st.jobsRead > 1 ? "these " + st.jobsRead + " jobs ask for" : "this job asks for") + ". This is a count, not a magic score: an ATS ranks on the words the recruiter searches for, and these are the likely ones.";
+      $("match-n").textContent = have + " of " + st.match.length;
+      $("match-sum").textContent = "skills " + (st.jobsRead > 1 ? "these " + st.jobsRead + " jobs ask for" : "this job asks for") + " are in your resume.";
+      $("match-note").textContent = "A count, not a score. These are the words the posting" + (st.jobsRead > 1 ? "s use" : " uses") + ", so they're the likely ones a recruiter searches for.";
       var kw = $("kw"); kw.textContent = "";
       st.match.forEach(function (k) {
         var s = el("span", "kw " + (k.has ? (k.proof ? "kw--proof" : "kw--listed") : "kw--miss"), k.label);
@@ -511,7 +612,7 @@
         kw.appendChild(s);
       });
       var listed = st.match.filter(function (k) { return k.has && !k.proof && k.must; }).map(function (k) { return k.label; });
-      $("kw-tip").textContent = listed.length ? "Tip: " + listed.slice(0, 4).join(", ") + (listed.length > 4 ? "…" : "") + " are only in your skills list. If you used them in a job or project, say so in that bullet: recruiters trust that more than a list." : "";
+      $("kw-tip").textContent = listed.length ? "Tip: " + listed.slice(0, 4).join(", ") + (listed.length > 4 ? "…" : "") + (listed.length === 1 ? " is only in your skills list. If you used it in a job or project, say so in that bullet: recruiters trust that more than a list." : " are only in your skills list. If you used them in a job or project, say so in that bullet: recruiters trust that more than a list.") : "";
     } else $("match-card").hidden = !(b && b.jobs.length);
 
     // questions
@@ -544,7 +645,7 @@
     var sg = S.suggest(st.R, st.match, st.match ? { level: st.level } : null).filter(function (s) { return !st.skipped[key(s)]; });
     var box = $("sugs"); box.textContent = "";
     $("sug-n").textContent = sg.length ? sg.length : "";
-    if (!sg.length) box.appendChild(el("p", "muted", st.match ? "Nothing left to suggest for this job. Your resume reads well for it." : "Nothing to suggest yet. Add a job to a bucket to get suggestions for it."));
+    if (!sg.length) box.appendChild(el("p", "muted", st.match ? "Nothing left to suggest for this job." : "Nothing to suggest yet. Add a job to a bucket to get suggestions for it."));
     sg.forEach(function (s, i) {
       var c = el("div", "sug"); c.style.animationDelay = i * 50 + "ms";
       c.appendChild(el("b", "sug__t", s.title));
@@ -602,10 +703,14 @@
   $("edit").addEventListener("click", function () { setEdit(!st.editing); });
   function setEdit(on) {
     st.editing = on;
+    editUi();
+    draw();
+  }
+  function editUi() {
+    var on = st.editing;
     $("edit").setAttribute("aria-pressed", on ? "true" : "false");
     $("edit").textContent = on ? "✓ Done editing" : "✎ Edit";
     $("edit-tip").hidden = !on;
-    draw();
   }
   function editable(cv) {
     Array.prototype.forEach.call(cv.querySelectorAll("[data-f]"), function (n) {
@@ -702,7 +807,8 @@
   function flush() {
     clearTimeout(saveSoon.t);
     var w = pending; pending = null;
-    if (!w || !st.user || st.blocked) return;
+    if (syncing) { pending = w; return; } // kept; sent once the account check is done
+    if (!w || st.blocked) return;
     var b = bucket(w.target), p;
     if (w.target && !b) return;
     if (b) {
@@ -710,7 +816,7 @@
       if (JSON.stringify(w.R) === JSON.stringify(st.base)) delete b.R; else b.R = clone(w.R);
       b.tpl = w.tpl; p = saveBucket(b);
     } else { st.base = clone(w.R); st.baseTpl = w.tpl; p = saveBase(); }
-    Promise.resolve(p).then(function () { $("saved").textContent = "Saved"; }, function (e) { $("saved").textContent = "Not saved: " + e.message; });
+    Promise.resolve(p).then(function () { $("saved").textContent = savedMsg(); }, function (e) { $("saved").textContent = failMsg(e); });
   }
   function leaving() { var a = document.activeElement; if (a && a.dataset && a.dataset.f && paper.contains(a)) commit(a, true); flush(); }
   window.addEventListener("pagehide", leaving);
@@ -718,11 +824,14 @@
   // every write says whether it worked
   function status(p) {
     $("saved").textContent = "Saving…";
-    return Promise.resolve(p).then(function (v) { $("saved").textContent = "Saved"; return v; }, function (e) { $("saved").textContent = "Not saved: " + ((e && e.message) || "error") + ". Check your connection."; toast("Not saved. Check your connection and try again."); });
+    return Promise.resolve(p).then(function (v) { $("saved").textContent = savedMsg(); return v; }, function (e) { $("saved").textContent = failMsg(e); if (!e || !e.browserOnly) toast("Not saved: " + ((e && e.message) || "error") + "."); });
   }
+  function savedMsg() { return A && A.where() === "account" ? "Saved to your account" : "Saved in this browser"; }
+  // a change that reached this browser but not the account is not lost: it goes with the next one that gets through
+  function failMsg(e) { return e && e.browserOnly ? "Saved in this browser. Your account couldn't be reached; it gets this with your next change." : "Not saved: " + ((e && e.message) || "error"); }
   function saveAnswers() { A.put("data/answers", { json: JSON.stringify(st.answers) }).catch(function () {}); }
   function saveBase() {
-    if (st.blocked) return Promise.reject(new Error("your saved resume hasn't loaded"));
+    if (st.blocked || syncing) return Promise.reject(new Error("your saved resume is still loading"));
     var s = st.src || {};
     return A.put("data/resume", { json: JSON.stringify({ R: st.base, tpl: st.baseTpl || st.tpl, paper: st.paper, kind: s.kind, warn: s.warn, pages: s.pages, chars: s.chars, srcId: s.id || null }) });
   }
@@ -744,7 +853,7 @@
         if (ex.gaps.length) opts.appendChild(el("p", "fine warnline", "Not in the Word file: " + ex.gaps.slice(0, 5).join("; ") + (ex.gaps.length > 5 ? "…" : "") + ". Add those in Word yourself, or use a PDF template below, which has everything."));
       }
       else if (st.src.kind === "docx") opts.appendChild(el("p", "fine", st.src.files === undefined && st.src.id && !st.src.storeFailed ? "Your original Word file is still loading, or wasn't stored (files over 700 KB aren't). Wait a moment and open Download again, or upload the file again." : "Your original Word file isn't stored, so it can't be rebuilt in your own format. Upload it again to get the Word download."));
-      opts.appendChild(dlopt("PDF" + (st.tpl === "own" ? " (MIT-style classic look)" : " (" + tpl.name + ")"), "A text PDF that every ATS can read. Your browser's print window opens: choose \"Save as PDF\" (on iPhone: Share → Save to Files).", function () {
+      opts.appendChild(dlopt("PDF" + (st.tpl === "own" ? " (MIT-style classic look)" : " (" + tpl.name + ")"), "A PDF with real, selectable text. Your browser's print window opens: choose \"Save as PDF\" (on iPhone: Share → Save to Files).", function () {
         S.print(st.R, st.tpl === "own" ? "mit" : st.tpl, st.paper, name + suffix); closeModal(); setTimeout(after, 1200);
       }));
       opts.appendChild(dlopt("Plain text", "For application forms that ask you to paste your resume.", function () {
@@ -760,7 +869,6 @@
     if (st.asked) { closeModal(); return; }
     st.asked = true;
     modal(function (b) {
-      b.appendChild(el("div", "mascot mascot--big", "")).appendChild(mascot());
       b.appendChild(el("h2", "modal__title", "Did this help?"));
       var row = el("div", "faces");
       [["yes", "😊", "Yes!"], ["meh", "😐", "Somewhat"], ["no", "🙁", "Not really"]].forEach(function (x) {
@@ -771,15 +879,17 @@
       b.appendChild(row);
     });
   }
+  // ratings are stored for people with an account; without one nothing is sent anywhere
   function rate(b, v) {
-    A.put("feedback/" + Date.now(), { rating: v }).catch(function () {});
+    if (st.user) A.put("feedback/" + Date.now(), { rating: v }).catch(function () {});
+    else if (v !== "yes") { closeModal(); toast("Thanks for telling us."); return; }
     b.textContent = "";
     if (v === "yes") {
-      b.appendChild(el("h2", "modal__title", "Glad it helped! 🎉"));
-      b.appendChild(el("p", "modal__lede", "Freshroles is free and built by one person. If it saved you time, a small tip keeps it running. Totally optional."));
+      b.appendChild(el("h2", "modal__title", "Glad it helped!"));
+      b.appendChild(el("p", "modal__lede", "Fledgeboard is free and built by one person. If it saved you time, a small tip keeps it running. Totally optional."));
       var row = el("div", "row row--center");
       if (/^[\w.\-]+@[\w.\-]+$/.test(CFG.upiId || "")) {
-        var up = el("a", "btn btn--solid", "Tip with UPI"); up.href = "upi://pay?pa=" + encodeURIComponent(CFG.upiId) + "&pn=" + encodeURIComponent(CFG.upiName || "") + "&cu=INR&tn=" + encodeURIComponent("Freshroles tip");
+        var up = el("a", "btn btn--solid", "Tip with UPI"); up.href = "upi://pay?pa=" + encodeURIComponent(CFG.upiId) + "&pn=" + encodeURIComponent(CFG.upiName || "") + "&cu=INR&tn=" + encodeURIComponent("Fledgeboard tip");
         row.appendChild(up);
       }
       if (/^https:\/\//.test(CFG.paypal || "")) { var pp = el("a", "btn", "PayPal"); pp.href = CFG.paypal; pp.target = "_blank"; pp.rel = "noopener"; row.appendChild(pp); }
@@ -872,7 +982,7 @@
   // ---------- buckets ----------
   function bucket(id) { return st.buckets.filter(function (b) { return b.id === id; })[0]; }
   function newBucket(name) { var b = { id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), name: name, jobs: [], made: Date.now() }; st.buckets.push(b); return b; }
-  function saveBucket(b) { if (st.blocked) return Promise.reject(new Error("your saved data hasn't loaded")); var c = Object.assign({}, b); delete c.id; return A.put("versions/" + b.id, { kind: "bucket", json: JSON.stringify(c) }); }
+  function saveBucket(b) { if (st.blocked || syncing) return Promise.reject(new Error("your saved resume is still loading")); var c = Object.assign({}, b); delete c.id; return A.put("versions/" + b.id, { kind: "bucket", json: JSON.stringify(c) }); }
   function dropBucket(b) {
     flush();
     st.buckets.splice(st.buckets.indexOf(b), 1);
@@ -932,7 +1042,7 @@
     $("stars-n").textContent = starred().length ? " (" + starred().length + " starred)" : "";
     var box = $("buckets"); box.textContent = "";
     $("bucket-sum").textContent = st.buckets.length ? "You need " + st.buckets.length + " resume version" + (st.buckets.length === 1 ? "" : "s") + ": one per bucket. Jobs in the same bucket ask for the same things." : "";
-    if (!st.buckets.length) { box.appendChild(el("p", "empty", "No buckets yet. Add a job link above, or import the jobs you starred.")); return; }
+    if (!st.buckets.length) { box.appendChild(el("p", "none", "No buckets yet. Add a job link above, or import the jobs you starred.")); return; }
     st.buckets.forEach(function (b, i) {
       var c = el("div", "bucket"); c.style.animationDelay = i * 60 + "ms";
       var h = el("div", "bucket__head");
@@ -980,7 +1090,7 @@
     var box = $("apply"); box.textContent = "";
     var all = [];
     st.buckets.forEach(function (b) { b.jobs.forEach(function (j) { all.push([b, j]); }); });
-    if (!all.length) { box.appendChild(el("p", "empty", "Add jobs to a bucket first. Then this page tells you, job by job, how the company's application works.")); return; }
+    if (!all.length) { box.appendChild(el("p", "none", "Add jobs to a bucket first. Then this page tells you, job by job, how the company's application works.")); return; }
     all.forEach(function (x, i) {
       var b = x[0], j = x[1], info = BOARD[j.board] || BOARD.text;
       var c = el("details", "apply" + (j.applied ? " is-done" : "")); if (i === 0) c.open = true;
@@ -1044,14 +1154,14 @@
   // ---------- helper bot ----------
   var KB = [
     [/\bats\b|applicant tracking|tracking system/, "An ATS (applicant tracking system) is the software companies use to collect applications. It reads your resume as plain text, fills the candidate profile, and lets recruiters search by keywords. So: plain text, standard headings, and the words the job uses."],
-    [/score|percent|%|rating|pass the ats|beat the ats/, "There's no single \"ATS score\". Sites that show one make up their own formula. What matters: the ATS can read your text (see the ATS check), and you use the words the recruiter will search for (the keyword list for your bucket)."],
+    [/score|percent|%|rating|pass the ats|beat the ats/, "There's no single \"ATS score\". Every company's system works differently and most don't score resumes at all; sites that show a score make up their own formula. What you control: software can read your text (the first checklist), and your resume uses the words the job uses (the skills count for your bucket)."],
     [/how many pages|length|long|one page|two page|1 page|2 page/, "One page for students, freshers and up to ~5 years. Two pages is fine with more experience. Never pad to fill space."],
-    [/photo|picture|image/, "Leave the photo out for jobs in the US, UK, Canada and India tech roles. ATS can't read images, and photos can trigger bias filters."],
+    [/photo|picture|image/, "Leave the photo out for jobs in the US, UK, Canada and India tech roles. Software can't read images, and photos can trigger bias filters."],
     [/column|table|text ?box|graphic|icon/, "Use one column. Two columns, tables and text boxes are the most common reason an ATS jumbles a resume."],
     [/font|size|typeface/, "Any standard font works: Arial, Calibri, Georgia, Times. Body text 10–11 pt, your name 16–22 pt."],
     [/pdf|docx|word|format|file type/, "Both PDF and Word work with modern ATS, as long as the PDF has real text (you can select it). Some old systems prefer Word, so keep both."],
     [/keyword|missing skill|add skill/, "Add a skill only if you've really used it. The best place is a bullet that shows where you used it, not just the skills list. I'll ask you about each missing one, and nothing is added unless you say yes."],
-    [/fake|lie|exaggerat|honest/, "Never add skills or results you don't have. Interviews and background checks catch it, and offers get withdrawn. This Studio never adds a fact on its own."],
+    [/fake|lie|exaggerat|honest/, "Never add skills or results you don't have. Interviews and background checks catch it, and offers get withdrawn. This tool never adds a fact on its own."],
     [/fresher|no experience|student|graduate|new grad|campus/, "As a fresher: put Education and Projects first, give each project 2–3 bullets with what you built and a number (users, accuracy, speed), and list internships, hackathons and leadership roles."],
     [/gap|break|career gap/, "A gap is fine. Put the dates honestly. If you studied, freelanced or built something during it, add it as an entry. You can explain the rest in one line in an interview."],
     [/cgpa|gpa|percentage|marks|grade/, "Show CGPA if it's 7.5+/10 (or 3.3+/4), or if the company asks. Drop school (10th/12th) marks once you have a degree, unless the job asks."],
@@ -1059,7 +1169,7 @@
     [/summary|objective|profile/, "A summary is optional. If you write one, keep it to 2 lines: who you are, your strongest skills for this job, and one result. Skip generic lines like \"hard-working team player\"."],
     [/cover letter/, "If the form has an optional cover letter, a short one helps: 3 paragraphs, why this company, your best matching result, and a thank you. Write it yourself; recruiters spot templates."],
     [/bucket|how many resume|versions?/, "Make one resume version per kind of job. Data analyst jobs and software jobs ask for different things, so they get different buckets. Jobs in the same bucket share one version."],
-    [/template|design|look|style/, "All templates here are one column and ATS-safe. Pick by taste. If you uploaded a Word file, \"Your own format\" keeps your design exactly."],
+    [/template|design|look|style/, "All templates here are one column of plain text, which resume software reads most reliably. Pick by taste. If you uploaded a Word file, \"Your own format\" keeps your design exactly."],
     [/greenhouse/, "Greenhouse forms don't need an account: one page with your details, resume and the company's questions. The Apply tab lists the exact questions for each job."],
     [/lever/, "Lever forms don't need an account. Upload your resume first: Lever fills the form from it. Check the fields after."],
     [/ashby/, "Ashby forms don't need an account. Upload your resume first, check the autofilled fields, then answer the questions."],
@@ -1069,10 +1179,10 @@
     [/download|save as pdf|print/, "Press Download. For a PDF, the print window opens: choose \"Save as PDF\" as the printer. For your own Word format, pick the .docx option."],
     [/edit|change text|type/, "Press ✎ Edit above the preview, then click any text to change it. Enter adds a new bullet. Done editing saves it."],
     [/undo|revert|original/, "Undo steps back one change. \"Start over\" puts back your main resume for this bucket."],
-    [/delete|privacy|data|safe|who can see/, "Your resume is stored in your account only; no one else can read it. Your original file never leaves your browser except the Word file, saved privately so you can download it in your format later. Delete everything any time from the account button (top right)."],
-    [/tip|donat|support|upi|paypal|free|cost|price/, "Freshroles is free. If it helped, you can tip with UPI or PayPal after a download. Totally optional."],
-    [/hi|hello|hey|namaste/, "Hi! I'm Sprout 🌱. Ask me about ATS, resume length, freshers, buckets, or how to apply on Greenhouse, Lever or Ashby."],
-    [/thank/, "Happy to help! Good luck with the applications 🍀"]
+    [/delete|privacy|data|safe|who can see|account|log ?in|sign ?up|another device/, "Your resume is kept in this browser and nowhere else, unless you choose to save it to an account. Then a private copy only you can read is kept there too, including your Word file so it can be rebuilt in your format. Remove it from this browser with the link under the preview, or delete the account from the account button (top right)."],
+    [/tip|donat|support|upi|paypal|free|cost|price/, "Fledgeboard is free. If it helped, you can tip with UPI or PayPal after a download. Totally optional."],
+    [/hi|hello|hey|namaste/, "Hi! Ask me about resume length, freshers, buckets, how software reads a resume, or how to apply on Greenhouse, Lever or Ashby."],
+    [/thank/, "Happy to help. Good luck with the applications!"]
   ];
   // ---------- learning a missing skill ----------
   function learnModal(label, answer) {
@@ -1083,7 +1193,7 @@
       if (answer) b.appendChild(el("p", "muted", "Not added to your resume. Once you've built something with it, add it with a bullet that shows the project."));
       var facts = el("div", "learn__facts");
       var f1 = el("div", "learn__fact"); f1.appendChild(el("b", null, info.days ? S.weeks(info.days) : "a few weeks")); f1.appendChild(el("span", null, info.days ? "to job-ready basics at 1–2 hours a day" : "for the basics, at 1–2 hours a day (rough guess)"));
-      var f2 = el("div", "learn__fact learn__fact--load"); f2.appendChild(el("b", null, "…")); f2.appendChild(el("span", null, "open jobs on Freshroles ask for it"));
+      var f2 = el("div", "learn__fact learn__fact--load"); f2.appendChild(el("b", null, "…")); f2.appendChild(el("span", null, "open jobs on Fledgeboard ask for it"));
       var f3 = el("div", "learn__fact learn__fact--load"); f3.appendChild(el("b", null, "…")); f3.appendChild(el("span", null, "more jobs you'd fully match"));
       facts.append(f1, f2, f3); b.appendChild(facts);
       var note = el("p", "muted learn__note", "Counting jobs…"); b.appendChild(note);
@@ -1100,7 +1210,7 @@
         [f2, f3].forEach(function (f) { f.classList.remove("learn__fact--load"); });
         if (!d) { f2.remove(); f3.remove(); note.textContent = st.match ? "We don't count this skill across the job list yet. Your bucket's jobs ask for it." : "We don't count this skill across the job list yet."; return; }
         f2.querySelector("b").textContent = d.need.toLocaleString("en-US");
-        f2.querySelector("span").textContent = "of " + d.total.toLocaleString("en-US") + " open jobs on Freshroles ask for it" + (d.country ? " (" + d.here.toLocaleString("en-US") + " of them open to " + d.country + ")" : "");
+        f2.querySelector("span").textContent = "of " + d.total.toLocaleString("en-US") + " open jobs on Fledgeboard ask for it" + (d.country ? " (" + d.here.toLocaleString("en-US") + " of them open to " + d.country + ")" : "");
         if (d.has) { f3.querySelector("b").textContent = "✓"; f3.querySelector("span").textContent = "your resume already shows it"; }
         else f3.querySelector("b").textContent = "+" + d.unlock.toLocaleString("en-US");
         if (!d.has) f3.querySelector("span").textContent = "jobs where it's the only listed skill your resume is missing";
@@ -1125,29 +1235,16 @@
     }
     if (/my resume|how.*(is|does) (it|mine)|check|review|feedback|what.*fix/.test(l) && st.R) {
       var c = S.checks(st.src, st.R, { level: st.level }).filter(function (x) { return x.level !== "ok"; });
-      return c.length ? "Things to fix first: " + c.slice(0, 3).map(function (x) { return x.title.toLowerCase(); }).join("; ") + ". Details are in the ATS check card." : "The ATS check looks clean. Next: add a job bucket and go through the suggestions.";
+      return c.length ? "Things to fix first: " + c.slice(0, 3).map(function (x) { return x.title.toLowerCase(); }).join("; ") + ". Details are in the two checklists beside your resume." : "Both checklists look clean. Next: add a job bucket and go through the suggestions.";
     }
     var best = null;
     KB.forEach(function (k) { if (!best && k[0].test(l)) best = k[1]; });
     return best || "I'm a simple helper, not an AI, so I only know resume and application basics. Try asking: \"what's missing?\", \"how long should my resume be?\", \"do I need an account for Greenhouse?\"";
   }
-  function mascot() {
-    var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    s.setAttribute("viewBox", "0 0 64 64"); s.setAttribute("aria-hidden", "true"); s.classList.add("sprout");
-    s.innerHTML = '<g class="sprout__leaves"><path d="M32 18c-2-7-8-11-15-10 1 7 7 11 15 10z" fill="#5fd38f"/><path d="M32 18c2-8 9-12 17-11-1 8-8 12-17 11z" fill="#3fbf77"/><path d="M32 26v-9" stroke="#2f9e5f" stroke-width="2.4" stroke-linecap="round"/></g>' +
-      '<ellipse cx="32" cy="42" rx="19" ry="17" fill="#8ef0b8"/><ellipse cx="32" cy="45" rx="13" ry="10" fill="#b9f7d3"/>' +
-      '<g class="sprout__eyes"><ellipse cx="25" cy="39" rx="2.6" ry="3.2" fill="#123"/><ellipse cx="39" cy="39" rx="2.6" ry="3.2" fill="#123"/><circle cx="26" cy="38" r=".9" fill="#fff"/><circle cx="40" cy="38" r=".9" fill="#fff"/></g>' +
-      '<ellipse cx="20" cy="45" rx="3" ry="1.8" fill="#ff9fb0" opacity=".7"/><ellipse cx="44" cy="45" rx="3" ry="1.8" fill="#ff9fb0" opacity=".7"/>' +
-      '<path d="M28.5 46.5q3.5 3 7 0" stroke="#123" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
-    return s;
-  }
-  $("bot-btn").prepend(mascot());
-  setTimeout(function () { $("bot-bubble").classList.add("is-on"); }, 2500);
-  setTimeout(function () { $("bot-bubble").classList.remove("is-on"); }, 9000);
   $("bot-btn").addEventListener("click", function () {
     var b = $("bot"), open = b.hidden;
-    b.hidden = !open; $("bot-btn").setAttribute("aria-expanded", open ? "true" : "false"); $("bot-bubble").classList.remove("is-on");
-    if (open && !$("bot-log").children.length) say("bot", "Hi! I'm Sprout 🌱, a simple helper (not an AI). Ask me about your resume, ATS or applying.");
+    b.hidden = !open; $("bot-btn").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && !$("bot-log").children.length) say("bot", "Hi! I'm a simple helper, not an AI. Ask me about your resume or about applying.");
     if (open) $("bot-q").focus();
   });
   $("bot-x").addEventListener("click", function () { $("bot").hidden = true; $("bot-btn").setAttribute("aria-expanded", "false"); });
@@ -1164,10 +1261,6 @@
   function scrollLog() { var l = $("bot-log"); l.scrollTop = l.scrollHeight; }
 
   // ---------- little things ----------
-  function celebrate() {
-    var c = el("div", "confetti"); for (var i = 0; i < 18; i++) { var p = el("i"); p.style.setProperty("--x", (Math.random() * 2 - 1).toFixed(2)); p.style.setProperty("--d", (i * 25) + "ms"); p.style.setProperty("--h", Math.floor(Math.random() * 360)); c.appendChild(p); }
-    document.body.appendChild(c); setTimeout(function () { c.remove(); }, 1600);
-  }
   function web(u) { return /^https?:\/\//i.test(u || "") ? u : "#"; }
   function clone(x) { return x ? JSON.parse(JSON.stringify(x)) : x; }
   function bufToB64(b) { var u = new Uint8Array(b), s = ""; for (var i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }

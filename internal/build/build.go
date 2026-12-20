@@ -11,12 +11,14 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
-	"github.com/arjunsinghdev/freshroles/internal/ats"
-	"github.com/arjunsinghdev/freshroles/internal/extract"
+	"github.com/arjunsinghdev/fledgeboard/internal/ats"
+	"github.com/arjunsinghdev/fledgeboard/internal/extract"
 )
 
 // Company is one tracked careers page.
@@ -24,7 +26,8 @@ type Company struct {
 	Name  string `json:"name"`
 	ATS   string `json:"ats"`
 	Board string `json:"board"`
-	Small bool   `json:"small,omitempty"` // hand-picked as a young startup with a small team
+	Small bool   `json:"small,omitempty"` // a young startup with a small team: hand-picked, or 50 people or fewer on YC's list
+	YC    bool   `json:"yc,omitempty"`    // funded by Y Combinator
 }
 
 // Key identifies a company across runs.
@@ -56,6 +59,7 @@ type Dataset struct {
 	CompanyJobs  []int    `json:"company_jobs"`  // open roles per company
 	CompanySeen  []int    `json:"company_seen"`  // last day each company's board was read, for carry-over
 	CompanySmall []bool   `json:"company_small"` // startups and small teams: fewer applicants per role
+	CompanyYC    []bool   `json:"company_yc"`    // funded by Y Combinator
 	CompanyURLs  []string `json:"company_urls"`  // each company's job link with "{id}" for the job id; a job whose url is "" uses it
 	Levels       []string `json:"levels"`
 	Categories   []string `json:"categories"`
@@ -76,6 +80,7 @@ type Stats struct {
 	VisaYes      int `json:"visa_yes"`
 	Fresher      int `json:"fresher"`
 	Remote       int `json:"remote"`
+	YC           int `json:"yc"` // jobs at Y Combinator startups
 	FailedBoards int `json:"failed_boards"`
 	CarriedOver  int `json:"carried_over"` // boards that failed today and show yesterday's jobs
 }
@@ -225,6 +230,12 @@ func LoadPrevious(path string) (Previous, error) {
 		}
 		// countries came later; work them out again from the stored location
 		j.Countries = extract.JobCountries(strings.Split(j.Location, " · "))
+		// rows written before on-site "Global" jobs stopped counting as open worldwide
+		if regions, remote := extract.Worldwide(j.Regions, j.Flags&FlagRemote != 0, strings.Split(j.Location, " · ")); remote {
+			j.Regions, j.Flags = regions, j.Flags|FlagRemote
+		} else {
+			j.Regions = regions
+		}
 		if tags, ok := r[col["tags"]].([]any); ok {
 			for _, t := range tags {
 				if i, ok := t.(float64); ok && int(i) < len(d.Tags) {
@@ -259,7 +270,13 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 		tagIndex[t] = i
 	}
 
+	type task struct {
+		job     ats.Job
+		company int
+		key     string
+	}
 	var jobs []Job
+	var todo []task
 	for _, r := range results {
 		if errors.Is(r.Err, ats.ErrBoardNotFound) {
 			continue // the board is gone (the company moved): its jobs go too
@@ -296,66 +313,32 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 			if j.Title == "" || !strings.HasPrefix(j.URL, "https://") {
 				continue
 			}
-			text := j.Title + "\n" + j.Description
-			job := Job{
-				ID: j.ID, Company: ci, Title: j.Title,
-				Location:  strings.Join(limit(distinct(j.Locations), 3), " · "),
-				Regions:   extract.Regions(j.Locations),
-				Countries: extract.JobCountries(j.Locations),
-				Level:     extract.Level(j.Title, j.Employment),
-				Category:  extract.Category(j.Title, j.Department),
-				URL:       j.URL,
-			}
-			if extract.Remote(j.Remote, j.Title, j.Locations) {
-				job.Flags |= FlagRemote
-			}
-			job.Exp = extract.Experience(j.Description)
-			if extract.Fresher(job.Level, job.Exp, j.Title+"\n"+j.Description) {
-				job.Flags |= FlagFresher
-			}
-			switch extract.Visa(j.Description) {
-			case extract.VisaYes:
-				job.Flags |= FlagVisaYes
-			case extract.VisaNo:
-				job.Flags |= FlagVisaNo
-			}
-			var pay *extract.Pay
-			if s := j.Salary; s != nil {
-				pay = extract.MakePay(s.Min, s.Max, s.Currency, s.Interval)
-			}
-			if pay == nil {
-				pay = extract.PayFromText(j.Description)
-				// a bare "$" outside the US is likely pesos, Canadian or
-				// Australian dollars: better no salary than a wrong one
-				if pay != nil && pay.BareDollar && job.Regions != 0 && job.Regions&(extract.RegionUS|extract.RegionAnywhere) == 0 {
-					pay = nil
-				}
-			}
-			if pay != nil {
-				job.PayMin, job.PayMax, job.Pay = pay.MinUSD, pay.MaxUSD, pay.Text
-			}
-			key := r.Company.Key() + "#" + j.ID
-			switch {
-			case !j.PostedAt.IsZero():
-				job.PostedDay = int(j.PostedAt.Unix() / 86400)
-			case prev.Days[key] > 0:
-				job.PostedDay = prev.Days[key]
-			default:
-				job.PostedDay = today
-			}
-			if job.PostedDay > today {
-				job.PostedDay = today
-			}
-			tags := extract.TechTags(text)
-			for _, t := range limit(tags, 16) {
-				job.Tags = append(job.Tags, tagIndex[t])
-			}
-			if job.Tags == nil {
-				job.Tags = []int{}
-			}
-			jobs = append(jobs, job)
+			todo = append(todo, task{j, ci, r.Company.Key()})
 		}
 	}
+
+	// Reading a posting is a few dozen regular expressions over a long text,
+	// and there are a hundred thousand of them: use every core. Each job is
+	// written to its own slot, so the order stays the boards' order.
+	fresh := make([]Job, len(todo))
+	var wg sync.WaitGroup
+	next := make(chan int)
+	for w := 0; w < max(1, runtime.GOMAXPROCS(0)); w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := range next {
+				t := todo[i]
+				fresh[i] = makeJob(t.job, t.company, t.key, prev, today, tagIndex)
+			}
+		}()
+	}
+	for i := range todo {
+		next <- i
+	}
+	close(next)
+	wg.Wait()
+	jobs = append(jobs, fresh...)
 
 	// newest first, then company, so the default view is "what's new"
 	sort.SliceStable(jobs, func(a, b int) bool {
@@ -368,12 +351,15 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 	for _, j := range jobs {
 		d.CompanyJobs[j.Company]++
 	}
-	small := map[string]bool{}
+	small, yc := map[string]bool{}, map[string]bool{}
 	for _, r := range results {
 		small[r.Company.Key()] = r.Company.Small
+		yc[r.Company.Key()] = r.Company.YC
 	}
 	d.CompanySmall = make([]bool, len(d.Companies))
+	d.CompanyYC = make([]bool, len(d.Companies))
 	for i, k := range d.Keys {
+		d.CompanyYC[i] = yc[k]
 		// a hand-picked startup that has not grown big; open roles alone say
 		// nothing (famous companies with few openings still get flooded)
 		d.CompanySmall[i] = small[k] && d.CompanyJobs[i] < 60
@@ -398,10 +384,80 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 		if j.Flags&FlagRemote != 0 {
 			d.Stats.Remote++
 		}
+		if d.CompanyYC[j.Company] {
+			d.Stats.YC++
+		}
 	}
 	d.Stats.Jobs = len(jobs)
 	d.Stats.Companies = len(companiesWithJobs)
 	return d, jobs
+}
+
+// makeJob reads one posting into a dataset row. It only reads its arguments,
+// so many can run at once.
+func makeJob(j ats.Job, ci int, companyKey string, prev Previous, today int, tagIndex map[string]int) Job {
+	text := j.Title + "\n" + j.Description
+	job := Job{
+		ID: j.ID, Company: ci, Title: j.Title,
+		Location:  strings.Join(limit(distinct(j.Locations), 3), " · "),
+		Regions:   extract.Regions(j.Locations),
+		Countries: extract.JobCountries(j.Locations),
+		Level:     extract.Level(j.Title, j.Employment),
+		Category:  extract.Category(j.Title, j.Department),
+		URL:       j.URL,
+	}
+	// "Global" or "All locations" on an on-site job names offices, not
+	// a job anyone in the world can take
+	var remote bool
+	job.Regions, remote = extract.Worldwide(job.Regions, extract.Remote(j.Remote, j.Title, j.Locations), j.Locations)
+	if remote {
+		job.Flags |= FlagRemote
+	}
+	job.Exp = extract.Experience(j.Description)
+	if extract.Fresher(job.Level, job.Exp, j.Title+"\n"+j.Description) {
+		job.Flags |= FlagFresher
+	}
+	switch extract.Visa(j.Description) {
+	case extract.VisaYes:
+		job.Flags |= FlagVisaYes
+	case extract.VisaNo:
+		job.Flags |= FlagVisaNo
+	}
+	var pay *extract.Pay
+	if s := j.Salary; s != nil {
+		pay = extract.MakePay(s.Min, s.Max, s.Currency, s.Interval)
+	}
+	if pay == nil {
+		pay = extract.PayFromText(j.Description)
+		// a bare "$" outside the US is likely pesos, Canadian or
+		// Australian dollars: better no salary than a wrong one
+		if pay != nil && pay.BareDollar && job.Regions != 0 && job.Regions&(extract.RegionUS|extract.RegionAnywhere) == 0 {
+			pay = nil
+		}
+	}
+	if pay != nil {
+		job.PayMin, job.PayMax, job.Pay = pay.MinUSD, pay.MaxUSD, pay.Text
+	}
+	key := companyKey + "#" + j.ID
+	switch {
+	case !j.PostedAt.IsZero():
+		job.PostedDay = int(j.PostedAt.Unix() / 86400)
+	case prev.Days[key] > 0:
+		job.PostedDay = prev.Days[key]
+	default:
+		job.PostedDay = today
+	}
+	if job.PostedDay > today {
+		job.PostedDay = today
+	}
+	tags := extract.TechTags(text)
+	for _, t := range limit(tags, 16) {
+		job.Tags = append(job.Tags, tagIndex[t])
+	}
+	if job.Tags == nil {
+		job.Tags = []int{}
+	}
+	return job
 }
 
 // distinct drops locations already named inside an earlier one, e.g.
@@ -428,6 +484,68 @@ func limit(s []string, n int) []string {
 		return s[:n]
 	}
 	return s
+}
+
+// The site loads the jobs in chunks, newest first: a small one so the list
+// and the filters work at once, then the rest in the background.
+const (
+	FirstChunk = 2000
+	ChunkSize  = 10000
+)
+
+// chunkSizes is how many rows go in each chunk file for n jobs.
+func chunkSizes(n int) []int {
+	sizes := []int{}
+	for size := FirstChunk; n > 0; size = ChunkSize {
+		k := min(n, size)
+		sizes = append(sizes, k)
+		n -= k
+	}
+	return sizes
+}
+
+// writeChunks writes meta.json (the dataset without its jobs, plus the size
+// of each chunk) and jobs-0.json, jobs-1.json, ... and removes chunk files
+// left by a run that had more of them. meta.json goes last, so a reader never
+// sees a meta that names a chunk not yet written.
+func writeChunks(dir string, d *Dataset) error {
+	sizes := chunkSizes(len(d.Jobs))
+	at := 0
+	for i, n := range sizes {
+		// the stamp ties a piece to its meta.json: a page that loads while a
+		// deploy swaps the files must not mix two days (company numbers shift)
+		b, err := json.Marshal(struct {
+			Generated int64   `json:"generated"`
+			Jobs      [][]any `json:"jobs"`
+		}{d.Generated, d.Jobs[at : at+n]})
+		if err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(dir, fmt.Sprintf("jobs-%d.json", i)), b, 0o644); err != nil {
+			return err
+		}
+		at += n
+	}
+	old, _ := filepath.Glob(filepath.Join(dir, "jobs-*.json"))
+	for _, f := range old {
+		var i int
+		if _, err := fmt.Sscanf(filepath.Base(f), "jobs-%d.json", &i); err == nil && i >= len(sizes) {
+			if err := os.Remove(f); err != nil {
+				return err
+			}
+		}
+	}
+	meta := *d
+	meta.Jobs = nil
+	b, err := json.Marshal(struct {
+		*Dataset
+		Jobs   *struct{} `json:"jobs,omitempty"` // leaves the rows out
+		Chunks []int     `json:"chunks"`
+	}{Dataset: &meta, Chunks: sizes})
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "meta.json"), b, 0o644)
 }
 
 // FirstJobs is how many of the newest jobs go in first.json: one page of the site's list.
@@ -458,6 +576,9 @@ func Write(dir, siteURL string, d *Dataset, jobs []Job) error {
 	if err := os.WriteFile(filepath.Join(dir, "data", "first.json"), b, 0o644); err != nil {
 		return err
 	}
+	if err := writeChunks(filepath.Join(dir, "data"), d); err != nil {
+		return err
+	}
 	stats, _ := json.Marshal(struct {
 		Generated int64 `json:"generated"`
 		Stats
@@ -485,7 +606,8 @@ var Feeds = []Feed{
 	{"remote.xml", "New remote jobs", "#remote=1", func(j Job) bool { return j.Flags&FlagRemote != 0 }},
 	{"entry-level.xml", "New jobs for freshers (intern, new grad, 0-1 years)", "#fresher=1", func(j Job) bool { return j.Flags&FlagFresher != 0 }},
 	{"india-freshers.xml", "New fresher jobs in India", "#region=16&fresher=1", func(j Job) bool {
-		return j.Flags&FlagFresher != 0 && j.Regions&(extract.RegionIndia|extract.RegionAnywhere) != 0
+		// open worldwide only counts for a job that is remote
+		return j.Flags&FlagFresher != 0 && (j.Regions&extract.RegionIndia != 0 || j.Regions&extract.RegionAnywhere != 0 && j.Flags&FlagRemote != 0)
 	}},
 	{"data-analyst.xml", "New data analyst jobs", "#q=analyst&cat=3", func(j Job) bool { return j.Category == 3 && strings.Contains(strings.ToLower(j.Title), "analyst") }},
 	{"visa-sponsorship.xml", "New jobs that sponsor visas", "#visa=1", func(j Job) bool { return j.Flags&FlagVisaYes != 0 }},
@@ -515,7 +637,7 @@ type rssItem struct {
 func writeFeed(path, siteURL string, f Feed, d *Dataset, jobs []Job) error {
 	var r rss
 	r.Version = "2.0"
-	r.Channel.Title = "Freshroles: " + f.Title
+	r.Channel.Title = "Fledgeboard: " + f.Title
 	r.Channel.Link = siteURL + "/" + f.Hash
 	r.Channel.Description = f.Title + ", straight from company careers pages. Updated daily."
 	newest := int(d.Generated / 86400)

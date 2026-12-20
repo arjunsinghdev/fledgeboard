@@ -41,18 +41,31 @@ jobs:
           check-latest: true
       - name: Fetch yesterday's data
         # Keeps the first-seen day of jobs whose board gives no posting date.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p site/data
           # Without it, failing boards drop off and undated jobs all look new,
           # so retry, and stop if the live site has data we couldn't read.
-          url=https://arjunsinghdev.github.io/freshroles/data/jobs.json
+          url=https://arjunsinghdev.github.io/fledgeboard/data/jobs.json
           if ! curl -sfL --retry 5 --retry-connrefused --retry-delay 10 -o site/data/jobs.json "$url"; then
             rm -f site/data/jobs.json
             code=$(curl -s -o /dev/null -w '%{http_code}' "$url" || true)
             if [ "$code" != "404" ]; then echo "yesterday's data exists but couldn't be read (HTTP $code)"; exit 1; fi
+            # Nothing published at this address yet (a new or renamed repo):
+            # start from the "seed" release's copy, if there is one.
+            # Only a missing release means "start fresh"; any other error stops the run,
+            # because a fresh start resets every first-seen day.
+            if gh release view seed --repo "$GITHUB_REPOSITORY" >/dev/null 2>seed.err; then
+              gh release download seed --repo "$GITHUB_REPOSITORY" --pattern jobs.json --dir site/data
+            elif grep -qi "not found" seed.err; then
+              echo "no seed release; starting fresh"
+            else
+              cat seed.err; exit 1
+            fi
           fi
       - name: Crawl
-        run: go run ./cmd/freshroles crawl -workers 12
+        run: go run ./cmd/fledgeboard crawl -workers 12
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

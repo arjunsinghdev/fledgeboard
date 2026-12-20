@@ -1,0 +1,2021 @@
+# Y Combinator startups that are likely hiring, from YC's public directory
+# (github.com/yc-oss/api). Written by `fledgeboard yc`; do not edit by hand.
+# Name | board slugs to try | marks. `fledgeboard discover -in companies/yc.txt -merge` adds them.
+10x Dental | 10xdental, 10x-dental | yc small team=5 site=10xdental.com
+10x Science | 10xscience, 10x-science | yc small team=5 site=10xscience.com
+222 | 222 | yc small team=28 site=222.place
+64x Bio | 64xbio, 64x-bio | yc small team=25 site=64xbio.com
+83 Sciences | 83sciences, 83-sciences | yc small team=3 site=83sciences.ai
+9 Mothers | 9mothers, 9-mothers, 9-mothers-corporation | yc small team=35 site=9mothers.com
+99minutos | 99minutos | yc team=5000 site=99minutos.com
+9gag | 9gag | yc small team=36 site=9gag.com
+a0.dev | a0dev, a0-dev, a0 | yc small team=3 site=a0.dev
+Abacum | abacum | yc team=125 site=abacum.ai
+Abatable | abatable | yc small team=35 site=abatable.com
+Abundant | abundant | yc small team=7 site=abundant.ai
+Accend | accend, withaccend | yc small team=18 site=withaccend.com
+AccioJob | acciojob | yc team=120 site=acciojob.com
+Accord | accord, inaccord | yc small team=20 site=inaccord.com
+Acely | acely | yc small team=30 site=acely.com
+ACLU | aclu | yc team=501 site=aclu.org
+Actipulse Neuroscience | actipulseneuroscience, actipulse-neuroscience | yc small team=38 site=actipulseneuroscience.com
+Activeloop | activeloop | yc small team=15 site=activeloop.ai
+Adalat AI | adalatai, adalat-ai, adalat | yc team=80 site=adalat.ai
+Adam | adam | yc small team=4 site=adam.new
+Adaptional | adaptional | yc site=adaptional.com
+Adaptyv | adaptyv, adaptyvbio | yc small team=25 site=adaptyvbio.com
+Adentris | adentris | yc small team=5 site=adentris.com
+Adialante | adialante | yc small team=4 site=adialante.com
+Advano | advano | yc small team=25 site=advano.io
+Advantage Club | advantageclub, advantage-club | yc team=220 site=advantageclub.co
+adyn | adyn | yc small team=7 site=adyn.com
+Aella | aella, aellaapp | yc team=60 site=aellaapp.com
+Aemon | aemon | yc small team=3 site=aemon.ai
+Aerones | aerones | yc team=250 site=aerones.com
+Afriex | afriex, afriexapp | yc team=55 site=afriexapp.com
+AfterQuery | afterquery | yc small team=30 site=afterquery.com
+Agapé | agape, getdailyagape | yc small team=6 site=getdailyagape.com
+Agave | agave, useagave | yc small team=50 site=useagave.com
+Agency | agency, getagency | yc small team=50 site=getagency.com
+AgendaPro | agendapro | yc small team=50 site=agendapro.com
+Agentcard | agentcard | yc small team=4 site=agentcard.com
+AgentCollect | agentcollect | yc small team=42 site=agentcollect.com
+AgentMail | agentmail | yc small team=10 site=agentmail.to
+AgentPhone | agentphone | yc small team=2 site=agentphone.ai
+Aglide | aglide | yc small team=6 site=aglide.com
+Agnost AI | agnostai, agnost-ai, agnost | yc small team=2 site=agnost.ai
+Ahazou | ahazou | yc small team=27 site=ahazou.com
+AIOS | aios, notion | yc team=100 site=aiosmedical.notion.site
+AiPrise | aiprise | yc team=65 site=aiprise.com
+Airbnb | airbnb | yc team=6132 site=airbnb.com
+Airbyte | airbyte | yc team=90 site=airbyte.com
+Airgoods | airgoods | yc small team=10 site=airgoods.com
+Airhart Aeronautics | airhartaeronautics, airhart-aeronautics, airhartaero | yc small team=9 site=airhartaero.com
+AirHelp | airhelp | yc team=350 site=airhelp.com
+AiSDR | aisdr | yc small team=34 site=aisdr.com
+AIVideo.com | aivideocom, aivideo-com, aivideo | yc small team=12 site=aivideo.com
+Ajaib | ajaib | yc team=500 site=ajaib.co.id
+Akido Labs | akidolabs, akido-labs | yc team=1000 site=akidolabs.com
+Aktoria Robotics | aktoriarobotics, aktoria-robotics, aktoria | yc small team=2 site=aktoria.com
+Akute Health | akutehealth, akute-health | yc small team=4 site=akutehealth.com
+Alaan | alaan | yc team=250 site=alaan.com
+Albedo | albedo | yc team=55 site=albedo.com
+Alchemy | alchemy, alchemynano | yc small team=25 site=alchemynano.com
+Alder | alder, meetalder | yc small team=2 site=meetalder.com
+Aldro | aldro | yc small team=8 site=aldro.com
+AlemHealth | alemhealth | yc small team=25 site=alemhealth.com
+Aleph Solutions (Alephee) | aleph-solutions-alephee, alephee | yc team=60 site=alephee.com
+Aleph | aleph, getaleph | yc small team=30 site=getaleph.com
+Alex | alex, alex-com | yc small team=30 site=alex.com
+Algolia | algolia | yc team=810 site=algolia.com
+AlgoTest | algotest | yc small team=40 site=algotest.in
+AlgoUniversity | algouniversity | yc small team=40 site=algouniversity.com
+Alguna | alguna | yc small team=10 site=alguna.com
+Alinea | alinea, alinea-invest | yc small team=12 site=alinea-invest.com
+Alkali | alkali | yc small team=2 site=alkali.engineering
+Allia Health | alliahealth, allia-health, allia | yc small team=3 site=allia.health
+Allus AI | allusai, allus-ai, allus | yc small team=6 site=allus.ai
+Almond | almond, almond-2 | yc small team=6 site=almond.bot
+Alokai | alokai | yc team=100 site=alokai.com
+Alpaca | alpaca | yc team=550 site=alpaca.markets
+Alpha Vantage | alphavantage, alpha-vantage | yc small team=25 site=alphavantage.co
+Altur | altur | yc small team=9 site=altur.io
+Ambient.ai | ambientai, ambient-ai, ambient | yc team=150 site=ambient.ai
+Ambition | ambition | yc team=55 site=ambition.com
+Amboras | amboras | yc small team=18 site=amboras.com
+Ambral | ambral | yc small team=5 site=ambral.com
+Amenli | amenli | yc team=65 site=amenli.com
+Amplitude | amplitude | yc team=750 site=amplitude.com
+AmpUp | ampup | yc small team=45 site=ampup.io
+Anakin | anakin | yc team=70 site=anakin.io
+Andromeda Surgical | andromedasurgical, andromeda-surgical | yc small team=12 site=andromedasurgical.com
+Andy AI | andyai, andy-ai, with-andy | yc small team=5 site=with-andy.com
+Anfin | anfin | yc small team=40 site=anfin.vn
+Angle Health | anglehealth, angle-health | yc team=100 site=anglehealth.com
+Anima | anima, animahealth | yc small team=20 site=animahealth.com
+Anjuna | anjuna | yc team=55 site=anjuna.io
+Ankr Health | ankrhealth, ankr-health, ankr | yc small team=30 site=ankr.us
+Ansa Biotechnologies | ansabiotechnologies, ansa-biotechnologies, ansabio | yc team=72 site=ansabio.com
+AnswerThis | answerthis | yc small team=6 site=answerthis.io
+Anthrogen | anthrogen | yc small team=15 site=anthrogen.com
+Antigen | antigen | yc small team=5 site=antigen.sh
+AOA Dx | aoadx, aoa-dx, aoa-dx-inc | yc small team=25 site=aoadx.com
+AON3D | aon3d | yc small team=40 site=aon3d.com
+Apero Health | aperohealth, apero-health | yc small team=24 site=aperohealth.com
+Apolink | apolink | yc small team=7 site=apolink.space
+Apollo | apollo, apollographql | yc team=200 site=apollographql.com
+Apollo.io | apolloio, apollo-io, apollo | yc team=800 site=apollo.io
+Applied Electrodynamics, Inc. | appliedelectrodynamicsinc, applied-electrodynamics-inc, ae-dyn | yc small team=5 site=ae-dyn.com
+Apprentice Health | apprenticehealth, apprentice-health | yc small team=6 site=apprenticehealth.com
+AppX | appx | yc small team=30 site=appx.co.in
+AptDeco | aptdeco | yc site=aptdeco.com
+Apten | apten | yc small team=6 site=apten.ai
+Aqua | aqua, investwithaqua | yc small team=23 site=investwithaqua.com
+AquaShield | aquashield, aquashieldai | yc small team=3 site=aquashieldai.com
+Aragorn AI | aragornai, aragorn-ai, aragorn | yc small team=4 site=aragorn.ai
+Aravolta | aravolta | yc small team=4 site=aravolta.com
+ArchForm | archform | yc small team=23 site=archform.com
+ArchiLabs | archilabs | yc small team=3 site=archilabs.ai
+Arden | arden, ardentech | yc small team=3 site=ardentech.ai
+Ardent | ardent, tryardent | yc small team=3 site=tryardent.com
+Aren | aren | yc site=aren.com
+Arini | arini | yc small team=17 site=arini.ai
+Arintra | arintra | yc small team=50 site=arintra.com
+Arketa | arketa | yc team=55 site=arketa.com
+Armature | armature | yc small team=3 site=armature.tech
+Arpari | arpari | yc small team=6 site=arpari.com
+ARQ | arq, arqfinance | yc team=100 site=arqfinance.com
+Array Labs | arraylabs, array-labs | yc small team=30 site=arraylabs.io
+Artie | artie | yc small team=20 site=artie.com
+Artifact | artifact, artifact-2 | yc small team=4 site=artifact.engineer
+Artisan | artisan | yc small team=50 site=artisan.co
+Artos | artos, artosai | yc small team=7 site=artosai.com
+Arva AI | arvaai, arva-ai, arva | yc small team=20 site=arva.ai
+Asendia AI | asendiaai, asendia-ai, asendia | yc small team=10 site=asendia.ai
+Aseon Labs | aseonlabs, aseon-labs, aseon | yc small team=5 site=aseon.com
+Asha Health | ashahealth, asha-health, asha | yc small team=9 site=asha.health
+Ashby | ashby, ashbyhq | yc team=110 site=ashbyhq.com
+aSim | asim | yc small team=9 site=asim.sh
+Asimov | asimov, tryasimov | yc small team=3 site=tryasimov.ai
+Aspect | aspect, aspect-inc | yc small team=3 site=aspect.inc
+Aspire | aspire, aspireapp | yc team=500 site=aspireapp.com
+Aspora | aspora | yc team=85 site=aspora.com
+Assembly HOA | assemblyhoa, assembly-hoa | yc small team=12 site=assemblyhoa.com
+Assembly | assembly, assembly-com | yc small team=25 site=assembly.com
+AssemblyAI | assemblyai | yc team=65 site=assemblyai.com
+Astraea | astraea, tryastraea | yc small team=5 site=tryastraea.com
+Astranis | astranis | yc team=500 site=astranis.com
+Astro Mechanica | astromechanica, astro-mechanica, astromecha | yc team=52 site=astromecha.co
+AstroForge | astroforge | yc small team=10 site=astroforge.io
+Athelas | athelas | yc team=1000 site=athelas.com
+Atlas | atlas, atlas-3, atlascard | yc small team=25 site=atlascard.com
+Atlia | atlia | yc small team=2 site=atlia.com
+AtoB | atob | yc team=75 site=atob.com
+Atomic Industries | atomicindustries, atomic-industries, atomic | yc team=60 site=atomic.industries
+Atomic | atomic, atomicvest | yc team=70 site=atomicvest.com
+atopile | atopile | yc small team=5 site=atopile.io
+Atrato | atrato, atratopago | yc team=80 site=atratopago.com
+Atrisa | atrisa | yc small team=3 site=atrisa.ai
+Attack Capital | attackcapital, attack-capital, attack | yc small team=5 site=attack.capital
+Attain | attain, joinattain | yc small team=5 site=joinattain.com
+attimet | attimet | yc small team=3 site=attimet.com
+Attune | attune, attunehq | yc small team=3 site=attunehq.com
+Auctor | auctor, getauctor | yc small team=30 site=getauctor.com
+Audun | audun | yc small team=5 site=audun.co
+Aurelian | aurelian | yc small team=45 site=aurelian.com
+Aurorin CAD | aurorincad, aurorin-cad | yc small team=1 site=aurorincad.com
+autarc | autarc | yc small team=30 site=autarc.energy
+Authologic | authologic | yc small team=44 site=authologic.com
+authzed | authzed | yc small team=31 site=authzed.com
+Automat | automat, runautomat | yc site=runautomat.com
+Autonomous Technologies Group | autonomoustechnologiesgroup, autonomous-technologies-group, becomeautonomous | yc small team=8 site=becomeautonomous.com
+Autoresearch, Inc. | autoresearchinc, autoresearch-inc, autoresearch | yc small team=5 site=autoresearch.inc
+Autosana | autosana | yc small team=6 site=autosana.ai
+AutoSitu | autositu | yc small team=2 site=autositu.com
+Autostep | autostep | yc small team=1 site=autostep.ai
+Autumn | autumn, useautumn | yc small team=5 site=useautumn.com
+Avallon AI | avallonai, avallon-ai, avallon | yc small team=7 site=avallon.ai
+Avent | avent, aventindustrial | yc small team=5 site=aventindustrial.com
+AveryIQ | averyiq | yc small team=3 site=averyiq.com
+AviaryAI | aviaryai, helloaviary | yc small team=10 site=helloaviary.ai
+Aviator | aviator | yc small team=6 site=aviator.co
+Aviron Interactive | avironinteractive, aviron-interactive, avironactive | yc team=90 site=avironactive.com
+Avoca | avoca | yc team=85 site=avoca.ai
+Avora | avora, getavora | yc small team=4 site=getavora.ai
+Avout | avout, avoutcapital | yc small team=2 site=avoutcapital.com
+Awesomic | awesomic | yc team=150 site=awesomic.com
+Axal | axal | yc small team=3 site=axal.ai
+Axel Travel | axeltravel, axel-travel, helloaxel | yc small team=20 site=helloaxel.com
+Axiom | axiom | yc small team=2 site=axiom.trade
+Axle Health | axlehealth, axle-health | yc small team=28 site=axlehealth.com
+Axle | axle | yc small team=20 site=axle.insure
+Axross Pte Ltd | axrosspteltd, axross-pte-ltd, axross | yc small team=10 site=axross.co
+Azalea Robotics Corporation | azalearoboticscorporation, azalea-robotics-corporation, azalearobotics | yc site=azalearobotics.com
+b12 Labs | b12labs, b12-labs | yc small team=3 site=b12-labs.com
+BackerKit | backerkit | yc small team=42 site=backerkit.com
+Bakool | bakool | yc small team=30 site=bakool.id
+Balance | balance, getbalance | yc team=70 site=getbalance.com
+Bankjoy | bankjoy | yc team=60 site=bankjoy.com
+Baraka | baraka, getbaraka | yc small team=34 site=getbaraka.com
+Baubap | baubap | yc team=150 site=baubap.com
+Bayworks | bayworks | yc small team=2 site=bayworks.app
+BBy | bby, bbymilk | yc team=70 site=bbymilk.com
+Beacons | beacons | yc small team=25 site=beacons.ai
+Beam | beam | yc small team=5 site=beam.cloud
+BeeSafe AI | beesafeai, beesafe-ai, beesafe | yc small team=3 site=beesafe.ai
+Before Health | beforehealth, before-health, before | yc small team=2 site=before.co
+Beglaubigt.de | beglaubigtde, beglaubigt | yc small team=30 site=beglaubigt.de
+BeGo | bego, be-go | yc team=65 site=bego.ai
+Bellabeat | bellabeat | yc team=134 site=bellabeat.com
+BelozFi | belozfi | yc small team=29 site=belozfi.com.mx
+Belvo | belvo | yc team=100 site=belvo.com
+Bemlo | bemlo | yc small team=13 site=bemlo.com
+Benchling | benchling | yc team=750 site=benchling.com
+Benepass | benepass | yc team=130 site=benepass.com
+Berry | berry, berryai | yc small team=8 site=berryai.com
+Besimple AI | besimpleai, besimple-ai, besimple | yc small team=8 site=besimple.ai
+BetterBasket | betterbasket | yc small team=5 site=betterbasket.com
+Betterhalf | betterhalf | yc small team=25 site=betterhalf.ai
+beU delivery | beudelivery, beu-delivery | yc team=300 site=beudelivery.com
+Beyond Aero | beyondaero, beyond-aero | yc team=80 site=beyond-aero.com
+Beyond Reach Labs | beyondreachlabs, beyond-reach-labs | yc small team=15 site=beyondreachlabs.com
+BIK | bik | yc team=55 site=bik.ai
+Bild AI | bildai, bild-ai, bild | yc small team=9 site=bild.ai
+BillionToOne | billiontoone | yc team=300 site=billiontoone.com
+Bimaplan | bimaplan | yc small team=30 site=bimaplan.co
+Binks | binks, getbinks | yc team=70 site=getbinks.com
+Biodock | biodock | yc small team=8 site=biodock.ai
+BioRender | biorender | yc team=250 site=biorender.com
+BIOS Health | bioshealth, bios-health, bios | yc small team=45 site=bios.health
+BioStack Platforms | biostackplatforms, biostack-platforms, getbiostack | yc small team=14 site=getbiostack.com
+Bird | bird | yc team=500 site=bird.com
+Bitmovin | bitmovin | yc team=145 site=bitmovin.com
+Bitrise | bitrise | yc team=243 site=bitrise.io
+Bits | bits, getbits | yc small team=25 site=getbits.app
+Blacksmith | blacksmith | yc small team=3 site=blacksmith.sh
+Bland AI | blandai, bland-ai, bland | yc team=65 site=bland.com
+Blaze | blaze, blaze-2 | yc small team=5 site=blaze.money
+Blee | blee | yc small team=15 site=blee.com
+Blink | blink, blink-new | yc small team=1 site=blink.new
+Blissway | blissway | yc small team=22 site=blissway.com
+Bloom Institute of Technology | bloominstituteoftechnology, bloom-institute-of-technology, bloomtech | yc small team=50 site=bloomtech.com
+Blue Onion | blueonion, blue-onion | yc small team=27 site=blueonion.ai
+Blue | blue, heyblue | yc small team=7 site=heyblue.com
+BlueCargo | bluecargo | yc small team=35 site=bluecargo.io
+BlueHill Payments | bluehillpayments, bluehill-payments, usebluehill | yc small team=2 site=usebluehill.com
+Bluejay | bluejay, getbluejay | yc small team=10 site=getbluejay.ai
+BLUUMBIO | bluumbio | yc small team=5 site=bluumbio.com
+BoldVoice | boldvoice | yc small team=12 site=boldvoice.com
+Bolna AI | bolnaai, bolna-ai, bolna | yc small team=21 site=bolna.ai
+Bolster | bolster, bolsterbuilt | yc small team=25 site=bolsterbuilt.com
+Bolto | bolto | yc small team=20 site=bolto.com
+Booko | booko | yc small team=5 site=booko.com
+Boom | boom, boomsupersonic | yc team=227 site=boomsupersonic.com
+Boostly | boostly | yc small team=50 site=boostly.com
+BootLoop | bootloop | yc small team=3 site=bootloop.ai
+borong | borong | yc team=80 site=borong.com
+Bot MD | botmd, bot-md | yc small team=15 site=botmd.io
+BotBuilt | botbuilt | yc small team=8 site=botbuilt.com
+BotCity | botcity | yc small team=35 site=botcity.dev
+Boundary | boundary, boundaryml | yc small team=10 site=boundaryml.com
+Bountiful | bountiful | yc small team=4 site=bountiful.ag
+Brainbase Labs | brainbaselabs, brainbase-labs | yc small team=6 site=brainbaselabs.com
+Branch8 | branch8 | yc small team=15 site=branch8.com
+Bravi | bravi | yc small team=8 site=bravi.app
+Breadfast | breadfast | yc team=10000 site=breadfast.com
+Bree | bree, trybree | yc small team=2 site=trybree.com
+Bretton AI | brettonai, bretton-ai, bretton | yc team=55 site=bretton.com
+Brickanta | brickanta | yc small team=20 site=brickanta.com
+Brickwise | brickwise, brickwiseai | yc small team=12 site=brickwiseai.com
+Bright | bright, thinkbright | yc team=100 site=thinkbright.mx
+Brighterway | brighterway | yc small team=14 site=brighterway.ai
+BrioHR | briohr | yc small team=35 site=briohr.com
+Brite | brite, britebenefits | yc small team=30 site=britebenefits.com
+Broccoli AI | broccoliai, broccoli-ai, broccoli | yc team=85 site=broccoli.com
+Browser Use | browseruse, browser-use | yc small team=5 site=browser-use.com
+Brumby | brumby | yc small team=3 site=brumby.com
+BuildBuddy | buildbuddy | yc small team=15 site=buildbuddy.io
+Bujeti | bujeti | yc small team=35 site=bujeti.com
+BukuWarung | bukuwarung | yc team=250 site=bukuwarung.com
+Bulk MRO Industrial Supply | bulkmroindustrialsupply, bulk-mro-industrial-supply, bulkmro | yc team=170 site=bulkmro.com
+Bunkerhill Health | bunkerhillhealth, bunkerhill-health | yc small team=30 site=bunkerhillhealth.com
+Bunting Labs | buntinglabs, bunting-labs | yc small team=2 site=buntinglabs.com
+Buoyant Aero | buoyantaero, buoyant-aero, buoyant | yc small team=2 site=buoyant.aero
+burnt | burnt, getburnt | yc small team=3 site=getburnt.ai
+BusinessOnBot | businessonbot | yc small team=25 site=businessonbot.com
+Buy Me a Coffee | buymeacoffee, buy-me-a-coffee | yc small team=30 site=buymeacoffee.com
+BuyPower | buypower | yc team=115 site=buypower.ng
+C16 Biosciences | c16biosciences, c16-biosciences, c16bio | yc small team=35 site=c16bio.com
+Cactus | cactus, oncactus | yc small team=10 site=oncactus.com
+Cair Health | cairhealth, cair-health | yc small team=6 site=cairhealth.com
+Calii | calii | yc team=750 site=calii.com
+Calltree | calltree | yc small team=14 site=calltree.ai
+Camber | camber, camber-2 | yc team=101 site=camber.health
+Cambio | cambio, cambio-2 | yc team=60 site=cambio.ai
+Cambly | cambly | yc team=200 site=cambly.com
+Campfire | campfire, campfire-2 | yc team=190 site=campfire.ai
+Canary Technologies | canarytechnologies, canary-technologies | yc team=450 site=canarytechnologies.com
+Candid Health | candidhealth, candid-health | yc team=200 site=candidhealth.com
+Candle | candle, trycandle | yc small team=2 site=trycandle.app
+Candor | candor, candor-security | yc small team=3 site=candor.security
+Capi Money | capimoney, capi-money | yc small team=40 site=capimoney.com
+Capitol AI | capitolai, capitol-ai, capitol | yc small team=11 site=capitol.ai
+Capix | capix | yc small team=5 site=capix.ai
+CaptivateIQ | captivateiq | yc team=280 site=captivateiq.com
+Capy | capy | yc small team=7 site=capy.ai
+Carbonfact | carbonfact | yc small team=45 site=carbonfact.com
+Cardboard | cardboard | yc small team=8 site=cardboard.ai
+Cardinal Gray | cardinalgray, cardinal-gray | yc small team=4 site=cardinalgray.com
+Cardinal | cardinal, trycardinal-ai, trycardinal | yc site=trycardinal.com
+Careerist | careerist | yc team=100 site=careerist.cc
+Careforce | careforce | yc small team=9 site=careforce.ai
+CareMessage | caremessage | yc small team=45 site=caremessage.org
+CareSwift | careswift | yc small team=2 site=careswift.com
+Cargo | cargo, getcargo | yc small team=5 site=getcargo.io
+Carma | carma, joincarma | yc small team=5 site=joincarma.com
+Cartpanda | cartpanda | yc team=60 site=cartpanda.com
+Casca | casca, cascading | yc small team=40 site=cascading.ai
+Cascade Space | cascadespace, cascade-space | yc small team=7 site=cascadespace.com
+Casco | casco | yc small team=10 site=casco.com
+Cashfree Payments | cashfreepayments, cashfree-payments, cashfree | yc team=200 site=cashfree.com
+Castle | castle, castle-2 | yc small team=20 site=castle.io
+CatchBack Cards | catchbackcards, catchback-cards | yc small team=7 site=catchbackcards.com
+Cekura | cekura, cekura-ai | yc small team=15 site=cekura.ai
+CellType | celltype | yc small team=5 site=celltype.com
+Centaur | centaur | yc small team=45 site=centaur.ai
+Cercli | cercli | yc small team=28 site=cercli.com
+Cerrion | cerrion | yc small team=16 site=cerrion.com
+Cerulion | cerulion | yc small team=2 site=cerulion.com
+Chaldal | chaldal | yc team=2886 site=chaldal.com
+CharacterQuilt | characterquilt | yc small team=10 site=characterquilt.com
+Charge Robotics | chargerobotics, charge-robotics | yc small team=25 site=chargerobotics.com
+Chari | chari | yc team=100 site=chari.com
+Chariot | chariot, chariot-2, givechariot | yc small team=24 site=givechariot.com
+Chasi | chasi | yc small team=9 site=chasi.ai
+Chatfuel | chatfuel | yc team=53 site=chatfuel.com
+Checkr | checkr | yc team=800 site=checkr.com
+Chestnut | chestnut, chestnutmortgage | yc small team=2 site=chestnutmortgage.com
+Chima | chima, withchima | yc small team=7 site=withchima.com
+Chipax | chipax | yc small team=37 site=chipax.com
+Chowdeck | chowdeck | yc team=103 site=chowdeck.com
+Cifrato | cifrato | yc small team=17 site=cifrato.ai
+Cinder | cinder, cinder-2 | yc small team=30 site=cinder.ai
+Circle Medical | circlemedical, circle-medical | yc team=235 site=circlemedical.com
+Circleback | circleback | yc small team=8 site=circleback.ai
+CircuitHub | circuithub | yc team=58 site=circuithub.com
+Circular | circular, nowcircular | yc small team=25 site=nowcircular.com
+Cityfurnish | cityfurnish | yc team=90 site=cityfurnish.com
+Clad | clad, withclad | yc small team=7 site=withclad.com
+Claim Health | claimhealth, claim-health | yc small team=6 site=claimhealth.com
+ClaimSorted | claimsorted | yc small team=50 site=claimsorted.com
+Clara | clara, clara-2, askclara | yc small team=9 site=askclara.com
+Clarion | clarion, clarionhealth | yc small team=16 site=clarionhealth.com
+ClassDojo | classdojo | yc team=100 site=classdojo.com
+Cleanly | cleanly | yc team=200 site=cleanly.com
+Clear | clear, cleartax | yc team=900 site=clear.in
+Clearest Health | clearesthealth, clearest-health | yc small team=11 site=clearesthealth.com
+Cleva | cleva, getcleva | yc small team=30 site=getcleva.com
+ClickPe | clickpe | yc small team=2 site=clickpe.ai
+Clicks Health | clickshealth, clicks-health | yc small team=11 site=clickshealth.com
+clicOH | clicoh | yc team=155 site=clicoh.com
+Clinikally | clinikally | yc team=125 site=clinikally.com
+Clipboard | clipboard, clipboardworks | yc team=1000 site=clipboardworks.com
+Close | close | yc team=130 site=close.com
+Closure | closure, closure-intel | yc small team=11 site=closure-intel.com
+cloud humans | cloudhumans, cloud-humans | yc small team=30 site=cloudhumans.com
+Cloudchipr | cloudchipr | yc small team=25 site=cloudchipr.com
+CloudCruise | cloudcruise | yc small team=8 site=cloudcruise.com
+Clueso | clueso | yc small team=25 site=clueso.io
+cmux | cmux | yc small team=3 site=cmux.com
+COACH | coach, ai-coach, getcoach | yc small team=4 site=getcoach.com
+Coast | coast, trycoast | yc small team=35 site=trycoast.com
+Coba | coba | yc small team=9 site=coba.ai
+Coco Wallet | cocowallet, coco-wallet | yc small team=50 site=cocowallet.app
+Code Four | codefour, code-four | yc small team=3 site=codefour.us
+CodeAnt AI | codeantai, codeant-ai, codeant | yc small team=30 site=codeant.ai
+CodeCombat | codecombat | yc small team=45 site=codecombat.com
+Coderhouse | coderhouse | yc team=70 site=coderhouse.com
+Codes Health | codeshealth, codes-health | yc small team=45 site=codeshealth.com
+CODEXA | codexa | yc small team=38 site=codexa.com.br
+Codingal | codingal | yc team=100 site=codingal.com
+Cofactr | cofactr | yc small team=15 site=cofactr.com
+Cogram | cogram | yc small team=15 site=cogram.com
+Coinbase | coinbase | yc team=6112 site=coinbase.com
+Coinrule | coinrule | yc small team=7 site=coinrule.com
+CoinTracker | cointracker | yc team=70 site=cointracker.com
+CoLab | colab, colabsoftware | yc team=150 site=colabsoftware.com
+Collectly | collectly | yc team=106 site=collectly.co
+CollectWise | collectwise | yc small team=22 site=collectwise.com
+Colony | colony | yc small team=3 site=colony.tech
+CoLoop | coloop | yc small team=16 site=coloop.ai
+Comena | comena | yc small team=8 site=comena.ai
+CommodityAI | commodityai | yc small team=6 site=commodityai.io
+Community Phone Company | communityphonecompany, community-phone-company, communityphone | yc team=101 site=communityphone.org
+Complete | complete | yc small team=5 site=complete.so
+Complif | complif | yc team=100 site=complif.com
+Complir | complir | yc small team=13 site=complir.io
+ComplyDo | complydo | yc small team=17 site=complydo.io
+Compose.ai | composeai, compose-ai, compose | yc small team=7 site=compose.ai
+CompUp | compup | yc small team=35 site=compup.io
+Concourse | concourse | yc small team=15 site=concourse.ai
+Conductor Quantum | conductorquantum, conductor-quantum | yc small team=4 site=conductorquantum.com
+Conduit | conduit, getconduit | yc small team=15 site=getconduit.ai
+Confident AI | confidentai, confident-ai | yc small team=7 site=confident-ai.com
+Confido | confido, confidotech | yc team=65 site=confidotech.com
+Constant | constant, useconstant | yc small team=2 site=useconstant.com
+Constellation Space | constellationspace, constellation-space, constellation | yc small team=6 site=constellation.space
+Conta Simples | contasimples, conta-simples | yc team=130 site=contasimples.com
+Contalink | contalink | yc team=75 site=contalink.com
+Context.dev | contextdev, context | yc small team=6 site=context.dev
+Contrario | contrario | yc small team=20 site=contrario.ai
+Conveo | conveo | yc team=90 site=conveo.ai
+Converge | converge, runconverge | yc small team=13 site=runconverge.com
+Conviction | conviction, convictiontrade | yc small team=3 site=convictiontrade.ai
+Coperniq | coperniq | yc small team=6 site=coperniq.io
+Copperlane | copperlane | yc small team=4 site=copperlane.ai
+CopyCat AI | copycatai, copycat-ai, runcopycat | yc small team=4 site=runcopycat.com
+Corelayer | corelayer | yc small team=3 site=corelayer.com
+Corgea | corgea | yc small team=6 site=corgea.com
+Corgi | corgi | yc team=450 site=corgi.com
+Coris | coris | yc small team=10 site=coris.ai
+Cortex | cortex | yc team=100 site=cortex.io
+Corvus Robotics | corvusrobotics, corvus-robotics | yc small team=30 site=corvus-robotics.com
+Cosine | cosine | yc small team=35 site=cosine.sh
+Cosmic Robotics | cosmicrobotics, cosmic-robotics | yc small team=8 site=cosmicrobotics.com
+Cotool | cotool | yc small team=8 site=cotool.ai
+Coulomb AI | coulombai, coulomb-ai, coulomb | yc small team=10 site=coulomb.ai
+Courtyard.io | courtyardio, courtyard-io, courtyard | yc team=90 site=courtyard.io
+Cova | cova | yc small team=2 site=cova.care
+Coval | coval | yc small team=25 site=coval.dev
+Covera | covera, covera-agents | yc small team=2 site=covera-agents.com
+Coverage Cat | coveragecat, coverage-cat | yc small team=5 site=coveragecat.com
+Cowrywise | cowrywise | yc small team=40 site=cowrywise.com
+Cozmo AI | cozmoai, cozmo-ai, hellocozmo | yc small team=5 site=hellocozmo.ai
+Craftwork | craftwork | yc small team=50 site=craftwork.com
+Craniometrix | craniometrix | yc team=64 site=craniometrix.com
+Cratejoy | cratejoy | yc team=51 site=cratejoy.com
+Credal.ai | credalai, credal-ai, credal | yc small team=14 site=credal.ai
+CrediBook | credibook | yc team=53 site=credibook.com
+CredPal | credpal | yc small team=35 site=credpal.com
+Crew | crew | yc small team=6 site=crew.work
+CrowdVolt | crowdvolt | yc small team=12 site=crowdvolt.com
+Crustdata | crustdata | yc small team=30 site=crustdata.com
+CTGT | ctgt | yc small team=10 site=ctgt.ai
+Cua | cua | yc small team=3 site=cua.ai
+Culdesac | culdesac | yc team=100 site=culdesac.com
+Culture Biosciences | culturebiosciences, culture-biosciences | yc small team=40 site=culturebiosciences.com
+Curacel | curacel | yc small team=30 site=curacel.co
+Curebase | curebase | yc small team=27 site=curebase.ai
+Curri | curri | yc team=300 site=curri.com
+Customily | customily | yc small team=30 site=customily.com
+Cyble | cyble | yc team=197 site=cyble.com
+D-ID | d-id | yc small team=27 site=d-id.com
+d_model | d_model, dmodel | yc small team=30 site=dmodel.ai
+Daily | daily | yc team=126 site=daily.co
+Dalus | dalus | yc small team=3 site=dalus.io
+Darrow | darrow | yc team=95 site=darrow.ai
+Darsel | darsel | yc small team=5 site=darsel.tech
+Dart | dart, dartai | yc small team=10 site=dartai.com
+Darwin Robotics | darwinrobotics, darwin-robotics | yc small team=4 site=darwinrobotics.ai
+Dashlabs.ai | dashlabsai, dashlabs-ai, dashlabs | yc small team=30 site=dashlabs.ai
+Data Driven Bioscience | datadrivenbioscience, data-driven-bioscience | yc small team=10 site=datadrivenbioscience.com
+Datacurve | datacurve | yc small team=25 site=datacurve.ai
+Datafold | datafold | yc small team=30 site=datafold.com
+Dataland | dataland | yc small team=4 site=dataland.io
+Dataleap | dataleap | yc small team=7 site=dataleap.ai
+Datasaur | datasaur | yc team=60 site=datasaur.ai
+Datlo | datlo | yc team=60 site=datlo.com
+Datrics | datrics | yc small team=22 site=datrics.ai
+David AI | davidai, david-ai, withdavid | yc small team=10 site=withdavid.ai
+Dealls – Jobs & Mentoring | dealls-jobs-and-mentoring, dealls | yc team=127 site=dealls.com
+Decentro | decentro | yc team=60 site=decentro.tech
+Decisional AI | decisionalai, decisional-ai, decisional | yc small team=3 site=decisional.com
+Decoda Health | decodahealth, decoda-health | yc small team=19 site=decodahealth.com
+Dedalus Labs | dedaluslabs, dedalus-labs | yc small team=6 site=dedaluslabs.ai
+Deel | deel | yc team=7000 site=deel.com
+Deep24 | deep24 | yc small team=2 site=deep24.com
+DeepAware AI (Robotics Center of Silicon Valley) | deepaware-ai-robotics-center-of-silicon-valley, roboticscenter | yc small team=4 site=roboticscenter.ai
+Deepgram | deepgram | yc team=280 site=deepgram.com
+DeepGrove | deepgrove | yc small team=3 site=deepgrove.ai
+Deepnight | deepnight | yc small team=16 site=deepnight.com
+Deepnote | deepnote | yc site=deepnote.com
+Deeptrace | deeptrace | yc small team=4 site=deeptrace.com
+Delfino AI | delfinoai, delfino-ai, delfino | yc small team=2 site=delfino.ai
+DemandSphere | demandsphere | yc small team=40 site=demandsphere.com
+Demodesk | demodesk | yc small team=25 site=demodesk.com
+Dench.com | denchcom, dench-com, dench | yc small team=6 site=dench.com
+Denta | denta | yc small team=3 site=denta.com
+Depict | depict | yc small team=32 site=depict.ai
+Diffuse Bio | diffusebio, diffuse-bio, diffuse | yc small team=10 site=diffuse.bio
+digi | digi, digitech | yc small team=30 site=digitech.la
+Digi-Prex | digi-prex | yc small team=32 site=digi-prex.com
+DigiBuild Resilience | digibuildresilience, digibuild-resilience, digibuild | yc small team=4 site=digibuild.com
+Digipals | digipals | yc small team=3 site=digipals.app
+Digistain | digistain | yc small team=40 site=digistain.co.uk
+dili | dili | yc small team=15 site=dili.com
+DiligenceSquared | diligencesquared, diligencesquared-inc | yc small team=5 site=diligencesquared.com
+Diligent | diligent, godiligent | yc small team=10 site=godiligent.ai
+Dill | dill, usedill | yc site=usedill.com
+Dime | dime, dime-2, dimehealth | yc small team=3 site=dimehealth.ai
+DimOrder | dimorder | yc team=70 site=dimorder.com
+Diode Computers, Inc. | diodecomputersinc, diode-computers-inc, diode | yc small team=10 site=diode.computer
+DirectShifts | directshifts | yc team=72 site=directshifts.com
+Discovered Materials | discoveredmaterials, discovered-materials | yc small team=4 site=discoveredmaterials.com
+Dispatch | dispatch | yc small team=4 site=dispatch.space
+Ditto | ditto, dittowords | yc small team=14 site=dittowords.com
+Djamo | djamo | yc team=250 site=djamo.com
+Docker | docker | yc team=201 site=docker.com
+Docket | docket, docket-2 | yc small team=1
+Docura Health | docurahealth, docura-health | yc small team=3 site=docurahealth.com
+Dodo | dodo | yc small team=10 site=dodo.ai
+Dojah Inc | dojahinc, dojah-inc, dojah | yc small team=30 site=dojah.io
+Domu Technology Inc. | domutechnologyinc, domu-technology-inc, domu | yc small team=50 site=domu.ai
+doola | doola | yc small team=43 site=doola.com
+DoorDash | doordash | yc team=8600 site=doordash.com
+Dost Education | dosteducation, dost-education | yc small team=30 site=dosteducation.com
+Dots 💸 | dots-2, usedots | yc small team=10 site=usedots.com
+Double | double, doublehq | yc team=80 site=doublehq.com
+Dover | dover | yc small team=12 site=dover.com
+Draft The Record | drafttherecord, draft-the-record | yc small team=5 site=drafttherecord.com
+Draftwise | draftwise | yc small team=50 site=draftwise.com
+DreamCraft Entertainment, Inc. | dreamcraftentertainmentinc, dreamcraft-entertainment-inc, dreamcraft | yc small team=23 site=dreamcraft.com
+DreamWorld | dreamworld, playdreamworld | yc small team=30 site=playdreamworld.com
+Drillbit | drillbit | yc small team=12 site=drillbit.com
+Drip Capital | dripcapital, drip-capital | yc team=280 site=dripcapital.com
+Dripos | dripos | yc small team=35 site=dripos.com
+Dropbox | dropbox | yc team=4000 site=dropbox.com
+DryMerge | drymerge | yc small team=4 site=drymerge.com
+Dualizer | dualizer | yc small team=3 site=dualizer.com
+Duckie | duckie | yc small team=4 site=duckie.ai
+Duffel | duffel | yc team=55 site=duffel.com
+Durate | durate | yc small team=4 site=durate.com
+Durioo | durioo | yc small team=50 site=durioo.com
+Dynamo AI | dynamoai, dynamo-ai, dynamo | yc small team=40 site=dynamo.ai
+Dyneti Technologies | dynetitechnologies, dyneti-technologies, dyneti | yc small team=3 site=dyneti.com
+e2e | e2e | yc small team=8 site=e2e.com
+Easol | easol | yc team=70 site=easol.com
+EasyPost | easypost | yc team=51 site=easypost.com
+Eazipay Inc. | eazipayinc, eazipay-inc, myeazipay | yc small team=27 site=myeazipay.com
+Eden Care | edencare, eden-care, edencaremedical | yc small team=28 site=edencaremedical.com
+Eden Farm | edenfarm, eden-farm | yc team=110 site=edenfarm.id
+Eden | eden, eden-2, edenmed | yc team=100 site=edenmed.com
+Edexia | edexia | yc small team=4 site=edexia.com
+Edgerun | edgerun | yc small team=12 site=edgerun.com
+Educato | educato | yc small team=5 site=educato.com
+Edviro | edviro, edviroenergy | yc small team=2 site=edviroenergy.com
+EffiGov | effigov | yc small team=3 site=effigov.com
+Eight Sleep | eightsleep, eight-sleep | yc team=100 site=eightsleep.com
+Ekho | ekho | yc small team=30 site=ekho.com
+Elayne | elayne | yc small team=8 site=elayne.com
+elbic (formerly KugelAudio) | elbic | yc small team=5 site=elbic.com
+Electric Air | electricair, electric-air, electric-air-2 | yc small team=18 site=electricair.io
+ElectroNeek | electroneek | yc team=175 site=electroneek.com
+Elemeno Health | elemenohealth, elemeno-health | yc small team=25 site=elemenohealth.com
+Elevate | elevate, elevate-2, useelevate | yc small team=10 site=useelevate.dev
+Elip AI | elipai, elip-ai, tryelip | yc small team=4 site=tryelip.ai
+Ellipsis | ellipsis | yc small team=2 site=ellipsis.dev
+Ello | ello | yc small team=45 site=ello.com
+Eloquent AI | eloquentai, eloquent-ai | yc small team=12 site=eloquentai.co
+Elyos AI | elyosai, elyos-ai, elyos | yc small team=20 site=elyos.ai
+Elyra | elyra, elyrasystems | yc small team=8 site=elyrasystems.com
+Embark Trucks | embarktrucks, embark-trucks | yc team=300 site=embarktrucks.com
+Ember | ember, embercopilot | yc small team=25 site=embercopilot.ai
+Emerge Career | emergecareer, emerge-career | yc small team=8 site=emergecareer.com
+Emergent | emergent | yc site=emergent.sh
+Emi Labs | emilabs, emi-labs | yc small team=50 site=emilabs.ai
+Encord | encord | yc team=150 site=encord.com
+Enerjazz | enerjazz | yc small team=9 site=enerjazz.tech
+Enode | enode | yc team=70 site=enode.com
+Entangl | entangl | yc small team=22 site=entangl.com
+Enveritas | enveritas | yc team=60 site=enveritas.org
+Epinoma | epinoma | yc small team=8 site=epinoma.com
+Epsilab | epsilab, epsilab-com | yc small team=4 site=epsilab.com
+Epsilon3 | epsilon3, epsilon3-inc | yc small team=12 site=epsilon3.io
+EquipmentShare | equipmentshare | yc team=5400 site=equipmentshare.com
+Ergo | ergo, joinergo | yc small team=9 site=joinergo.com
+ErudiFi | erudifi | yc team=88 site=erudifi.com
+Escape | escape | yc small team=29 site=escape.tech
+Estimote, Inc. | estimoteinc, estimote-inc, estimote | yc small team=40 site=estimote.com
+Estoca | estoca | yc team=150 site=estoca.com.br
+Etleap | etleap | yc small team=11 site=etleap.com
+Event Horizon Labs | eventhorizonlabs, event-horizon-labs, ehl | yc small team=10 site=ehl.markets
+Eventual | eventual, daft | yc small team=18 site=daft.ai
+Every | every | yc small team=12 site=every.io
+Evidence | evidence | yc small team=6 site=evidence.dev
+Exa | exa | yc team=75 site=exa.ai
+Exly | exly, exlyapp | yc team=95 site=exlyapp.com
+Exonic | exonic | yc small team=3 site=exonic.ai
+Experiential Labs | experientiallabs, experiential-labs | yc small team=2 site=experientiallabs.ai
+Explorex | explorex | yc small team=25 site=explorex.co
+Expo | expo | yc team=75 site=expo.dev
+Extend | extend | yc small team=25 site=extend.ai
+Extern | extern | yc small team=30 site=extern.com
+Eze | eze, ezeit | yc small team=32 site=ezeit.ai
+F2 | f2 | yc small team=15 site=f2.ai
+Facio | facio | yc small team=36 site=facio.com.br
+Faire | faire | yc team=900 site=faire.com
+FamPay | fampay | yc small team=24 site=fampay.in
+Farcast | farcast | yc small team=12 site=farcast.com
+Farmako Healthcare | farmakohealthcare, farmako-healthcare, farmako | yc small team=40 site=farmako.ai
+farmtheory | farmtheory | yc team=65 site=farmtheory.in
+FAZZ | fazz, fazzfinancial | yc team=500 site=fazzfinancial.com
+Fenrock AI | fenrockai, fenrock-ai, fenrock | yc small team=2 site=fenrock.ai
+Fernstone | fernstone | yc small team=7 site=fernstone.com
+Fetii | fetii | yc small team=50 site=fetii.com
+Fieldguide | fieldguide | yc team=250 site=fieldguide.com
+Fifth Door | fifthdoor, fifth-door | yc small team=3 site=fifthdoor.com
+FightCamp | fightcamp, joinfightcamp | yc team=64 site=joinfightcamp.com
+Filadd | filadd | yc team=100 site=filadd.com
+Financial Datasets | financialdatasets, financial-datasets | yc site=financialdatasets.ai
+Finary.com | finarycom, finary-com, finary | yc team=80 site=finary.com
+Finch | finch, tryfinch | yc team=73 site=tryfinch.com
+Fini | fini, usefini | yc small team=25 site=usefini.com
+Finku | finku | yc small team=20 site=finku.id
+Finn | finn, getfinn | yc small team=5 site=getfinn.us
+Finni Health | finnihealth, finni-health | yc small team=40 site=finnihealth.com
+FINNY AI | finnyai, finny-ai, finny | yc small team=35 site=finny.com
+Finosu | finosu | yc small team=7 site=finosu.com
+Finta | finta | yc small team=2 site=finta.com
+Finto | finto, finto-de, gofinto | yc small team=10 site=gofinto.com
+Fintoc | fintoc | yc team=60 site=fintoc.com
+Fintual | fintual | yc team=100 site=fintual.com
+Firecrawl | firecrawl | yc small team=46 site=firecrawl.dev
+FIRST | first, firstdelivery | yc small team=12 site=firstdelivery.com
+Firstbase.io | firstbaseio, firstbase-io, firstbase | yc small team=50 site=firstbase.io
+FirstWork | firstwork | yc small team=9 site=firstwork.com
+FitHub | fithub, fithub-2 | yc team=60 site=fithub.com.co
+Fitia | fitia | yc small team=26 site=fitia.app
+Fivetran | fivetran | yc team=1200 site=fivetran.com
+Flagright | flagright | yc team=58 site=flagright.com
+Flai | flai, useflai | yc small team=10 site=useflai.com
+Flair Labs | flairlabs, flair-labs | yc small team=6 site=flairlabs.ai
+Flaviar | flaviar | yc team=60 site=flaviar.com
+Fleek | fleek, joinfleek | yc team=100 site=joinfleek.com
+Fleetline | fleetline | yc small team=11 site=fleetline.ai
+FleetWorks | fleetworks | yc small team=20 site=fleetworks.ai
+Fleetzero | fleetzero | yc small team=40 site=fleetzero.com
+Flex | flex, withflex | yc small team=8 site=withflex.com
+FlexDesk | flexdesk | yc small team=8 site=flexdesk.com
+Flexport | flexport | yc team=3000 site=flexport.com
+Flick | flick | yc small team=5 site=flick.art
+Flightfox | flightfox | yc small team=25 site=flightfox.com
+Flint | flint, withflint | yc small team=50 site=withflint.com
+Flo | flo, joinflo | yc small team=50 site=joinflo.com
+Flock Safety | flocksafety, flock-safety | yc team=1000 site=flocksafety.com
+Flockjay | flockjay | yc small team=10 site=flockjay.com
+Floot | floot | yc small team=4 site=floot.com
+FLOWER CO. | flowerco, flower-co, flowercompany | yc small team=30 site=flowercompany.com
+Flowmingo | flowmingo | yc small team=20 site=flowmingo.ai
+flowscope | flowscope | yc small team=2 site=flowscope.com
+Flowspace | flowspace, flow | yc small team=48 site=flow.space
+fluke | fluke, flu | yc small team=26 site=flu.ke
+FlutterFlow | flutterflow | yc team=55 site=flutterflow.io
+Flutterwave | flutterwave | yc team=500 site=flutterwave.com
+Flux Auto | fluxauto, flux-auto | yc team=56 site=fluxauto.ai
+FluxCap | fluxcap | yc small team=13 site=fluxcap.com
+Fly.io | flyio, fly-io, fly | yc small team=48 site=fly.io
+Focal Systems | focalsystems, focal-systems, focal | yc team=170 site=focal.systems
+Fondeadora | fondeadora | yc team=160 site=fondeadora.com
+Fondo | fondo | yc team=80 site=fondo.com
+FoodCourt | foodcourt, getfoodcourt | yc team=80 site=getfoodcourt.com
+Forage | forage, forage-2, joinforage | yc team=66 site=joinforage.com
+Forge Automation | forgeautomation, forge-automation | yc small team=21 site=forgeautomation.ca
+Forge | forge, forgehq | yc small team=10 site=forgehq.com
+Formal | formal | yc small team=25 site=formal.ai
+Formance | formance | yc small team=33 site=formance.com
+Fortuna Health | fortunahealth, fortuna-health | yc small team=40 site=fortunahealth.com
+Foundation Industries | foundationindustries, foundation-industries | yc small team=5 site=foundation-industries.com
+Fountain | fountain | yc team=200 site=fountain.com
+Fours | fours | yc team=76 site=fours.com
+Fractional | fractional | yc small team=10 site=fractional.app
+Freebuff | freebuff | yc small team=12 site=freebuff.com
+Fresco | fresco, fresco-ai | yc small team=2 site=fresco-ai.com
+Fresh Factory | freshfactory, fresh-factory | yc team=100 site=freshfactory.id
+Freshpaint | freshpaint | yc team=120 site=freshpaint.io
+Freya | freya, freyavoice | yc small team=14 site=freyavoice.ai
+Front | front | yc team=385 site=front.com
+Frontier Computing | frontiercomputing, frontier-computing, frontier | yc small team=3 site=frontier.site
+Function of Beauty | functionofbeauty, function-of-beauty | yc team=300 site=functionofbeauty.com
+FurtherAI | furtherai | yc small team=36 site=furtherai.com
+Fuse AI | fuseai, fuse-ai | yc small team=12 site=fuseai.com
+FUTURA | futura, futuralabs | yc team=115 site=futuralabs.io
+Future Fields | futurefields, future-fields | yc small team=34 site=futurefields.io
+Fynn | fynn | yc small team=26
+gaiia | gaiia | yc team=100 site=gaiia.com
+Gainful | gainful | yc small team=30 site=gainful.com
+Gale | gale, galevisa | yc small team=3 site=galevisa.com
+Garage | garage, garage-2, shopgarage | yc small team=45 site=shopgarage.com
+GatherHQ | gatherhq | yc small team=9 site=gatherhq.com
+Gauge | gauge, withgauge | yc small team=5 site=withgauge.com
+GBatteries | gbatteries | yc small team=25 site=gbatteries.com
+Gecko Robotics | geckorobotics, gecko-robotics | yc team=230 site=geckorobotics.com
+Gemnote | gemnote | yc small team=40 site=gemnote.com
+Genecis Bio | genecisbio, genecis-bio, genecis | yc small team=30 site=genecis.co
+General Astronautics | generalastronautics, general-astronautics, generalastro | yc small team=4 site=generalastro.com
+General Learning | generallearning, general-learning | yc small team=35 site=generallearning.com
+General Legal | generallegal, general-legal, general | yc small team=40 site=general.legal
+General Proximity | generalproximity, general-proximity | yc small team=15 site=generalproximity.bio
+Genuity | genuity, gogenuity | yc small team=31 site=gogenuity.com
+GetAccept | getaccept | yc team=200 site=getaccept.com
+GETASAP | getasap | yc small team=30 site=getasap.us
+GetCrux | getcrux | yc small team=9 site=getcrux.ai
+GetDot | getdot | yc small team=6 site=getdot.ai
+Giga | giga | yc small team=30 site=giga.ai
+Gigs | gigs | yc team=150 site=gigs.com
+GIMO | gimo | yc team=70 site=gimo.vn
+Ginkgo Bioworks | ginkgobioworks, ginkgo-bioworks | yc team=641 site=ginkgobioworks.com
+GitLab | gitlab | yc team=2000 site=gitlab.com
+GiveCampus | givecampus | yc team=130 site=go.givecampus.com
+Giveffect | giveffect | yc site=giveffect.com
+Glass Health | glasshealth, glass-health, glass | yc small team=7 site=glass.health
+Glasskube | glasskube, distr | yc small team=4 site=distr.sh
+Glen | glen, tryglen | yc small team=5 site=tryglen.com
+Glep | glep | yc small team=30 site=glep.com
+Glide | glide, glideapps | yc small team=46 site=glideapps.com
+Glimpse | glimpse, glimpse-2, tryglimpse | yc team=52 site=tryglimpse.com
+Glitzi | glitzi | yc small team=33 site=glitzi.com.mx
+Go1 | go1 | yc team=650 site=go1.com
+GOAT Group | goatgroup, goat-group | yc team=1600 site=goatgroup.com
+Godela | godela | yc small team=10 site=godela.ai
+GoGoGrandparent | gogograndparent | yc small team=50 site=gogograndparent.com
+Gojiberry AI | gojiberryai, gojiberry-ai, gojiberry | yc small team=7 site=gojiberry.ai
+GoJom | gojom | yc team=140 site=gojom.com
+Goldbelly | goldbelly | yc team=125 site=goldbelly.com
+GoLinks | golinks | yc team=70 site=golinks.io
+GoLorry | golorry | yc small team=30 site=golorry.com
+goodfin | goodfin | yc small team=8 site=goodfin.com
+Gooseworks | gooseworks | yc small team=5 site=gooseworks.ai
+GoSats | gosats | yc small team=26 site=gosats.io
+Gotrade | gotrade, heygotrade | yc team=105 site=heygotrade.com
+GovDash | govdash | yc team=56 site=govdash.com
+GovEagle | goveagle | yc small team=25 site=goveagle.com
+GovernGPT | governgpt | yc small team=7 site=governgpt.com
+Govly | govly | yc small team=30 site=govly.com
+Gradon | gradon, heygradon | yc small team=3 site=heygradon.com
+Grain | grain, trygrain | yc small team=30 site=trygrain.com
+Great Question | greatquestion, great-question | yc small team=41 site=greatquestion.co
+Green Canopy NODE | greencanopynode, green-canopy-node | yc small team=31 site=greencanopynode.com
+Greenboard | greenboard | yc small team=35 site=greenboard.com
+Greptile | greptile | yc small team=35 site=greptile.com
+Gridware | gridware | yc team=125 site=gridware.io
+GroMo | gromo | yc team=100 site=gromo.in
+GroundControl | groundcontrol, rungroundcontrol | yc small team=8 site=rungroundcontrol.com
+GrowthBook | growthbook | yc small team=46 site=growthbook.io
+Groww | groww | yc team=1050 site=groww.in
+GRU Space | gruspace, gru-space, gru | yc site=gru.space
+GrubMarket | grubmarket | yc team=4548 site=grubmarket.com
+Guardian RF | guardianrf, guardian-rf | yc small team=15 site=guardianrf.com
+Guesty | guesty | yc team=800 site=guesty.com
+GUILD | guild, guildai | yc small team=2 site=guildai.co
+Gumloop | gumloop | yc small team=44 site=gumloop.com
+Gusto | gusto | yc team=3000 site=gusto.com
+Gym Class | gymclass, gym-class | yc small team=20 site=gymclass.com
+H1 | h1 | yc team=500 site=h1.co
+H3X Technologies | h3xtechnologies, h3x-technologies, h3x | yc team=58 site=h3x.tech
+HackerRank | hackerrank | yc team=300 site=hackerrank.com
+haddock | haddock | yc small team=40 site=haddock.app
+Hadrius | hadrius | yc team=80 site=hadrius.com
+Halluminate | halluminate | yc small team=5 site=halluminate.ai
+Hamming AI | hammingai, hamming-ai, hamming | yc small team=10 site=hamming.ai
+Handl | handl | yc small team=29 site=handl.ai
+Handle | handle | yc team=203 site=handle.com
+Handoff | handoff | yc small team=20 site=handoff.ai
+Hapi | hapi | yc small team=45 site=hapi.trade
+Haplotype Labs | haplotypelabs, haplotype-labs | yc small team=1 site=haplotypelabs.com
+Happl | happl | yc small team=11 site=happl.com
+HappyRobot | happyrobot | yc team=80 site=happyrobot.ai
+Harper | harper, harperinsure | yc small team=25 site=harperinsure.com
+Haven | haven, havenservicing | yc small team=15 site=havenservicing.com
+Healia | healia, healiahealth | yc small team=50 site=healiahealth.com
+Health Harbor | healthharbor, health-harbor | yc small team=4 site=healthharbor.co
+HealthKey | healthkey, gethealthkey | yc small team=10 site=gethealthkey.com
+HealthSherpa | healthsherpa | yc team=220 site=healthsherpa.com
+Healthtech 1 | healthtech1, healthtech-1 | yc small team=50 site=healthtech1.uk
+Heart Aerospace | heartaerospace, heart-aerospace | yc small team=50 site=heartaerospace.com
+Hedge | hedge, hedgespecialty | yc small team=2 site=hedgespecialty.com
+Hedgehog | hedgehog, hedgehog-2, hedgehogfoods | yc small team=50 site=hedgehogfoods.com
+Helicarrier (prev Buycoins) | helicarrier-prev-buycoins, helicarrier | yc small team=30 site=helicarrier.studio
+Helion Energy | helionenergy, helion-energy | yc team=150 site=helionenergy.com
+Helios Intelligence | heliosintelligence, helios-intelligence, myhelios | yc small team=5 site=myhelios.com
+Helium Health | heliumhealth, helium-health | yc team=110 site=heliumhealth.com
+Helium | helium, tryhelium | yc small team=2 site=tryhelium.com
+Hellometer | hellometer | yc small team=2 site=hellometer.io
+Helloverify | helloverify | yc team=600 site=helloverify.ae
+Hemut | hemut | yc small team=3 site=hemut.com
+HENRY | henry, soyhenry | yc team=100 site=soyhenry.com
+Hera | hera, hera-video | yc small team=5 site=hera.video
+Heron | heron, herondata | yc team=60 site=herondata.io
+Heru | heru | yc team=53 site=heru.app
+Hestus, Inc. | hestusinc, hestus-inc, hestus | yc small team=3 site=hestus.co
+Hey Telo | heytelo, hey-telo | yc small team=2 site=heytelo.com
+HeyCharge | heycharge | yc small team=17 site=heycharge.com
+Heyfood | heyfood | yc small team=40 site=heyfood.africa
+Hightouch | hightouch | yc team=800 site=hightouch.com
+HillStar | hillstar | yc small team=2 site=hillstar.ai
+HiOperator | hioperator | yc team=200 site=hioperator.com
+HireArt | hireart | yc team=90 site=hireart.com
+Hirebolt | hirebolt | yc small team=3 site=hirebolt.com
+HireSweet | hiresweet | yc small team=27 site=hiresweet.com
+HitPay | hitpay, hitpayapp | yc small team=42 site=hitpayapp.com
+Hive | hive | yc team=65 site=hive.co
+HockeyStack | hockeystack | yc small team=32 site=hockeystack.com
+Hogaru | hogaru | yc team=746 site=hogaru.com
+HOKALI | hokali | yc small team=12 site=hokali.com
+HOMLI | homli, thehomli | yc small team=20 site=thehomli.com
+Hona | hona | yc small team=32 site=hona.com
+Honeylove | honeylove | yc team=100 site=honeylove.com
+Hop Aero | hopaero, hop-aero | yc small team=6 site=hopaero.com
+horizontal. | horizontal, horizontal-tech | yc small team=5 site=horizontal-tech.com
+Hotplate | hotplate | yc small team=9 site=hotplate.com
+Houm | houm | yc team=400 site=houm.com
+Howdy.com | howdycom, howdy-com, howdy | yc team=140 site=howdy.com
+Hub Labs | hublabs, hub-labs, hub | yc small team=50 site=hub.xyz
+Hubble Network | hubblenetwork, hubble-network, hubble | yc small team=50 site=hubble.com
+Hubla | hubla, chatpay, hub | yc team=100 site=hub.la
+HUD | hud | yc small team=24 site=hud.ai
+Hudu | hudu | yc small team=26 site=hudu.com
+Humaans | humaans | yc small team=48 site=humaans.io
+Human Archive | humanarchive, human-archive | yc team=100 site=humanarchive.ai
+Human Interest | humaninterest, human-interest | yc team=765 site=humaninterest.com
+Humand | humand | yc team=270 site=humand.co
+Humanly | humanly | yc small team=30 site=humanly.io
+Humwork | humwork | yc small team=2 site=humwork.ai
+Huscarl | huscarl | yc small team=3 site=huscarl.io
+HyLight | hylight | yc small team=37 site=hylight.aero
+Hype and Vice | hypeandvice, hype-and-vice | yc team=55 site=hypeandvice.com
+Hype | hype | yc small team=3 site=hype.meme
+Hyperbound | hyperbound | yc small team=30 site=hyperbound.ai
+Hypercubic | hypercubic | yc small team=7 site=hypercubic.ai
+Hyperdesk | hyperdesk | yc small team=3 site=hyperdesk.com
+Hyperspell | hyperspell | yc small team=8 site=hyperspell.com
+Hypotenuse AI | hypotenuseai, hypotenuse-ai, hypotenuse | yc small team=15 site=hypotenuse.ai
+Icarus | icarus | yc team=70 site=icarus.one
+IcePanel | icepanel | yc small team=9 site=icepanel.io
+idler | idler | yc small team=12 site=idler.ai
+Ignition Benefits | ignitionbenefits, ignition-benefits | yc small team=3 site=ignitionbenefits.com
+iLabService | ilabservice | yc small team=50 site=ilabservice.ai
+Imagine AI | imagineai, imagine-ai, useimagine | yc small team=4 site=useimagine.ai
+Imgix | imgix | yc small team=34 site=imgix.com
+IMPACT Drones | impactdrones, impact-drones | yc small team=2 site=impact-drones.com
+Imprezia | imprezia | yc small team=4 site=imprezia.ai
+IMT Care | imtcare, imt-care, imt | yc small team=23 site=imt.care
+inBuild | inbuild | yc small team=12 site=inbuild.ai
+Increase | increase | yc small team=40 site=increase.com
+Indemni | indemni | yc small team=7 site=indemni.com
+inDinero | indinero | yc team=250 site=indinero.com
+InEvent | inevent | yc team=150 site=inevent.com
+inFeedo AI | infeedoai, infeedo-ai, infeedo | yc team=150 site=infeedo.ai
+Infer | infer | yc small team=9 site=infer.so
+Infera | infera | yc small team=2 site=infera.bio
+Infina | infina | yc small team=50 site=infina.vn
+Infinia | infinia | yc small team=28 site=infinia.xyz
+Infinite | infinite | yc small team=8 site=infinite.net
+Infinity | infinity, infinityapp | yc small team=15 site=infinityapp.in
+Infisical | infisical | yc team=85 site=infisical.com
+Inflection Space Systems | inflectionspacesystems, inflection-space-systems, inflection-space | yc site=inflection-space.com
+InfluxData | influxdata | yc team=210 site=influxdata.com
+Infracost | infracost | yc small team=25 site=infracost.io
+Inito | inito | yc team=100 site=inito.com
+Inkeep | inkeep | yc small team=18 site=inkeep.com
+Inlet | inlet, inlet-2, inletai | yc small team=2 site=inletai.com
+Innate | innate | yc small team=7 site=innate.bot
+Inscribe | inscribe | yc small team=35 site=inscribe.ai
+Inspectify | inspectify | yc team=75 site=inspectify.com
+Instacart | instacart | yc team=3000 site=instacart.com
+Instacrops | instacrops | yc small team=34 site=instacrops.com
+Instawork | instawork | yc team=500 site=instawork.com
+Instrumentl | instrumentl | yc team=100 site=instrumentl.com
+Intellect | intellect | yc team=200 site=intellect.co
+Intelligence Factory | intelligencefactory, intelligence-factory | yc small team=10 site=intelligence-factory.com
+Intelline | intelline | yc small team=3 site=intelline.ca
+Interfaze | interfaze | yc small team=5 site=interfaze.ai
+Interfere | interfere | yc small team=8 site=interfere.com
+Intryc | intryc | yc small team=12 site=intryc.com
+Inversion Space | inversionspace, inversion-space | yc team=100 site=inversionspace.com
+Invert | invert, invertbio | yc small team=25 site=invertbio.com
+Invopop | invopop | yc small team=7 site=invopop.com
+IOMETE | iomete | yc small team=25 site=iomete.com
+IoTFlows Inc | iotflowsinc, iotflows-inc, iotflows | yc team=60 site=iotflows.com
+Ironclad | ironclad, ironcladapp | yc team=700 site=ironcladapp.com
+IronLedger.ai | ironledgerai, ironledger-ai, ironledger | yc site=ironledger.ai
+Isengard Industries Inc | isengardindustriesinc, isengard-industries-inc, isengardindustries | yc small team=30 site=isengardindustries.com
+iSono Health | isonohealth, isono-health | yc small team=9 site=isonohealth.com
+item | item | yc small team=6 site=item.app
+Ivy Homes | ivyhomes, ivy-homes, ivy | yc team=80 site=ivy.homes
+JABU | jabu, gojabu | yc small team=40 site=gojabu.com
+Janeen | janeen | yc small team=5 site=janeen.care
+Jarmin | jarmin | yc small team=5 site=jarmin.ai
+Jasper.ai | jasperai, jasper-ai, jasper | yc team=195 site=jasper.ai
+Jeeves | jeeves, tryjeeves | yc team=150 site=tryjeeves.com
+Jeevy Fabrication | jeevyfabrication, jeevy-fabrication | yc small team=3 site=jeevyfabrication.com
+Jerry | jerry, jerry-inc | yc team=225 site=jerry.ai
+Jiga | jiga | yc small team=25 site=jiga.io
+Jinba | jinba | yc small team=11 site=jinba.io
+Jinko | jinko, gojinko | yc small team=6 site=gojinko.com
+JITX | jitx | yc small team=18 site=jitx.com
+Joy | joy, withjoy | yc team=100 site=withjoy.com
+Juicebox | juicebox | yc team=130 site=juicebox.ai
+Juicy Marbles | juicymarbles, juicy-marbles | yc small team=45 site=juicymarbles.com
+Julius | julius | yc small team=10 site=julius.ai
+Junction | junction | yc small team=19 site=junction.com
+Juno College of Technology | junocollegeoftechnology, juno-college-of-technology, junocollege | yc small team=30 site=junocollege.com
+Juno | juno, juno-chat, junocompanion | yc small team=4 site=junocompanion.com
+Just Appraised | justappraised, just-appraised | yc small team=40 site=justappraised.com
+JustAI | justai, getjust | yc small team=15 site=getjust.ai
+Justo | justo, getjusto | yc team=190 site=getjusto.com
+Juxta | juxta | yc site=juxta.com
+JuziBot | juzibot | yc small team=34 site=juzibot.com
+KaiPod Learning | kaipodlearning, kaipod-learning | yc small team=27 site=kaipodlearning.com
+Kairox Systems | kairoxsystems, kairox-systems, kairoxsys | yc small team=3 site=kairoxsys.com
+Kaizen | kaizen, kaizenautomation | yc small team=6 site=kaizenautomation.com
+Kalam Labs | kalamlabs, kalam-labs | yc small team=10 site=kalamlabs.in
+Kalpa Labs | kalpalabs, kalpa-labs | yc small team=3 site=kalpalabs.ai
+Kalshi | kalshi | yc team=125 site=kalshi.com
+Kamion | kamion | yc small team=35 site=kamion.co
+kapa.ai | kapaai, kapa-ai, kapa | yc small team=22 site=kapa.ai
+Kapital Bank | kapitalbank, kapital-bank, kapital | yc team=3600 site=kapital.mx
+Karat Financial | karatfinancial, karat-financial, trykarat | yc small team=25 site=trykarat.com
+Karbon Card | karboncard, karbon-card | yc team=144 site=karboncard.com
+Karumi | karumi | yc small team=16 site=karumi.ai
+Kashin | kashin | yc small team=45 site=kashin.app
+Kastle | kastle | yc small team=17 site=kastle.ai
+KelAI | kelai | yc small team=3 site=kelai.ai
+Keye | keye | yc small team=3 site=keye.co
+Khatabook | khatabook | yc team=350 site=khatabook.com
+Kingdom | kingdom, kingdomsuperculture | yc small team=21 site=kingdomsuperculture.com
+Kino AI | kinoai, kino-ai, kino | yc small team=4 site=kino.ai
+Kinro | kinro | yc small team=6 site=kinro.com
+Kinter | kinter | yc small team=30 site=kinter.ai
+Kivo Health | kivohealth, kivo-health | yc small team=40 site=kivohealth.com
+Kiwify | kiwify | yc team=200 site=kiwify.com.br
+Klaimee | klaimee | yc small team=2 site=klaimee.ai
+Klavis AI | klavisai, klavis-ai, klavis | yc small team=5 site=klavis.ai
+Knowtex | knowtex | yc small team=35 site=knowtex.ai
+Kobalt Labs | kobaltlabs, kobalt-labs | yc small team=18 site=kobaltlabs.com
+Kodex | kodex, kodexglobal | yc small team=30 site=kodexglobal.com
+Kodo | kodo | yc small team=45 site=kodo.com
+Kombo | kombo | yc team=77 site=kombo.dev
+Konta.com | kontacom, konta-com, konta | yc small team=35 site=konta.com
+Kontigo | kontigo | yc small team=10 site=kontigo.lat
+Kosh | kosh, getkosh | yc team=56 site=getkosh.com
+Koyal | koyal | yc small team=12 site=koyal.ai
+Krave Mart | kravemart, krave-mart | yc team=80 site=kravemart.com
+Kredi | kredi | yc team=66 site=kredi.mx
+Kuli | kuli | yc small team=1 site=kuli.one
+Kunduz | kunduz | yc team=85 site=kunduz.com
+Lab0 | lab0 | yc small team=10 site=lab0.ai
+Lago | lago, getlago | yc small team=27 site=getlago.com
+LAIKA | laika | yc team=500 site=laika.com.co
+Lamar Health | lamarhealth, lamar-health | yc small team=15 site=lamarhealth.com
+Lamb Labs | lamblabs, lamb-labs | yc site=lamb-labs.com
+Laminar | laminar, laminar-com | yc small team=15 site=laminar.com
+Lance | lance | yc small team=10 site=lance.live
+LanceDB | lancedb | yc small team=35 site=lancedb.com
+Landed | landed, landed-2, gotlanded | yc small team=50 site=gotlanded.com
+Landeed | landeed | yc small team=35 site=landeed.com
+Lanesurf | lanesurf | yc small team=14 site=lanesurf.com
+Langdock | langdock | yc team=65 site=langdock.com
+Lapel | lapel | yc small team=14 site=lapel.com
+lapzo | lapzo | yc team=135 site=lapzo.com
+Latent | latent, latenthealth | yc team=140 site=latenthealth.com
+LATO | lato | yc small team=2 site=lato.com
+Latted | latted | yc small team=2 site=latted.com
+Lattice | lattice | yc team=540 site=lattice.com
+Laurence | laurence | yc small team=12 site=laurence.com
+Layers | layers | yc small team=2 site=layers.bio
+Layerup | layerup, uselayerup | yc small team=11 site=uselayerup.com
+Laylo | laylo | yc small team=24 site=laylo.com
+LeadGenius | leadgenius | yc small team=50 site=leadgenius.com
+Ledger Investing | ledgerinvesting, ledger-investing | yc team=85 site=ledgerinvesting.com
+Leena AI | leenaai, leena-ai, leena | yc team=500 site=leena.ai
+Leeroo | leeroo | yc small team=2 site=leeroo.com
+Legacy | legacy, givelegacy | yc small team=35 site=givelegacy.com
+Legalist | legalist | yc small team=40 site=legalist.com
+Legion Health | legionhealth, legion-health | yc small team=11 site=legionhealth.com
+Legora | legora | yc team=900 site=legora.com
+LemFi | lemfi | yc team=500 site=lemfi.com
+Lemma | lemma, uselemma | yc small team=2 site=uselemma.ai
+LemonLime | lemonlime | yc small team=5 site=lemonlime.com
+Lendflow | lendflow | yc team=55 site=lendflow.com
+Let's Do This | letsdothis, lets-do-this, let-s-do-this | yc team=75 site=letsdothis.com
+Letter AI | letterai, letter-ai, letter | yc team=70 site=letter.ai
+Letterdrop | letterdrop | yc small team=10 site=letterdrop.com
+Lezzoo | lezzoo | yc team=190 site=lezzoo.com
+LFcarry | lfcarry | yc small team=3 site=lfcarry.com
+Lightberry | lightberry | yc small team=3 site=lightberry.com
+Lightdash | lightdash, hubble | yc small team=23 site=lightdash.com
+Lighthouz AI | lighthouzai, lighthouz-ai, lighthouz | yc small team=8 site=lighthouz.ai
+Lightly | lightly | yc small team=5 site=lightly.ai
+LightSprint | lightsprint | yc small team=3 site=lightsprint.ai
+Limrun | limrun, lim | yc small team=8 site=lim.run
+LineLeap | lineleap | yc small team=50 site=lineleap.com
+Linewise | linewise | yc small team=25 site=linewise.io
+Lio (formerly askLio) | lio | yc team=80 site=lio.ai
+Liquid Compute | liquidcompute, liquid-compute | yc small team=5 site=liquidcompute.com
+LiteLLM | litellm | yc small team=20 site=litellm.ai
+Litmus | litmus, litmus-hiring, litmushiring | yc small team=4 site=litmushiring.com
+Littio | littio | yc small team=37 site=littio.co
+LiveFlow | liveflow | yc team=51 site=liveflow.com
+Lively, Inc. | livelyinc, lively-inc, livelyme | yc team=195 site=livelyme.com
+Livement | livement, boletomovil | yc small team=45 site=boletomovil.com
+Living Carbon | livingcarbon, living-carbon | yc small team=40 site=livingcarbon.com
+Lob | lob | yc team=150 site=lob.com
+Locata | locata, locatahealth | yc small team=4 site=locatahealth.com
+Locke | locke | yc small team=4 site=locke.inc
+Logical | logical | yc small team=2 site=logical.io
+Long Term Stock Exchange | longtermstockexchange, long-term-stock-exchange, ltse | yc team=68 site=ltse.com
+Loombotic | loombotic | yc small team=10 site=loombotic.com
+Loop Health | loophealth, loop-health | yc small team=27 site=loophealth.com
+loopfour | loopfour | yc small team=20 site=loopfour.com
+Loops | loops | yc small team=10 site=loops.so
+LootRush | lootrush | yc site=lootrush.com
+Luable | luable, mejorcdt | yc small team=40 site=mejorcdt.com
+Luca IQ | lucaiq, luca-iq | yc small team=5 site=lucaiq.com
+Lucebox | lucebox | yc small team=2 site=lucebox.com
+Lucid Bots | lucidbots, lucid-bots | yc team=77 site=lucidbots.com
+Lucid | lucid | yc small team=3 site=lucid.ai
+Luciq (formerly Instabug) | luciq | yc team=250 site=luciq.ai
+Lucira Health | lucirahealth, lucira-health | yc small team=43 site=lucirahealth.com
+Lucis | lucis | yc small team=17 site=lucis.life
+Lugg | lugg | yc small team=50 site=lugg.com
+Lumari | lumari | yc small team=5 site=lumari.ai
+Luminai | luminai | yc small team=50 site=luminai.com
+Luminal | luminal | yc small team=7 site=luminal.com
+Luminate | luminate, luminate-medical, luminatemed | yc team=55 site=luminatemed.com
+LunaJoy Health | lunajoyhealth, lunajoy-health, hellolunajoy | yc small team=6 site=hellolunajoy.com
+Luthor | luthor | yc small team=6 site=luthor.ai
+Lygos | lygos | yc team=55 site=lygos.com
+Lynks | lynks | yc small team=40 site=lynks.com
+Macadamia | macadamia, macadamialabs | yc small team=2 site=macadamialabs.com
+Mach9 | mach9 | yc small team=25 site=mach9.ai
+MadeThis | madethis | yc small team=6 site=madethis.com
+Magic Patterns | magicpatterns, magic-patterns | yc small team=10 site=magicpatterns.com
+Magic | magic, getmagic | yc team=350 site=getmagic.com
+Magnetic | magnetic, magnetictax | yc small team=10 site=magnetictax.com
+Mahaana Wealth | mahaanawealth, mahaana-wealth, mahaana | yc small team=30 site=mahaana.com
+MailTime | mailtime | yc small team=18 site=mailtime.com
+Maintouch | maintouch | yc small team=15 site=maintouch.com
+Malama Health | malamahealth, malama-health, heymalama | yc small team=35 site=heymalama.co
+Malga | malga | yc small team=46 site=malga.io
+MangoDesk | mangodesk | yc small team=2 site=mangodesk.com
+Manicule | manicule | yc small team=8 site=manicule.com
+Mantle Machines | mantlemachines, mantle-machines | yc small team=3 site=mantlemachines.com
+Manufact | manufact | yc small team=5 site=manufact.com
+Marble | marble, joinmarble | yc small team=4 site=joinmarble.ai
+Marengo | marengo, marengox | yc small team=3 site=marengox.com
+Margin | margin, usemargin | yc small team=10 site=usemargin.com
+Maritime Fusion | maritimefusion, maritime-fusion | yc small team=6 site=maritimefusion.com
+Markaz Technologies | markaztechnologies, markaz-technologies, markaz | yc team=55 site=markaz.app
+MarketForce | marketforce | yc team=400 site=marketforce.io
+MarqVision | marqvision | yc team=200 site=marqvision.com
+Mashgin | mashgin | yc team=150 site=mashgin.com
+Mason | mason, bymason | yc team=65 site=bymason.com
+Mastra | mastra | yc small team=30 site=mastra.ai
+Material Depot | materialdepot, material-depot | yc small team=50 site=materialdepot.com
+Matter | matter, getmatter | yc small team=7 site=getmatter.app
+Mattermost | mattermost | yc team=120 site=mattermost.com
+Matterport | matterport | yc team=201 site=matterport.com
+Maven Bio | mavenbio, maven-bio | yc small team=10 site=mavenbio.com
+MaverickX | maverickx | yc small team=30 site=maverickx.com
+May Mobility | maymobility, may-mobility | yc team=260 site=maymobility.com
+Maywood | maywood, maywoodai | yc small team=5 site=maywoodai.com
+Mbodi AI | mbodiai, mbodi-ai, mbodi | yc small team=6 site=mbodi.ai
+MBX | mbx | yc team=150 site=mbx.co
+MDalgorithms Inc. | mdalgorithmsinc, mdalgorithms-inc, mdalgorithms | yc small team=40 site=mdalgorithms.com
+mdhub | mdhub | yc small team=25 site=mdhub.ai
+Measured | measured, trymeasured | yc small team=12 site=trymeasured.com
+Mecho Autotech | mechoautotech, mecho-autotech | yc small team=35
+MedMe Health | medmehealth, medme-health | yc team=60 site=medmehealth.com
+Mednet | mednet, themednet | yc small team=35 site=themednet.org
+MedPiper Technologies, Inc | medpipertechnologiesinc, medpiper-technologies-inc, medpiper | yc team=55 site=medpiper.com
+Medplum | medplum | yc small team=20 site=medplum.com
+Meesho | meesho | yc team=1450 site=meesho.com
+Mercura | mercura | yc small team=25 site=mercura.ai
+Merlin AI | merlinai, merlin-ai | yc small team=19 site=merlinai.co
+Meru Health | meruhealth, meru-health | yc team=55 site=meruhealth.com
+Meru.com | merucom, meru-com, meru | yc team=70 site=meru.com
+Mesh | mesh | yc small team=50 site=mesh.ai
+Mesmer | mesmer | yc small team=7 site=mesmer.co
+Metal | metal | yc small team=17 site=metal.ai
+Metalware | metalware | yc small team=4 site=metalware.com
+Method Financial | methodfinancial, method-financial, methodfi | yc small team=50 site=methodfi.com
+Meticulate | meticulate | yc small team=5 site=meticulate.ai
+Meticulous | meticulous | yc small team=15 site=meticulous.ai
+Metorial | metorial | yc small team=4 site=metorial.com
+Metriport | metriport | yc small team=29 site=metriport.com
+Mezmo | mezmo | yc team=172 site=mezmo.com
+Microhealth | microhealth | yc small team=25 site=microhealth.com
+Microverse | microverse | yc small team=35 site=microverse.org
+Middesk | middesk | yc team=140 site=middesk.com
+Middleware | middleware | yc small team=40 site=middleware.io
+Million | million | yc small team=5 site=million.dev
+Mindee | mindee | yc team=60 site=mindee.com
+MindFi | mindfi | yc small team=25 site=mindfi.co
+MindFort | mindfort | yc small team=6 site=mindfort.ai
+MindsDB | mindsdb | yc small team=41 site=mindsdb.com
+Mindset Health | mindsethealth, mindset-health | yc small team=35 site=mindsethealth.com
+Mineflow | mineflow | yc small team=2 site=mineflow.ai
+Minicor | minicor | yc small team=7 site=minicor.com
+Minimum | minimum | yc site=minimum.com
+Mino Games | minogames, mino-games, minomonsters | yc small team=11 site=minomonsters.com
+Mintlify | mintlify | yc team=75 site=mintlify.com
+Miracle | miracle, miracleml | yc small team=8 site=miracleml.com
+Miso Labs | misolabs, miso-labs | yc small team=3 site=misolabs.ai
+Miso | miso | yc team=300 site=miso.kr
+Misprint | misprint | yc small team=4 site=misprint.com
+MixerBox | mixerbox | yc small team=30 site=mixerbox.com
+Mixpanel | mixpanel | yc team=410 site=mixpanel.com
+MixRank | mixrank | yc small team=31 site=mixrank.com
+Miyagi Labs | miyagilabs, miyagi-labs | yc small team=2 site=miyagilabs.ai
+Mobius Materials | mobiusmaterials, mobius-materials | yc small team=6 site=mobiusmaterials.com
+Mobot | mobot | yc small team=40 site=mobot.io
+MochaCare | mochacare | yc small team=2 site=mochacare.com
+Mochi | mochi | yc small team=5 site=mochi.tv
+Model ML | modelml, model-ml | yc team=180 site=modelml.com
+Modern Health | modernhealth, modern-health | yc team=375 site=modernhealth.com
+Modern Treasury | moderntreasury, modern-treasury | yc team=160 site=moderntreasury.com
+Moichor | moichor | yc small team=29 site=moichor.com
+Molagri | molagri | yc small team=4 site=molagri.com
+Momentic | momentic | yc small team=18 site=momentic.ai
+Momentus | momentus | yc team=125 site=momentus.space
+Monet | monet | yc small team=42 site=monet.com.co
+Mono | mono, mono-2 | yc small team=30 site=mono.la
+Monumint | monumint | yc small team=10 site=monumint.com
+Moonset Health | moonsethealth, moonset-health | yc small team=6 site=moonsethealth.com
+Moonvalley | moonvalley | yc team=95 site=moonvalley.com
+Morada Uno | moradauno, morada-uno | yc team=150 site=moradauno.com.mx
+Moritz | moritz, moritzlegal | yc small team=10 site=moritzlegal.com
+Morphle Labs | morphlelabs, morphle-labs | yc team=65 site=morphlelabs.com
+MorphoAI | morphoai, morpho | yc small team=12 site=morpho.ai
+Mosaic | mosaic, mosaic-2 | yc small team=5 site=mosaic.so
+MSPilot | mspilot | yc small team=3 site=mspilot.io
+Mudafy | mudafy | yc team=75 site=mudafy.com
+Multifactor | multifactor | yc small team=6 site=multifactor.com
+Multiplier | multiplier | yc small team=3 site=multiplier.ai
+Multiply Labs | multiplylabs, multiply-labs | yc small team=36 site=multiplylabs.com
+Mundo AI | mundoai, mundo-ai | yc small team=30 site=mundoai.world
+Munily | munily | yc small team=30 site=munily.com
+Mutiny | mutiny, mutinyhq | yc small team=20 site=mutinyhq.com
+Mux | mux | yc team=95 site=mux.com
+Muzz | muzz | yc team=104 site=muzz.com
+Mytos | mytos, cytera-cellworks | yc small team=26 site=mytos.bio
+Nabis | nabis | yc team=700 site=nabis.com
+NALA | nala | yc team=168 site=nala.com
+Nango | nango | yc small team=6 site=nango.dev
+NanoNets | nanonets | yc team=102 site=nanonets.com
+Nash | nash, usenash | yc small team=40 site=usenash.com
+Nautilus | nautilus | yc small team=7 site=nautilus.co
+Navattic | navattic | yc small team=40 site=navattic.com
+Navier AI | navierai, navier-ai, navier | yc small team=7 site=navier.ai
+Naïve | naive, usenaive | yc small team=12 site=usenaive.ai
+Nectar | nectar, nectarclimate | yc small team=7 site=nectarclimate.com
+Neodocs | neodocs | yc small team=20 site=neodocs.in
+Nessie | nessie, nessielabs | yc small team=2 site=nessielabs.com
+Nest Genomics | nestgenomics, nest-genomics | yc small team=14 site=nestgenomics.com
+Nestor | nestor, nestorup | yc small team=20 site=nestorup.com
+Netomi | netomi | yc small team=3 site=netomi.com
+Netter | netter | yc small team=6 site=netter.ai
+NetworkOcean | networkocean | yc small team=4 site=networkocean.com
+Neuromorphic | neuromorphic | yc small team=3 site=neuromorphic.vision
+New Incentives | newincentives, new-incentives | yc team=51 site=newincentives.org
+New Story | newstory, new-story, newstoryhomes | yc small team=20 site=newstoryhomes.org
+Newton | newton, joinnewton | yc small team=4 site=joinnewton.com
+NEXGENT | nexgent, ngt | yc small team=25 site=ngt.academy
+Nextera Robotics DIDGE.ai | nexteraroboticsdidgeai, nextera-robotics-didgeai, nexterarobotics | yc small team=20 site=nexterarobotics.com
+NextPay | nextpay | yc small team=25 site=nextpay.world
+Nexu | nexu | yc team=63 site=nexu.mx
+Nimble | nimble, hirenimble | yc small team=25 site=hirenimble.com
+NimbleRx | nimblerx | yc team=130 site=nimblerx.com
+Nine Fives | ninefives, nine-fives | yc small team=3 site=ninefives.com
+Nira Energy | niraenergy, nira-energy | yc small team=20 site=niraenergy.com
+Nitrode | nitrode | yc small team=8 site=nitrode.com
+Nixo | nixo, withnixo | yc small team=6 site=withnixo.com
+Nobell Foods | nobellfoods, nobell-foods | yc team=58 site=nobellfoods.com
+Nomba | nomba | yc team=350 site=nomba.com
+Nomic Bio | nomicbio, nomic-bio, nomic | yc team=100 site=nomic.bio
+Nomod | nomod | yc team=88 site=nomod.com
+Noora Health | noorahealth, noora-health | yc team=500 site=noorahealth.org
+Nori | nori, noril1, norirobotics | yc small team=5 site=norirobotics.com
+NOSO LABS | nosolabs, noso-labs, noso | yc small team=6 site=noso.so
+Notabene | notabene | yc small team=47 site=notabene.id
+Notable Labs | notablelabs, notable-labs | yc small team=40 site=notablelabs.com
+Nourish | nourish | yc team=400 site=nourish.com
+Nova Credit | novacredit, nova-credit | yc team=100 site=novacredit.com
+Novaflow | novaflow | yc small team=4 site=novaflow.ai
+Novatr | novatr | yc team=180 site=novatr.com
+Novelcare | novelcare | yc small team=12 site=novelcare.com
+Novig | novig | yc team=55 site=novig.com
+Novoflow | novoflow | yc small team=6 site=novoflow.io
+Nowadays | nowadays | yc small team=12 site=nowadays.ai
+Nowports | nowports | yc team=550 site=nowports.com
+Nox Metals | noxmetals, nox-metals | yc team=85 site=noxmetals.com
+Nozomio | nozomio | yc small team=4 site=nozomio.com
+Numen | numen | yc small team=18 site=numen.com
+Numeral | numeral | yc team=130 site=numeral.com
+Numerion Labs | numerionlabs, numerion-labs | yc team=67 site=numerionlabs.ai
+Numida | numida | yc team=115 site=numida.com
+Nuvocargo | nuvocargo | yc team=100 site=nuvocargo.com
+Observe.AI | observeai, observe-ai, observe | yc team=240 site=observe.ai
+Ochre Bio | ochrebio, ochre-bio | yc small team=50 site=ochre-bio.com
+OctaPulse | octapulse, tryoctapulse | yc small team=2 site=tryoctapulse.com
+Ocular AI | ocularai, ocular-ai, useocular | yc small team=8 site=useocular.com
+Odeko | odeko | yc team=371 site=odeko.com
+Odys Aviation | odysaviation, odys-aviation | yc small team=11 site=odysaviation.com
+OffDeal | offdeal | yc small team=25 site=offdeal.io
+Offstream | offstream, useoffstream | yc small team=10 site=useoffstream.com
+Ohm | ohm, ohm-2 | yc small team=7 site=ohm.ai
+OkCredit | okcredit | yc team=70 site=okcredit.in
+Oklo | oklo | yc small team=50 site=oklo.com
+Okteto | okteto | yc site=okteto.com
+OlaClick | olaclick | yc small team=30 site=olaclick.com
+Olympus Auto | olympusauto, olympus-auto, olympus | yc small team=10 site=olympus.auto
+Omnistrate | omnistrate | yc small team=25 site=omnistrate.com
+OnDeck AI | ondeckai, ondeck-ai | yc small team=6 site=ondeckai.com
+One Robot | onerobot, one-robot | yc small team=2 site=onerobot.io
+Onebrief | onebrief | yc team=200 site=onebrief.com
+OneChronos | onechronos | yc team=90 site=onechronos.com
+OneFin | onefin | yc small team=50 site=onefin.in
+Oneleet | oneleet | yc team=75 site=oneleet.com
+OneLocal | onelocal | yc team=90 site=onelocal.com
+OneSchema | oneschema | yc small team=20 site=oneschema.co
+OneSignal | onesignal | yc team=150 site=onesignal.com
+OneStop | onestop | yc small team=2 site=onestop.so
+Onlook | onlook | yc small team=4 site=onlook.com
+Onshore | onshore | yc team=86 site=onshore.com
+Ontop | ontop, getontop | yc team=128 site=getontop.com
+Ooak Data | ooakdata, ooak-data | yc small team=27 site=ooakdata.com
+Opalite Health | opalitehealth, opalite-health | yc small team=3 site=opalitehealth.com
+Open | open | yc small team=22 site=open.cx
+Openbenchmarks | openbenchmarks | yc small team=4 site=openbenchmarks.com
+OpenBiome | openbiome | yc team=70 site=openbiome.org
+Opencall | opencall | yc small team=7 site=opencall.ai
+Openlayer | openlayer | yc small team=25 site=openlayer.com
+Openmart | openmart | yc small team=6 site=openmart.com
+OpenScale | openscale | yc small team=50 site=openscale.so
+OpenSea | opensea | yc team=75 site=opensea.io
+OpenSpec | openspec | yc site=openspec.dev
+Opentrons | opentrons | yc team=300 site=opentrons.com
+OpenUnit | openunit | yc small team=5 site=openunit.com
+OpenWork | openwork, openworklabs | yc small team=4 site=openworklabs.com
+Operon | operon, operonsolutions | yc site=operonsolutions.com
+Ophelia | ophelia | yc team=250 site=ophelia.com
+Optifye.ai | optifyeai, optifye-ai, optifye | yc small team=12 site=optifye.ai
+Orange Health Labs | orangehealthlabs, orange-health-labs, orangehealth | yc team=2000 site=orangehealth.in
+Orange Slice | orangeslice, orange-slice | yc small team=2 site=orangeslice.ai
+Orangewood Labs | orangewoodlabs, orangewood-labs, orangewood | yc small team=8 site=orangewood.co
+Orbital Operations | orbitaloperations, orbital-operations, orbitalops | yc small team=10 site=orbitalops.tech
+Orca Aerospace | orcaaerospace, orca-aerospace | yc small team=5 site=orcaaerospace.com
+Orchid | orchid | yc small team=4 site=orchid.health
+Origin | origin, origin-bio | yc small team=8 site=origin.bio
+Orthogonal | orthogonal | yc small team=3 site=orthogonal.com
+OS3 | os3, os3robotics | yc small team=2 site=os3robotics.com
+Osium AI | osiumai, osium-ai, osium | yc small team=2 site=osium.ai
+Osmind | osmind | yc team=55 site=osmind.org
+Osmosis | osmosis | yc small team=6 site=osmosis.ai
+Outerport | outerport | yc small team=4 site=outerport.com
+Output Labs | outputlabs, output-labs | yc small team=10 site=outputlabs.ai
+Outschool | outschool | yc team=107 site=outschool.com
+Outset | outset | yc team=120 site=outset.ai
+Overlap | overlap | yc small team=12 site=overlap.ai
+Overview | overview | yc small team=40 site=overview.ai
+Oway | oway | yc small team=16 site=oway.io
+OwnLocal | ownlocal | yc small team=45 site=ownlocal.com
+OWNY | owny | yc small team=15 site=owny.com
+Oxus | oxus, oxus-ai | yc small team=3 site=oxus-ai.com
+Oxygen | oxygen, getoxygen | yc team=68 site=getoxygen.com
+Paces | paces | yc small team=48 site=paces.com
+Padlet | padlet | yc team=65 site=padlet.com
+PagerDuty | pagerduty | yc team=950 site=pagerduty.com
+Pahamify | pahamify | yc small team=40 site=pahamify.com
+Pair AI | pairai, pair-ai | yc small team=2 site=pairai.com
+Pair Team | pairteam, pair-team | yc team=500 site=pairteam.com
+Pandai | pandai | yc small team=32 site=pandai.org
+Panels | panels, usepanels | yc small team=1 site=usepanels.com
+Pangea.app | pangeaapp, pangea-app, pangea | yc small team=3 site=pangea.app
+Pango | pango | yc small team=5 site=pango.ai
+Pangolin | pangolin | yc small team=3 site=pangolin.net
+Panorama Education | panoramaeducation, panorama-education, panoramaed | yc team=350 site=panoramaed.com
+Papa | papa | yc team=500 site=papa.com
+Parabolic Bio | parabolicbio, parabolic-bio, parabolic | yc small team=3 site=parabolic.bio
+Paradev (formerly Superset) | paradev | yc small team=4 site=paradev.com
+Paradigm | paradigm, paradigmai | yc small team=12 site=paradigmai.com
+Paragon | paragon, useparagon | yc small team=48 site=useparagon.com
+Parallel Bio | parallelbio, parallel-bio, parallel | yc small team=20 site=parallel.bio
+Parallel | parallel, beparallel | yc small team=40 site=beparallel.com
+Parameter | parameter | yc small team=14 site=parameter.ai
+Parametric | parametric | yc small team=7 site=parametric.company
+Parasma | parasma | yc small team=2 site=parasma.com
+Pardes Biosciences | pardesbiosciences, pardes-biosciences, pardes-bio | yc small team=2
+Parrot Software 🦜 | parrot-software, parrotsoftware | yc small team=40 site=parrotsoftware.io
+Parsewise | parsewise | yc small team=5 site=parsewise.ai
+Partcl | partcl | yc site=partcl.com
+Pasito | pasito | yc small team=20 site=pasito.ai
+Pave | pave, pave-2 | yc team=170 site=pave.com
+Pax Historia | paxhistoria, pax-historia | yc small team=6 site=paxhistoria.co
+PAX Markets | paxmarkets, pax-markets, pax | yc small team=6 site=pax.markets
+Pax | pax, paxai | yc small team=10 site=paxai.com
+Payflow | payflow | yc small team=50 site=payflow.es
+PayMongo | paymongo | yc team=220 site=paymongo.com
+Payna | payna | yc small team=2 site=payna.com
+Peakflo | peakflo | yc small team=45 site=peakflo.co
+Pelago | pelago, pelagohealth | yc team=180 site=pelagohealth.com
+Pennant | pennant, getpennant | yc small team=2 site=getpennant.ai
+People.ai | peopleai, people-ai, people | yc team=300 site=people.ai
+Peoplebox.ai | peopleboxai, peoplebox | yc team=75 site=peoplebox.ai
+peopleCQ | peoplecq | yc team=85 site=peoplecq.com
+Peppr AI | pepprai, peppr-ai, usepeppr | yc small team=4 site=usepeppr.ai
+Per Diem | perdiem, per-diem, tryperdiem | yc small team=25 site=tryperdiem.com
+Perceptive Technologies | perceptivetechnologies, perceptive-technologies, perceptive | yc small team=25 site=perceptive.io
+PerfectBit, Inc. | perfectbitinc, perfectbit-inc, perfectbit | yc small team=3 site=perfectbit.ai
+Perit.AI | peritai, perit | yc small team=47 site=perit.ai
+PermitFlow | permitflow | yc team=80 site=permitflow.com
+PermitPortal | permitportal, permitportalapp | yc small team=2 site=permitportalapp.com
+Permutive | permutive | yc team=205 site=permutive.com
+Perseus Defense | perseusdefense, perseus-defense | yc small team=3 site=perseusdefense.com
+Pesto | pesto, getpesto | yc small team=8 site=getpesto.com
+Petcube | petcube | yc team=51 site=petcube.com
+PgDog | pgdog | yc small team=4 site=pgdog.dev
+Pharos | pharos | yc small team=10 site=pharos.health
+Phoenix | phoenix | yc team=70 site=phoenix.ca
+Phonely | phonely | yc small team=10 site=phonely.ai
+Photonium | photonium, photoniumoptics | yc small team=6 site=photoniumoptics.com
+Photoroom | photoroom | yc team=100 site=photoroom.com
+Pibit.ai | pibitai, pibit-ai, pibit | yc team=200 site=pibit.ai
+PicnicAI | picnicai, picnic | yc team=100 site=picnic.ai
+Pide Directo | pidedirecto, pide-directo | yc team=150 site=pidedirecto.mx
+Pier | pier, pier-finance | yc small team=4 site=pier-finance.com
+Pillar | pillar, pillar-2 | yc small team=5 site=pillar.io
+PINA | pina | yc small team=25 site=pina.id
+Pine Park Health | pineparkhealth, pine-park-health | yc team=75 site=pineparkhealth.com
+Piramidal | piramidal | yc small team=10 site=piramidal.ai
+Piris Labs | pirislabs, piris-labs | yc small team=8 site=pirislabs.io
+Pirouette Pharma | pirouettepharma, pirouette-pharma | yc small team=9 site=pirouettepharma.com
+Pirros | pirros | yc small team=44 site=pirros.com
+Pivot Robotics | pivotrobotics, pivot-robotics | yc small team=10 site=pivotrobotics.com
+Plane | plane | yc small team=30 site=plane.com
+Plate IQ | plateiq, plate-iq | yc team=200 site=plateiq.com
+Platzi | platzi | yc team=123 site=platzi.com
+Players' Lounge | playerslounge, players-lounge | yc small team=13 site=playerslounge.co
+Plexe | plexe | yc small team=2 site=plexe.ai
+Plivo | plivo | yc team=320 site=plivo.com
+Ploy | ploy | yc small team=14 site=ploy.ai
+Pluggy | pluggy | yc small team=31 site=pluggy.ai
+Pluto | pluto, talentpluto | yc small team=5 site=talentpluto.com
+PNOĒ | pnoe | yc team=70
+Pocket Worlds | pocketworlds, pocket-worlds | yc team=100 site=pocketworlds.com
+Pocket | pocket, heypocket | yc small team=35 site=heypocket.com
+PocketSuite | pocketsuite | yc small team=30 site=pocketsuite.io
+Podium | podium | yc team=1000 site=podium.com
+PointOne | pointone | yc small team=35 site=pointone.com
+Poka Labs | pokalabs, poka-labs | yc small team=6 site=pokalabs.com
+PolicyFly | policyfly | yc small team=30 site=policyfly.com
+Poliglota | poliglota | yc team=170 site=poliglota.org
+Poll Everywhere | polleverywhere, poll-everywhere | yc team=70 site=polleverywhere.com
+PoloTab | polotab | yc small team=18 site=polotab.com
+Poly | poly | yc small team=3 site=poly.app
+Polymath Robotics | polymathrobotics, polymath-robotics | yc small team=25 site=polymathrobotics.com
+Polymath | polymath, polymathlabs | yc small team=6 site=polymathlabs.ai
+Pop Meals | popmeals, pop-meals | yc team=153 site=popmeals.com
+Popl | popl | yc team=70 site=popl.co
+Porter | porter | yc small team=18 site=porter.run
+Portão 3 | portao-3, portao3 | yc small team=40 site=portao3.com.br
+Posh | posh, poshenergy | yc small team=10 site=poshenergy.com
+Positive | positive | yc small team=47 site=positive.co
+PostEra | postera | yc small team=40 site=postera.ai
+PostHog | posthog | yc team=150 site=posthog.com
+Postscript | postscript | yc team=180 site=postscript.io
+Povio | povio | yc team=250 site=povio.com
+Powder | powder, powderfi | yc small team=6 site=powderfi.com
+PowerUs | powerus | yc team=80 site=powerus.de
+Prana | prana, prana-health, pranadoc | yc small team=7 site=pranadoc.com
+Praxis Robotics | praxisrobotics, praxis-robotics | yc small team=3 site=praxisrobotics.io
+PredictLeads | predictleads | yc small team=37 site=predictleads.com
+Prelim | prelim | yc small team=49 site=prelim.com
+Preload | preload | yc small team=3 site=preload.ai
+Prembly (formerly Identitypass) | prembly | yc team=80 site=prembly.com
+Prequel | prequel | yc small team=9 site=prequel.co
+Prescience, Inc. | prescienceinc, prescience-inc, getprescience | yc small team=6 site=getprescience.com
+Presti AI | prestiai, presti-ai, presti | yc small team=3 site=presti.ai
+Presto | presto | yc team=200 site=presto.com
+PrimeVault | primevault | yc small team=11 site=primevault.com
+PRINCEPS | princeps | yc small team=2 site=princeps.dev
+Proception Inc | proceptioninc, proception-inc, proception | yc small team=10 site=proception.ai
+ProcIndex | procindex | yc small team=5 site=procindex.com
+Prodigal | prodigal, prodigaltech | yc team=99 site=prodigaltech.com
+Proglix | proglix | yc small team=25 site=proglix.com
+Proliferate | proliferate | yc site=proliferate.com
+Prolific | prolific | yc team=180 site=prolific.com
+Prometheus | prometheus, prometheusfuels | yc small team=25 site=prometheusfuels.com
+Promise | promise, promise-pay | yc team=80 site=promise-pay.com
+Promptless | promptless | yc small team=5 site=promptless.ai
+Pronto | pronto, tuprontomx | yc team=62 site=tuprontomx.com
+Proof of Human | proofofhuman, proof-of-human, poh | yc small team=5 site=poh.org
+ProSights | prosights | yc small team=14 site=prosights.co
+Prospa | prospa, getprospa | yc team=70 site=getprospa.com
+Prosper | prosper, getprosper | yc team=60 site=getprosper.ai
+Protex AI | protexai, protex-ai, protex | yc small team=5 site=protex.ai
+Protocol Labs | protocollabs, protocol-labs, protocol | yc team=130 site=protocol.ai
+Proven Group | provengroup, proven-group, provenskincare | yc small team=40 site=provenskincare.com
+ProvenMetal | provenmetal | yc small team=4 site=provenmetal.com
+Provision | provision | yc small team=19 site=provision.com
+Proximitty | proximitty | yc small team=2 site=proximitty.ai
+Pulley | pulley | yc team=68 site=pulley.com
+Pulse | pulse, pulse-3, runpulse | yc small team=25 site=runpulse.com
+Pump.co | pumpco, pump-co, pump | yc team=75 site=pump.co
+Pure | pure, collectpure | yc small team=13 site=collectpure.com
+Pyka | pyka, flypyka | yc team=75 site=flypyka.com
+Pylon | pylon, pylonump | yc team=72 site=pylonump.com
+QFEX | qfex | yc small team=21 site=qfex.com
+Quadrant Health | quadranthealth, quadrant-health, quadrant | yc small team=8 site=quadrant.health
+QualGent | qualgent | yc small team=10 site=qualgent.ai
+Quantstamp | quantstamp | yc team=80 site=quantstamp.com
+Quartzy | quartzy | yc team=100 site=quartzy.com
+Quero Education | queroeducation, quero-education, querobolsa | yc team=200 site=querobolsa.com.br
+QueryPie AI | querypieai, querypie-ai, querypie | yc team=70 site=querypie.com
+QuestDB | questdb | yc site=questdb.com
+Quickchat AI | quickchatai, quickchat-ai, quickchat | yc small team=7 site=quickchat.ai
+Quicknode | quicknode | yc team=115 site=quicknode.com
+Quill Bills | quillbills, quill-bills | yc small team=3 site=quillbills.com
+Quill | quill | yc small team=5 site=quill.co
+Quindar | quindar | yc team=91 site=quindar.space
+Quo (fka OpenPhone) | openphone, quo | yc team=125 site=quo.com
+QuotaBook | quotabook | yc small team=50 site=quotabook.com
+Qventus | qventus | yc team=230 site=qventus.com
+Qvin | qvin | yc small team=30 site=qvin.com
+RADAR | radar, goradar | yc team=120 site=goradar.com
+Radical | radical, radicalaero | yc small team=6 site=radicalaero.com
+Rainbow | rainbow | yc small team=28 site=rainbow.me
+Rainbrand | rainbrand | yc small team=3 site=rainbrand.com
+Raindrop | raindrop | yc small team=9 site=raindrop.ai
+Rainforest | rainforest, rainforestqa | yc small team=40 site=rainforestqa.com
+Rally | rally | yc small team=3
+Ralo | ralo | yc small team=2 site=ralo.com
+RamAIn | ramain | yc small team=7 site=ramain.ai
+Ramani | ramani | yc team=70 site=ramani.io
+Rappi | rappi | yc team=4800 site=rappi.com
+Raptor Maps | raptormaps, raptor-maps | yc team=75 site=raptormaps.com
+Rational | rational | yc small team=2 site=rational.to
+Raycast | raycast | yc small team=27 site=raycast.com
+Raycaster | raycaster | yc small team=6 site=eval.raycaster.ai
+Razorpay | razorpay | yc team=2700 site=razorpay.com
+rct AI | rctai, rct-ai, rct-studio, rct | yc small team=40 site=rct.ai
+RDash | rdash | yc team=80 site=rdash.io
+Reach | reach, reachpower | yc small team=45 site=reachpower.com
+Reacher | reacher, reacherapp | yc small team=10 site=reacherapp.com
+Readily | readily | yc small team=20 site=readily.ai
+ReadMe | readme | yc team=52 site=readme.com
+Ready Education | readyeducation, ready-education | yc team=54 site=readyeducation.com
+Ready | ready | yc team=75 site=ready.net
+Reality Defender | realitydefender, reality-defender | yc team=54 site=realitydefender.com
+Reason | reason | yc small team=2 site=reason.bot
+Rebill | rebill | yc small team=11 site=rebill.com
+Rebolt | rebolt | yc small team=3 site=rebolt.ai
+Rebulk | rebulk | yc small team=3 site=rebulk.com
+Recall.ai | recallai, recall-ai, recall | yc small team=30 site=recall.ai
+Recidiviz | recidiviz | yc team=120 site=recidiviz.org
+Recurrency | recurrency | yc small team=50 site=recurrency.com
+Redbird | redbird | yc site=redbird.io
+RedCarpetUp | redcarpetup | yc team=100 site=redcarpetup.com
+Redcliffe Lifetech | redcliffelifetech, redcliffe-lifetech, redcliffelabs | yc team=3500 site=redcliffelabs.com
+Reditus Space | reditusspace, reditus-space, reditus | yc small team=12 site=reditus.space
+Reducto | reducto | yc small team=30 site=reducto.ai
+Reflex | reflex | yc small team=15 site=reflex.dev
+Reforged Labs | reforgedlabs, reforged-labs | yc small team=19 site=reforgedlabs.com
+Reform | reform, reformhq | yc small team=13 site=reformhq.com
+Reframe | reframe, joinreframeapp | yc small team=35 site=joinreframeapp.com
+REGENT | regent, regentcraft | yc small team=40 site=regentcraft.com
+Relace | relace | yc small team=7 site=relace.ai
+Relari | relari | yc small team=4 site=relari.ai
+Relationship Hero | relationshiphero, relationship-hero | yc team=100 site=relationshiphero.com
+Relativity Space | relativityspace, relativity-space | yc team=2500 site=relativityspace.com
+Releaf Earth | releafearth, releaf-earth, releaf | yc team=100 site=releaf.africa
+Release | release | yc small team=26 site=release.com
+Reliance Health | reliancehealth, reliance-health, getreliancehealth | yc team=384 site=getreliancehealth.com
+Relling | relling | yc site=relling.co
+Remedial Health | remedialhealth, remedial-health, remedial | yc team=300 site=remedial.health
+Remi | remi, remihq | yc team=170 site=remihq.com
+Remora | remora, remoracarbon | yc small team=45 site=remoracarbon.com
+RendaloMaq | rendalomaq | yc small team=25 site=rendalomaq.com
+Render | render, tryrender | yc small team=5 site=tryrender.ai
+RentHop | renthop | yc small team=9 site=renthop.com
+Replicas | replicas | yc small team=2 site=replicas.dev
+Replika | replika | yc small team=28 site=replika.ai
+Replit | replit | yc team=65 site=replit.com
+Replo | replo | yc small team=20 site=replo.app
+Rescale | rescale | yc team=250 site=rescale.com
+Rescript | rescript | yc small team=2 site=rescript.ai
+Resend | resend | yc small team=45 site=resend.com
+Reshape Biotech | reshapebiotech, reshape-biotech | yc small team=40 site=reshapebiotech.com
+Resquared | resquared, re2 | yc small team=40 site=re2.ai
+RetailReady | retailready, retailreadyai | yc small team=16 site=retailreadyai.com
+Retell AI | retellai, retell-ai | yc small team=50 site=retellai.com
+Retool | retool | yc team=300 site=retool.com
+RetroFix | retrofix | yc small team=2 site=retrofix.ai
+Rev Genomics | revgenomics, rev-genomics | yc small team=8 site=revgenomics.com
+Revamp | revamp, getrevamp | yc small team=3 site=getrevamp.ai
+RevenueCat | revenuecat | yc team=160 site=revenuecat.com
+REVER | rever, itsrever | yc small team=35 site=itsrever.com
+Revion | revion | yc small team=10 site=revion.inc
+Revise Robotics | reviserobotics, revise-robotics | yc small team=3 site=reviserobotics.com
+Reviving Mind | revivingmind, reviving-mind | yc small team=3 site=revivingmind.com
+Revnu | revnu | yc small team=3 site=revnu.com
+Revyl | revyl | yc small team=13 site=revyl.com
+Rex | rex, rex-inc | yc small team=2 site=rex.inc
+REZI | rezi, rentrezi | yc small team=31 site=rentrezi.com
+Rhem Labs | rhemlabs, rhem-labs, rhem | yc small team=5 site=rhem.ai
+Ridecell | ridecell | yc team=88 site=ridecell.com
+Rigetti Computing | rigetticomputing, rigetti-computing, rigetti | yc team=51 site=rigetti.com
+Rimward | rimward | yc small team=1 site=rimward.ai
+RingMD | ringmd, ring | yc small team=32 site=ring.md
+Rinse | rinse | yc small team=6 site=rinse.dental
+Rinsed | rinsed | yc team=80 site=rinsed.com
+Riot | riot, tryriot | yc team=160 site=tryriot.com
+Rippling | rippling | yc team=2500 site=rippling.com
+Rivet | rivet | yc small team=7 site=rivet.dev
+Rivia.AI | riviaai, rivia-ai, rivia | yc small team=5 site=rivia.ai
+RMFG | rmfg | yc small team=25 site=rmfg.com
+Roame | roame | yc small team=3 site=roame.travel
+Roboflow | roboflow | yc team=150 site=roboflow.com
+RocketSDR | rocketsdr | yc small team=30 site=rocketsdr.ai
+ROE | roe, getroe | yc small team=9 site=getroe.ai
+Roforco | roforco | yc small team=4
+Rollstack | rollstack, rollstack-2 | yc small team=25 site=rollstack.com
+Roofr | roofr | yc small team=40 site=roofr.com
+Rootly | rootly | yc team=75 site=rootly.com
+Rose Rocket | roserocket, rose-rocket | yc team=165 site=roserocket.com
+Rove | rove | yc small team=32 site=rove.com
+Rovi Health | rovihealth, rovi-health, rovi | yc small team=10 site=rovi.health
+Rubbrband | rubbrband | yc small team=10 site=rubbrband.com
+Rudus | rudus | yc small team=2 site=rudus.ai
+Rulebricks | rulebricks | yc small team=2 site=rulebricks.com
+Runa | runa, runahr | yc team=100 site=runahr.com
+Runtime | runtime, runtm | yc small team=7 site=runtm.com
+Rupin | rupin | yc team=86 site=rupin.pk
+RUUF | ruuf | yc team=60 site=ruuf.cl
+Ryvn | ryvn | yc small team=5 site=ryvn.ai
+SafeBeat | safebeat | yc small team=9 site=safebeat.com
+SafeButler | safebutler | yc small team=2 site=safebutler.com
+Safepay | safepay, getsafepay | yc small team=4 site=getsafepay.pk
+SafetyKit | safetykit | yc small team=10 site=safetykit.com
+SafetyWing | safetywing | yc team=130 site=safetywing.com
+SalaryBox | salarybox | yc small team=40 site=salarybox.in
+SalesPatriot | salespatriot | yc small team=30 site=salespatriot.com
+Salient | salient, trysalient | yc team=90 site=trysalient.com
+Salt Security | saltsecurity, salt-security, salt | yc team=200 site=salt.security
+Salus | salus, usesalus | yc small team=2 site=usesalus.ai
+Salvy | salvy | yc small team=27 site=salvy.com.br
+Sameday | sameday, gosameday | yc small team=7 site=gosameday.com
+Samora AI | samoraai, samora-ai, samora | yc small team=8 site=samora.ai
+Santé | sante, santehq | yc small team=20 site=santehq.com
+Sapling.ai | saplingai, sapling-ai, sapling | yc small team=2 site=sapling.ai
+Saturn | saturn, saturnos | yc small team=18 site=saturnos.com
+Sauna | sauna | yc small team=20 site=sauna.ai
+Sava Trust Company | savatrustcompany, sava-trust-company | yc small team=8 site=savatrustcompany.com
+SaveIN | savein | yc team=60 site=savein.money
+Scalar Field | scalarfield, scalar-field | yc small team=3 site=scalarfield.io
+Scale AI | scaleai, scale-ai, scale | yc team=500 site=scale.com
+Scentbird | scentbird | yc team=165 site=scentbird.com
+Scispot | scispot, scispot-io | yc small team=30 site=scispot.com
+Scott AI | scottai, scott-ai, tryscott | yc small team=3 site=tryscott.ai
+Scout | scout, thedailyscout | yc small team=3 site=thedailyscout.com
+screenpipe | screenpipe | yc small team=2 site=screenpipe.com
+Scribd | scribd | yc team=300 site=scribd.com
+Seal | seal, seal-2 | yc small team=40 site=seal.run
+Seam | seam | yc small team=25 site=seam.co
+Seeing Systems | seeingsystems, seeing-systems | yc small team=7 site=seeing-systems.com
+Segmed | segmed | yc small team=32 site=segmed.ai
+Selfin | selfin | yc small team=1 site=selfin.app
+Semble | semble, sembleai | yc small team=14 site=sembleai.com
+Sendbird | sendbird | yc team=300 site=sendbird.com
+Sendblue | sendblue | yc small team=50 site=sendblue.com
+Sendbox | sendbox | yc small team=25 site=sendbox.co
+Sensible Biotechnologies | sensiblebiotechnologies, sensible-biotechnologies, sensible | yc team=55 site=sensible.bio
+Sequence Bio | sequencebio, sequence-bio | yc team=52 site=sequencebio.com
+Serif Health | serifhealth, serif-health | yc small team=25 site=serifhealth.com
+Serve AI | serveai, serve-ai, serveaiglobal | yc small team=6 site=serveaiglobal.com
+Servo7 | servo7 | yc small team=3 site=servo7.com
+SF Tensor | sftensor, sf-tensor | yc small team=9 site=sf-tensor.com
+SFOX | sfox | yc team=60 site=sfox.com
+Shadeform | shadeform | yc small team=22 site=shadeform.ai
+ShapeScale | shapescale | yc small team=7 site=business.shapescale.com
+Shasqi | shasqi | yc small team=28
+Shasta Health | shastahealth, shasta-health, shasta | yc small team=5 site=shasta.health
+Shef | shef | yc team=70 site=shef.com
+Shekel Mobility | shekelmobility, shekel-mobility | yc small team=30 site=shekelmobility.com
+Shepherd | shepherd, shepherdinsurance | yc team=60 site=shepherdinsurance.com
+Sherpa | sherpa, withsherpa | yc small team=2 site=withsherpa.ai
+Shiboleth | shiboleth | yc small team=5 site=shiboleth.ai
+Shimmer | shimmer | yc small team=9 site=shimmer.care
+Shinkei Systems | shinkeisystems, shinkei-systems, shinkei | yc team=80 site=shinkei.systems
+ShipBlu | shipblu | yc team=300 site=shipblu.com
+ShipBob | shipbob | yc small team=1 site=shipbob.com
+Shipper | shipper | yc team=600 site=shipper.id
+Shiraz AI | shirazai, shiraz-ai, shiraz | yc small team=2 site=shiraz.ai
+Shogun | shogun, getshogun | yc team=90 site=getshogun.com
+Shoptiques | shoptiques | yc team=51 site=shoptiques.com
+Short Story | shortstory, short-story, shortstorybox | yc team=120 site=shortstorybox.com
+ShortLoop | shortloop | yc small team=8 site=shortloop.dev
+Shuttle Central | shuttlecentral, shuttle-central | yc small team=28 site=book.shuttlecentral.com
+SID | sid | yc small team=7 site=sid.ai
+Sieve | sieve, sievedata | yc small team=34 site=sievedata.com
+Sift | sift | yc site=sift.com
+SigmaOS | sigmaos | yc small team=5 site=sigmaos.com
+SigNoz | signoz | yc small team=38 site=signoz.io
+Silimate | silimate | yc small team=8 site=silimate.com
+SilkChart | silkchart | yc small team=8 site=silkchart.com
+Silmaril | silmaril | yc small team=4 site=silmaril.security
+Silurian | silurian | yc small team=6 site=silurian.ai
+Sim | sim | yc small team=10 site=sim.ai
+Simantic | simantic | yc small team=4 site=simantic.com
+Simbie AI | simbieai, simbie-ai, simbie | yc small team=5 site=simbie.ai
+Simetrik | simetrik | yc team=350 site=simetrik.com
+Simple AI | simpleai, simple-ai, usesimple | yc small team=11 site=usesimple.ai
+SimplyInsured | simplyinsured | yc small team=35 site=simplyinsured.com
+SINAI | sinai | yc small team=50 site=sinai.com
+SingleStore | singlestore | yc team=150 site=singlestore.com
+SiPhox Health | siphoxhealth, siphox-health | yc team=63 site=siphoxhealth.com
+Sira | sira | yc small team=6 site=sira.team
+Sirdab | sirdab | yc site=sirdab.co
+Sixfold Bioscience | sixfoldbioscience, sixfold-bioscience, sixfold | yc small team=27 site=sixfold.bio
+Sixtyfour | sixtyfour | yc small team=12 site=sixtyfour.ai
+Skill-lync | skill-lync | yc team=3000 site=skill-lync.com
+SkydropX | skydropx | yc team=320 site=skydropx.com
+Skypher | skypher | yc small team=12 site=skypher.co
+Skyvern | skyvern | yc small team=11 site=skyvern.com
+Skyways | skyways | yc small team=33 site=skyways.com
+Slash | slash | yc team=70 site=slash.com
+Slite | slite | yc small team=40 site=slite.com
+Slope | slope, slopepay | yc small team=16 site=slopepay.com
+SmartAsset | smartasset | yc team=210 site=smartasset.com
+Smartcuts | smartcuts, trysmartcuts | yc small team=3 site=trysmartcuts.com
+SmartHelio | smarthelio | yc small team=25 site=smarthelio.com
+Smooth | smooth | yc small team=2 site=smooth.sh
+Snackpass | snackpass | yc small team=38 site=snackpass.co
+Snapdocs | snapdocs | yc team=285 site=snapdocs.com
+SnapMagic | snapmagic | yc small team=23 site=snapmagic.com
+Snappr | snappr | yc team=250 site=snappr.com
+Socratix AI | socratixai, socratix-ai, getsocratix | yc small team=5 site=getsocratix.ai
+Sola | sola, sola-solutions | yc small team=5 site=sola-solutions.com
+Solidroad | solidroad | yc small team=6 site=solidroad.com
+Solo | solo, solosuit | yc small team=25 site=solosuit.com
+Solugen | solugen | yc team=200 site=solugen.com
+Solum Health | solumhealth, solum-health, getsolum | yc small team=6 site=getsolum.com
+Solva | solva, solvatechnology | yc small team=7 site=solvatechnology.com
+Solve Intelligence | solveintelligence, solve-intelligence | yc team=70 site=solveintelligence.com
+SOMATIC | somatic, getsomatic | yc small team=31 site=getsomatic.com
+Somos | somos, somosinternet | yc team=250 site=somosinternet.co
+Sonatoria | sonatoria | yc small team=2 site=sonatoria.com
+Sonia | sonia, soniahealth | yc small team=7 site=soniahealth.com
+Soraban | soraban | yc small team=50 site=soraban.com
+Soren | soren, soren-ai | yc site=soren-ai.com
+Soria | soria, soriaanalytics | yc small team=3 site=soriaanalytics.com
+Sorting Robotics | sortingrobotics, sorting-robotics | yc small team=12 site=sortingrobotics.com
+SOUNDBOKS | soundboks | yc small team=50 site=soundboks.com
+Sourcebot | sourcebot | yc small team=3 site=sourcebot.dev
+Sourceress | sourceress | yc small team=35 site=sourceress.com
+Sourcify | sourcify | yc small team=15 site=sourcify.com
+Spaceium Inc | spaceiuminc, spaceium-inc, spaceium | yc site=spaceium.com
+Spade | spade | yc small team=30 site=spade.com
+Spark Studio | sparkstudio, spark-studio | yc small team=27 site=sparkstudio.co
+Spark | spark, sparkhq | yc small team=5 site=sparkhq.ai
+SPATE | spate | yc small team=25 site=spate.nyc
+Speak | speak | yc small team=40 site=speak.com
+Specific Labs | specificlabs, specific-labs, withspecific | yc small team=7 site=withspecific.com
+Speedy Labs | speedylabs, speedy-labs | yc small team=8 site=speedylabs.ai
+Speko | speko | yc small team=4 site=speko.com
+Spellbrush | spellbrush | yc small team=30 site=spellbrush.com
+Spenmo | spenmo, summitglobal | yc team=200 site=summitglobal.com
+Sphere | sphere, getsphere | yc small team=7 site=getsphere.com
+Spice Data | spicedata, spice-data | yc site=spicedata.com
+Spine | spine, joinspine | yc site=joinspine.ai
+Splash Inc. | splashinc, splash-inc, splash9 | yc small team=9 site=splash9.com
+Spline | spline | yc small team=25 site=spline.design
+Spot Health | spothealth, spot-health, spotdx | yc small team=9 site=spotdx.com
+Spott | spott | yc small team=50 site=spott.io
+Sprites | sprites | yc small team=5 site=sprites.ai
+SpruceID | spruceid | yc small team=25 site=spruceid.com
+Spur | spur, spurtest | yc small team=15 site=spurtest.com
+Squire Technologies | squiretechnologies, squire-technologies, getsquire | yc team=150 site=getsquire.com
+SRTX | srtx | yc team=150
+Stable | stable, usestable | yc team=60 site=usestable.com
+Stably AI (Orca) | stably-ai-orca, onorca | yc small team=25 site=onorca.dev
+Stacksync | stacksync | yc small team=34 site=stacksync.com
+Standard AI | standardai, standard-ai, standard | yc team=150 site=standard.ai
+Standout | standout | yc small team=7 site=standout.work
+Star | star, buildwithstar | yc small team=1 site=buildwithstar.com
+Starcloud | starcloud | yc small team=12 site=starcloud.com
+Stardex | stardex | yc small team=10 site=stardex.com
+STARK BANK | starkbank, stark-bank | yc team=70 site=starkbank.com
+Statiq. | statiq | yc team=200 site=statiq.in
+Statular | statular | yc small team=2 site=statular.com
+Stayflexi | stayflexi | yc team=58 site=business.stayflexi.com
+StayQrious | stayqrious | yc small team=29 site=stayqrious.com
+Steinmetz | steinmetz, steinmetzmotors | yc small team=5 site=steinmetzmotors.com
+Stepful | stepful | yc team=120 site=stepful.com
+Stoa | stoa, stoaexchange | yc small team=3 site=stoaexchange.com
+Stoke Space | stokespace, stoke-space | yc team=305 site=stokespace.com
+Storyboarder | storyboarder | yc small team=2 site=storyboarder.com
+Storylane | storylane | yc team=55 site=storylane.io
+Stownest | stownest | yc team=80 site=stownest.com
+Strac | strac | yc small team=8 site=strac.io
+Strada | strada, getstrada | yc small team=16 site=getstrada.com
+Streak | streak | yc small team=35 site=streak.com
+Stream | stream | yc small team=15 site=stream.claims
+Streamable | streamable | yc small team=4 site=streamable.run
+Streamline Systems | streamlinesystems, streamline-systems | yc small team=2 site=streamlinesystems.ltd
+Strikingly | strikingly | yc team=99 site=strikingly.com
+Stripe | stripe | yc team=7000 site=stripe.com
+Strive Math | strivemath, strive-math | yc small team=13 site=strivemath.com
+Strong Compute | strongcompute, strong-compute | yc small team=8 site=strongcompute.com
+Structured AI | structuredai, structured-ai, getstructured | yc small team=11 site=getstructured.ai
+Subimage | subimage | yc small team=4 site=subimage.io
+Submittable | submittable | yc team=302 site=submittable.com
+Substack | substack | yc team=90 site=substack.com
+Substrate | substrate | yc small team=12 site=substrate.cc
+Sully | sully | yc small team=44 site=sully.ai
+Sunflower | sunflower, sunflowerclinic | yc small team=15 site=sunflowerclinic.com
+Supabase | supabase | yc team=120 site=supabase.com
+Super Powers Mobility (SPM) | super-powers-mobility-spm, spm | yc small team=4 site=spm.us
+Super | super, superapp | yc team=1037 site=superapp.id
+Superb AI | superbai, superb-ai | yc team=80 site=superb-ai.com
+SuperKalam | superkalam | yc small team=20 site=superkalam.com
+Superorder | superorder | yc small team=30 site=superorder.com
+Superside | superside | yc team=750 site=superside.com
+SuperTokens | supertokens | yc small team=10 site=supertokens.com
+Superunit | superunit | yc small team=5 site=superunit.com
+Superwall | superwall, staffbar | yc small team=25 site=superwall.com
+SureBright | surebright | yc small team=35 site=surebright.com
+Surface Labs | surfacelabs, surface-labs, withsurface | yc small team=10 site=withsurface.com
+Svix | svix | yc small team=12 site=svix.com
+Swadesh | swadesh | yc small team=10 site=swadesh.co
+Swayable | swayable | yc small team=30 site=swayable.com
+Sweep | sweep | yc small team=4 site=sweep.dev
+Swif.ai UEM | swifaiuem, swifai-uem, swif | yc small team=20 site=swif.ai
+SwiftSku | swiftsku | yc small team=35 site=swiftsku.com
+Swipe | swipe, swipe-2, getswipe | yc team=60 site=getswipe.in
+Sygaldry Technologies | sygaldrytechnologies, sygaldry-technologies, sygaldry | yc site=sygaldry.com
+Synapse Semiconductor | synapsesemiconductor, synapse-semiconductor, synapsesemi | yc small team=2 site=synapsesemi.org
+Synapticure | synapticure | yc team=115 site=synapticure.com
+Synthetic Society | syntheticsociety, synthetic-society | yc small team=2 site=syntheticsociety.ai
+SyntheticFi | syntheticfi | yc small team=25 site=syntheticfi.com
+Synthio Labs | synthiolabs, synthio-labs | yc small team=29 site=synthiolabs.com
+Syntra | syntra | yc small team=8 site=syntra.com
+Tab | tab | yc small team=9 site=tab.travel
+Tabula | tabula | yc small team=13 site=tabula.de
+TagMango | tagmango | yc small team=30 site=tagmango.com
+Taiga | taiga, taigabilling | yc small team=5 site=taigabilling.com
+Tailor | tailor | yc small team=40 site=tailor.tech
+Taiv | taiv | yc small team=40 site=taiv.tv
+Taktile | taktile | yc team=150 site=taktile.com
+Talentropy.ai | talentropyai, talentropy-ai, talentropy | yc small team=35 site=talentropy.ai
+Talkable | talkable | yc team=76 site=talkable.com
+Tamarind Bio | tamarindbio, tamarind-bio, tamarind | yc small team=20 site=tamarind.bio
+Tandem | tandem, tandem-2, tandemspace | yc small team=22 site=tandemspace.com
+Taskade | taskade | yc small team=6 site=taskade.com
+Tasklet | tasklet, tasklet-2 | yc small team=14 site=tasklet.ai
+Tavus | tavus | yc team=75 site=tavus.io
+TaxGPT | taxgpt | yc small team=45 site=taxgpt.com
+TeamOut | teamout | yc small team=10 site=teamout.com
+Tekton Dynamics | tektondynamics, tekton-dynamics | yc small team=3 site=tekton-dynamics.com
+Teleport | teleport, goteleport | yc team=255 site=goteleport.com
+telli | telli | yc small team=45 site=telli.com
+Telmai | telmai, telm | yc small team=12 site=telm.ai
+Tempo | tempo | yc team=158 site=tempo.fit
+TENDERD | tenderd | yc team=60 site=tenderd.com
+Tenet Industries | tenetindustries, tenet-industries | yc small team=3 site=tenetindustries.com
+Tennr | tennr | yc team=302 site=tennr.com
+Tenor | tenor, heytenor | yc small team=3 site=heytenor.com
+Termii | termii | yc team=63 site=termii.com
+Terminal | terminal, withterminal | yc small team=17 site=withterminal.com
+Termius | termius | yc small team=35 site=termius.com
+Terra API | terraapi, terra-api, tryterra | yc small team=25 site=tryterra.co
+Terrakotta | terrakotta | yc small team=15 site=terrakotta.ai
+Terranox AI | terranoxai, terranox-ai, terranox | yc small team=2 site=terranox.ai
+Tesora | tesora | yc small team=5 site=tesora.ai
+Tesorio | tesorio | yc team=53 site=tesorio.com
+testRigor | testrigor | yc small team=25 site=testrigor.com
+TetraScience | tetrascience | yc team=100 site=tetrascience.com
+Text Blaze | textblaze, text-blaze, blaze | yc small team=9 site=blaze.today
+Text.ai | textai, text-ai, text | yc small team=4 site=text.ai
+The Flex Company | theflexcompany, the-flex-company, flexfits | yc small team=28 site=flexfits.com
+The Forecasting Company | theforecastingcompany, the-forecasting-company | yc small team=7 site=theforecastingcompany.com
+The Good Food Institute | thegoodfoodinstitute, the-good-food-institute, gfi | yc team=110 site=gfi.org
+The Juggernaut | thejuggernaut, the-juggernaut | yc small team=5 site=thejuggernaut.com
+The Prompting Company | thepromptingcompany, the-prompting-company, promptingcompany | yc small team=7 site=promptingcompany.com
+The Subvocal Company | thesubvocalcompany, the-subvocal-company, subvocal | yc small team=3 site=subvocal.company
+The Ticket Fairy | theticketfairy, the-ticket-fairy, ticketfairy | yc small team=30 site=ticketfairy.com
+Theneo | theneo | yc small team=25 site=theneo.io
+Theorem | theorem, theorem-2 | yc small team=4 site=theorem.dev
+Thera | thera, getthera | yc small team=15 site=getthera.com
+Theseus | theseus | yc small team=7 site=theseus.us
+Third Chair | thirdchair, third-chair, usethirdchair | yc small team=19 site=usethirdchair.com
+Thirdlayer | thirdlayer | yc small team=2 site=thirdlayer.inc
+Thndr | thndr | yc team=235 site=thndr.app
+Thrive Agric | thriveagric, thrive-agric | yc team=227 site=thriveagric.com
+throxy | throxy | yc team=55 site=throxy.com
+Thunder Compute | thundercompute, thunder-compute | yc small team=10 site=thundercompute.com
+Thunkable | thunkable | yc small team=40 site=thunkable.com
+Tienda Crypto | tiendacrypto, tienda-crypto | yc small team=37 site=tiendacrypto.com
+Tilt (f.k.a. Delphia) | tilt-fka-delphia, tilt | yc small team=25 site=tilt.io
+Tinfoil | tinfoil | yc small team=5 site=tinfoil.sh
+Tint | tint | yc small team=40 site=tint.ai
+Titan | titan | yc small team=40 site=titan.com
+Todos Comemos | todoscomemos, todos-comemos | yc team=62 site=todoscomemos.com
+Toku | toku, trytoku | yc team=150 site=trytoku.com
+Toma | toma | yc small team=25 site=toma.so
+Toothy AI | toothyai, toothy-ai, toothy | yc small team=15 site=toothy.ai
+Topkey | topkey | yc small team=17 site=topkey.io
+Topline Pro | toplinepro, topline-pro | yc small team=28 site=toplinepro.com
+Topship | topship | yc small team=20 site=topship.africa
+Torus | torus, usetorus | yc small team=8 site=usetorus.com
+Totalis | totalis | yc site=totalis.trade
+Touch and Pay Technologies Limited | touchandpaytechnologieslimited, touch-and-pay-technologies-limited, touchandpay | yc team=55 site=touchandpay.me
+Tovala | tovala | yc team=375 site=tovala.com
+tpaga | tpaga | yc small team=25 site=tpaga.co
+Tracecat | tracecat | yc site=tracecat.com
+traceroot | traceroot | yc small team=4 site=traceroot.ai
+Tractian | tractian | yc team=530 site=tractian.com
+TrainLoop | trainloop | yc small team=12 site=trainloop.ai
+Trainy | trainy | yc small team=3 site=trainy.ai
+Tranqui Finanzas | tranquifinanzas, tranqui-finanzas | yc small team=27 site=tranquifinanzas.com
+TransAstra Corporation | transastracorporation, transastra-corporation, transastra | yc small team=8 site=transastra.com
+Transfez | transfez, itsjack | yc small team=50 site=itsjack.com
+Trata | trata, trytrata | yc small team=6 site=trytrata.com
+Trayd | trayd, buildtrayd | yc small team=34 site=buildtrayd.com
+Treasury Prime | treasuryprime, treasury-prime | yc team=100 site=treasuryprime.com
+treble.ai | trebleai, treble-ai, treble | yc small team=38 site=treble.ai
+Treinta | treinta | yc team=60 site=treinta.co
+Trela | trela | yc team=120 site=trela.com.br
+Trella | trella | yc small team=50 site=trella.app
+Trellis AI | trellisai, trellis-ai, runtrellis | yc team=55 site=runtrellis.com
+Tremendous | tremendous | yc team=150 site=tremendous.com
+Trexo Robotics | trexorobotics, trexo-robotics | yc small team=30 site=trexorobotics.com
+trii | trii | yc small team=41 site=trii.co
+Triomics | triomics | yc small team=50 site=triomics.com
+Triply | triply | yc small team=40 site=triply.co
+TRM Labs | trmlabs, trm-labs | yc team=400 site=trmlabs.com
+True Link | truelink, true-link, truelinkfinancial | yc team=100 site=truelinkfinancial.com
+TrueBiz | truebiz | yc small team=13 site=truebiz.io
+TrueClaim | trueclaim, trytrueclaim | yc small team=10 site=trytrueclaim.com
+TrueVault | truevault | yc site=truevault.com
+Truewind | truewind | yc small team=30 site=truewind.ai
+Truora | truora | yc team=80 site=truora.com
+Truss | truss, trusspayments | yc small team=15 site=trusspayments.com
+truthsystems | truthsystems | yc small team=12 site=truthsystems.ai
+Trébol | trebol, gotrebol | yc small team=14 site=gotrebol.com
+Tsenta | tsenta | yc small team=2 site=tsenta.com
+Tuesday Labs | tuesdaylabs, tuesday-labs | yc small team=7 site=tuesdaylabs.com
+Turing College | turingcollege, turing-college | yc small team=50 site=turingcollege.com
+Turing Labs Inc. | turinglabsinc, turing-labs-inc, turingsaas | yc small team=13 site=turingsaas.com
+Turion Space | turionspace, turion-space | yc small team=15 site=turionspace.com
+Turnstone | turnstone, myturnstone | yc small team=3 site=myturnstone.ai
+Twenty | twenty | yc small team=11 site=twenty.com
+Two Dots | twodots, two-dots | yc small team=28 site=twodots.com
+Type | type | yc small team=5 site=type.ai
+Typewise | typewise | yc small team=20 site=typewise.app
+Ubicloud | ubicloud | yc small team=15 site=ubicloud.com
+UBITS | ubits | yc team=300 site=ubits.com
+Ultra | ultra | yc small team=4 site=ultra.tech
+Unbound | unbound, getunbound | yc small team=7 site=getunbound.ai
+UNISON | unison, in-unison | yc small team=15 site=in-unison.com
+Unlayer | unlayer | yc small team=35 site=unlayer.com
+Unravel Carbon | unravelcarbon, unravel-carbon | yc small team=42 site=unravelcarbon.com
+Unschool | unschool | yc small team=35 site=unschool.in
+Unsiloed AI | unsiloedai, unsiloed-ai, unsiloed | yc small team=7 site=unsiloed.ai
+Unsloth AI | unslothai, unsloth-ai, unsloth | yc small team=12 site=unsloth.ai
+Untether Labs | untetherlabs, untether-labs | yc small team=8 site=untetherlabs.com
+Unusual | unusual | yc small team=6 site=unusual.ai
+UpCodes | upcodes, up | yc small team=35 site=up.codes
+UpEquity | upequity | yc team=90 site=upequity.com
+Upflow | upflow | yc small team=50 site=upflow.io
+Upfort | upfort | yc small team=38 site=upfort.com
+Uplane | uplane | yc small team=26 site=uplane.com
+Upsolve AI | upsolveai, upsolve-ai, upsolve | yc small team=5 site=upsolve.ai
+Upsolve | upsolve | yc small team=12 site=upsolve.org
+Upstream | upstream | yc small team=7 site=upstream.do
+Upwave | upwave | yc small team=50 site=upwave.com
+UrbanKisaan | urbankisaan | yc team=53 site=urbankisaan.com
+UserGems | usergems | yc team=100 site=usergems.com
+Usul | usul | yc small team=15 site=usul.com
+Vahan | vahan | yc team=85 site=vahan.ai
+Validere | validere | yc team=110 site=validere.com
+Vanta | vanta | yc team=700 site=vanta.com
+Vapi | vapi | yc small team=50 site=vapi.ai
+Variance | variance | yc small team=12 site=variance.com
+Variant | variant | yc small team=5 site=variant.com
+Varos | varos | yc small team=9 site=varos.com
+Vector Legal | vectorlegal, vector-legal | yc small team=9 site=vectorlegal.com
+Vector | vector | yc small team=20 site=vector.co
+VectorShift | vectorshift | yc small team=30 site=vectorshift.ai
+VedaBio | vedabio | yc small team=30 site=vedabio.com
+Vela | vela, tryvela | yc small team=15 site=tryvela.ai
+Velt | velt | yc small team=15 site=velt.dev
+Vena Vitals | venavitals, vena-vitals | yc small team=9 site=venavitals.com
+Vendah | vendah | yc small team=8 site=vendah.com.br
+Vendease | vendease | yc team=250 site=vendease.com
+Vendoo | vendoo | yc team=55 site=vendoo.co
+Vendora | vendora | yc small team=4 site=vendora.io
+Vendra | vendra | yc small team=10 site=vendra.io
+Ventura | ventura | yc small team=7 site=ventura.ai
+Venu AI | venuai, venu-ai, venu3d | yc small team=5 site=venu3d.com
+Vera Health | verahealth, vera-health | yc small team=12 site=vera-health.ai
+Verdun | verdun | yc small team=11 site=verdun.ai
+Verge Genomics | vergegenomics, verge-genomics | yc small team=50 site=vergegenomics.com
+VergeSense | vergesense | yc team=70 site=vergesense.com
+Veriff | veriff | yc team=600 site=veriff.com
+Verihubs | verihubs | yc team=63 site=verihubs.com
+Veritus | veritus | yc small team=10 site=veritus.com
+Verne Robotics | vernerobotics, verne-robotics | yc small team=8 site=vernerobotics.com
+Vernius Systems, Inc. | verniussystemsinc, vernius-systems-inc, vernius | yc small team=3 site=vernius.systems
+Versable | versable, versableai | yc small team=3 site=versableai.com
+Verse Medical | versemedical, verse-medical, jetlenses | yc team=250 site=versemedical.com
+Version Story Compare | versionstorycompare, version-story-compare, versionstory | yc small team=30 site=versionstory.com
+Verto | verto, vertofx | yc team=170 site=vertofx.com
+Veryfi, Inc. | veryfiinc, veryfi-inc, veryfi | yc team=70 site=veryfi.com
+Vetcove | vetcove | yc team=170 site=vetcove.com
+VetRec | vetrec | yc small team=45 site=vetrec.io
+VideoGen | videogen | yc small team=6 site=videogen.io
+Vidyard | vidyard | yc team=201 site=vidyard.com
+Vinci Games | vincigames, vinci-games, ruffnauts | yc small team=7 site=ruffnauts.com
+Vinco | vinco, vincoed | yc small team=35 site=vincoed.com
+Visibl Semiconductors | visiblsemiconductors, visibl-semiconductors, visiblsemi | yc small team=3 site=visiblsemi.com
+Vitable Health | vitablehealth, vitable-health | yc team=60 site=vitablehealth.com
+Vitalize | vitalize | yc small team=28 site=vitalize.care
+Vitau | vitau | yc team=55 site=vitau.mx
+Vobi | vobi | yc small team=45 site=vobi.com.br
+Voiceops | voiceops | yc small team=10 site=voiceops.com
+VoiceOS | voiceos | yc small team=2 site=voiceos.com
+Voicepanel | voicepanel | yc small team=5 site=voicepanel.com
+voize | voize | yc team=140 site=voize.de
+Volantio | volantio | yc small team=19 site=volantio.com
+Volaren | volaren | yc small team=3 site=volaren.com
+Volta Labs, Inc. | voltalabsinc, volta-labs-inc, voltalabs | yc small team=50 site=voltalabs.com
+Voltair | voltair, voltairlabs | yc small team=5 site=voltairlabs.com
+Voltic | voltic, volticshipping | yc small team=5 site=volticshipping.com
+Vooma | vooma | yc small team=40 site=vooma.ai
+Vori | vori | yc small team=29 site=vori.com
+Vouch | vouch | yc team=190 site=vouch.us
+Voyager | voyager | yc small team=6 site=voyager.so
+VOYGR | voygr | yc site=voygr.tech
+Vulcan Technologies | vulcantechnologies, vulcan-technologies, vulcan | yc small team=17 site=vulcan.ai
+Waddle Labs | waddlelabs, waddle-labs | yc small team=2 site=waddlelabs.ai
+Wagetap | wagetap | yc small team=40 site=wagetap.com
+Wardstone | wardstone | yc small team=15 site=wardstone.us
+WareIQ | wareiq | yc small team=50 site=wareiq.com
+Warp | warp | yc team=80 site=warp.co
+WarpBuild | warpbuild | yc small team=14 site=warpbuild.com
+Wasmer | wasmer | yc small team=11 site=wasmer.io
+Wave | wave | yc team=1600 site=wave.com
+Wavelength | wavelength | yc small team=3 site=wavelength.cx
+Wayco | wayco, casehelp | yc small team=4 site=casehelp.com
+Waydev | waydev | yc small team=13 site=waydev.co
+Wayline | wayline | yc small team=4 site=wayline.com
+Waza | waza | yc small team=28 site=waza.co
+Weave Robotics | weaverobotics, weave-robotics | yc small team=26 site=weaverobotics.com
+Weave | weave, weave-3, weaveos | yc small team=20 site=weaveos.com
+Webflow | webflow | yc team=600 site=webflow.com
+Wedge | wedge | yc small team=5 site=wedge.health
+Weekday | weekday | yc small team=38 site=weekday.works
+Weekend (fmr. Volley) | weekend-fmr-volley, weekend | yc team=80 site=weekend.com
+Wefunder | wefunder | yc small team=35 site=wefunder.com
+Westgate | westgate, westgatesupply | yc small team=12 site=westgatesupply.com
+Whalesync | whalesync | yc small team=5 site=whalesync.com
+Whatnot | whatnot | yc team=1500 site=whatnot.com
+WhiteLab Genomics | whitelabgenomics, whitelab-genomics, whitelabgx | yc team=52 site=whitelabgx.com
+Whitespace | whitespace, whitespacehq | yc small team=2 site=whitespacehq.ai
+Wibond | wibond | yc small team=30 site=wibond.co
+Wifi Dabba, Inc. | wifidabbainc, wifi-dabba-inc, dabba | yc small team=21 site=dabba.com
+Willow | willow, willowvoice | yc small team=7 site=willowvoice.com
+Windmill | windmill | yc small team=7 site=windmill.dev
+Windwalk | windwalk | yc small team=25
+Wingman Law | wingmanlaw, wingman-law | yc small team=2 site=wingmanlaw.com
+Within | within | yc team=128 site=within.ai
+Women Who Code | womenwhocode, women-who-code | yc small team=25 site=womenwhocode.com
+Wonderly | wonderly | yc team=75 site=wonderly.com
+Workers IO | workersio, workers-io, workers | yc small team=2 site=workers.io
+Workpay | workpay, myworkpay | yc team=130 site=myworkpay.com
+Wright Electric | wrightelectric, wright-electric, weflywright | yc small team=4 site=weflywright.com
+Writesonic | writesonic | yc small team=35 site=writesonic.com
+Wyvern | wyvern | yc small team=26 site=wyvern.space
+Xendit | xendit | yc team=700 site=xendit.co
+xPay | xpay, xpaycheckout | yc small team=3 site=xpaycheckout.com
+Y Combinator | ycombinator, y-combinator | yc team=100 site=ycombinator.com
+Y/n | yn | yc small team=4 site=yn.app
+Yarn | yarn, yarn-2 | yc small team=6 site=yarn.so
+Yassir | yassir | yc team=200 site=yassir.com
+yhangry | yhangry | yc small team=12 site=yhangry.com
+Yondu | yondu | yc small team=10 site=yondu.ai
+Yoneda Research | yonedaresearch, yoneda-research, y0n3da | yc small team=30 site=y0n3da.xyz
+Yoshi Mobility | yoshimobility, yoshi-mobility | yc team=125 site=yoshimobility.com
+YouShift | youshift | yc small team=10 site=youshift.com
+Yuma AI | yumaai, yuma-ai, yuma | yc small team=26 site=yuma.ai
+Yummy Future | yummyfuture, yummy-future | yc small team=7 site=yummy-future.com
+Yummy | yummy, yummy-inc, yummysuperapp | yc team=260 site=yummysuperapp.com
+Z1 | z1 | yc team=80 site=z1.app
+Zalos | zalos | yc small team=10 site=zalos.ai
+Zapier | zapier | yc team=700 site=zapier.com
+Zarna | zarna, zarnaai | yc small team=4 site=zarnaai.com
+Zatanna | zatanna | yc small team=2 site=zatanna.ai
+Zaymo | zaymo | yc small team=20 site=zaymo.com
+Zeal | zeal | yc small team=45 site=zeal.com
+Zeit AI | zeitai, zeit-ai | yc small team=17 site=zeit-ai.com
+Zeitview | zeitview | yc team=200 site=zeitview.com
+Zen | zen, posturehealth-inc, lnkd | yc site=lnkd.in
+Zendar | zendar | yc small team=45 site=zendar.io
+Zensors | zensors, zensors-inc | yc small team=12 site=zensors.com
+Zentail | zentail | yc small team=30 site=zentail.com
+Zenysis | zenysis | yc small team=11 site=zenysis.com
+Zep AI | zepai, zep-ai, getzep | yc small team=10 site=getzep.com
+Zeplin | zeplin | yc team=140 site=zeplin.io
+Zepto | zepto, zeptonow | yc team=1300 site=zeptonow.com
+zeroheight | zeroheight | yc team=55 site=zeroheight.com
+Zettascale Computing | zettascalecomputing, zettascale-computing, zscc | yc small team=2 site=zscc.ai
+ZiffyHomes | ziffyhomes | yc team=57 site=ziffyhomes.com
+Ziina | ziina | yc team=57 site=ziina.com
+zingbus | zingbus | yc small team=40 site=zingbus.com
+Zip | zip, ziphq | yc team=500 site=ziphq.com
+Zippi | zippi | yc team=60 site=zippi.com.br
+Zolvo | zolvo | yc small team=4 site=zolvo.com
+Zuddl | zuddl | yc team=120 site=zuddl.com
+Zudo | zudo | yc small team=4 site=zudo.work
+Zymbly | zymbly | yc site=zymbly.com

@@ -1,4 +1,4 @@
-// Resume Studio: reading resumes. Turns a PDF, Word file or pasted text into
+// Resume tools: reading resumes. Turns a PDF, Word file or pasted text into
 // the resume model, and writes changes back into the user's own Word file.
 // Reading runs in the browser. When signed in, the resume and (for Word files
 // under 700 KB) a copy of the file are saved to the user's own account.
@@ -296,7 +296,7 @@
     return R;
   };
 
-  // ---------- plain text of a model (for matching and for the ATS view) ----------
+  // ---------- plain text of a model (for matching and for the checks) ----------
   S.text = function (R) {
     var out = [R.name, R.headline, R.contact.join(" | ")];
     R.sections.forEach(function (s) {

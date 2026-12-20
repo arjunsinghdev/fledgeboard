@@ -1,5 +1,6 @@
 rules_version = '2';
-// Resume Studio: each signed-in user can read and write only their own
+// Resume tools: accounts are optional (a resume lives in the browser without
+// one). Each signed-in user can read and write only their own
 // documents under users/{their uid}, only in the places the app uses, and only
 // up to a size that fits a resume. Nothing else is readable.
 service cloud.firestore {

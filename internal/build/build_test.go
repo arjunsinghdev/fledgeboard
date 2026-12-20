@@ -5,11 +5,12 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
 
-	"github.com/arjunsinghdev/freshroles/internal/ats"
+	"github.com/arjunsinghdev/fledgeboard/internal/ats"
 )
 
 func TestBuildAndPrevious(t *testing.T) {
@@ -155,5 +156,139 @@ func TestCompanyURLPatternRoundTrip(t *testing.T) {
 	// a board failing for longer than MaxCarryDays stops being carried
 	if _, j := Build([]Result{{Company: gh, Err: errors.New("down")}}, prev, now.AddDate(0, 0, MaxCarryDays+1)); len(j) != 0 {
 		t.Errorf("stale board kept %d jobs", len(j))
+	}
+}
+
+func TestChunkSizes(t *testing.T) {
+	for n, want := range map[int][]int{
+		0: {}, 1: {1}, FirstChunk: {FirstChunk}, FirstChunk + 1: {FirstChunk, 1},
+		FirstChunk + ChunkSize: {FirstChunk, ChunkSize}, FirstChunk + 2*ChunkSize + 7: {FirstChunk, ChunkSize, ChunkSize, 7},
+	} {
+		got := chunkSizes(n)
+		if len(got) != len(want) {
+			t.Errorf("%d jobs: got %v, want %v", n, got, want)
+			continue
+		}
+		for i := range got {
+			if got[i] != want[i] {
+				t.Errorf("%d jobs: got %v, want %v", n, got, want)
+			}
+		}
+	}
+}
+
+// The chunk files, read in order, must be jobs.json's rows; meta.json must be
+// the rest of the dataset; and chunks left by a bigger run must go.
+func TestWriteChunks(t *testing.T) {
+	now := time.Date(2026, 12, 18, 12, 0, 0, 0, time.UTC)
+	var posted []ats.Job
+	for i := 0; i < FirstChunk+5; i++ {
+		id := "job-" + strings.Repeat("0", 4-len(itoa(i))) + itoa(i)
+		posted = append(posted, ats.Job{ID: id, Title: "Engineer " + id, Locations: []string{"Pune, India"},
+			URL: "https://jobs.example/" + id, PostedAt: now.Add(-time.Duration(i) * time.Hour)})
+	}
+	res := []Result{{Company: Company{Name: "Acme", ATS: "workable", Board: "acme", YC: true, Small: true}, Jobs: posted},
+		{Company: Company{Name: "Plain", ATS: "lever", Board: "plain"}, Jobs: []ats.Job{{ID: "p1", Title: "Designer", URL: "https://jobs.example/p1", PostedAt: now}}}}
+	d, jobs := Build(res, EmptyPrevious(), now)
+	if d.Stats.YC != FirstChunk+5 || !d.CompanyYC[0] || d.CompanyYC[1] {
+		t.Fatalf("yc: stats %+v, companies %v", d.Stats, d.CompanyYC)
+	}
+	dir := t.TempDir()
+	data := filepath.Join(dir, "data")
+	os.MkdirAll(data, 0o755)
+	os.WriteFile(filepath.Join(data, "jobs-2.json"), []byte(`{"jobs":[]}`), 0o644) // from a bigger run
+	os.WriteFile(filepath.Join(data, "jobs-old.json"), []byte(`keep`), 0o644)      // not a chunk
+	if err := Write(dir, "https://example.test", d, jobs); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(data, "jobs-2.json")); !os.IsNotExist(err) {
+		t.Error("a stale chunk was left behind")
+	}
+	if _, err := os.Stat(filepath.Join(data, "jobs-old.json")); err != nil {
+		t.Error("a file that is not a chunk was removed")
+	}
+
+	var meta struct {
+		Fields    []string          `json:"fields"`
+		Companies []string          `json:"companies"`
+		YC        []bool            `json:"company_yc"`
+		Chunks    []int             `json:"chunks"`
+		Stats     Stats             `json:"stats"`
+		Jobs      []json.RawMessage `json:"jobs"`
+	}
+	b, _ := os.ReadFile(filepath.Join(data, "meta.json"))
+	if err := json.Unmarshal(b, &meta); err != nil {
+		t.Fatal(err)
+	}
+	var top map[string]json.RawMessage
+	json.Unmarshal(b, &top)
+	if _, has := top["jobs"]; has || meta.Jobs != nil {
+		t.Error("meta.json must not hold the jobs")
+	}
+	if len(meta.Chunks) != 2 || meta.Chunks[0] != FirstChunk || meta.Chunks[1] != 6 || len(meta.Fields) != len(Fields) ||
+		len(meta.Companies) != 2 || !meta.YC[0] || meta.Stats.Jobs != FirstChunk+6 {
+		t.Errorf("meta: chunks %v, %d fields, companies %v, stats %+v", meta.Chunks, len(meta.Fields), meta.Companies, meta.Stats)
+	}
+
+	var all struct {
+		Jobs [][]any `json:"jobs"`
+	}
+	b, _ = os.ReadFile(filepath.Join(data, "jobs.json"))
+	if err := json.Unmarshal(b, &all); err != nil {
+		t.Fatal(err)
+	}
+	var joined [][]any
+	for i, n := range meta.Chunks {
+		var c struct {
+			Jobs [][]any `json:"jobs"`
+		}
+		b, err := os.ReadFile(filepath.Join(data, "jobs-"+itoa(i)+".json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := json.Unmarshal(b, &c); err != nil || len(c.Jobs) != n {
+			t.Fatalf("chunk %d: %d rows, want %d (%v)", i, len(c.Jobs), n, err)
+		}
+		joined = append(joined, c.Jobs...)
+	}
+	want, _ := json.Marshal(all.Jobs)
+	got, _ := json.Marshal(joined)
+	if string(got) != string(want) {
+		t.Error("the chunks, joined, are not jobs.json's rows in order")
+	}
+	if d.Jobs == nil {
+		t.Error("writing meta.json emptied the dataset")
+	}
+}
+
+func itoa(i int) string { return strconv.Itoa(i) }
+
+// An on-site job at "Global" offices is not open worldwide; "Anywhere" is, and is remote.
+func TestWorldwideNeedsRemote(t *testing.T) {
+	now := time.Date(2026, 12, 18, 12, 0, 0, 0, time.UTC)
+	res := []Result{{Company: Company{Name: "Acme", ATS: "ashby", Board: "acme"}, Jobs: []ats.Job{
+		{ID: "1", Title: "Office Manager", Locations: []string{"Global"}, URL: "https://jobs.example/1", PostedAt: now},
+		{ID: "2", Title: "Engineer", Locations: []string{"Anywhere"}, URL: "https://jobs.example/2", PostedAt: now},
+		{ID: "3", Title: "Engineer", Locations: []string{"All locations"}, Remote: true, URL: "https://jobs.example/3", PostedAt: now},
+	}}}
+	_, jobs := Build(res, EmptyPrevious(), now)
+	by := map[string]Job{}
+	for _, j := range jobs {
+		by[j.ID] = j
+	}
+	if j := by["1"]; j.Regions != 0 || j.Flags&FlagRemote != 0 {
+		t.Errorf("on-site Global job: regions %d flags %d", j.Regions, j.Flags)
+	}
+	for _, id := range []string{"2", "3"} {
+		if j := by[id]; j.Flags&FlagRemote == 0 || j.Regions == 0 {
+			t.Errorf("job %s should be remote and open worldwide: regions %d flags %d", id, j.Regions, j.Flags)
+		}
+	}
+	india := Feeds[3]
+	if india.File != "india-freshers.xml" {
+		t.Fatal("feed order changed")
+	}
+	if india.Match(Job{Flags: FlagFresher, Regions: 128}) || !india.Match(Job{Flags: FlagFresher | FlagRemote, Regions: 128}) || !india.Match(Job{Flags: FlagFresher, Regions: 16}) {
+		t.Error("India freshers feed: worldwide jobs count only when remote")
 	}
 }

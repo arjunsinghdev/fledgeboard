@@ -311,3 +311,26 @@ func TestReviewCases(t *testing.T) {
 		t.Error("INR fresher salary dropped")
 	}
 }
+
+func TestWorldwide(t *testing.T) {
+	for _, c := range []struct {
+		locs       []string
+		remote     bool
+		wantAny    bool
+		wantRemote bool
+	}{
+		{[]string{"Global"}, false, false, false},
+		{[]string{"All locations"}, false, false, false},
+		{[]string{"Global"}, true, true, true},
+		{[]string{"Anywhere"}, false, true, true},
+		{[]string{"Worldwide"}, false, true, true},
+		{[]string{"Work from anywhere"}, false, true, true},
+		{[]string{"Worldwide (hybrid)"}, false, false, false},
+		{[]string{"Berlin"}, true, false, true},
+	} {
+		regions, remote := Worldwide(Regions(c.locs), c.remote, c.locs)
+		if (regions&RegionAnywhere != 0) != c.wantAny || remote != c.wantRemote {
+			t.Errorf("%v remote=%v: anywhere=%v remote=%v", c.locs, c.remote, regions&RegionAnywhere != 0, remote)
+		}
+	}
+}

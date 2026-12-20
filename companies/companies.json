@@ -21,9 +21,57 @@
     "board": "1x"
   },
   {
+    "name": "2U",
+    "ats": "greenhouse",
+    "board": "2u"
+  },
+  {
+    "name": "6sense",
+    "ats": "greenhouse",
+    "board": "6sense"
+  },
+  {
+    "name": "9 Mothers",
+    "ats": "ashby",
+    "board": "9-mothers",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Abacum",
+    "ats": "ashby",
+    "board": "abacum",
+    "yc": true
+  },
+  {
+    "name": "Abacus",
+    "ats": "greenhouse",
+    "board": "abacus"
+  },
+  {
     "name": "Abridge",
     "ats": "ashby",
     "board": "abridge"
+  },
+  {
+    "name": "Abundant",
+    "ats": "ashby",
+    "board": "abundant",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Accord",
+    "ats": "ashby",
+    "board": "accord",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "ACLU",
+    "ats": "greenhouse",
+    "board": "aclu",
+    "yc": true
   },
   {
     "name": "Acorns",
@@ -37,6 +85,11 @@
     "small": true
   },
   {
+    "name": "Addi",
+    "ats": "ashby",
+    "board": "addi"
+  },
+  {
     "name": "Adyen",
     "ats": "greenhouse",
     "board": "adyen"
@@ -45,6 +98,32 @@
     "name": "Affirm",
     "ats": "greenhouse",
     "board": "affirm"
+  },
+  {
+    "name": "AfterQuery",
+    "ats": "ashby",
+    "board": "afterquery",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "AfterShip",
+    "ats": "greenhouse",
+    "board": "aftership"
+  },
+  {
+    "name": "Agave",
+    "ats": "ashby",
+    "board": "agave",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "AgentMail",
+    "ats": "ashby",
+    "board": "agentmail",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Agicap",
@@ -62,14 +141,28 @@
     "board": "agoda"
   },
   {
+    "name": "AIOS",
+    "ats": "ashby",
+    "board": "aios",
+    "yc": true
+  },
+  {
+    "name": "AiPrise",
+    "ats": "ashby",
+    "board": "aiprise",
+    "yc": true
+  },
+  {
     "name": "Airbnb",
     "ats": "greenhouse",
-    "board": "airbnb"
+    "board": "airbnb",
+    "yc": true
   },
   {
     "name": "Airbyte",
     "ats": "ashby",
-    "board": "airbyte"
+    "board": "airbyte",
+    "yc": true
   },
   {
     "name": "Airtable",
@@ -87,9 +180,32 @@
     "board": "akasa"
   },
   {
+    "name": "Akido Labs",
+    "ats": "greenhouse",
+    "board": "akidolabs",
+    "yc": true
+  },
+  {
+    "name": "Alan",
+    "ats": "ashby",
+    "board": "alan"
+  },
+  {
+    "name": "Albedo",
+    "ats": "greenhouse",
+    "board": "albedo",
+    "yc": true
+  },
+  {
     "name": "Alchemy",
     "ats": "ashby",
     "board": "alchemy"
+  },
+  {
+    "name": "Algolia",
+    "ats": "greenhouse",
+    "board": "algolia",
+    "yc": true
   },
   {
     "name": "Alloy",
@@ -109,7 +225,8 @@
   {
     "name": "Alpaca",
     "ats": "greenhouse",
-    "board": "alpaca"
+    "board": "alpaca",
+    "yc": true
   },
   {
     "name": "Ambience Healthcare",
@@ -117,9 +234,30 @@
     "board": "ambiencehealthcare"
   },
   {
+    "name": "Ambition",
+    "ats": "ashby",
+    "board": "ambition",
+    "yc": true
+  },
+  {
+    "name": "Amboras",
+    "ats": "ashby",
+    "board": "amboras",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Ambral",
+    "ats": "ashby",
+    "board": "ambral",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Amplitude",
     "ats": "ashby",
-    "board": "amplitude"
+    "board": "amplitude",
+    "yc": true
   },
   {
     "name": "Anchorage Digital",
@@ -130,6 +268,24 @@
     "name": "AngelList",
     "ats": "lever",
     "board": "angellist"
+  },
+  {
+    "name": "Angi",
+    "ats": "ashby",
+    "board": "angi"
+  },
+  {
+    "name": "Angle Health",
+    "ats": "ashby",
+    "board": "anglehealth",
+    "yc": true
+  },
+  {
+    "name": "Anima",
+    "ats": "ashby",
+    "board": "anima",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Ankorstore",
@@ -148,9 +304,23 @@
     "board": "anrok"
   },
   {
+    "name": "AnswerThis",
+    "ats": "ashby",
+    "board": "answerthis",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Anterior",
     "ats": "ashby",
     "board": "anterior"
+  },
+  {
+    "name": "Anthrogen",
+    "ats": "ashby",
+    "board": "anthrogen",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Anthropic",
@@ -158,9 +328,28 @@
     "board": "anthropic"
   },
   {
+    "name": "Antora Energy",
+    "ats": "greenhouse",
+    "board": "antora"
+  },
+  {
     "name": "Anyscale",
     "ats": "ashby",
     "board": "anyscale"
+  },
+  {
+    "name": "AON3D",
+    "ats": "greenhouse",
+    "board": "aon3d",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Apolink",
+    "ats": "ashby",
+    "board": "apolink",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Appen",
@@ -168,14 +357,41 @@
     "board": "appen"
   },
   {
+    "name": "AppLovin",
+    "ats": "greenhouse",
+    "board": "applovin"
+  },
+  {
+    "name": "AppOmni",
+    "ats": "greenhouse",
+    "board": "appomni"
+  },
+  {
     "name": "Apptronik",
     "ats": "greenhouse",
     "board": "apptronik"
   },
   {
+    "name": "April",
+    "ats": "ashby",
+    "board": "april"
+  },
+  {
+    "name": "Aptos Labs",
+    "ats": "greenhouse",
+    "board": "aptoslabs"
+  },
+  {
     "name": "Arcadia",
     "ats": "lever",
     "board": "arcadia"
+  },
+  {
+    "name": "Arini",
+    "ats": "ashby",
+    "board": "arini",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Arize AI",
@@ -188,16 +404,31 @@
     "board": "arlo"
   },
   {
+    "name": "ARQ",
+    "ats": "ashby",
+    "board": "arq",
+    "yc": true
+  },
+  {
     "name": "Artie",
     "ats": "ashby",
     "board": "artie",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Artisan",
     "ats": "ashby",
     "board": "artisan",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Artos",
+    "ats": "ashby",
+    "board": "artosai",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Asana",
@@ -207,12 +438,14 @@
   {
     "name": "Ashby",
     "ats": "ashby",
-    "board": "ashby"
+    "board": "ashby",
+    "yc": true
   },
   {
     "name": "AssemblyAI",
     "ats": "greenhouse",
-    "board": "assemblyai"
+    "board": "assemblyai",
+    "yc": true
   },
   {
     "name": "Assort Health",
@@ -223,7 +456,8 @@
   {
     "name": "Astranis",
     "ats": "greenhouse",
-    "board": "astranis"
+    "board": "astranis",
+    "yc": true
   },
   {
     "name": "At-Bay",
@@ -236,6 +470,25 @@
     "board": "atlan"
   },
   {
+    "name": "Atlas",
+    "ats": "ashby",
+    "board": "atlas",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "AtoB",
+    "ats": "ashby",
+    "board": "atob",
+    "yc": true
+  },
+  {
+    "name": "Atrato",
+    "ats": "ashby",
+    "board": "atrato",
+    "yc": true
+  },
+  {
     "name": "Attentive",
     "ats": "greenhouse",
     "board": "attentive"
@@ -246,9 +499,22 @@
     "board": "attio"
   },
   {
+    "name": "Aurelian",
+    "ats": "ashby",
+    "board": "aurelian",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Aurora Solar",
     "ats": "ashby",
     "board": "aurorasolar"
+  },
+  {
+    "name": "Automat",
+    "ats": "ashby",
+    "board": "automat",
+    "yc": true
   },
   {
     "name": "Ava Labs",
@@ -261,9 +527,34 @@
     "board": "away"
   },
   {
+    "name": "Axle Health",
+    "ats": "ashby",
+    "board": "axle-health",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Axonius",
+    "ats": "greenhouse",
+    "board": "axonius"
+  },
+  {
     "name": "Back Market",
     "ats": "ashby",
     "board": "backmarket"
+  },
+  {
+    "name": "BackerKit",
+    "ats": "lever",
+    "board": "backerkit",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Bankjoy",
+    "ats": "ashby",
+    "board": "bankjoy",
+    "yc": true
   },
   {
     "name": "Baseten",
@@ -284,12 +575,20 @@
   {
     "name": "Belvo",
     "ats": "ashby",
-    "board": "belvo"
+    "board": "belvo",
+    "yc": true
   },
   {
     "name": "Benchling",
     "ats": "ashby",
-    "board": "benchling"
+    "board": "benchling",
+    "yc": true
+  },
+  {
+    "name": "Benepass",
+    "ats": "ashby",
+    "board": "benepass",
+    "yc": true
   },
   {
     "name": "Benevity",
@@ -302,9 +601,26 @@
     "board": "betterment"
   },
   {
+    "name": "Beyond Reach Labs",
+    "ats": "ashby",
+    "board": "beyondreachlabs",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Bicycle Health",
+    "ats": "greenhouse",
+    "board": "bicyclehealth"
+  },
+  {
     "name": "Big Health",
     "ats": "lever",
     "board": "bighealth"
+  },
+  {
+    "name": "BigID",
+    "ats": "greenhouse",
+    "board": "bigid"
   },
   {
     "name": "Bill.com",
@@ -312,9 +628,41 @@
     "board": "billcom"
   },
   {
+    "name": "Billie",
+    "ats": "ashby",
+    "board": "billie"
+  },
+  {
+    "name": "BillionToOne",
+    "ats": "greenhouse",
+    "board": "billiontoone",
+    "yc": true
+  },
+  {
+    "name": "Billtrust",
+    "ats": "greenhouse",
+    "board": "billtrust"
+  },
+  {
     "name": "Binance",
     "ats": "lever",
     "board": "binance"
+  },
+  {
+    "name": "Bishop Fox",
+    "ats": "greenhouse",
+    "board": "bishopfox"
+  },
+  {
+    "name": "Bitmovin",
+    "ats": "greenhouse",
+    "board": "bitmovin",
+    "yc": true
+  },
+  {
+    "name": "Bitpanda",
+    "ats": "greenhouse",
+    "board": "bitpanda"
   },
   {
     "name": "Bitwarden",
@@ -327,10 +675,16 @@
     "board": "black-forest-labs"
   },
   {
+    "name": "BlackSky",
+    "ats": "greenhouse",
+    "board": "blacksky"
+  },
+  {
     "name": "Blacksmith",
     "ats": "ashby",
     "board": "blacksmith",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Bland AI",
@@ -339,15 +693,53 @@
     "small": true
   },
   {
+    "name": "Blee",
+    "ats": "ashby",
+    "board": "blee",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Blissway",
+    "ats": "ashby",
+    "board": "blissway",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Block",
     "ats": "greenhouse",
     "board": "block"
+  },
+  {
+    "name": "Bloomreach",
+    "ats": "greenhouse",
+    "board": "bloomreach"
+  },
+  {
+    "name": "Blumira",
+    "ats": "greenhouse",
+    "board": "blumira"
   },
   {
     "name": "Bolna",
     "ats": "ashby",
     "board": "bolna",
     "small": true
+  },
+  {
+    "name": "Boostly",
+    "ats": "ashby",
+    "board": "boostly",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "BootLoop",
+    "ats": "ashby",
+    "board": "bootloop",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Boulder Care",
@@ -375,6 +767,24 @@
     "board": "braze"
   },
   {
+    "name": "Bree",
+    "ats": "ashby",
+    "board": "bree",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Bretton AI",
+    "ats": "ashby",
+    "board": "brettonai",
+    "yc": true
+  },
+  {
+    "name": "Brevo",
+    "ats": "lever",
+    "board": "brevo"
+  },
+  {
     "name": "Brex Inc",
     "ats": "greenhouse",
     "board": "brex"
@@ -383,6 +793,13 @@
     "name": "Bright Machines",
     "ats": "lever",
     "board": "brightmachines"
+  },
+  {
+    "name": "Brighterway",
+    "ats": "ashby",
+    "board": "brighterway",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Brilliant",
@@ -395,6 +812,11 @@
     "board": "bringg"
   },
   {
+    "name": "Bugcrowd",
+    "ats": "greenhouse",
+    "board": "bugcrowd"
+  },
+  {
     "name": "Buildkite",
     "ats": "greenhouse",
     "board": "buildkite"
@@ -403,6 +825,21 @@
     "name": "Built Robotics",
     "ats": "ashby",
     "board": "built-robotics"
+  },
+  {
+    "name": "Bungie",
+    "ats": "greenhouse",
+    "board": "bungie"
+  },
+  {
+    "name": "Butterfly Network",
+    "ats": "greenhouse",
+    "board": "butterflynetwork"
+  },
+  {
+    "name": "Bybit",
+    "ats": "greenhouse",
+    "board": "bybit"
   },
   {
     "name": "Calendly",
@@ -415,15 +852,35 @@
     "board": "calm"
   },
   {
+    "name": "Camber",
+    "ats": "ashby",
+    "board": "camber",
+    "yc": true
+  },
+  {
+    "name": "Cambio",
+    "ats": "ashby",
+    "board": "cambio",
+    "yc": true
+  },
+  {
     "name": "Campfire",
     "ats": "ashby",
     "board": "campfire",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Canary Technologies",
+    "ats": "lever",
+    "board": "canarytechnologies",
+    "yc": true
   },
   {
     "name": "Candid Health",
     "ats": "ashby",
-    "board": "candidhealth"
+    "board": "candidhealth",
+    "yc": true
   },
   {
     "name": "Capchase",
@@ -436,9 +893,41 @@
     "board": "capsule"
   },
   {
+    "name": "CaptivateIQ",
+    "ats": "ashby",
+    "board": "captivateiq",
+    "yc": true
+  },
+  {
+    "name": "Capy",
+    "ats": "ashby",
+    "board": "capy",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Carbon Robotics",
     "ats": "ashby",
     "board": "carbon-robotics"
+  },
+  {
+    "name": "Cardboard",
+    "ats": "ashby",
+    "board": "cardboard",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Careem",
+    "ats": "greenhouse",
+    "board": "careem"
+  },
+  {
+    "name": "CareMessage",
+    "ats": "ashby",
+    "board": "caremessage",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Carta",
@@ -457,6 +946,16 @@
     "board": "catalant"
   },
   {
+    "name": "Celonis",
+    "ats": "greenhouse",
+    "board": "celonis"
+  },
+  {
+    "name": "Censys",
+    "ats": "greenhouse",
+    "board": "censys"
+  },
+  {
     "name": "Cerebras",
     "ats": "ashby",
     "board": "cerebras"
@@ -472,6 +971,25 @@
     "board": "character"
   },
   {
+    "name": "Charge Robotics",
+    "ats": "ashby",
+    "board": "charge-robotics",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "ChargePoint",
+    "ats": "greenhouse",
+    "board": "chargepoint"
+  },
+  {
+    "name": "Chariot",
+    "ats": "ashby",
+    "board": "chariot",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Charm Industrial",
     "ats": "lever",
     "board": "charmindustrial"
@@ -484,7 +1002,8 @@
   {
     "name": "Checkr Inc",
     "ats": "greenhouse",
-    "board": "checkr"
+    "board": "checkr",
+    "yc": true
   },
   {
     "name": "Chili Piper",
@@ -507,6 +1026,13 @@
     "board": "cin7"
   },
   {
+    "name": "Cinder",
+    "ats": "ashby",
+    "board": "cinder",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Circle",
     "ats": "ashby",
     "board": "circle"
@@ -515,12 +1041,56 @@
     "name": "Circleback",
     "ats": "ashby",
     "board": "circleback",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "CircleCI",
     "ats": "greenhouse",
     "board": "circleci"
+  },
+  {
+    "name": "CircuitHub",
+    "ats": "ashby",
+    "board": "circuithub",
+    "yc": true
+  },
+  {
+    "name": "Claim Health",
+    "ats": "ashby",
+    "board": "claim-health",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "ClaimSorted",
+    "ats": "ashby",
+    "board": "claimsorted",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Clara",
+    "ats": "greenhouse",
+    "board": "clara"
+  },
+  {
+    "name": "Clarion",
+    "ats": "ashby",
+    "board": "clarion",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Clark",
+    "ats": "ashby",
+    "board": "clark"
+  },
+  {
+    "name": "ClassDojo",
+    "ats": "ashby",
+    "board": "classdojo",
+    "yc": true
   },
   {
     "name": "Clay",
@@ -548,6 +1118,17 @@
     "board": "clickup"
   },
   {
+    "name": "Climeworks",
+    "ats": "recruitee",
+    "board": "climeworks"
+  },
+  {
+    "name": "Close",
+    "ats": "ashby",
+    "board": "close",
+    "yc": true
+  },
+  {
     "name": "Cloudflare",
     "ats": "greenhouse",
     "board": "cloudflare"
@@ -567,6 +1148,13 @@
     "ats": "ashby",
     "board": "cluely",
     "small": true
+  },
+  {
+    "name": "Clueso",
+    "ats": "ashby",
+    "board": "clueso",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Coalition",
@@ -591,6 +1179,13 @@
     "small": true
   },
   {
+    "name": "Codes Health",
+    "ats": "ashby",
+    "board": "codes-health",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Cognition",
     "ats": "ashby",
     "board": "cognition"
@@ -601,9 +1196,27 @@
     "board": "cohere"
   },
   {
+    "name": "Cohere Health",
+    "ats": "greenhouse",
+    "board": "coherehealth"
+  },
+  {
     "name": "Coinbase",
     "ats": "greenhouse",
-    "board": "coinbase"
+    "board": "coinbase",
+    "yc": true
+  },
+  {
+    "name": "CoinTracker",
+    "ats": "ashby",
+    "board": "cointracker",
+    "yc": true
+  },
+  {
+    "name": "CoLab",
+    "ats": "greenhouse",
+    "board": "colabsoftware",
+    "yc": true
   },
   {
     "name": "Column",
@@ -611,9 +1224,53 @@
     "board": "column"
   },
   {
+    "name": "Comena",
+    "ats": "ashby",
+    "board": "comena",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Commercetools",
+    "ats": "greenhouse",
+    "board": "commercetools"
+  },
+  {
+    "name": "CommodityAI",
+    "ats": "ashby",
+    "board": "commodityai",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Commure",
     "ats": "ashby",
     "board": "commure"
+  },
+  {
+    "name": "Compass",
+    "ats": "greenhouse",
+    "board": "urbancompass"
+  },
+  {
+    "name": "Complete",
+    "ats": "ashby",
+    "board": "complete",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Complif",
+    "ats": "ashby",
+    "board": "complif",
+    "yc": true
+  },
+  {
+    "name": "Complir",
+    "ats": "ashby",
+    "board": "complir",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Composio",
@@ -622,9 +1279,21 @@
     "small": true
   },
   {
+    "name": "Concourse",
+    "ats": "ashby",
+    "board": "concourse",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Consensys",
     "ats": "greenhouse",
     "board": "consensys"
+  },
+  {
+    "name": "Constructor",
+    "ats": "ashby",
+    "board": "constructor"
   },
   {
     "name": "Contentsquare",
@@ -635,6 +1304,12 @@
     "name": "Contra",
     "ats": "ashby",
     "board": "contra"
+  },
+  {
+    "name": "Conveo",
+    "ats": "ashby",
+    "board": "conveo",
+    "yc": true
   },
   {
     "name": "Convex",
@@ -648,9 +1323,28 @@
     "board": "coreweave"
   },
   {
+    "name": "Cortex",
+    "ats": "greenhouse",
+    "board": "cortex",
+    "yc": true
+  },
+  {
+    "name": "Corvus Robotics",
+    "ats": "greenhouse",
+    "board": "corvusrobotics",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Coupa",
     "ats": "lever",
     "board": "coupa"
+  },
+  {
+    "name": "Craniometrix",
+    "ats": "ashby",
+    "board": "craniometrix",
+    "yc": true
   },
   {
     "name": "CRED",
@@ -668,14 +1362,52 @@
     "board": "cribl"
   },
   {
+    "name": "CrowdVolt",
+    "ats": "ashby",
+    "board": "crowdvolt",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Crusoe",
     "ats": "ashby",
     "board": "crusoe"
   },
   {
+    "name": "CTGT",
+    "ats": "ashby",
+    "board": "ctgt",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Cube",
     "ats": "ashby",
     "board": "cube"
+  },
+  {
+    "name": "Culdesac",
+    "ats": "lever",
+    "board": "culdesac",
+    "yc": true
+  },
+  {
+    "name": "Culture Amp",
+    "ats": "greenhouse",
+    "board": "cultureamp"
+  },
+  {
+    "name": "Culture Biosciences",
+    "ats": "greenhouse",
+    "board": "culturebiosciences",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Curri",
+    "ats": "ashby",
+    "board": "curri",
+    "yc": true
   },
   {
     "name": "Customer.io",
@@ -686,6 +1418,11 @@
     "name": "Cyberhaven",
     "ats": "ashby",
     "board": "cyberhaven"
+  },
+  {
+    "name": "Cymulate",
+    "ats": "greenhouse",
+    "board": "cymulate"
   },
   {
     "name": "CynLr",
@@ -716,7 +1453,15 @@
     "name": "Datafold",
     "ats": "ashby",
     "board": "datafold",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Dataleap",
+    "ats": "ashby",
+    "board": "dataleap",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Dave",
@@ -729,9 +1474,17 @@
     "board": "decagon"
   },
   {
+    "name": "Dedalus Labs",
+    "ats": "ashby",
+    "board": "dedalus-labs",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Deepgram",
     "ats": "ashby",
-    "board": "deepgram"
+    "board": "deepgram",
+    "yc": true
   },
   {
     "name": "Deliveroo",
@@ -760,9 +1513,30 @@
     "board": "dexterity"
   },
   {
+    "name": "dili",
+    "ats": "ashby",
+    "board": "dili",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "DiligenceSquared",
+    "ats": "ashby",
+    "board": "diligencesquared",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Discord",
     "ats": "greenhouse",
     "board": "discord"
+  },
+  {
+    "name": "Dispatch",
+    "ats": "ashby",
+    "board": "dispatch",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Ditto",
@@ -771,14 +1545,33 @@
     "small": true
   },
   {
+    "name": "Divergent",
+    "ats": "greenhouse",
+    "board": "divergent"
+  },
+  {
     "name": "Docker",
     "ats": "ashby",
-    "board": "docker"
+    "board": "docker",
+    "yc": true
+  },
+  {
+    "name": "doola",
+    "ats": "lever",
+    "board": "doola",
+    "small": true,
+    "yc": true
   },
   {
     "name": "DoorDash",
     "ats": "greenhouse",
     "board": "doordashusa"
+  },
+  {
+    "name": "Double",
+    "ats": "ashby",
+    "board": "double",
+    "yc": true
   },
   {
     "name": "Drata",
@@ -788,7 +1581,8 @@
   {
     "name": "Dropbox",
     "ats": "greenhouse",
-    "board": "dropbox"
+    "board": "dropbox",
+    "yc": true
   },
   {
     "name": "Druva",
@@ -801,10 +1595,26 @@
     "board": "dualentry"
   },
   {
+    "name": "Duffel",
+    "ats": "ashby",
+    "board": "duffel",
+    "yc": true
+  },
+  {
+    "name": "Duolingo",
+    "ats": "greenhouse",
+    "board": "duolingo"
+  },
+  {
     "name": "E2B",
     "ats": "ashby",
     "board": "e2b",
     "small": true
+  },
+  {
+    "name": "EBANX",
+    "ats": "greenhouse",
+    "board": "ebanx"
   },
   {
     "name": "Eigen Labs",
@@ -814,7 +1624,8 @@
   {
     "name": "Eight Sleep",
     "ats": "ashby",
-    "board": "eightsleep"
+    "board": "eightsleep",
+    "yc": true
   },
   {
     "name": "Eko Health",
@@ -827,9 +1638,37 @@
     "board": "elastic"
   },
   {
+    "name": "Electric Air",
+    "ats": "ashby",
+    "board": "electricair",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "ElevenLabs",
     "ats": "ashby",
     "board": "elevenlabs"
+  },
+  {
+    "name": "Ello",
+    "ats": "ashby",
+    "board": "ello",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Eloquent AI",
+    "ats": "ashby",
+    "board": "eloquentai",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Elyos AI",
+    "ats": "ashby",
+    "board": "elyos",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Ema",
@@ -843,9 +1682,46 @@
     "board": "emburse"
   },
   {
+    "name": "Emi Labs",
+    "ats": "lever",
+    "board": "emilabs",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Encord",
+    "ats": "ashby",
+    "board": "encord",
+    "yc": true
+  },
+  {
     "name": "EngFlow",
     "ats": "ashby",
     "board": "engflow"
+  },
+  {
+    "name": "Enode",
+    "ats": "ashby",
+    "board": "enode",
+    "yc": true
+  },
+  {
+    "name": "Enveritas",
+    "ats": "greenhouse",
+    "board": "enveritas",
+    "yc": true
+  },
+  {
+    "name": "Epic Games",
+    "ats": "greenhouse",
+    "board": "epicgames"
+  },
+  {
+    "name": "Epsilon3",
+    "ats": "lever",
+    "board": "epsilon3",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Etched",
@@ -856,6 +1732,12 @@
     "name": "Everlywell",
     "ats": "lever",
     "board": "everlywell"
+  },
+  {
+    "name": "Exa",
+    "ats": "ashby",
+    "board": "exa",
+    "yc": true
   },
   {
     "name": "Expel",
@@ -881,7 +1763,8 @@
   {
     "name": "Faire",
     "ats": "greenhouse",
-    "board": "faire"
+    "board": "faire",
+    "yc": true
   },
   {
     "name": "FamPay",
@@ -899,14 +1782,37 @@
     "board": "fastly"
   },
   {
+    "name": "FastSpring",
+    "ats": "greenhouse",
+    "board": "fastspring"
+  },
+  {
     "name": "Fathom",
     "ats": "ashby",
     "board": "fathom"
   },
   {
+    "name": "Fernstone",
+    "ats": "ashby",
+    "board": "fernstone",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Fervo Energy",
     "ats": "greenhouse",
     "board": "fervoenergy"
+  },
+  {
+    "name": "Fictiv",
+    "ats": "greenhouse",
+    "board": "fictiv"
+  },
+  {
+    "name": "Fieldguide",
+    "ats": "ashby",
+    "board": "fieldguide",
+    "yc": true
   },
   {
     "name": "Figma",
@@ -919,6 +1825,35 @@
     "board": "figureai"
   },
   {
+    "name": "Finch",
+    "ats": "lever",
+    "board": "finch",
+    "yc": true
+  },
+  {
+    "name": "Finix",
+    "ats": "lever",
+    "board": "finix"
+  },
+  {
+    "name": "Finom",
+    "ats": "greenhouse",
+    "board": "finom"
+  },
+  {
+    "name": "Finto",
+    "ats": "ashby",
+    "board": "finto",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Fintual",
+    "ats": "lever",
+    "board": "fintual",
+    "yc": true
+  },
+  {
     "name": "Fireblocks",
     "ats": "greenhouse",
     "board": "fireblocks"
@@ -927,12 +1862,28 @@
     "name": "Firecrawl",
     "ats": "ashby",
     "board": "firecrawl",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "FirstWork",
+    "ats": "ashby",
+    "board": "firstwork",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Fivetran",
     "ats": "greenhouse",
-    "board": "fivetran"
+    "board": "fivetran",
+    "yc": true
+  },
+  {
+    "name": "Flai",
+    "ats": "ashby",
+    "board": "flai",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Flatiron Health",
@@ -940,9 +1891,23 @@
     "board": "flatironhealth"
   },
   {
+    "name": "Fleek",
+    "ats": "ashby",
+    "board": "fleek",
+    "yc": true
+  },
+  {
+    "name": "FleetWorks",
+    "ats": "ashby",
+    "board": "fleetworks",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Flexport",
     "ats": "greenhouse",
-    "board": "flexport"
+    "board": "flexport",
+    "yc": true
   },
   {
     "name": "Flink",
@@ -950,9 +1915,44 @@
     "board": "flink"
   },
   {
+    "name": "Flint",
+    "ats": "ashby",
+    "board": "flint",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Flip",
+    "ats": "greenhouse",
+    "board": "flip"
+  },
+  {
+    "name": "Flix",
+    "ats": "greenhouse",
+    "board": "flix"
+  },
+  {
+    "name": "Float",
+    "ats": "ashby",
+    "board": "float"
+  },
+  {
     "name": "FloQast",
     "ats": "lever",
     "board": "floqast"
+  },
+  {
+    "name": "FlutterFlow",
+    "ats": "ashby",
+    "board": "flutterflow",
+    "yc": true
+  },
+  {
+    "name": "Fly.io",
+    "ats": "lever",
+    "board": "fly",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Fonoa",
@@ -965,9 +1965,35 @@
     "board": "formenergy"
   },
   {
+    "name": "Formal",
+    "ats": "ashby",
+    "board": "formal",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Formance",
+    "ats": "ashby",
+    "board": "formance",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Formic",
+    "ats": "greenhouse",
+    "board": "formic"
+  },
+  {
     "name": "Formlabs",
     "ats": "greenhouse",
     "board": "formlabs"
+  },
+  {
+    "name": "Fortuna Health",
+    "ats": "ashby",
+    "board": "fortuna-health",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Forward",
@@ -983,6 +2009,12 @@
     "name": "FourKites",
     "ats": "greenhouse",
     "board": "fourkites"
+  },
+  {
+    "name": "Fours",
+    "ats": "ashby",
+    "board": "fours",
+    "yc": true
   },
   {
     "name": "Freed",
@@ -1001,6 +2033,12 @@
     "board": "freetrade"
   },
   {
+    "name": "Freshpaint",
+    "ats": "ashby",
+    "board": "freshpaint",
+    "yc": true
+  },
+  {
     "name": "FullStory",
     "ats": "ashby",
     "board": "fullstory"
@@ -1014,6 +2052,13 @@
     "name": "Fundrise",
     "ats": "lever",
     "board": "fundrise"
+  },
+  {
+    "name": "FurtherAI",
+    "ats": "ashby",
+    "board": "furtherai",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Future",
@@ -1036,9 +2081,22 @@
     "board": "gamma"
   },
   {
+    "name": "Garage",
+    "ats": "ashby",
+    "board": "garage",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Garner Health",
     "ats": "greenhouse",
     "board": "garnerhealth"
+  },
+  {
+    "name": "Gecko Robotics",
+    "ats": "ashby",
+    "board": "gecko-robotics",
+    "yc": true
   },
   {
     "name": "Gemini",
@@ -1046,19 +2104,45 @@
     "board": "gemini"
   },
   {
+    "name": "General Assembly",
+    "ats": "greenhouse",
+    "board": "generalassembly"
+  },
+  {
+    "name": "General Proximity",
+    "ats": "greenhouse",
+    "board": "generalproximity",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "GetYourGuide",
     "ats": "ashby",
     "board": "getyourguide"
   },
   {
+    "name": "Gigs",
+    "ats": "ashby",
+    "board": "gigs",
+    "yc": true
+  },
+  {
     "name": "Ginkgo Bioworks",
     "ats": "greenhouse",
-    "board": "ginkgobioworks"
+    "board": "ginkgobioworks",
+    "yc": true
   },
   {
     "name": "GitLab",
     "ats": "greenhouse",
-    "board": "gitlab"
+    "board": "gitlab",
+    "yc": true
+  },
+  {
+    "name": "GiveCampus",
+    "ats": "greenhouse",
+    "board": "givecampus",
+    "yc": true
   },
   {
     "name": "Glance",
@@ -1071,9 +2155,37 @@
     "board": "gleanwork"
   },
   {
+    "name": "Glia",
+    "ats": "ashby",
+    "board": "glia"
+  },
+  {
+    "name": "Glimpse",
+    "ats": "ashby",
+    "board": "glimpse",
+    "yc": true
+  },
+  {
+    "name": "Glossier",
+    "ats": "greenhouse",
+    "board": "glossier"
+  },
+  {
     "name": "GOAT",
     "ats": "greenhouse",
-    "board": "goatgroup"
+    "board": "goatgroup",
+    "yc": true
+  },
+  {
+    "name": "GoFundMe",
+    "ats": "greenhouse",
+    "board": "gofundme"
+  },
+  {
+    "name": "GoLinks",
+    "ats": "ashby",
+    "board": "golinks",
+    "yc": true
   },
   {
     "name": "GoodRx",
@@ -1091,6 +2203,19 @@
     "board": "gorgias"
   },
   {
+    "name": "GovDash",
+    "ats": "ashby",
+    "board": "govdash",
+    "yc": true
+  },
+  {
+    "name": "GovEagle",
+    "ats": "ashby",
+    "board": "goveagle",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Grafana Labs",
     "ats": "greenhouse",
     "board": "grafanalabs"
@@ -1101,15 +2226,36 @@
     "board": "granola"
   },
   {
+    "name": "Great Question",
+    "ats": "ashby",
+    "board": "greatquestion",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Greenboard",
+    "ats": "ashby",
+    "board": "greenboard",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Greenhouse",
+    "ats": "greenhouse",
+    "board": "greenhouse"
+  },
+  {
     "name": "Greptile",
     "ats": "ashby",
     "board": "greptile",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Gridware",
     "ats": "lever",
-    "board": "gridware"
+    "board": "gridware",
+    "yc": true
   },
   {
     "name": "Groww",
@@ -1120,17 +2266,25 @@
     "name": "Gumloop",
     "ats": "ashby",
     "board": "gumloop",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Gusto",
     "ats": "greenhouse",
-    "board": "gusto"
+    "board": "gusto",
+    "yc": true
   },
   {
     "name": "H Company",
     "ats": "ashby",
     "board": "hcompany"
+  },
+  {
+    "name": "H1",
+    "ats": "lever",
+    "board": "h1",
+    "yc": true
   },
   {
     "name": "HackerOne",
@@ -1140,7 +2294,22 @@
   {
     "name": "HackerRank",
     "ats": "greenhouse",
-    "board": "hackerrank"
+    "board": "hackerrank",
+    "yc": true
+  },
+  {
+    "name": "Halluminate",
+    "ats": "ashby",
+    "board": "halluminate",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Handoff",
+    "ats": "lever",
+    "board": "handoff",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Handshake",
@@ -1148,9 +2317,33 @@
     "board": "handshake"
   },
   {
+    "name": "Happl",
+    "ats": "ashby",
+    "board": "happl",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Harper",
+    "ats": "ashby",
+    "board": "harperinsure",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Harvey",
     "ats": "ashby",
     "board": "harvey"
+  },
+  {
+    "name": "Haus",
+    "ats": "ashby",
+    "board": "haus"
+  },
+  {
+    "name": "HawkEye 360",
+    "ats": "greenhouse",
+    "board": "hawkeye360"
   },
   {
     "name": "Headout",
@@ -1163,14 +2356,31 @@
     "board": "headway"
   },
   {
+    "name": "HealthSherpa",
+    "ats": "ashby",
+    "board": "healthsherpa",
+    "yc": true
+  },
+  {
     "name": "Heirloom",
     "ats": "ashby",
     "board": "heirloomcarbon"
   },
   {
+    "name": "HelloFresh",
+    "ats": "greenhouse",
+    "board": "hellofresh"
+  },
+  {
     "name": "Hermeus",
     "ats": "lever",
     "board": "hermeus"
+  },
+  {
+    "name": "Heron",
+    "ats": "ashby",
+    "board": "herondata",
+    "yc": true
   },
   {
     "name": "Hevo Data",
@@ -1193,9 +2403,15 @@
     "board": "highnote"
   },
   {
+    "name": "HighRadius",
+    "ats": "greenhouse",
+    "board": "highradius"
+  },
+  {
     "name": "Hightouch",
     "ats": "ashby",
-    "board": "hightouch"
+    "board": "hightouch",
+    "yc": true
   },
   {
     "name": "Honeycomb",
@@ -1213,14 +2429,66 @@
     "board": "horizon3ai"
   },
   {
+    "name": "Hotplate",
+    "ats": "ashby",
+    "board": "hotplate",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Houzz",
     "ats": "lever",
     "board": "houzz"
   },
   {
+    "name": "Hubble Network",
+    "ats": "greenhouse",
+    "board": "hubblenetwork",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "HUD",
+    "ats": "ashby",
+    "board": "hud",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Hudson River Trading",
+    "ats": "greenhouse",
+    "board": "wehrtyou"
+  },
+  {
+    "name": "Hugging Face",
+    "ats": "workable",
+    "board": "huggingface"
+  },
+  {
     "name": "Humaans",
     "ats": "ashby",
-    "board": "humaans"
+    "board": "humaans",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Human Archive",
+    "ats": "ashby",
+    "board": "humanarchive",
+    "yc": true
+  },
+  {
+    "name": "Human Interest",
+    "ats": "greenhouse",
+    "board": "humaninterest",
+    "yc": true
+  },
+  {
+    "name": "Humanly",
+    "ats": "ashby",
+    "board": "humanly",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Hume AI",
@@ -1236,7 +2504,15 @@
     "name": "Hyperbound",
     "ats": "ashby",
     "board": "hyperbound",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Hypercubic",
+    "ats": "ashby",
+    "board": "hypercubic",
+    "small": true,
+    "yc": true
   },
   {
     "name": "ICEYE",
@@ -1247,6 +2523,13 @@
     "name": "Ideogram",
     "ats": "ashby",
     "board": "ideogram"
+  },
+  {
+    "name": "idler",
+    "ats": "ashby",
+    "board": "idler",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Illumio",
@@ -1269,6 +2552,13 @@
     "board": "includedhealth"
   },
   {
+    "name": "Infinite",
+    "ats": "ashby",
+    "board": "infinite",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Infinitus",
     "ats": "ashby",
     "board": "infinitus"
@@ -1277,12 +2567,26 @@
     "name": "Infisical",
     "ats": "ashby",
     "board": "infisical",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Inflection AI",
     "ats": "greenhouse",
     "board": "inflectionai"
+  },
+  {
+    "name": "InfluxData",
+    "ats": "ashby",
+    "board": "influxdata",
+    "yc": true
+  },
+  {
+    "name": "Inkeep",
+    "ats": "ashby",
+    "board": "inkeep",
+    "small": true,
+    "yc": true
   },
   {
     "name": "InMobi",
@@ -1302,7 +2606,14 @@
   {
     "name": "Instacart",
     "ats": "greenhouse",
-    "board": "instacart"
+    "board": "instacart",
+    "yc": true
+  },
+  {
+    "name": "Instawork",
+    "ats": "greenhouse",
+    "board": "instawork",
+    "yc": true
   },
   {
     "name": "Intercom",
@@ -1310,9 +2621,22 @@
     "board": "intercom"
   },
   {
+    "name": "Interfere",
+    "ats": "ashby",
+    "board": "interfere",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Interview Kickstart",
     "ats": "ashby",
     "board": "interview-kickstart"
+  },
+  {
+    "name": "Inversion Space",
+    "ats": "greenhouse",
+    "board": "inversionspace",
+    "yc": true
   },
   {
     "name": "Invisible Technologies",
@@ -1320,9 +2644,21 @@
     "board": "invisibletech"
   },
   {
+    "name": "Invopop",
+    "ats": "ashby",
+    "board": "invopop",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Inworld AI",
     "ats": "ashby",
     "board": "inworld-ai"
+  },
+  {
+    "name": "Isar Aerospace",
+    "ats": "greenhouse",
+    "board": "isaraerospace"
   },
   {
     "name": "Island",
@@ -1335,9 +2671,25 @@
     "board": "iterable"
   },
   {
+    "name": "Iterative Health",
+    "ats": "greenhouse",
+    "board": "iterativehealth"
+  },
+  {
     "name": "Jam City",
     "ats": "lever",
     "board": "jamcity"
+  },
+  {
+    "name": "Jane Street",
+    "ats": "greenhouse",
+    "board": "janestreet"
+  },
+  {
+    "name": "Jeeves",
+    "ats": "lever",
+    "board": "tryjeeves",
+    "yc": true
   },
   {
     "name": "JetBrains",
@@ -1345,15 +2697,41 @@
     "board": "jetbrains"
   },
   {
+    "name": "Jiga",
+    "ats": "ashby",
+    "board": "jiga",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Jobvite",
     "ats": "lever",
     "board": "jobvite"
   },
   {
+    "name": "Juicebox",
+    "ats": "ashby",
+    "board": "juicebox",
+    "yc": true
+  },
+  {
     "name": "Julius AI",
     "ats": "ashby",
     "board": "julius",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Jump Trading",
+    "ats": "greenhouse",
+    "board": "jumptrading"
+  },
+  {
+    "name": "Junction",
+    "ats": "ashby",
+    "board": "junction",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Juro",
@@ -1366,9 +2744,38 @@
     "board": "justworks"
   },
   {
+    "name": "Kairos Power",
+    "ats": "greenhouse",
+    "board": "kairospower"
+  },
+  {
+    "name": "Kastle",
+    "ats": "ashby",
+    "board": "kastle",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Kayak",
     "ats": "ashby",
     "board": "kayak"
+  },
+  {
+    "name": "Khan Academy",
+    "ats": "greenhouse",
+    "board": "khanacademy"
+  },
+  {
+    "name": "Kickstarter",
+    "ats": "greenhouse",
+    "board": "kickstarter"
+  },
+  {
+    "name": "Kivo Health",
+    "ats": "ashby",
+    "board": "kivo-health",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Klaviyo",
@@ -1382,9 +2789,29 @@
     "small": true
   },
   {
+    "name": "Knowtex",
+    "ats": "ashby",
+    "board": "knowtex",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Kodex",
+    "ats": "ashby",
+    "board": "kodex",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "KOHO",
     "ats": "ashby",
     "board": "koho"
+  },
+  {
+    "name": "Kombo",
+    "ats": "ashby",
+    "board": "kombo",
+    "yc": true
   },
   {
     "name": "Komodo Health",
@@ -1395,6 +2822,11 @@
     "name": "Kong",
     "ats": "ashby",
     "board": "kong"
+  },
+  {
+    "name": "Krafton",
+    "ats": "greenhouse",
+    "board": "krafton"
   },
   {
     "name": "Kraken Technologies",
@@ -1427,6 +2859,20 @@
     "board": "lambda"
   },
   {
+    "name": "Lance",
+    "ats": "ashby",
+    "board": "lance",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "LanceDB",
+    "ats": "ashby",
+    "board": "lancedb",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "LangChain",
     "ats": "ashby",
     "board": "langchain"
@@ -1434,12 +2880,32 @@
   {
     "name": "Langdock",
     "ats": "ashby",
-    "board": "langdock"
+    "board": "langdock",
+    "yc": true
+  },
+  {
+    "name": "Lapel",
+    "ats": "ashby",
+    "board": "lapel",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Last Energy",
     "ats": "lever",
     "board": "last-energy"
+  },
+  {
+    "name": "Latent",
+    "ats": "ashby",
+    "board": "latent",
+    "yc": true
+  },
+  {
+    "name": "Lattice",
+    "ats": "greenhouse",
+    "board": "lattice",
+    "yc": true
   },
   {
     "name": "LaunchDarkly",
@@ -1450,6 +2916,30 @@
     "name": "Lean Technologies",
     "ats": "ashby",
     "board": "leantech"
+  },
+  {
+    "name": "Leap",
+    "ats": "ashby",
+    "board": "leap"
+  },
+  {
+    "name": "Legalist",
+    "ats": "greenhouse",
+    "board": "legalist",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Legora",
+    "ats": "ashby",
+    "board": "legora",
+    "yc": true
+  },
+  {
+    "name": "LemFi",
+    "ats": "ashby",
+    "board": "lemfi",
+    "yc": true
   },
   {
     "name": "Letta",
@@ -1471,12 +2961,20 @@
     "name": "Lightdash",
     "ats": "ashby",
     "board": "lightdash",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Lightmatter",
     "ats": "greenhouse",
     "board": "lightmatter"
+  },
+  {
+    "name": "Limrun",
+    "ats": "greenhouse",
+    "board": "limrun",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Linear",
@@ -1494,9 +2992,29 @@
     "board": "liquid-ai"
   },
   {
+    "name": "LiteLLM",
+    "ats": "ashby",
+    "board": "litellm",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Lithic",
     "ats": "greenhouse",
     "board": "lithic"
+  },
+  {
+    "name": "LiveFlow",
+    "ats": "ashby",
+    "board": "liveflow",
+    "yc": true
+  },
+  {
+    "name": "Living Carbon",
+    "ats": "lever",
+    "board": "livingcarbon",
+    "small": true,
+    "yc": true
   },
   {
     "name": "LlamaIndex",
@@ -1504,14 +3022,62 @@
     "board": "llamaindex"
   },
   {
+    "name": "Lob",
+    "ats": "greenhouse",
+    "board": "lob",
+    "yc": true
+  },
+  {
+    "name": "Locus Robotics",
+    "ats": "greenhouse",
+    "board": "locusrobotics"
+  },
+  {
     "name": "Lovable",
     "ats": "ashby",
     "board": "lovable"
   },
   {
+    "name": "Lucid Bots",
+    "ats": "ashby",
+    "board": "lucid-bots",
+    "yc": true
+  },
+  {
     "name": "Lucid Motors",
     "ats": "greenhouse",
     "board": "lucidmotors"
+  },
+  {
+    "name": "Lucis",
+    "ats": "ashby",
+    "board": "lucis",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Luminai",
+    "ats": "ashby",
+    "board": "luminai",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Luminal",
+    "ats": "ashby",
+    "board": "luminal",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Lunar",
+    "ats": "ashby",
+    "board": "lunar"
+  },
+  {
+    "name": "Lunar Energy",
+    "ats": "greenhouse",
+    "board": "lunarenergy"
   },
   {
     "name": "Lyft",
@@ -1524,9 +3090,23 @@
     "board": "lyrahealth"
   },
   {
+    "name": "Mach9",
+    "ats": "ashby",
+    "board": "mach9",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Machina Labs",
     "ats": "ashby",
     "board": "machina-labs"
+  },
+  {
+    "name": "Magic Patterns",
+    "ats": "ashby",
+    "board": "magicpatterns",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Make",
@@ -1544,6 +3124,19 @@
     "board": "markforged"
   },
   {
+    "name": "Mashgin",
+    "ats": "lever",
+    "board": "mashgin",
+    "yc": true
+  },
+  {
+    "name": "Mastra",
+    "ats": "ashby",
+    "board": "mastra",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Match Group",
     "ats": "lever",
     "board": "matchgroup"
@@ -1559,14 +3152,51 @@
     "board": "matter-labs"
   },
   {
+    "name": "Mattermost",
+    "ats": "greenhouse",
+    "board": "mattermost",
+    "yc": true
+  },
+  {
     "name": "Maven Clinic",
     "ats": "greenhouse",
     "board": "mavenclinic"
   },
   {
+    "name": "MaverickX",
+    "ats": "lever",
+    "board": "maverickx",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "May Mobility",
+    "ats": "greenhouse",
+    "board": "maymobility",
+    "yc": true
+  },
+  {
+    "name": "Maya",
+    "ats": "lever",
+    "board": "maya"
+  },
+  {
     "name": "Medely",
     "ats": "ashby",
     "board": "medely"
+  },
+  {
+    "name": "MedMe Health",
+    "ats": "recruitee",
+    "board": "medmehealth",
+    "yc": true
+  },
+  {
+    "name": "Mednet",
+    "ats": "ashby",
+    "board": "mednet",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Meesho",
@@ -1580,9 +3210,21 @@
     "small": true
   },
   {
+    "name": "Meow",
+    "ats": "ashby",
+    "board": "meow"
+  },
+  {
     "name": "Mercor",
     "ats": "ashby",
     "board": "mercor"
+  },
+  {
+    "name": "Mercura",
+    "ats": "ashby",
+    "board": "mercura",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Mercury",
@@ -1590,9 +3232,40 @@
     "board": "mercury"
   },
   {
+    "name": "Meru Health",
+    "ats": "greenhouse",
+    "board": "meruhealth",
+    "yc": true
+  },
+  {
     "name": "Metabase",
     "ats": "lever",
     "board": "metabase"
+  },
+  {
+    "name": "Meticulous",
+    "ats": "ashby",
+    "board": "meticulous",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Metriport",
+    "ats": "ashby",
+    "board": "metriport",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Middesk",
+    "ats": "ashby",
+    "board": "middesk",
+    "yc": true
+  },
+  {
+    "name": "Midi Health",
+    "ats": "greenhouse",
+    "board": "midihealth"
   },
   {
     "name": "Midjourney",
@@ -1608,12 +3281,25 @@
     "name": "Mintlify",
     "ats": "ashby",
     "board": "mintlify",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Mirakl",
+    "ats": "greenhouse",
+    "board": "mirakl"
   },
   {
     "name": "Miro",
     "ats": "ashby",
     "board": "miro"
+  },
+  {
+    "name": "Miso Labs",
+    "ats": "ashby",
+    "board": "misolabs",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Mission Lane",
@@ -1623,7 +3309,8 @@
   {
     "name": "Mixpanel",
     "ats": "greenhouse",
-    "board": "mixpanel"
+    "board": "mixpanel",
+    "yc": true
   },
   {
     "name": "Modal",
@@ -1633,17 +3320,37 @@
   {
     "name": "Modern Health",
     "ats": "greenhouse",
-    "board": "modernhealth"
+    "board": "modernhealth",
+    "yc": true
   },
   {
     "name": "Modern Treasury",
     "ats": "ashby",
-    "board": "moderntreasury"
+    "board": "moderntreasury",
+    "yc": true
   },
   {
     "name": "Mollie",
     "ats": "ashby",
     "board": "mollie"
+  },
+  {
+    "name": "Momentic",
+    "ats": "greenhouse",
+    "board": "momentic",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Momentus",
+    "ats": "greenhouse",
+    "board": "momentus",
+    "yc": true
+  },
+  {
+    "name": "Moneybox",
+    "ats": "ashby",
+    "board": "moneybox"
   },
   {
     "name": "MongoDB",
@@ -1677,6 +3384,11 @@
     "board": "mosaic"
   },
   {
+    "name": "Moss",
+    "ats": "ashby",
+    "board": "moss"
+  },
+  {
     "name": "MotherDuck",
     "ats": "ashby",
     "board": "motherduck",
@@ -1688,24 +3400,53 @@
     "board": "gomotive"
   },
   {
+    "name": "Multiply Labs",
+    "ats": "lever",
+    "board": "multiplylabs",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Multiverse",
     "ats": "ashby",
     "board": "multiverse"
   },
   {
+    "name": "Mundo AI",
+    "ats": "ashby",
+    "board": "mundo-ai",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Muon Space",
+    "ats": "greenhouse",
+    "board": "muonspace"
+  },
+  {
     "name": "Mutiny",
     "ats": "ashby",
-    "board": "mutiny"
+    "board": "mutiny",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Mux",
     "ats": "ashby",
-    "board": "mux"
+    "board": "mux",
+    "yc": true
   },
   {
     "name": "Mysten Labs",
     "ats": "ashby",
     "board": "mystenlabs"
+  },
+  {
+    "name": "Mytos",
+    "ats": "lever",
+    "board": "mytos",
+    "small": true,
+    "yc": true
   },
   {
     "name": "N26",
@@ -1716,6 +3457,12 @@
     "name": "n8n",
     "ats": "ashby",
     "board": "n8n"
+  },
+  {
+    "name": "Nabis",
+    "ats": "greenhouse",
+    "board": "nabis",
+    "yc": true
   },
   {
     "name": "Nabla",
@@ -1729,9 +3476,23 @@
     "small": true
   },
   {
+    "name": "Nango",
+    "ats": "ashby",
+    "board": "nango",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Narvar",
     "ats": "greenhouse",
     "board": "narvar"
+  },
+  {
+    "name": "Nash",
+    "ats": "ashby",
+    "board": "nash",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Natera",
@@ -1764,6 +3525,13 @@
     "board": "netlify"
   },
   {
+    "name": "Netomi",
+    "ats": "lever",
+    "board": "netomi",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Netskope",
     "ats": "greenhouse",
     "board": "netskope"
@@ -1774,14 +3542,38 @@
     "board": "newrelic"
   },
   {
+    "name": "Nextdoor",
+    "ats": "greenhouse",
+    "board": "nextdoor"
+  },
+  {
     "name": "Ninja Van",
     "ats": "lever",
     "board": "ninjavan"
   },
   {
+    "name": "Nira Energy",
+    "ats": "greenhouse",
+    "board": "niraenergy",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Nium",
     "ats": "lever",
     "board": "nium"
+  },
+  {
+    "name": "Northbeam",
+    "ats": "greenhouse",
+    "board": "northbeam"
+  },
+  {
+    "name": "Notabene",
+    "ats": "ashby",
+    "board": "notabene",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Notion",
@@ -1794,9 +3586,28 @@
     "board": "nousresearch"
   },
   {
+    "name": "Nova Credit",
+    "ats": "greenhouse",
+    "board": "novacredit",
+    "yc": true
+  },
+  {
     "name": "Novo",
     "ats": "ashby",
     "board": "novo"
+  },
+  {
+    "name": "Nowadays",
+    "ats": "ashby",
+    "board": "nowadays",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Nox Metals",
+    "ats": "ashby",
+    "board": "nox-metals",
+    "yc": true
   },
   {
     "name": "Nubank",
@@ -1807,6 +3618,12 @@
     "name": "Nudge Security",
     "ats": "ashby",
     "board": "nudgesecurity"
+  },
+  {
+    "name": "Numeral",
+    "ats": "ashby",
+    "board": "numeral",
+    "yc": true
   },
   {
     "name": "Numeric",
@@ -1825,6 +3642,11 @@
     "board": "nuro"
   },
   {
+    "name": "Nutrisense",
+    "ats": "recruitee",
+    "board": "nutrisense"
+  },
+  {
     "name": "OakNorth",
     "ats": "ashby",
     "board": "oaknorth"
@@ -1832,12 +3654,35 @@
   {
     "name": "Observe.AI",
     "ats": "greenhouse",
-    "board": "observeai"
+    "board": "observeai",
+    "yc": true
+  },
+  {
+    "name": "Obsidian Security",
+    "ats": "greenhouse",
+    "board": "obsidiansecurity"
+  },
+  {
+    "name": "Octave",
+    "ats": "greenhouse",
+    "board": "octave"
   },
   {
     "name": "Offchain Labs",
     "ats": "lever",
     "board": "offchainlabs"
+  },
+  {
+    "name": "OffDeal",
+    "ats": "ashby",
+    "board": "offdeal",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "OfferUp",
+    "ats": "greenhouse",
+    "board": "offerup"
   },
   {
     "name": "Ogury",
@@ -1850,9 +3695,26 @@
     "board": "okendo"
   },
   {
+    "name": "Oklo",
+    "ats": "greenhouse",
+    "board": "oklo",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Okta",
     "ats": "greenhouse",
     "board": "okta"
+  },
+  {
+    "name": "OKX",
+    "ats": "greenhouse",
+    "board": "okx"
+  },
+  {
+    "name": "Olo",
+    "ats": "lever",
+    "board": "olo"
   },
   {
     "name": "Omada Health",
@@ -1865,6 +3727,38 @@
     "board": "onemedical"
   },
   {
+    "name": "One Robot",
+    "ats": "ashby",
+    "board": "onerobot",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Onebrief",
+    "ats": "ashby",
+    "board": "onebrief",
+    "yc": true
+  },
+  {
+    "name": "OneChronos",
+    "ats": "ashby",
+    "board": "onechronos",
+    "yc": true
+  },
+  {
+    "name": "Oneleet",
+    "ats": "ashby",
+    "board": "oneleet",
+    "yc": true
+  },
+  {
+    "name": "OneSchema",
+    "ats": "ashby",
+    "board": "oneschema",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "OP Labs",
     "ats": "ashby",
     "board": "oplabs"
@@ -1875,6 +3769,13 @@
     "board": "openai"
   },
   {
+    "name": "Opencall",
+    "ats": "ashby",
+    "board": "opencall",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "OpenRouter",
     "ats": "ashby",
     "board": "openrouter"
@@ -1882,7 +3783,19 @@
   {
     "name": "OpenSea",
     "ats": "ashby",
-    "board": "opensea"
+    "board": "opensea",
+    "yc": true
+  },
+  {
+    "name": "OpenTable",
+    "ats": "greenhouse",
+    "board": "opentable"
+  },
+  {
+    "name": "Ophelia",
+    "ats": "greenhouse",
+    "board": "ophelia",
+    "yc": true
   },
   {
     "name": "Orb",
@@ -1899,6 +3812,13 @@
     "name": "Oscar Health",
     "ats": "greenhouse",
     "board": "oscar"
+  },
+  {
+    "name": "Osmosis",
+    "ats": "greenhouse",
+    "board": "osmosis",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Otter.ai",
@@ -1918,7 +3838,15 @@
   {
     "name": "Outschool",
     "ats": "ashby",
-    "board": "outschool"
+    "board": "outschool",
+    "yc": true
+  },
+  {
+    "name": "Overview",
+    "ats": "ashby",
+    "board": "overview",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Owkin",
@@ -1936,9 +3864,30 @@
     "board": "oyster"
   },
   {
+    "name": "Pacaso",
+    "ats": "greenhouse",
+    "board": "pacaso"
+  },
+  {
+    "name": "Pacific Fusion",
+    "ats": "greenhouse",
+    "board": "pacificfusion"
+  },
+  {
+    "name": "Pacvue",
+    "ats": "greenhouse",
+    "board": "pacvue"
+  },
+  {
     "name": "Paddle",
     "ats": "ashby",
     "board": "paddle"
+  },
+  {
+    "name": "Padlet",
+    "ats": "ashby",
+    "board": "padlet",
+    "yc": true
   },
   {
     "name": "Pagaya",
@@ -1948,7 +3897,14 @@
   {
     "name": "PagerDuty",
     "ats": "greenhouse",
-    "board": "pagerduty"
+    "board": "pagerduty",
+    "yc": true
+  },
+  {
+    "name": "Pair Team",
+    "ats": "greenhouse",
+    "board": "pairteam",
+    "yc": true
   },
   {
     "name": "Palantir",
@@ -1961,9 +3917,34 @@
     "board": "pandadoc"
   },
   {
+    "name": "Papa",
+    "ats": "greenhouse",
+    "board": "papa",
+    "yc": true
+  },
+  {
+    "name": "Paperless Parts",
+    "ats": "greenhouse",
+    "board": "paperlessparts"
+  },
+  {
     "name": "Paradox",
     "ats": "ashby",
     "board": "paradox"
+  },
+  {
+    "name": "Parallel Bio",
+    "ats": "ashby",
+    "board": "parallel-bio",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Parameter",
+    "ats": "ashby",
+    "board": "parameter",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Parity",
@@ -1972,9 +3953,21 @@
     "small": true
   },
   {
+    "name": "Pasito",
+    "ats": "ashby",
+    "board": "pasito",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Patch",
     "ats": "lever",
     "board": "patch"
+  },
+  {
+    "name": "Path Robotics",
+    "ats": "greenhouse",
+    "board": "pathrobotics"
   },
   {
     "name": "PathAI",
@@ -1987,6 +3980,23 @@
     "board": "patreon"
   },
   {
+    "name": "PatSnap",
+    "ats": "recruitee",
+    "board": "patsnap"
+  },
+  {
+    "name": "Pattern",
+    "ats": "lever",
+    "board": "pattern"
+  },
+  {
+    "name": "Pax Historia",
+    "ats": "ashby",
+    "board": "pax-historia",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Paxos",
     "ats": "ashby",
     "board": "paxos"
@@ -1995,6 +4005,11 @@
     "name": "Payoneer",
     "ats": "greenhouse",
     "board": "payoneer"
+  },
+  {
+    "name": "Paystand",
+    "ats": "greenhouse",
+    "board": "paystand"
   },
   {
     "name": "Paytm",
@@ -2007,9 +4022,32 @@
     "board": "peloton"
   },
   {
+    "name": "Pendo",
+    "ats": "greenhouse",
+    "board": "pendo"
+  },
+  {
     "name": "Pennylane",
     "ats": "ashby",
     "board": "pennylane"
+  },
+  {
+    "name": "People.ai",
+    "ats": "lever",
+    "board": "people-ai",
+    "yc": true
+  },
+  {
+    "name": "PermitFlow",
+    "ats": "ashby",
+    "board": "permitflow",
+    "yc": true
+  },
+  {
+    "name": "Permutive",
+    "ats": "ashby",
+    "board": "permutive",
+    "yc": true
   },
   {
     "name": "Perplexity",
@@ -2027,9 +4065,34 @@
     "board": "phantom"
   },
   {
+    "name": "Phoenix",
+    "ats": "ashby",
+    "board": "phoenix",
+    "yc": true
+  },
+  {
+    "name": "Phonely",
+    "ats": "ashby",
+    "board": "phonely",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Photoroom",
+    "ats": "ashby",
+    "board": "photoroom",
+    "yc": true
+  },
+  {
     "name": "Physical Intelligence",
     "ats": "ashby",
     "board": "physicalintelligence"
+  },
+  {
+    "name": "PicnicAI",
+    "ats": "greenhouse",
+    "board": "picnicai",
+    "yc": true
   },
   {
     "name": "Pigment",
@@ -2050,6 +4113,25 @@
     "name": "Pinecone",
     "ats": "ashby",
     "board": "pinecone"
+  },
+  {
+    "name": "Pinterest",
+    "ats": "greenhouse",
+    "board": "pinterest"
+  },
+  {
+    "name": "Pirros",
+    "ats": "ashby",
+    "board": "pirros",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Pivot Robotics",
+    "ats": "ashby",
+    "board": "pivotrobotics",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Plaid",
@@ -2084,9 +4166,21 @@
     "board": "pleo"
   },
   {
+    "name": "Pliant",
+    "ats": "ashby",
+    "board": "pliant"
+  },
+  {
     "name": "Plotly",
     "ats": "ashby",
     "board": "plotly"
+  },
+  {
+    "name": "Pocket",
+    "ats": "ashby",
+    "board": "pocket",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Pocket FM",
@@ -2094,10 +4188,24 @@
     "board": "pocketfm"
   },
   {
+    "name": "PointOne",
+    "ats": "ashby",
+    "board": "pointone",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Polar",
     "ats": "ashby",
     "board": "polar",
     "small": true
+  },
+  {
+    "name": "Polymath",
+    "ats": "ashby",
+    "board": "polymath",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Pomelo Care",
@@ -2110,25 +4218,59 @@
     "board": "poolside"
   },
   {
+    "name": "Popl",
+    "ats": "ashby",
+    "board": "popl",
+    "yc": true
+  },
+  {
     "name": "Poshmark",
     "ats": "ashby",
     "board": "poshmark"
   },
   {
+    "name": "PostEra",
+    "ats": "lever",
+    "board": "postera",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "PostHog",
     "ats": "ashby",
-    "board": "posthog"
+    "board": "posthog",
+    "yc": true
   },
   {
     "name": "Postscript",
     "ats": "greenhouse",
-    "board": "postscript"
+    "board": "postscript",
+    "yc": true
   },
   {
     "name": "Prefect",
     "ats": "ashby",
     "board": "prefect",
     "small": true
+  },
+  {
+    "name": "Prelim",
+    "ats": "ashby",
+    "board": "prelim",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Preload",
+    "ats": "greenhouse",
+    "board": "preload",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Primer",
+    "ats": "ashby",
+    "board": "primer"
   },
   {
     "name": "PrizePicks",
@@ -2141,14 +4283,39 @@
     "board": "procurify"
   },
   {
+    "name": "Prodigal",
+    "ats": "greenhouse",
+    "board": "prodigal",
+    "yc": true
+  },
+  {
     "name": "Project44",
     "ats": "greenhouse",
     "board": "project44"
   },
   {
+    "name": "Prolific",
+    "ats": "greenhouse",
+    "board": "prolific",
+    "yc": true
+  },
+  {
+    "name": "Promise",
+    "ats": "ashby",
+    "board": "promise",
+    "yc": true
+  },
+  {
     "name": "Protolabs",
     "ats": "lever",
     "board": "protolabs"
+  },
+  {
+    "name": "Provision",
+    "ats": "ashby",
+    "board": "provision",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Public",
@@ -2161,9 +4328,42 @@
     "board": "qonto"
   },
   {
+    "name": "Quaise Energy",
+    "ats": "greenhouse",
+    "board": "quaise"
+  },
+  {
+    "name": "Qualtrics",
+    "ats": "greenhouse",
+    "board": "qualtrics"
+  },
+  {
+    "name": "Quartzy",
+    "ats": "lever",
+    "board": "quartzy",
+    "yc": true
+  },
+  {
     "name": "Questrade",
     "ats": "greenhouse",
     "board": "questrade"
+  },
+  {
+    "name": "Quicknode",
+    "ats": "ashby",
+    "board": "quicknode",
+    "yc": true
+  },
+  {
+    "name": "Quilt",
+    "ats": "greenhouse",
+    "board": "quilt"
+  },
+  {
+    "name": "Quindar",
+    "ats": "ashby",
+    "board": "quindar",
+    "yc": true
   },
   {
     "name": "QuintoAndar",
@@ -2176,14 +4376,42 @@
     "board": "quora"
   },
   {
+    "name": "Qventus",
+    "ats": "greenhouse",
+    "board": "qventus",
+    "yc": true
+  },
+  {
     "name": "Rad AI",
     "ats": "ashby",
     "board": "radai"
   },
   {
+    "name": "Radiant",
+    "ats": "ashby",
+    "board": "radiant"
+  },
+  {
     "name": "Railway",
     "ats": "ashby",
     "board": "railway"
+  },
+  {
+    "name": "Rain",
+    "ats": "ashby",
+    "board": "rain"
+  },
+  {
+    "name": "Raindrop",
+    "ats": "ashby",
+    "board": "raindrop",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Raisin",
+    "ats": "greenhouse",
+    "board": "raisin"
   },
   {
     "name": "Ramp",
@@ -2196,9 +4424,48 @@
     "board": "rapidai"
   },
   {
+    "name": "Reality Defender",
+    "ats": "ashby",
+    "board": "realitydefender",
+    "yc": true
+  },
+  {
+    "name": "Rebag",
+    "ats": "greenhouse",
+    "board": "rebag"
+  },
+  {
+    "name": "Rebuy",
+    "ats": "recruitee",
+    "board": "rebuy"
+  },
+  {
+    "name": "Recall.ai",
+    "ats": "ashby",
+    "board": "recall",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Recidiviz",
+    "ats": "greenhouse",
+    "board": "recidiviz",
+    "yc": true
+  },
+  {
+    "name": "Recorded Future",
+    "ats": "greenhouse",
+    "board": "recordedfuture"
+  },
+  {
     "name": "Recursion",
     "ats": "greenhouse",
     "board": "recursionpharmaceuticals"
+  },
+  {
+    "name": "Reddit",
+    "ats": "greenhouse",
+    "board": "reddit"
   },
   {
     "name": "Redis",
@@ -2209,7 +4476,8 @@
     "name": "Reducto",
     "ats": "ashby",
     "board": "reducto",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Redwood Materials",
@@ -2227,6 +4495,13 @@
     "board": "reka"
   },
   {
+    "name": "Relace",
+    "ats": "ashby",
+    "board": "relace",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Relativity Space",
     "ats": "greenhouse",
     "board": "relativity"
@@ -2238,24 +4513,53 @@
     "small": true
   },
   {
+    "name": "Relling",
+    "ats": "ashby",
+    "board": "relling",
+    "yc": true
+  },
+  {
+    "name": "Remora",
+    "ats": "greenhouse",
+    "board": "remoracarbon",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Render",
     "ats": "ashby",
     "board": "render"
   },
   {
+    "name": "Rent the Runway",
+    "ats": "greenhouse",
+    "board": "renttherunway"
+  },
+  {
     "name": "Replit",
     "ats": "ashby",
-    "board": "replit"
+    "board": "replit",
+    "yc": true
   },
   {
     "name": "Replo",
     "ats": "ashby",
-    "board": "replo"
+    "board": "replo",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Rescale",
+    "ats": "ashby",
+    "board": "rescale",
+    "yc": true
   },
   {
     "name": "Resend",
     "ats": "ashby",
-    "board": "resend"
+    "board": "resend",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Resolve AI",
@@ -2264,9 +4568,47 @@
     "small": true
   },
   {
+    "name": "Retell AI",
+    "ats": "ashby",
+    "board": "retell-ai",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Rev",
+    "ats": "ashby",
+    "board": "rev"
+  },
+  {
+    "name": "RevenueCat",
+    "ats": "ashby",
+    "board": "revenuecat",
+    "yc": true
+  },
+  {
+    "name": "Revion",
+    "ats": "ashby",
+    "board": "revion",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Revise Robotics",
+    "ats": "ashby",
+    "board": "reviserobotics",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Rho",
     "ats": "ashby",
     "board": "rho"
+  },
+  {
+    "name": "Rigetti Computing",
+    "ats": "lever",
+    "board": "rigetti",
+    "yc": true
   },
   {
     "name": "Rillet",
@@ -2285,6 +4627,16 @@
     "board": "ripple"
   },
   {
+    "name": "Rithum",
+    "ats": "greenhouse",
+    "board": "rithum"
+  },
+  {
+    "name": "River",
+    "ats": "ashby",
+    "board": "river"
+  },
+  {
     "name": "Ro",
     "ats": "lever",
     "board": "ro"
@@ -2300,6 +4652,12 @@
     "board": "roblox"
   },
   {
+    "name": "Roboflow",
+    "ats": "ashby",
+    "board": "roboflow",
+    "yc": true
+  },
+  {
     "name": "Rocket Lab",
     "ats": "greenhouse",
     "board": "rocketlab"
@@ -2311,9 +4669,26 @@
     "small": true
   },
   {
+    "name": "Roofr",
+    "ats": "greenhouse",
+    "board": "roofr",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Roofstock",
+    "ats": "greenhouse",
+    "board": "roofstock"
+  },
+  {
     "name": "Route",
     "ats": "greenhouse",
     "board": "route"
+  },
+  {
+    "name": "Rover",
+    "ats": "lever",
+    "board": "rover"
   },
   {
     "name": "Rula",
@@ -2326,9 +4701,45 @@
     "board": "runpod"
   },
   {
+    "name": "SafeBreach",
+    "ats": "greenhouse",
+    "board": "safebreach"
+  },
+  {
+    "name": "SafetyKit",
+    "ats": "ashby",
+    "board": "safetykit",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Salesloft",
     "ats": "greenhouse",
     "board": "salesloft"
+  },
+  {
+    "name": "SalesPatriot",
+    "ats": "ashby",
+    "board": "salespatriot",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Salient",
+    "ats": "ashby",
+    "board": "salient",
+    "yc": true
+  },
+  {
+    "name": "Salsify",
+    "ats": "greenhouse",
+    "board": "salsify"
+  },
+  {
+    "name": "Salt Security",
+    "ats": "greenhouse",
+    "board": "saltsecurity",
+    "yc": true
   },
   {
     "name": "SambaNova",
@@ -2363,12 +4774,18 @@
   {
     "name": "Scale AI",
     "ats": "greenhouse",
-    "board": "scaleai"
+    "board": "scaleai",
+    "yc": true
   },
   {
     "name": "Scopely",
     "ats": "greenhouse",
     "board": "scopely"
+  },
+  {
+    "name": "SeatGeek",
+    "ats": "greenhouse",
+    "board": "seatgeek"
   },
   {
     "name": "Secureframe",
@@ -2381,9 +4798,25 @@
     "board": "semgrep"
   },
   {
+    "name": "Sendbird",
+    "ats": "greenhouse",
+    "board": "sendbird",
+    "yc": true
+  },
+  {
     "name": "Sentry",
     "ats": "ashby",
     "board": "sentry"
+  },
+  {
+    "name": "Sesame",
+    "ats": "ashby",
+    "board": "sesame"
+  },
+  {
+    "name": "Sezzle",
+    "ats": "greenhouse",
+    "board": "sezzle"
   },
   {
     "name": "SF Compute",
@@ -2391,9 +4824,40 @@
     "board": "sfcompute"
   },
   {
+    "name": "Shadeform",
+    "ats": "ashby",
+    "board": "shadeform",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Shepherd",
+    "ats": "ashby",
+    "board": "shepherd",
+    "yc": true
+  },
+  {
+    "name": "ShipMonk",
+    "ats": "greenhouse",
+    "board": "shipmonk"
+  },
+  {
     "name": "Sierra",
     "ats": "ashby",
     "board": "sierra"
+  },
+  {
+    "name": "Sieve",
+    "ats": "ashby",
+    "board": "sieve",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Sift",
+    "ats": "ashby",
+    "board": "sift",
+    "yc": true
   },
   {
     "name": "Sigma Computing",
@@ -2409,12 +4873,32 @@
     "name": "SigNoz",
     "ats": "ashby",
     "board": "signoz",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Simetrik",
+    "ats": "ashby",
+    "board": "simetrik",
+    "yc": true
+  },
+  {
+    "name": "Simple AI",
+    "ats": "ashby",
+    "board": "simple-ai",
+    "small": true,
+    "yc": true
   },
   {
     "name": "SimpliSafe",
     "ats": "greenhouse",
     "board": "simplisafe"
+  },
+  {
+    "name": "SingleStore",
+    "ats": "greenhouse",
+    "board": "singlestore",
+    "yc": true
   },
   {
     "name": "Siro",
@@ -2433,6 +4917,13 @@
     "board": "skydio"
   },
   {
+    "name": "Skyways",
+    "ats": "lever",
+    "board": "skyways",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Sleeper",
     "ats": "ashby",
     "board": "sleeper"
@@ -2449,9 +4940,48 @@
     "small": true
   },
   {
+    "name": "SmartAsset",
+    "ats": "greenhouse",
+    "board": "smartasset",
+    "yc": true
+  },
+  {
+    "name": "Smartcuts",
+    "ats": "lever",
+    "board": "smartcuts",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Smartsheet",
     "ats": "greenhouse",
     "board": "smartsheet"
+  },
+  {
+    "name": "Snackpass",
+    "ats": "ashby",
+    "board": "snackpass",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Snapdocs",
+    "ats": "ashby",
+    "board": "snapdocs",
+    "yc": true
+  },
+  {
+    "name": "SnapMagic",
+    "ats": "ashby",
+    "board": "snapmagic",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Snappr",
+    "ats": "lever",
+    "board": "snappr",
+    "yc": true
   },
   {
     "name": "Snorkel AI",
@@ -2484,14 +5014,48 @@
     "board": "sofi"
   },
   {
+    "name": "Sola",
+    "ats": "ashby",
+    "board": "sola",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Solidroad",
+    "ats": "ashby",
+    "board": "solidroad",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Solve Intelligence",
+    "ats": "ashby",
+    "board": "solveintelligence",
+    "yc": true
+  },
+  {
     "name": "SonderMind",
     "ats": "ashby",
     "board": "sondermind"
   },
   {
+    "name": "SOUNDBOKS",
+    "ats": "recruitee",
+    "board": "soundboks",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "SpaceX",
     "ats": "greenhouse",
     "board": "spacex"
+  },
+  {
+    "name": "Spade",
+    "ats": "ashby",
+    "board": "spade",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Span",
@@ -2510,15 +5074,53 @@
     "board": "speechmatics"
   },
   {
+    "name": "Spellbrush",
+    "ats": "ashby",
+    "board": "spellbrush",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Sphere",
+    "ats": "ashby",
+    "board": "sphere",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Spire Global",
+    "ats": "greenhouse",
+    "board": "spire"
+  },
+  {
     "name": "SpotDraft",
     "ats": "ashby",
     "board": "spotdraft",
     "small": true
   },
   {
+    "name": "Springboard",
+    "ats": "greenhouse",
+    "board": "springboard"
+  },
+  {
+    "name": "SpruceID",
+    "ats": "ashby",
+    "board": "spruceid",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Spryker",
     "ats": "greenhouse",
     "board": "spryker"
+  },
+  {
+    "name": "Spur",
+    "ats": "ashby",
+    "board": "spur",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Squarespace",
@@ -2531,9 +5133,20 @@
     "board": "stabilityai"
   },
   {
+    "name": "Stable",
+    "ats": "ashby",
+    "board": "stable",
+    "yc": true
+  },
+  {
     "name": "StackBlitz",
     "ats": "greenhouse",
     "board": "stackblitz"
+  },
+  {
+    "name": "Staffbase",
+    "ats": "greenhouse",
+    "board": "staffbase"
   },
   {
     "name": "Standard Bots",
@@ -2546,6 +5159,17 @@
     "board": "step"
   },
   {
+    "name": "Stepful",
+    "ats": "ashby",
+    "board": "stepful",
+    "yc": true
+  },
+  {
+    "name": "Sterling",
+    "ats": "greenhouse",
+    "board": "sterling"
+  },
+  {
     "name": "Stigg",
     "ats": "ashby",
     "board": "stigg",
@@ -2555,6 +5179,11 @@
     "name": "StockX",
     "ats": "greenhouse",
     "board": "stockx"
+  },
+  {
+    "name": "Stone",
+    "ats": "greenhouse",
+    "board": "stone"
   },
   {
     "name": "Storyblok",
@@ -2570,12 +5199,27 @@
   {
     "name": "Stripe",
     "ats": "greenhouse",
-    "board": "stripe"
+    "board": "stripe",
+    "yc": true
+  },
+  {
+    "name": "Submittable",
+    "ats": "greenhouse",
+    "board": "submittable",
+    "yc": true
   },
   {
     "name": "Substack",
     "ats": "ashby",
-    "board": "substack"
+    "board": "substack",
+    "yc": true
+  },
+  {
+    "name": "Substrate",
+    "ats": "ashby",
+    "board": "substrate",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Suki",
@@ -2593,6 +5237,11 @@
     "board": "sumologic"
   },
   {
+    "name": "SumUp",
+    "ats": "greenhouse",
+    "board": "sumup"
+  },
+  {
     "name": "Suno",
     "ats": "ashby",
     "board": "suno"
@@ -2600,7 +5249,8 @@
   {
     "name": "Supabase",
     "ats": "ashby",
-    "board": "supabase"
+    "board": "supabase",
+    "yc": true
   },
   {
     "name": "Supercell",
@@ -2613,9 +5263,39 @@
     "board": "superpower"
   },
   {
+    "name": "Superside",
+    "ats": "lever",
+    "board": "superside",
+    "yc": true
+  },
+  {
     "name": "SurveyMonkey",
     "ats": "ashby",
     "board": "surveymonkey"
+  },
+  {
+    "name": "Svix",
+    "ats": "ashby",
+    "board": "svix",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Swan",
+    "ats": "ashby",
+    "board": "swan"
+  },
+  {
+    "name": "Swayable",
+    "ats": "greenhouse",
+    "board": "swayable",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Sweetgreen",
+    "ats": "greenhouse",
+    "board": "sweetgreen"
   },
   {
     "name": "Swile",
@@ -2626,6 +5306,23 @@
     "name": "Sword Health",
     "ats": "greenhouse",
     "board": "swordhealth"
+  },
+  {
+    "name": "Sygaldry Technologies",
+    "ats": "ashby",
+    "board": "sygaldry-technologies",
+    "yc": true
+  },
+  {
+    "name": "Synack",
+    "ats": "greenhouse",
+    "board": "synack"
+  },
+  {
+    "name": "Synapticure",
+    "ats": "lever",
+    "board": "synapticure",
+    "yc": true
   },
   {
     "name": "Synthesia",
@@ -2643,9 +5340,22 @@
     "board": "taboola"
   },
   {
+    "name": "Tailor",
+    "ats": "ashby",
+    "board": "tailor",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Tailscale",
     "ats": "greenhouse",
     "board": "tailscale"
+  },
+  {
+    "name": "Taktile",
+    "ats": "ashby",
+    "board": "taktile",
+    "yc": true
   },
   {
     "name": "Talkiatry",
@@ -2658,6 +5368,11 @@
     "board": "talkspace"
   },
   {
+    "name": "Tamara",
+    "ats": "greenhouse",
+    "board": "tamara"
+  },
+  {
     "name": "Tandem Health",
     "ats": "ashby",
     "board": "tandem-health"
@@ -2668,6 +5383,11 @@
     "board": "tanium"
   },
   {
+    "name": "TaskRabbit",
+    "ats": "greenhouse",
+    "board": "taskrabbit"
+  },
+  {
     "name": "Tavily",
     "ats": "greenhouse",
     "board": "tavily"
@@ -2676,7 +5396,31 @@
     "name": "Tavus",
     "ats": "ashby",
     "board": "tavus",
-    "small": true
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "TaxBit",
+    "ats": "greenhouse",
+    "board": "taxbit"
+  },
+  {
+    "name": "Teikametrics",
+    "ats": "greenhouse",
+    "board": "teikametrics"
+  },
+  {
+    "name": "Teleport",
+    "ats": "ashby",
+    "board": "goteleport",
+    "yc": true
+  },
+  {
+    "name": "telli",
+    "ats": "ashby",
+    "board": "telli",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Temporal",
@@ -2695,6 +5439,13 @@
     "board": "tenstorrent"
   },
   {
+    "name": "Terminal",
+    "ats": "ashby",
+    "board": "terminal",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "The Bot Company",
     "ats": "ashby",
     "board": "thebotcompany"
@@ -2705,14 +5456,51 @@
     "board": "the-exploration-company"
   },
   {
+    "name": "Thera",
+    "ats": "ashby",
+    "board": "thera",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Thndr",
+    "ats": "ashby",
+    "board": "thndr",
+    "yc": true
+  },
+  {
     "name": "Thumbtack",
     "ats": "ashby",
     "board": "thumbtack"
   },
   {
+    "name": "Thunder Compute",
+    "ats": "ashby",
+    "board": "thundercompute",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Thunes",
+    "ats": "greenhouse",
+    "board": "thunes"
+  },
+  {
+    "name": "Thunkable",
+    "ats": "lever",
+    "board": "thunkable",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Tia",
     "ats": "greenhouse",
     "board": "tia"
+  },
+  {
+    "name": "Tide",
+    "ats": "greenhouse",
+    "board": "tide"
   },
   {
     "name": "Tines",
@@ -2721,10 +5509,24 @@
     "small": true
   },
   {
+    "name": "Tinfoil",
+    "ats": "greenhouse",
+    "board": "tinfoil",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Tinybird",
     "ats": "lever",
     "board": "tinybird",
     "small": true
+  },
+  {
+    "name": "Titan",
+    "ats": "ashby",
+    "board": "titan",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Tldraw",
@@ -2743,6 +5545,12 @@
     "board": "togetherai"
   },
   {
+    "name": "Toku",
+    "ats": "ashby",
+    "board": "toku",
+    "yc": true
+  },
+  {
     "name": "Tonal",
     "ats": "ashby",
     "board": "tonal"
@@ -2754,9 +5562,27 @@
     "small": true
   },
   {
+    "name": "Topline Pro",
+    "ats": "ashby",
+    "board": "topline-pro",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Toptal",
     "ats": "lever",
     "board": "toptal"
+  },
+  {
+    "name": "Torq",
+    "ats": "greenhouse",
+    "board": "torq"
+  },
+  {
+    "name": "Tovala",
+    "ats": "lever",
+    "board": "tovala",
+    "yc": true
   },
   {
     "name": "Trading 212",
@@ -2772,12 +5598,48 @@
   {
     "name": "Treasury Prime",
     "ats": "greenhouse",
-    "board": "treasuryprime"
+    "board": "treasuryprime",
+    "yc": true
+  },
+  {
+    "name": "Tremendous",
+    "ats": "ashby",
+    "board": "tremendous",
+    "yc": true
   },
   {
     "name": "Trigger.dev",
     "ats": "ashby",
     "board": "triggerdev"
+  },
+  {
+    "name": "Triomics",
+    "ats": "ashby",
+    "board": "triomics",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Tripadvisor",
+    "ats": "greenhouse",
+    "board": "tripadvisor"
+  },
+  {
+    "name": "Triple Whale",
+    "ats": "greenhouse",
+    "board": "triplewhale"
+  },
+  {
+    "name": "TRM Labs",
+    "ats": "ashby",
+    "board": "trm-labs",
+    "yc": true
+  },
+  {
+    "name": "True Link",
+    "ats": "ashby",
+    "board": "truelinkfinancial",
+    "yc": true
   },
   {
     "name": "Trustly",
@@ -2790,9 +5652,28 @@
     "board": "trustpilot"
   },
   {
+    "name": "Tuesday Labs",
+    "ats": "ashby",
+    "board": "tuesday-labs",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Turing",
     "ats": "greenhouse",
     "board": "turing"
+  },
+  {
+    "name": "Turion Space",
+    "ats": "ashby",
+    "board": "turion-space",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Twelve",
+    "ats": "ashby",
+    "board": "twelve"
   },
   {
     "name": "Twenty",
@@ -2816,6 +5697,21 @@
     "board": "twistbioscience"
   },
   {
+    "name": "Twitch",
+    "ats": "greenhouse",
+    "board": "twitch"
+  },
+  {
+    "name": "Two Chairs",
+    "ats": "greenhouse",
+    "board": "twochairs"
+  },
+  {
+    "name": "Typeform",
+    "ats": "greenhouse",
+    "board": "typeform"
+  },
+  {
     "name": "Udio",
     "ats": "greenhouse",
     "board": "udio"
@@ -2829,6 +5725,11 @@
     "name": "Underdog",
     "ats": "greenhouse",
     "board": "underdog"
+  },
+  {
+    "name": "Unifonic",
+    "ats": "recruitee",
+    "board": "unifonic"
   },
   {
     "name": "Unify",
@@ -2852,9 +5753,30 @@
     "small": true
   },
   {
+    "name": "Upbound",
+    "ats": "greenhouse",
+    "board": "upbound"
+  },
+  {
+    "name": "UpCodes",
+    "ats": "ashby",
+    "board": "upcodes",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Upflow",
     "ats": "ashby",
-    "board": "upflow"
+    "board": "upflow",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Uplane",
+    "ats": "ashby",
+    "board": "uplane",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Upstart",
@@ -2872,20 +5794,55 @@
     "board": "upwork"
   },
   {
+    "name": "Ursa Major",
+    "ats": "greenhouse",
+    "board": "ursamajor"
+  },
+  {
+    "name": "UserGems",
+    "ats": "greenhouse",
+    "board": "usergems",
+    "yc": true
+  },
+  {
+    "name": "Valar Atomics",
+    "ats": "greenhouse",
+    "board": "valaratomics"
+  },
+  {
     "name": "Vanta",
     "ats": "ashby",
-    "board": "vanta"
+    "board": "vanta",
+    "yc": true
+  },
+  {
+    "name": "Vantage",
+    "ats": "ashby",
+    "board": "vantage"
   },
   {
     "name": "Vapi",
     "ats": "ashby",
     "board": "vapi",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Varda Space",
     "ats": "greenhouse",
     "board": "vardaspace"
+  },
+  {
+    "name": "Variance",
+    "ats": "ashby",
+    "board": "variance",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Vast",
+    "ats": "greenhouse",
+    "board": "vast"
   },
   {
     "name": "Vast.ai",
@@ -2903,9 +5860,34 @@
     "board": "vercel"
   },
   {
+    "name": "VergeSense",
+    "ats": "lever",
+    "board": "vergesense",
+    "yc": true
+  },
+  {
+    "name": "Veriff",
+    "ats": "greenhouse",
+    "board": "veriff",
+    "yc": true
+  },
+  {
+    "name": "Veritus",
+    "ats": "ashby",
+    "board": "veritus",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Versapay",
     "ats": "lever",
     "board": "versapay"
+  },
+  {
+    "name": "Verse Medical",
+    "ats": "ashby",
+    "board": "versemedical",
+    "yc": true
   },
   {
     "name": "Vestiaire Collective",
@@ -2913,14 +5895,33 @@
     "board": "vestiairecollective"
   },
   {
+    "name": "Vetcove",
+    "ats": "ashby",
+    "board": "vetcove",
+    "yc": true
+  },
+  {
     "name": "Virta Health",
     "ats": "ashby",
     "board": "virtahealth"
   },
   {
+    "name": "Vitalize",
+    "ats": "ashby",
+    "board": "vitalize",
+    "small": true,
+    "yc": true
+  },
+  {
     "name": "Vitally",
     "ats": "ashby",
     "board": "vitally"
+  },
+  {
+    "name": "voize",
+    "ats": "ashby",
+    "board": "voize",
+    "yc": true
   },
   {
     "name": "Voltus",
@@ -2933,10 +5934,30 @@
     "board": "voodoo"
   },
   {
+    "name": "Vooma",
+    "ats": "ashby",
+    "board": "vooma",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Vori",
+    "ats": "ashby",
+    "board": "vori",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "VTEX",
+    "ats": "greenhouse",
+    "board": "vtex"
+  },
+  {
     "name": "Warp",
     "ats": "ashby",
     "board": "warp",
-    "small": true
+    "small": true,
+    "yc": true
   },
   {
     "name": "Watershed",
@@ -2976,7 +5997,8 @@
   {
     "name": "Webflow",
     "ats": "ashby",
-    "board": "webflow"
+    "board": "webflow",
+    "yc": true
   },
   {
     "name": "Whoop",
@@ -2989,6 +6011,17 @@
     "board": "wizinc"
   },
   {
+    "name": "Wolt",
+    "ats": "greenhouse",
+    "board": "wolt"
+  },
+  {
+    "name": "Wonderly",
+    "ats": "ashby",
+    "board": "wonderly",
+    "yc": true
+  },
+  {
     "name": "Workato",
     "ats": "greenhouse",
     "board": "workato"
@@ -2997,6 +6030,16 @@
     "name": "Workhuman",
     "ats": "ashby",
     "board": "workhuman"
+  },
+  {
+    "name": "Workit Health",
+    "ats": "greenhouse",
+    "board": "workithealth"
+  },
+  {
+    "name": "Workleap",
+    "ats": "greenhouse",
+    "board": "workleap"
   },
   {
     "name": "WorkOS",
@@ -3019,6 +6062,17 @@
     "board": "xendit"
   },
   {
+    "name": "Xometry",
+    "ats": "greenhouse",
+    "board": "xometry"
+  },
+  {
+    "name": "Y Combinator",
+    "ats": "ashby",
+    "board": "ycombinator",
+    "yc": true
+  },
+  {
     "name": "Yotpo",
     "ats": "greenhouse",
     "board": "yotpo"
@@ -3031,7 +6085,22 @@
   {
     "name": "Zapier",
     "ats": "ashby",
-    "board": "zapier"
+    "board": "zapier",
+    "yc": true
+  },
+  {
+    "name": "Zeit AI",
+    "ats": "ashby",
+    "board": "zeit-ai",
+    "small": true,
+    "yc": true
+  },
+  {
+    "name": "Zensors",
+    "ats": "ashby",
+    "board": "zensors",
+    "small": true,
+    "yc": true
   },
   {
     "name": "Zeta",
@@ -3046,12 +6115,19 @@
   {
     "name": "Zip",
     "ats": "ashby",
-    "board": "zip"
+    "board": "zip",
+    "yc": true
   },
   {
     "name": "Zipline",
     "ats": "greenhouse",
     "board": "flyzipline"
+  },
+  {
+    "name": "Zippi",
+    "ats": "lever",
+    "board": "zippi",
+    "yc": true
   },
   {
     "name": "ZipRecruiter",
@@ -3077,5 +6153,10 @@
     "name": "Zscaler",
     "ats": "greenhouse",
     "board": "zscaler"
+  },
+  {
+    "name": "Zuora",
+    "ats": "greenhouse",
+    "board": "zuora"
   }
 ]

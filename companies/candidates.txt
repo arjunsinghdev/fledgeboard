@@ -1,5 +1,8 @@
-# One company per line: "Name" or "Name | board-slug, other-slug".
-# `freshroles discover` finds which ATS hosts each one and writes companies.json.
+# One company per line: "Name", "Name | board-slug, other-slug" or "Name | workable:slug".
+# `fledgeboard discover -merge` finds which ATS hosts each new one and adds it to companies.json.
+# Greenhouse, Lever and Ashby are asked about every slug. Workable and Recruitee are only
+# asked about a slug that names them: Workable throttles clients that guess board names, and
+# a guessed Recruitee name mostly belongs to another company.
 # AI
 OpenAI
 Anthropic
@@ -7,7 +10,7 @@ Scale AI | scaleai
 Cohere
 Mistral AI | mistral
 Perplexity | perplexity, perplexityai
-Hugging Face | huggingface
+Hugging Face | workable:huggingface, huggingface
 Runway | runwayml
 ElevenLabs | elevenlabs
 Character.AI | character, characterai
@@ -695,7 +698,7 @@ Pachama
 Patch | patch
 Charm Industrial | charmindustrial
 Heirloom | heirloom, heirloomcarbon
-Climeworks
+Climeworks | recruitee:climeworks
 Span | span, spanio
 Rewiring America | rewiringamerica
 Octopus Energy | octopusenergy
@@ -1409,7 +1412,7 @@ Northbeam
 Rockerbox
 Haus
 Okendo
-Rebuy
+Rebuy | recruitee:rebuy
 Nosto
 Algolia
 Constructor
@@ -1525,7 +1528,7 @@ Eko Health
 AliveCor
 Biofourmis
 Levels
-Nutrisense
+Nutrisense | recruitee:nutrisense
 Function Health
 Superpower
 Everlywell
@@ -1975,7 +1978,7 @@ HyperPay
 Rain
 BitOasis
 Mozn
-Unifonic
+Unifonic | recruitee:unifonic
 Sary
 Jahez
 Ninja
@@ -2023,7 +2026,7 @@ Ascenda
 Carro
 Glints
 Employment Hero
-PatSnap
+PatSnap | recruitee:patsnap
 Trax
 Doctor Anywhere
 Homage

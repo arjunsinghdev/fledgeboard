@@ -1,26 +1,35 @@
-// Freshroles: loads one JSON file of jobs and filters it in the browser.
+// Fledgeboard: loads the day's jobs in pieces and filters them in the browser.
 // Every filter lives in the URL hash, so any search can be shared.
 (function () {
   "use strict";
 
-  var CFG = window.FRESHROLES || {};
+  var CFG = window.FLEDGEBOARD || {};
   var PAGE = 40;
   var DAY = 86400;
+  var OLD = 60; // days after which a job is hidden unless asked for
   var $ = function (id) { return document.getElementById(id); };
 
-  var data = null;       // the dataset
-  var jobs = [];         // decoded rows
+  var data = null;       // the dataset without its jobs
+  var jobs = [];         // decoded rows loaded so far, newest first
+  var total = 0;         // rows the dataset holds
+  var done = false;      // every piece has arrived
+  var broken = false;    // a piece failed to load
   var shown = [];        // current filtered + sorted list
   var rendered = 0;
   var levelNames = [];
-  var previewed = false, failed = false; // first.json shown; jobs.json failed
   var today = Math.floor(Date.now() / 1000 / DAY);
   var saved = load("fr_saved", {});
+  var opened = load("fr_applied", {});
   var lastVisit = load("fr_last_visit", 0);
+  var lastKey = ""; // the filters behind the list on screen
 
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function rawGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function fmt(n) { return n.toLocaleString("en-US"); }
+  function smooth() { return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
   // ---------- visitor counter (GoatCounter: no cookies, no personal data) ----------
   if (/^[a-z0-9-]+$/.test(CFG.goatcounter || "")) {
@@ -51,27 +60,17 @@
     });
     // upi:// links only work on phones with a UPI app
     if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-      $("pay-upi").href = "upi://pay?pa=" + encodeURIComponent(CFG.upiId) + "&pn=" + encodeURIComponent(CFG.upiName || "") + "&cu=INR&tn=" + encodeURIComponent("Freshroles tip");
+      $("pay-upi").href = "upi://pay?pa=" + encodeURIComponent(CFG.upiId) + "&pn=" + encodeURIComponent(CFG.upiName || "") + "&cu=INR&tn=" + encodeURIComponent("Fledgeboard tip");
       $("pay-upi").hidden = false;
     }
   }
   if (CFG.authorUrl) $("author").href = CFG.authorUrl;
 
-  // Resume Studio is on once accounts are set up (or on a developer's own machine)
-  var studio = !!(CFG.firebase && CFG.firebase.apiKey) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-  // Resume Studio leaves the first name of whoever is logged in on this browser
+  // the resume tools leave the first name of whoever is signed in on this browser
   function me() { var n = rawGet("fr_signed"); return n == null ? null : n; }
-  if (studio) {
-    $("nav-studio").hidden = false; document.body.classList.add("has-studio");
-    $("promo").hidden = false;
-    var who = me();
-    if (who != null) {
-      $("me").hidden = false; $("me").textContent = (who || "✓").charAt(0).toUpperCase(); $("me").title = who ? "Logged in as " + who : "Logged in";
-      $("promo-cta").firstChild.nodeValue = "Open Resume Studio ";
-      $("promo-cta").href = "resume/";
-      $("promo-fine").textContent = who ? "Welcome back, " + who + "." : "Welcome back.";
-      $("pill-a").href = "resume/";
-    } else $("signin").hidden = false;
+  var who = me();
+  if (who != null) {
+    $("me").hidden = false; $("me").textContent = (who || "✓").charAt(0).toUpperCase(); $("me").title = who ? "Signed in as " + who : "Signed in";
   }
 
   // ---------- dark / light ----------
@@ -81,8 +80,8 @@
     root.setAttribute("data-theme", t);
     $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t === "light" ? "#f6f7f3" : "#0b0d0c";
-    if (remember) { try { localStorage.setItem("fr_theme", t); } catch (e) {} }
+    if (meta) meta.content = t === "light" ? "#fbfaf7" : "#131210";
+    if (remember) keep("fr_theme", t);
   }
   setTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
   $("theme").addEventListener("click", function () {
@@ -90,14 +89,7 @@
   });
 
   // ---------- skeleton while loading ----------
-  for (var i = 0; i < 6; i++) { var li = document.createElement("li"); li.className = "skeleton"; $("results").appendChild(li); }
-
-  // the headline numbers come from a tiny file, so they show before the
-  // full dataset has downloaded on a slow connection
-  fetch("data/stats.json", { cache: "no-cache" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (s) { if (s && !data) showStats(s); })
-    .catch(function () {});
+  for (var i = 0; i < 6; i++) $("results").appendChild(el("li", "skeleton"));
 
   // numbers count up the first time they show
   var counted = {};
@@ -114,63 +106,108 @@
       if (k < 1) requestAnimationFrame(step);
     });
   }
-  function showStats(s) {
+  function showStats(s, generated) {
     countTo("s-jobs", s.jobs);
+    countTo("h-companies", s.companies);
     countTo("s-new", s.new_24h);
     countTo("s-pay", s.with_pay);
     countTo("s-visa", s.visa_yes);
-    if (s.fresher != null) countTo("s-fresher", s.fresher); else $("s-fresher").textContent = "–";
-    $("h-companies").textContent = fmt(s.companies);
-    if (!previewed) $("count").textContent = "Loading " + fmt(s.jobs) + " jobs…";
+    countTo("s-remote", s.remote);
+    if (s.fresher != null) countTo("s-fresher", s.fresher);
+    if (s.yc > 0) { $("start-yc").hidden = false; countTo("s-yc", s.yc); }
+    if (generated) {
+      var hours = Math.max(0, Math.round((Date.now() / 1000 - generated) / 3600));
+      $("updated").textContent = "Updated " + (hours < 1 ? "less than an hour" : hours + (hours === 1 ? " hour" : " hours")) + " ago";
+    }
   }
 
-  // the newest jobs come from a small file too, so the list fills in while
-  // the full dataset downloads; filters start working once that arrives
-  if (location.hash.indexOf("=") < 0) {
-    fetch("data/first.json", { cache: "no-cache" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || data || failed) return;
-        previewed = true;
-        levelNames = d.levels;
-        shown = toJobs(d);
-        $("results").textContent = "";
-        rendered = 0;
-        renderMore();
-        $("more").hidden = true;
-        $("count").textContent = "Newest jobs. Loading all " + fmt(d.stats.jobs) + " to search…";
-      })
-      .catch(function () {});
+  // ---------- loading ----------
+  // The headline numbers come from a tiny file. Then the dataset's description
+  // (meta.json), then its jobs in pieces, newest first: the first piece is small,
+  // so any search, shared links included, shows results before the rest arrives.
+  function getJSON(url) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
+  getJSON("data/stats.json").then(function (s) { if (!data) showStats(s, s.generated); }).catch(function () {});
 
-  fetch("data/jobs.json", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(init)
+  getJSON("data/meta.json")
+    .then(function (m) {
+      setup(m);
+      var n = (m.chunks || []).length, at = 0;
+      (function next() {
+        if (at >= n) { finish(); return; }
+        getJSON("data/jobs-" + at + ".json").then(function (c) {
+          // a piece from another day's run (the site was updated mid-load) would put
+          // jobs under the wrong companies: start over once, then give up on the rest
+          if (c.generated && c.generated !== m.generated) {
+            var tried = false; try { tried = sessionStorage.getItem("fr_reload") === String(m.generated); sessionStorage.setItem("fr_reload", String(m.generated)); } catch (e) { tried = true; }
+            if (!tried) { location.reload(); return; }
+            broken = true; finish(); return;
+          }
+          at++; add(c.jobs); next();
+        }).catch(function () { broken = true; finish(); });
+      })();
+    })
+    .catch(function () {
+      // a site built before the dataset was split has one file
+      return getJSON("data/jobs.json").then(function (d) { setup(d); add(d.jobs); finish(); });
+    })
     .catch(function (e) {
-      failed = true;
+      broken = true;
       $("results").textContent = "";
       $("count").textContent = "Could not load jobs (" + e.message + "). Refresh to try again.";
     });
 
-  // the dataset's rows as job objects; a row with no link uses its company's pattern
-  function toJobs(d) {
-    var F = {};
+  var F = {};
+  function setup(d) {
+    data = d;
+    levelNames = d.levels;
+    total = d.stats.jobs;
     d.fields.forEach(function (f, i) { F[f] = i; });
-    return d.jobs.map(function (r) {
-      var company = d.companies[r[F.company]];
+
+    fillSelect("region", d.regions.map(function (n, i) { return [String(1 << i), n === "Anywhere" ? "Remote, open worldwide" : n]; }));
+    countryOptions(false);
+    fillSelect("level", d.levels.map(function (n, i) { return [String(i), n]; }).slice(1));
+    fillSelect("cat", d.categories.map(function (n, i) { return [String(i), n]; }).slice(1).concat([["0", "Other"]]));
+    showStats(d.stats, d.generated);
+
+    var feeds = [["all.xml", "Every new job"], ["entry-level.xml", "Freshers"], ["india-freshers.xml", "Freshers in India"], ["data-analyst.xml", "Data analyst"], ["remote.xml", "Remote"], ["visa-sponsorship.xml", "Sponsors visas"], ["software-engineering.xml", "Software engineering"], ["ai-ml.xml", "AI / ML"]];
+    feeds.forEach(function (f) {
+      var li = document.createElement("li"), a = document.createElement("a");
+      a.href = "feeds/" + f[0]; a.textContent = f[1]; li.appendChild(a); $("feeds").appendChild(li);
+    });
+
+    if (location.hash.indexOf("=") >= 0) readHash();
+    else geo();
+  }
+
+  // a piece of rows arrived
+  function add(rows) {
+    var d = data;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], ci = r[F.company], company = d.companies[ci];
       var tags = r[F.tags].map(function (t) { return d.tags[t]; });
-      return {
-        key: d.company_keys[r[F.company]] + "#" + r[F.id],
+      jobs.push({
+        key: d.company_keys[ci] + "#" + r[F.id], ckey: d.company_keys[ci],
         company: company, title: r[F.title], location: r[F.location],
         flags: r[F.flags], regions: r[F.regions], level: r[F.level], cat: r[F.category],
         payMin: r[F.pay_min], payMax: r[F.pay_max], pay: r[F.pay], day: r[F.posted_day],
-        countries: F.countries != null && r[F.countries] ? r[F.countries] : [], ckey: d.company_keys[r[F.company]],
+        countries: F.countries != null && r[F.countries] ? r[F.countries] : [],
         type: jobType(r[F.title], r[F.level]),
-        tags: tags, url: r[F.url] || ((d.company_urls || [])[r[F.company]] || "").split("{id}").join(r[F.id]), exp: F.exp != null ? r[F.exp] : -1,
-        small: !!(d.company_small && d.company_small[r[F.company]]),
+        tags: tags, url: r[F.url] || ((d.company_urls || [])[ci] || "").split("{id}").join(r[F.id]), exp: F.exp != null ? r[F.exp] : -1,
+        small: !!(d.company_small && d.company_small[ci]), yc: !!(d.company_yc && d.company_yc[ci]),
         hay: (r[F.title] + " " + company + " " + tags.join(" ") + " " + r[F.location]).toLowerCase()
-      };
-    });
+      });
+    }
+    run(true);
+  }
+
+  function finish() {
+    done = true;
+    countryOptions(true);
+    run(true);
+    // remember this visit for the "new" badges next time, once they've been seen
+    if (!broken) setTimeout(function () { store("fr_last_visit", today); }, 3000); // jobs that never loaded stay "new"
   }
 
   // job type from the title: postings rarely say "full-time" in it, so that is the rest
@@ -187,52 +224,33 @@
     return j.level === 1 || j.level === 2 || (v >= 3 && j.level === 3);
   }
 
-  function init(d) {
-    data = d;
-    levelNames = d.levels;
-    jobs = toJobs(d);
-
-    fillSelect("region", d.regions.map(function (n, i) { return [String(1 << i), n === "Anywhere" ? "Remote, open worldwide" : n]; }));
-    countryOptions(d);
-    fillSelect("level", d.levels.map(function (n, i) { return [String(i), n]; }).slice(1));
-    fillSelect("cat", d.categories.map(function (n, i) { return [String(i), n]; }).slice(1).concat([["0", "Other"]]));
-
-    showStats(d.stats);
-    var hours = Math.max(0, Math.round((Date.now() / 1000 - d.generated) / 3600));
-    $("updated").textContent = "Jobs updated " + (hours < 1 ? "less than an hour" : hours + (hours === 1 ? " hour" : " hours")) + " ago.";
-
-    var feeds = [["all.xml", "Every new job"], ["entry-level.xml", "Freshers (intern, new grad, 0–1 yrs)"], ["india-freshers.xml", "Fresher jobs in India"], ["data-analyst.xml", "Data analyst"], ["remote.xml", "Remote"], ["visa-sponsorship.xml", "Sponsors visas"], ["software-engineering.xml", "Software engineering"], ["ai-ml.xml", "AI / ML"]];
-    feeds.forEach(function (f) {
-      var li = document.createElement("li"), a = document.createElement("a");
-      a.href = "feeds/" + f[0]; a.textContent = f[1]; li.appendChild(a); $("feeds").appendChild(li);
-    });
-
-    if (location.hash.indexOf("=") >= 0) readHash();
-    else if (myCountry() && hasOption("region", "c:" + myCountry())) $("region").value = "c:" + myCountry();
-    run();
-    geoAsk();
-    // remember this visit for the "new" badges next time, once they've been seen
-    setTimeout(function () { store("fr_last_visit", today); }, 3000);
-  }
-
   // ---------- countries ----------
-  // a country's jobs: there, open worldwide, or remote and open to its whole region
-  function inCountry(j, ci, cr) { return j.countries.indexOf(ci) >= 0 || (j.regions & 128) || ((j.flags & 1) && !j.countries.length && (j.regions & cr)); }
-  function countryOptions(d) {
+  // A country's jobs: there, remote and open worldwide, or remote and open to its
+  // whole region. "Open worldwide" counts only for remote jobs: a posting whose
+  // location says "all locations" is not one you can do from anywhere.
+  function inCountry(j, ci, cr) {
+    return j.countries.indexOf(ci) >= 0 || ((j.flags & 1) && ((j.regions & 128) || (!j.countries.length && (j.regions & cr))));
+  }
+  // before every job has loaded the list has names only; the counts come at the end
+  function countryOptions(counts) {
+    var d = data;
     if (!d.countries) return;
-    var regs = d.country_regions || [];
-    var n = d.countries.map(function () { return 0; }), here = n.slice();
-    jobs.forEach(function (j) { j.countries.forEach(function (c) { here[c]++; }); });
-    d.countries.forEach(function (c, i) { if (here[i]) jobs.forEach(function (j) { if (inCountry(j, i, regs[i] || 0)) n[i]++; }); });
+    var sel = $("region"), was = sel.value, old = sel.querySelector("optgroup");
+    if (old) old.remove();
+    var regs = d.country_regions || [], list = d.countries.map(function (name, i) { return [name, 0, i]; });
+    if (counts) {
+      var here = d.countries.map(function () { return 0; });
+      jobs.forEach(function (j) { j.countries.forEach(function (c) { here[c]++; }); });
+      list = list.filter(function (x) { return here[x[2]] > 0; });
+      list.forEach(function (x) { var i = x[2], cr = regs[i] || 0, n = 0; for (var k = 0; k < jobs.length; k++) if (inCountry(jobs[k], i, cr)) n++; x[1] = n; });
+      list.sort(function (a, b) { return b[1] - a[1]; });
+    } else list.sort(function (a, b) { return a[0] < b[0] ? -1 : 1; });
     var g = document.createElement("optgroup"); g.label = "Countries";
-    d.countries.map(function (name, i) { return [name, n[i]]; }).filter(function (x, i) { return here[d.countries.indexOf(x[0])] > 0; })
-      .sort(function (a, b) { return b[1] - a[1]; })
-      .forEach(function (x) { var op = document.createElement("option"); op.value = "c:" + x[0]; op.textContent = x[0] + " (" + fmt(x[1]) + ")"; g.appendChild(op); });
-    $("region").appendChild(g);
+    list.forEach(function (x) { var op = document.createElement("option"); op.value = "c:" + x[0]; op.textContent = counts ? x[0] + " (" + fmt(x[1]) + ")" : x[0]; g.appendChild(op); });
+    sel.appendChild(g);
+    sel.value = hasOption("region", was) ? was : "";
   }
   function hasOption(id, v) { return !!$(id).querySelector('option[value="' + CSS.escape(v) + '"]'); }
-  function myCountry() { var c = rawGet("fr_country"); return c && c !== "none" ? c : ""; }
-  function rawGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   // a country from the browser's time zone; nothing is sent anywhere
   var TZ = { "Asia/Kolkata": "India", "Asia/Calcutta": "India", "Europe/London": "United Kingdom", "Europe/Berlin": "Germany", "Europe/Paris": "France", "Europe/Amsterdam": "Netherlands", "Europe/Dublin": "Ireland", "Europe/Madrid": "Spain", "Europe/Lisbon": "Portugal", "Europe/Warsaw": "Poland", "Europe/Stockholm": "Sweden", "Europe/Copenhagen": "Denmark", "Europe/Oslo": "Norway", "Europe/Helsinki": "Finland", "Europe/Zurich": "Switzerland", "Europe/Rome": "Italy", "Europe/Vienna": "Austria", "Europe/Brussels": "Belgium", "Europe/Prague": "Czechia", "Europe/Bucharest": "Romania", "Europe/Athens": "Greece", "Europe/Tallinn": "Estonia", "Europe/Vilnius": "Lithuania", "Europe/Kyiv": "Ukraine", "Europe/Kiev": "Ukraine", "Europe/Budapest": "Hungary", "Europe/Belgrade": "Serbia", "Europe/Istanbul": "Turkey", "America/Toronto": "Canada", "America/Vancouver": "Canada", "America/Edmonton": "Canada", "America/Winnipeg": "Canada", "America/Halifax": "Canada", "America/Montreal": "Canada", "America/Mexico_City": "Mexico", "America/Sao_Paulo": "Brazil", "America/Argentina/Buenos_Aires": "Argentina", "America/Buenos_Aires": "Argentina", "America/Bogota": "Colombia", "America/Santiago": "Chile", "Asia/Singapore": "Singapore", "Asia/Tokyo": "Japan", "Asia/Seoul": "South Korea", "Asia/Shanghai": "China", "Asia/Hong_Kong": "Hong Kong", "Asia/Taipei": "Taiwan", "Asia/Manila": "Philippines", "Asia/Jakarta": "Indonesia", "Asia/Ho_Chi_Minh": "Vietnam", "Asia/Saigon": "Vietnam", "Asia/Kuala_Lumpur": "Malaysia", "Asia/Karachi": "Pakistan", "Asia/Dhaka": "Bangladesh", "Asia/Colombo": "Sri Lanka", "Asia/Jerusalem": "Israel", "Asia/Tel_Aviv": "Israel", "Asia/Dubai": "United Arab Emirates", "Asia/Riyadh": "Saudi Arabia", "Africa/Cairo": "Egypt", "Africa/Lagos": "Nigeria", "Africa/Nairobi": "Kenya", "Africa/Johannesburg": "South Africa", "Pacific/Auckland": "New Zealand" };
   function guessCountry() {
@@ -242,17 +260,20 @@
     if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|North_Dakota|Juneau|Adak)|^Pacific\/Honolulu/.test(z)) return "United States";
     return "";
   }
-  function geoAsk() {
-    if (rawGet("fr_country") || location.hash.indexOf("=") >= 0) return;
-    var c = guessCountry();
+  // Without a shared link, start in the visitor's country: the one picked last
+  // time, or on a first visit the one their clock suggests, with one tap to undo.
+  function geo() {
+    var c = rawGet("fr_country");
+    if (c === "none") return;
+    var guessed = !c;
+    if (guessed) c = guessCountry();
     if (!c || !hasOption("region", "c:" + c)) return;
-    $("geo-text").textContent = "Looking for jobs in " + c + "? We can show jobs there, plus remote jobs open to it.";
-    $("geo-yes").textContent = "Show " + c + " jobs";
+    $("region").value = "c:" + c;
+    if (!guessed) return;
+    $("geo-text").textContent = "Showing jobs in " + c + ", and remote jobs open to it.";
     $("geo").hidden = false;
-    $("geo-yes").onclick = function () { keep("fr_country", c); $("region").value = "c:" + c; $("geo").hidden = true; writeHash(); run(); };
-    $("geo-no").onclick = function () { keep("fr_country", "none"); $("geo").hidden = true; };
   }
-  function keep(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  $("geo-no").addEventListener("click", function () { keep("fr_country", "none"); $("region").value = ""; $("geo").hidden = true; run(); });
   // the last place picked is remembered: a country next visit, or nothing
   $("region").addEventListener("change", function () { var v = $("region").value; keep("fr_country", v.indexOf("c:") === 0 ? v.slice(2) : "none"); $("geo").hidden = true; });
 
@@ -261,105 +282,194 @@
     opts.forEach(function (o) { var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
   }
 
+  // ---------- reading the search box ----------
+  // "remote python intern india" is a search for python, with remote, internship
+  // and India as filters. The words stay in the box; a line under it says how
+  // they were read.
+  // no "america" or "england": "Latin America", "Bank of America" and "New England" are not those countries
+  var ALIAS = { "usa": "United States", "us": "United States", "uk": "United Kingdom", "uae": "United Arab Emirates" };
+  var FILLER = /^(jobs?|roles?|openings?|positions?|in|for|at|the|a|an|with|and|that|which|to)$/;
+  function understand(q) {
+    var u = { words: [], said: [] }, l = " " + q.toLowerCase().replace(/\s+/g, " ").trim() + " ";
+    function take(re) { if (!re.test(l)) return false; l = l.replace(re, " "); return true; }
+    if (take(/\b(remote|wfh|work from home)\b/g)) { u.remote = 1; u.said.push("Remote"); }
+    if (take(/\b(internships?|interns?)\b/g)) { u.intern = 1; u.said.push("Internships"); }
+    if (take(/\b(freshers?|entry[- ]level|new[- ]?grads?|no experience)\b/g)) { u.fresher = 1; u.said.push("Open to freshers"); }
+    if (take(/\b(visa sponsorship|sponsors? visas?|visa|sponsorship|h-?1b)\b/g)) { u.visa = 1; u.said.push("Sponsors visas"); }
+    if (take(/\b(yc|y combinator|ycombinator)\b/g) && data && data.company_yc) { u.yc = 1; u.said.push("YC startups"); }
+    var names = data && data.countries ? data.countries : [];
+    for (var i = 0; i < names.length && !u.country; i++) {
+      var n = names[i].toLowerCase();
+      if (l.indexOf(" " + n + " ") >= 0 && hasOption("region", "c:" + names[i])) { u.country = names[i]; l = l.split(" " + n + " ").join(" "); }
+    }
+    if (!u.country) Object.keys(ALIAS).forEach(function (k) {
+      // "us" only after "in" or before "only"/"based": "join us" is not the country
+      var re = k === "us" ? /\b(in (the )?us|us (only|based))\b/ : new RegExp("\\b" + k + "\\b");
+      if (!u.country && re.test(l) && hasOption("region", "c:" + ALIAS[k])) { u.country = ALIAS[k]; l = l.replace(re, " "); }
+    });
+    if (u.country) u.said.push(u.country);
+    u.words = l.split(" ").filter(function (w) { return w && !(u.said.length && FILLER.test(w)); });
+    return u;
+  }
+
   // ---------- state <-> URL ----------
-  var controls = ["q", "tag", "region", "posted", "level", "cat", "type", "exp", "pay", "mode", "sort"];
-  var toggles = ["fresher", "small", "visa", "fresh", "saved"];
+  var controls = ["q", "tag", "co", "region", "posted", "level", "cat", "type", "exp", "pay", "mode", "sort"];
+  var toggles = ["fresher", "small", "visa", "yc", "old", "saved"];
 
   function readHash() {
     var p = new URLSearchParams(location.hash.slice(1));
     controls.forEach(function (k) {
       var v = p.get(k) || "";
-      var el = $(k);
-      if (el.tagName === "SELECT" && v && !el.querySelector('option[value="' + CSS.escape(v) + '"]')) v = "";
-      el.value = v || (k === "sort" ? "new" : "");
+      var e = $(k);
+      if (e.tagName === "SELECT" && v && !e.querySelector('option[value="' + CSS.escape(v) + '"]')) v = "";
+      e.value = v || (k === "sort" ? "new" : "");
     });
-    toggles.forEach(function (k) { $(k).checked = p.get(k) === "1"; });
+    // "saved" is this browser's own list: a link can't carry it
+    toggles.forEach(function (k) { $(k).checked = k !== "saved" && p.get(k) === "1"; });
     if (p.get("remote") === "1") $("mode").value = "remote"; // links shared before "mode" existed
   }
 
   function writeHash() {
-    if (location.hash.length > 1 && location.hash.indexOf("=") < 0) return; // leave "#how" alone
     var p = new URLSearchParams();
     controls.forEach(function (k) { var v = $(k).value; if (v && !(k === "sort" && v === "new")) p.set(k, v); });
     toggles.forEach(function (k) { if ($(k).checked && k !== "saved") p.set(k, "1"); });
     var h = p.toString();
+    if (!h && location.hash.length > 1 && location.hash.indexOf("=") < 0) return; // nothing to say: leave "#how" alone
     history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
   }
 
   // ---------- filtering ----------
-  function run() {
+  // keepList: more jobs arrived but the filters did not change, so the rows on
+  // screen stay as they are and the new matches join the end
+  function run(keepList) {
     if (!data) return;
-    var words = $("q").value.toLowerCase().split(/\s+/).filter(Boolean);
-    var rv = $("region").value, country = rv.indexOf("c:") === 0 ? rv.slice(2) : "";
+    var u = understand($("q").value), words = u.words;
+    var rv = $("region").value, country = u.country || (rv.indexOf("c:") === 0 ? rv.slice(2) : "");
     var region = country ? 0 : +rv || 0;
     var ci = country && data.countries ? data.countries.indexOf(country) : -1, cr = (data.country_regions || [])[ci] || 0;
     var posted = +$("posted").value || 0;
-    var level = $("level").value;
-    var cat = $("cat").value;
+    var level = $("level").value, cat = $("cat").value;
     var pay = +$("pay").value || 0;
-    var mode = $("mode").value, visa = $("visa").checked, fresh = $("fresh").checked, onlySaved = $("saved").checked;
-    var fresher = $("fresher").checked, small = $("small").checked, tag = $("tag").value;
-    var type = $("type").value, exp = +$("exp").value || 0;
+    var mode = u.remote ? "remote" : $("mode").value, visa = $("visa").checked || !!u.visa, onlySaved = $("saved").checked;
+    var fresher = $("fresher").checked || !!u.fresher, small = $("small").checked, yc = $("yc").checked || !!u.yc, tag = $("tag").value, co = $("co").value;
+    var type = u.intern ? "intern" : $("type").value, exp = +$("exp").value || 0;
+    // old postings stay out unless asked for; saved ones and a chosen date range always show
+    var withOld = $("old").checked || onlySaved, older = 0;
+
+    var out = [];
+    for (var k = 0; k < jobs.length; k++) {
+      var j = jobs[k];
+      if (mode === "remote" && !(j.flags & 1)) continue;
+      if (mode === "onsite" && (j.flags & 1)) continue;
+      if (fresher && !(j.flags & 8)) continue;
+      if (co && j.company !== co) continue;
+      if (tag && j.tags.indexOf(tag) < 0) continue;
+      if (small && !j.small) continue;
+      if (yc && !j.yc) continue;
+      if (visa && !(j.flags & 2)) continue;
+      // "remote, open worldwide" (128) is for remote jobs; under another region it adds them
+      if (region === 128 && !((j.regions & 128) && (j.flags & 1))) continue;
+      if (region && region !== 128 && !(j.regions & region) && !((j.regions & 128) && (j.flags & 1))) continue;
+      if (country && !inCountry(j, ci, cr)) continue;
+      if (posted && j.day < today - posted) continue;
+      if (level !== "" && j.level !== +level) continue;
+      if (cat !== "" && j.cat !== +cat) continue;
+      if (type && j.type !== type) continue;
+      if (exp && !expOk(j, exp)) continue;
+      if (pay === 1 && !j.payMax) continue;
+      if (pay > 1 && j.payMax < pay) continue;
+      if (onlySaved && !saved[j.key]) continue;
+      var ok = true;
+      for (var w = 0; w < words.length; w++) if (j.hay.indexOf(words[w]) < 0) { ok = false; break; }
+      if (!ok) continue;
+      if (j.day < today - OLD) { older++; if (!withOld) continue; }
+      out.push(j);
+    }
+    var byPay = $("sort").value === "pay";
+    if (byPay) out.sort(function (a, b) { return b.payMax - a.payMax || b.day - a.day; });
+    shown = out;
+
+    // what the page is showing, in the controls and under the search box
+    $("understood").hidden = !u.said.length;
+    if (u.said.length) { $("understood").textContent = "Read as: "; $("understood").appendChild(el("b", null, u.said.join(" · "))); if (words.length) $("understood").append(" + “" + words.join(" ") + "”"); }
+    ["region", "posted", "level", "cat", "type", "exp", "pay", "mode"].forEach(function (id) { $(id).classList.toggle("is-set", $(id).value !== ""); });
+    Array.prototype.forEach.call(document.querySelectorAll(".start"), function (b) { b.setAttribute("aria-pressed", startOn(b) ? "true" : "false"); });
     $("tag-chip").hidden = !tag;
     $("tag-chip").textContent = "Skill: " + tag + " ✕";
+    $("co-chip").hidden = !co;
+    $("co-chip").textContent = "Only " + co + " ✕";
+    var any = controls.some(function (id) { return id !== "sort" && $(id).value; }) || toggles.some(function (id) { return $(id).checked; });
+    $("reset").hidden = !any;
 
-    shown = jobs.filter(function (j) {
-      if (mode === "remote" && !(j.flags & 1)) return false;
-      if (mode === "onsite" && (j.flags & 1)) return false;
-      if (fresher && !(j.flags & 8)) return false;
-      if (tag && j.tags.indexOf(tag) < 0) return false;
-      if (small && !j.small) return false;
-      if (visa && !(j.flags & 2)) return false;
-      if (region && !(j.regions & region) && !(j.regions & 128 && region !== 128)) return false;
-      // a country: jobs there, jobs open worldwide, and remote jobs open to its whole region
-      if (country && !inCountry(j, ci, cr)) return false;
-      if (posted && j.day < today - posted) return false;
-      if (fresh && j.day < today - 60) return false;
-      if (level !== "" && j.level !== +level) return false;
-      if (cat !== "" && j.cat !== +cat) return false;
-      if (type && j.type !== type) return false;
-      if (exp && !expOk(j, exp)) return false;
-      if (pay === 1 && !j.payMax) return false;
-      if (pay > 1 && j.payMax < pay) return false;
-      if (onlySaved && !saved[j.key]) return false;
-      for (var i = 0; i < words.length; i++) if (j.hay.indexOf(words[i]) < 0) return false;
-      return true;
-    });
-    if ($("sort").value === "pay") shown.sort(function (a, b) { return b.payMax - a.payMax || b.day - a.day; });
-
+    count(older, withOld);
     skills();
-    ["region", "posted", "level", "cat", "type", "exp", "pay", "mode"].forEach(function (k) { $(k).classList.toggle("is-set", $(k).value !== ""); });
-    filterCount();
-    var companies = {};
-    shown.forEach(function (j) { companies[j.company] = 1; });
-    $("count").innerHTML = "";
-    var b = document.createElement("b"); b.textContent = fmt(shown.length);
-    var nco = Object.keys(companies).length;
-    $("count").append(b, (shown.length === 1 ? " job" : " jobs") + " at " + fmt(nco) + (nco === 1 ? " company" : " companies"));
-    $("results").textContent = "";
-    rendered = 0;
-    $("empty").hidden = shown.length > 0;
-    renderMore();
+    hiring();
+
     writeHash();
+    var key = location.hash + "|" + $("q").value + "|" + $("saved").checked + "|" + byPay;
+    if (keepList && !byPay && key === lastKey && rendered > 0) {
+      if (rendered < PAGE && shown.length > rendered) renderMore(PAGE); else moreButton(); // top the first page up, no further
+    } else {
+      var had = keepList ? rendered : 0; // sorted by pay, new pieces reshuffle the list: keep its length
+      $("results").textContent = "";
+      rendered = 0;
+      if (shown.length || done || broken) renderMore(Math.max(PAGE, had));
+      else for (var s = 0; s < 4; s++) $("results").appendChild(el("li", "skeleton")); // nothing yet, and more is on the way
+    }
+    lastKey = key;
+    $("empty").hidden = shown.length > 0 || !(done || broken);
+    if (!$("empty").hidden) {
+      $("empty-hint").textContent = older && !withOld ? fmt(older) + (older === 1 ? " older job matches." : " older jobs match.") + " Use “show them” above, or try fewer filters." : "Try fewer filters or a shorter search.";
+      $("empty-reset").hidden = !any;
+    }
   }
 
-  function renderMore() {
+  function count(older, withOld) {
+    var c = $("count"), companies = {};
+    shown.forEach(function (j) { companies[j.company] = 1; });
+    var nco = Object.keys(companies).length;
+    c.textContent = "";
+    c.append(el("b", null, fmt(shown.length)), (shown.length === 1 ? " job" : " jobs") + " at " + fmt(nco) + (nco === 1 ? " company" : " companies"));
+    if (older && !$("saved").checked) {
+      var b = el("button", "textbtn", withOld ? "hide them" : "show them");
+      b.type = "button";
+      b.addEventListener("click", function () { $("old").checked = !withOld; run(); var nb = $("count").querySelector("button"); if (nb) nb.focus(); });
+      c.append(" · " + fmt(older) + (withOld ? " open " : " more open ") + OLD + "+ days, ", b);
+    }
+    if (broken) c.append(" · some jobs could not be loaded, refresh to try again");
+    else if (!done) c.append(" · loading the rest (" + Math.min(99, Math.round(100 * jobs.length / Math.max(1, total))) + "%)");
+  }
+
+  function moreButton() {
+    var left = shown.length - rendered;
+    $("more").hidden = left <= 0;
+    $("more").textContent = "Show more jobs (" + fmt(left) + " left)";
+  }
+  function renderMore(upTo) {
     var frag = document.createDocumentFragment();
-    var end = Math.min(shown.length, rendered + PAGE);
-    for (var i = rendered; i < end; i++) frag.appendChild(row(shown[i]));
+    var end = Math.min(shown.length, typeof upTo === "number" ? upTo : rendered + PAGE);
+    for (var i = rendered; i < end; i++) { var li = row(shown[i]); li.style.setProperty("--i", Math.min(i - rendered, 12)); frag.appendChild(li); }
     $("results").appendChild(frag);
     rendered = end;
-    $("more").hidden = rendered >= shown.length;
-    var left = shown.length - rendered;
-    $("more").textContent = "Show more jobs (" + fmt(left) + (left === 1 ? " job" : " jobs") + " left)";
+    moreButton();
   }
-
   // a button, not endless scrolling, so the page has a bottom to reach
   $("more").addEventListener("click", renderMore);
 
-  // ---------- one job ----------
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  // ---------- the quick filters under the search box ----------
+  function startOn(b) {
+    var s = b.getAttribute("data-set").split("=");
+    return s.length > 1 ? $(s[0]).value === s[1] : $(s[0]).checked;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".start"), function (b) {
+    b.addEventListener("click", function () {
+      var s = b.getAttribute("data-set").split("="), on = startOn(b);
+      if (s.length > 1) $(s[0]).value = on ? "" : s[1]; else $(s[0]).checked = !on;
+      run();
+    });
+  });
 
+  // ---------- one job ----------
   // "Scale AI" -> "Sc", "Ninja Van" -> "NV", "Anthropic" -> "An", "1Password" -> "1P"
   function initials(name) {
     var w = name.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter(Boolean);
@@ -373,21 +483,29 @@
   function age(day) {
     var d = today - day;
     if (d <= 0) return "today";
-    if (d === 1) return "1 day ago";
+    if (d === 1) return "yesterday";
     if (d < 30) return d + " days ago";
     var m = Math.round(d / 30);
     return m + (m === 1 ? " month ago" : " months ago");
+  }
+
+  var SVG = "http://www.w3.org/2000/svg";
+  function arrow() {
+    var s = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path");
+    s.setAttribute("class", "job__go"); s.setAttribute("viewBox", "0 0 20 20"); s.setAttribute("aria-hidden", "true");
+    p.setAttribute("d", "M6 14 14 6M7.5 6H14v6.5"); s.appendChild(p);
+    return s;
   }
 
   function row(j) {
     var li = el("li", "job");
     var logo = el("div", "job__logo", initials(j.company));
     var h = hue(j.company);
-    logo.style.background = "linear-gradient(135deg, hsl(" + h + " 62% 52%), hsl(" + ((h + 40) % 360) + " 58% 36%))";
+    logo.style.background = "linear-gradient(135deg, hsl(" + h + " 55% 48%), hsl(" + ((h + 40) % 360) + " 52% 34%))";
     var lf = window.FR_LOGOS && window.FR_LOGOS[j.ckey];
     if (lf) {
       var img = document.createElement("img");
-      img.src = "logos/" + lf; img.alt = ""; img.loading = "lazy"; img.width = 28; img.height = 28;
+      img.src = "logos/" + lf; img.alt = ""; img.loading = "lazy"; img.width = 30; img.height = 30;
       img.onerror = function () { img.remove(); logo.classList.remove("job__logo--img"); };
       logo.classList.add("job__logo--img"); logo.appendChild(img);
     }
@@ -397,17 +515,26 @@
     var a = el("a", null, j.title);
     a.href = /^https:\/\//.test(j.url) ? j.url : "#";
     a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", function (e) { applyGate(e, j); });
-    a.addEventListener("auxclick", function (e) { if (e.button === 1) applyGate(e, j); }); // middle-click opens a tab too
+    var seen = null;
+    function mark() {
+      if (!opened[j.key]) { opened[j.key] = Date.now(); trim(opened, 600); store("fr_applied", opened); }
+      if (!seen) { seen = el("span", "job__seen", "OPENED"); title.appendChild(seen); }
+    }
+    a.addEventListener("click", mark);
+    a.addEventListener("auxclick", function (e) { if (e.button === 1) mark(); }); // middle-click opens a tab too
     title.appendChild(a);
-    if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "job__new", "NEW"));
+    if (opened[j.key]) { seen = el("span", "job__seen", "OPENED"); title.appendChild(seen); }
+    else if (lastVisit && j.day > lastVisit) title.appendChild(el("span", "job__new", "NEW"));
 
     var meta = el("p", "job__meta");
     var co = el("button", "job__co", j.company);
     co.type = "button";
     co.title = "Show only " + j.company;
-    co.addEventListener("click", function () { $("q").value = j.company.toLowerCase(); run(); window.scrollTo({ top: 0 }); });
-    meta.append(co, j.location ? " · " + j.location : "");
+    co.addEventListener("click", function () { onlyCompany(j.company); });
+    meta.appendChild(co);
+    if (j.yc) { var y = el("span", "job__yc", "YC"); y.title = "Backed by Y Combinator"; meta.appendChild(y); }
+    if (j.location) meta.append(" · " + j.location);
+    meta.appendChild(el("span", "job__age2", " · " + age(j.day))); // narrow screens show the age here
 
     var tags = el("div", "job__tags");
     if (j.pay) tags.appendChild(el("span", "tag tag--pay", j.pay));
@@ -417,11 +544,11 @@
     if (j.level === 1 || j.level === 2) tags.appendChild(el("span", "tag tag--fresher", levelNames[j.level]));
     else if (j.flags & 8) tags.appendChild(el("span", "tag tag--fresher", j.exp === 0 ? "0–1 yrs experience" : j.exp === 1 ? "1 yr experience" : "Open to freshers"));
     else if (j.exp > 1) tags.appendChild(el("span", "tag", j.exp + "+ yrs experience"));
-    if (j.small) tags.appendChild(el("span", "tag", "Startup / small team"));
-    if (today - j.day > 60) tags.appendChild(el("span", "tag tag--stale", "Open 60+ days"));
+    if (j.small) tags.appendChild(el("span", "tag", "Small team"));
+    if (today - j.day > OLD) tags.appendChild(el("span", "tag tag--stale", "Open " + OLD + "+ days"));
     j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
-    if (studio && /^(greenhouse|lever|ashby)\//.test(j.key)) {
-      var tl = el("a", "job__tailor", "Tailor my resume");
+    if (/^(greenhouse|lever|ashby)\//.test(j.key)) {
+      var tl = el("a", "job__tailor", "Compare with my resume");
       tl.href = "resume/#job=" + encodeURIComponent(j.key);
       tags.appendChild(tl);
     }
@@ -437,93 +564,22 @@
       store("fr_saved", saved);
       star.setAttribute("aria-pressed", saved[j.key] ? "true" : "false");
     });
-    side.appendChild(star);
+    side.append(star, arrow());
 
     li.append(logo, title, side, meta, tags);
     return li;
   }
-
-  // ---------- applying: 3 jobs free, then a free account ----------
-  var FREE = 3;
-  function applied() { return load("fr_applied", {}); }
-  function applyGate(e, j) {
-    if (!studio || me() != null) return;
-    var done = applied();
-    if (done[j.key]) return; // reopening one already counted
-    var n = Object.keys(done).length;
-    if (n >= FREE) { e.preventDefault(); openGate(j); return; }
-    done[j.key] = Date.now(); store("fr_applied", done);
-    var left = FREE - n - 1;
-    toast(left > 0 ? left + (left === 1 ? " free application left. " : " free applications left. ") + "Sign up free for unlimited." : "That was your last free application. Sign up free to keep applying.");
+  // keep only the newest n entries of a {key: time} map
+  function trim(map, n) {
+    var keys = Object.keys(map);
+    if (keys.length <= n) return;
+    keys.sort(function (a, b) { return map[a] - map[b]; }).slice(0, keys.length - n).forEach(function (k) { delete map[k]; });
   }
-  var gateFrom = null;
-  function openGate(j) {
-    var q = j && /^(greenhouse|lever|ashby)\//.test(j.key) ? "&job=" + encodeURIComponent(j.key) : "";
-    $("gatem-signup").href = "resume/#signup" + q;
-    $("gatem-login").href = "resume/#login" + q;
-    gateFrom = document.activeElement;
-    $("gatem").hidden = false;
-    $("gatem-signup").focus();
+  function onlyCompany(name) {
+    $("co").value = name;
+    run();
+    $("finder-top").scrollIntoView({ behavior: smooth(), block: "start" });
   }
-  function closeGate() { $("gatem").hidden = true; if (gateFrom && gateFrom.focus) gateFrom.focus(); }
-  $("gatem-x").addEventListener("click", closeGate);
-  $("gatem").addEventListener("click", function (e) { if (e.target === $("gatem")) closeGate(); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key !== "Escape") return;
-    if (!$("gatem").hidden) closeGate();
-  });
-  $("gatem").addEventListener("keydown", function (e) {
-    if (e.key !== "Tab") return;
-    var f = $("gatem").querySelectorAll("a[href], button"), first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-
-  // ---------- the Studio pill: shows once the Studio card has scrolled away ----------
-  if (studio && rawGet("fr_pill") !== "off") {
-    var pillOn = function () {
-      var r = $("promo").getBoundingClientRect();
-      $("pill").hidden = !(r.bottom < 0 && window.pageYOffset > 900);
-    };
-    window.addEventListener("scroll", pillOn, { passive: true });
-    $("pill-x").addEventListener("click", function () { keep("fr_pill", "off"); $("pill").hidden = true; window.removeEventListener("scroll", pillOn); });
-  }
-
-  // ---------- the filter bar folds while scrolling the results ----------
-  var search = document.querySelector(".search");
-  function filterCount() {
-    var n = 0;
-    ["region", "posted", "level", "cat", "type", "exp", "pay", "mode", "tag"].forEach(function (k) { if ($(k).value) n++; });
-    ["fresher", "small", "visa", "fresh", "saved"].forEach(function (k) { if ($(k).checked) n++; });
-    $("filters-n").hidden = !n; $("filters-n").textContent = n;
-  }
-  function fold() {
-    var top = $("results").getBoundingClientRect().top, head = $("finder-top").getBoundingClientRect().top;
-    var on = search.classList.contains("is-compact");
-    if (!on && head < -160 && top < 200) setCompact(true);
-    else if (on && head > -40) setCompact(false);
-  }
-  // folding changes the bar's height; a bottom margin makes up the difference, so
-  // the results don't move, the browser doesn't re-anchor the scroll, and the bar
-  // can't flip back and forth on its own
-  var fullH = 0;
-  function keepSlot() { search.style.marginBottom = search.classList.contains("is-compact") ? (fullH - search.offsetHeight) + "px" : ""; }
-  function setCompact(on) {
-    if (on) fullH = search.offsetHeight;
-    if (!on && search.contains(document.activeElement) && document.activeElement === $("filters")) $("q").focus({ preventScroll: true });
-    search.classList.toggle("is-compact", on);
-    $("filters").hidden = !on;
-    if (!on) openFilters(false);
-    keepSlot();
-  }
-  window.addEventListener("scroll", fold, { passive: true });
-  function openFilters(open) {
-    search.classList.toggle("is-open", open);
-    $("filters").setAttribute("aria-expanded", open ? "true" : "false");
-    $("filters-t").textContent = open ? "Hide filters" : "More filters";
-    keepSlot();
-  }
-  $("filters").addEventListener("click", function () { openFilters(!search.classList.contains("is-open")); });
 
   // ---------- sections ease in as they scroll into view ----------
   if ("IntersectionObserver" in window) {
@@ -534,34 +590,38 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"), function (e) { io.observe(e); });
   }
 
-  // ---------- what the help bot can use ----------
+  // ---------- what the help box can use ----------
   window.FR = {
-    ready: function () { return !!data; },
+    ready: function () { return !!data && jobs.length > 0; },
+    complete: function () { return done; },
     data: function () { return data; },
     jobs: function () { return jobs; },
     inCountry: inCountry,
-    studio: studio,
+    old: function (j) { return j.day < today - OLD; }, // hidden on the page unless asked for
     signedIn: function () { return me() != null; },
-    freeLeft: function () { return Math.max(0, FREE - Object.keys(applied()).length); },
     go: function (hash) {
-      $("gatem").hidden = true;
       if (location.hash === hash) { readHash(); run(); } else location.hash = hash;
-      setTimeout(function () { $("finder-top").scrollIntoView({ behavior: "smooth" }); }, 60);
+      setTimeout(function () { $("finder-top").scrollIntoView({ behavior: smooth() }); }, 60);
     },
     toast: function (m) { toast(m); }
   };
 
-  // ---------- "what to put on your resume" ----------
+  // ---------- "what these jobs ask for" ----------
+  var skillsKey = "";
   function skills() {
     var box = $("skills");
-    if (shown.length < 10) { box.hidden = true; return; }
+    if (shown.length < 10) { box.hidden = true; skillsKey = ""; return; }
     var counts = {};
     shown.forEach(function (j) { j.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; }); });
     var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).slice(0, 10)
       .filter(function (t) { return counts[t] / shown.length >= 0.04; });
-    if (!top.length) { box.hidden = true; return; }
+    if (!top.length) { box.hidden = true; skillsKey = ""; return; }
     box.hidden = false;
-    $("skills-lede").textContent = "The tools and skills these " + fmt(shown.length) + " jobs ask for most, read from their descriptions:";
+    $("skills-lede").textContent = "The tools and skills these " + fmt(shown.length) + " jobs name most. Put the ones you really know on your resume, and show each in a project.";
+    // while more jobs load the numbers shift a little: redraw only when the picture changes
+    var key = top.map(function (t) { return t + Math.round(100 * counts[t] / shown.length); }).join();
+    if (key === skillsKey) return;
+    skillsKey = key;
     var list = $("skills-list");
     list.textContent = "";
     top.forEach(function (t) {
@@ -576,49 +636,67 @@
     });
   }
 
+  // ---------- "hiring the most" ----------
+  function hiring() {
+    var box = $("hiring"), c = {};
+    shown.forEach(function (j) { c[j.company] = (c[j.company] || 0) + 1; });
+    var names = Object.keys(c);
+    if (shown.length < 10 || names.length < 3) { box.hidden = true; return; }
+    box.hidden = false;
+    var list = $("hiring-list");
+    list.textContent = "";
+    names.sort(function (a, b) { return c[b] - c[a] || (a < b ? -1 : 1); }).slice(0, 6).forEach(function (n) {
+      var li = el("li"), b = el("button");
+      b.type = "button";
+      b.title = "Show only " + n;
+      b.append(el("span", null, n), el("span", null, fmt(c[n])));
+      b.addEventListener("click", function () { onlyCompany(n); });
+      li.appendChild(b); list.appendChild(li);
+    });
+  }
+
   // ---------- events ----------
   var timer;
-  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 120); });
-  controls.concat(toggles).forEach(function (k) { if (k !== "q") $(k).addEventListener("change", run); });
+  $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 140); });
+  $("q").addEventListener("keydown", function (e) { if (e.key === "Enter") { clearTimeout(timer); run(); $("q").blur(); } });
+  controls.concat(toggles).forEach(function (k) { if (k !== "q") $(k).addEventListener("change", function () { run(); }); });
   // only search links change the search; "#how" is just a jump on the page
   window.addEventListener("hashchange", function () {
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
     $("geo").hidden = true;
-    readHash(); run();
+    if (data) { readHash(); run(); }
   });
   // in-page links scroll without touching the hash, which holds the search
   Array.prototype.forEach.call(document.querySelectorAll("a[data-scroll]"), function (a) {
     a.addEventListener("click", function (e) {
       var t = document.getElementById(a.getAttribute("href").slice(1));
       if (!t) return;
-      e.preventDefault(); t.scrollIntoView({ behavior: "smooth", block: "start" });
+      e.preventDefault(); t.scrollIntoView({ behavior: smooth(), block: "start" });
+      if (t.tabIndex === -1) t.focus({ preventScroll: true });
     });
   });
-  // "Support" links: the bottom one sits right under the section, so a plain
-  // jump barely moves. Scroll it clear of the sticky header and flash it.
   Array.prototype.forEach.call(document.querySelectorAll('a[href="#support"]'), function (a) {
     a.addEventListener("click", function (e) {
       var sec = $("support");
       if (sec.hidden) return;
       e.preventDefault();
-      // the search bar stops sticking at the end of the results, so only the header covers the section
-      var head = document.querySelector(".top");
-      var off = 16;
-      if (head && /sticky|fixed/.test(getComputedStyle(head).position)) off += head.offsetHeight;
-      window.scrollTo({ top: sec.getBoundingClientRect().top + window.pageYOffset - off, behavior: "smooth" });
+      sec.scrollIntoView({ behavior: smooth(), block: "start" });
       sec.classList.remove("support--flash");
       void sec.offsetWidth; // restart the animation on repeat clicks
       sec.classList.add("support--flash");
     });
   });
   $("tag-chip").addEventListener("click", function () { $("tag").value = ""; run(); });
-  $("reset").addEventListener("click", function () {
+  $("co-chip").addEventListener("click", function () { $("co").value = ""; run(); });
+  function reset() {
     keep("fr_country", "none");
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
     toggles.forEach(function (k) { $(k).checked = false; });
-    $("tag").value = "";
+    $("geo").hidden = true;
     run();
-  });
+  }
+  $("reset").addEventListener("click", reset);
+  $("empty-reset").addEventListener("click", reset);
   $("share").addEventListener("click", function () {
     writeHash();
     var url = location.href;

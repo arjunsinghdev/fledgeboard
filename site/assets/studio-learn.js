@@ -1,4 +1,4 @@
-/* Resume Studio: how to learn a skill you don't have yet, and what it's worth.
+/* Resume tools: how to learn a skill you don't have yet, and what it's worth.
    Time estimates are for job-ready basics at 1-2 hours a day, not mastery.
    Every link here is free. Job counts come from the site's own jobs.json. */
 (function () {

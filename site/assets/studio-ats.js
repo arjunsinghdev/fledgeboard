@@ -1,6 +1,8 @@
-// Resume Studio: the honest part. Reads the keywords a job asks for, checks
-// what an applicant tracking system can read in the resume, and suggests
+// Resume tools: the honest part. Reads the skills a job asks for, checks
+// what resume-reading software can get out of the resume, and suggests
 // changes that only rearrange or reword what the resume already says.
+// There is no score: every company's applicant tracking system (ATS) works
+// differently, and most don't score resumes at all.
 (function () {
   "use strict";
   var S = window.FRS = window.FRS || {};
@@ -97,38 +99,44 @@
     });
   };
 
-  // ---------- ATS checks ----------
+  // ---------- checks ----------
+  // Two groups, never added up into a score:
+  //   "read"  what any software needs to read the file (text, contact, headings, layout, dates)
+  //   "write" how it reads to the recruiter who opens it (length, numbers, verbs)
   var VERBS = "achieved|added|analy[sz]ed|architected|automated|built|championed|closed|coached|collaborated|conducted|configured|coordinated|created|cut|debugged|decreased|delivered|deployed|designed|developed|devised|directed|doubled|drove|enabled|engineered|established|evaluated|executed|expanded|facilitated|founded|generated|grew|guided|handled|headed|helped|identified|implemented|improved|increased|initiated|integrated|introduced|launched|led|maintained|managed|mentored|migrated|modeled|monitored|negotiated|optimi[sz]ed|organi[sz]ed|oversaw|owned|partnered|performed|pioneered|planned|prepared|presented|produced|programmed|proposed|prototyped|published|ran|realigned|rebuilt|redesigned|reduced|refactored|researched|resolved|restructured|revamped|reviewed|saved|scaled|secured|served|shipped|simplified|solved|spearheaded|streamlined|strengthened|supervised|supported|taught|tested|trained|transformed|tripled|upgraded|validated|won|wrote|wrangled|contributed|assisted|worked|participated|responsible";
   var VERB_RE = new RegExp("^(?:" + VERBS + ")\\b", "i");
   var WEAK_RE = /^(?:responsible for|worked on|assisted (?:in|with)|helped (?:to |with |in )?|participated in|involved in|duties included|tasked with)/i;
 
   S.checks = function (src, R, opts) {
-    var out = [], add = function (level, title, detail) { out.push({ level: level, title: title, detail: detail }); };
+    var out = [], group = "read", add = function (level, title, detail) { out.push({ level: level, title: title, detail: detail, group: group }); };
     var text = S.text(R), words = text.split(/\s+/).filter(Boolean).length;
-    if (src.chars < 250) add("bad", "Almost no text could be read", "This file has very little text in it. It may be a scanned image, or text turned into shapes by a design tool. An ATS would see a nearly blank page. Export it again as a text PDF (Word or Google Docs: File → Download → PDF), or upload the .docx.");
-    else add("ok", "The text can be read", "We read " + words.toLocaleString("en-US") + " words from your file, the same way an ATS does.");
+    if (src.chars < 250) add("bad", "Almost no text could be read", "This file has very little text in it. It may be a scanned image, or text turned into shapes by a design tool. Software would see a nearly blank page. Export it again as a text PDF (Word or Google Docs: File → Download → PDF), or upload the .docx.");
+    else add("ok", "The text can be read", "We read " + words.toLocaleString("en-US") + " words of real text from your file.");
 
     var email = R.contact.some(function (c) { return /@/.test(c); }), phone = R.contact.some(function (c) { return /\d{3}.*\d{3}/.test(c) && !/@/.test(c); });
-    if (email && phone) add("ok", "Email and phone found", "They're in the text, so the ATS can fill in your contact details.");
+    if (email && phone) add("ok", "Email and phone found", "They're in the text, so software can fill in your contact details.");
     else add("bad", "Contact details are missing or unreadable", (email ? "" : "No email address was found. ") + (phone ? "" : "No phone number was found. ") + "Put them as plain text at the top, not in a header, footer or image.");
+    group = "write";
     if (!R.contact.some(function (c) { return /linkedin/i.test(c); })) add("warn", "No LinkedIn link", "Most recruiters check LinkedIn. Add the URL as plain text (linkedin.com/in/yourname).");
 
+    group = "read";
     var keys = R.sections.map(function (s) { return s.key; });
     var need = [["experience", "Experience"], ["education", "Education"], ["skills", "Skills"]];
     var missing = need.filter(function (n) { return keys.indexOf(n[0]) < 0 && !(n[0] === "experience" && keys.indexOf("projects") >= 0); });
-    if (!missing.length) add("ok", "Standard section headings", "The ATS can tell where your experience, education and skills start.");
+    if (!missing.length) add("ok", "Standard section headings", "Software can tell where your experience, education and skills start.");
     else add("warn", "Some standard headings weren't found", "We couldn't find: " + missing.map(function (m) { return m[1]; }).join(", ") + ". If the section exists, give it a plain heading like \"" + missing[0][1] + "\" on its own line.");
     var odd = R.sections.filter(function (s) { return s.key === "other"; });
-    if (odd.length) add("warn", "Headings an ATS may not recognize", odd.map(function (s) { return "\"" + s.title + "\""; }).join(", ") + ". Plain names (Experience, Projects, Skills) are safest.");
+    if (odd.length) add("warn", "Headings software may not recognize", odd.map(function (s) { return "\"" + s.title + "\""; }).join(", ") + ". Plain names (Experience, Projects, Skills) are safest.");
 
     var w = src.warn || {};
-    if (w.columns) add("warn", "Looks like two columns or a table", "Many ATS read left to right across the whole page, so two columns get mixed together line by line. A single column is safest.");
-    if (w.table) add("warn", "Parts of the resume are inside a table", "Some ATS skip table cells or read them out of order. Plain lines are safer.");
-    if (w.textbox) add("bad", "Text inside text boxes", "Many ATS ignore text boxes entirely. Move that text into the normal page.");
+    if (w.columns) add("warn", "Looks like two columns or a table", "Many systems read left to right across the whole page, so two columns get mixed together line by line. A single column is safest.");
+    if (w.table) add("warn", "Parts of the resume are inside a table", "Some systems skip table cells or read them out of order. Plain lines are safer.");
+    if (w.textbox) add("bad", "Text inside text boxes", "Many systems ignore text boxes entirely. Move that text into the normal page.");
     if (w.icons) add("warn", "Icons in the text", "Icon fonts (phone, mail, location symbols) come out as junk characters. Use words or nothing.");
-    if (w.header) add("warn", "Content in the page header", "Some ATS skip page headers. Keep your name and contact details in the main page.");
-    if (w.images) add("warn", "Images or graphics", "Photos, logos and skill bars are invisible to an ATS. In many countries a photo can also get a resume filtered out.");
+    if (w.header) add("warn", "Content in the page header", "Some systems skip page headers. Keep your name and contact details in the main page.");
+    if (w.images) add("warn", "Images or graphics", "Software can't read photos, logos or skill bars. In many countries a photo can also get a resume filtered out.");
 
+    group = "write";
     if (src.pages) {
       var lvl = opts && opts.level;
       if (src.pages > 2) add("warn", src.pages + " pages", "Two pages is the usual maximum; one page for students and freshers.");
@@ -151,14 +159,16 @@
       var long = bl.filter(function (b) { return b.length > 230; }).length;
       if (long) add("warn", long + " very long bullet" + (long === 1 ? "" : "s"), "Bullets over two lines get skimmed past. Keep each to one idea.");
     }
+    group = "read";
     var dates = [];
     R.sections.forEach(function (s) { (s.entries || []).forEach(function (e) { if (e.dates) dates.push(e.dates); }); });
     var styles = {};
     dates.forEach(function (d) { if (/\d{1,2}\/\d{2,4}/.test(d)) styles.num = 1; else if (/[A-Za-z]{3}/.test(d)) styles.month = 1; });
-    if (Object.keys(styles).length > 1) add("warn", "Dates are written in different ways", "Pick one style, like \"Jun 2022 – Present\", and use it everywhere so the ATS can work out your experience.");
+    if (Object.keys(styles).length > 1) add("warn", "Dates are written in different ways", "Pick one style, like \"Jun 2022 – Present\", and use it everywhere so software can work out how long you worked where.");
+    else if (dates.length) add("ok", "Dates are written one way", "Software can work out how long you worked where.");
     var noDates = 0;
     R.sections.forEach(function (s) { if (s.key === "experience") s.entries.forEach(function (e) { if (!e.dates) noDates++; }); });
-    if (noDates) add("warn", noDates + " job" + (noDates === 1 ? " has" : "s have") + " no dates", "ATS use dates to count your years of experience.");
+    if (noDates) add("warn", noDates + " job" + (noDates === 1 ? " has" : "s have") + " no dates", "Software uses dates to count your years of experience.");
     var order = { bad: 0, warn: 1, ok: 2 };
     return out.sort(function (a, b) { return order[a.level] - order[b.level]; });
   };
@@ -211,12 +221,12 @@
     var out = [], id = 0;
     var push = function (o) { o.id = o.kind + "-" + (id++); out.push(o); };
 
-    // 1. headings an ATS won't know
+    // 1. headings software won't know
     R.sections.forEach(function (s) {
       if (s.key !== "other") return;
       var t = s.title.toLowerCase(), guess = /journey|career|history|work/.test(t) ? "experience" : /stack|toolbox|know|expert/.test(t) ? "skills" : /built|made|portfolio/.test(t) ? "projects" : /stud|school|learn/.test(t) ? "education" : null;
       if (!guess || (guess === "skills" && s.type !== "list") || R.sections.some(function (x) { return x.key === guess; })) return;
-      push({ kind: "heading", title: "Rename \"" + s.title + "\" to \"" + STD[guess] + "\"", why: "ATS look for standard headings to know what each section is.", before: s.title, after: STD[guess],
+      push({ kind: "heading", title: "Rename \"" + s.title + "\" to \"" + STD[guess] + "\"", why: "Resume software looks for standard headings to know what each section is.", before: s.title, after: STD[guess],
         apply: function (R) { var x = find(R, s.id); if (x) { x.title = STD[guess]; x.key = guess; x.type = guess === "skills" ? x.type : x.type; } } });
     });
 
@@ -235,7 +245,7 @@
     // 3. one date style
     var changes = [];
     R.sections.forEach(function (s) { (s.entries || []).forEach(function (e, ei) { if (e.dates) { var n = normDate(e.dates); if (n !== e.dates) changes.push([s.id, ei, e.dates, n]); } }); });
-    if (changes.length) push({ kind: "dates", title: "Write every date the same way", why: "One style (\"Jun 2022 – Present\") lets the ATS count your years of experience correctly.", before: changes.slice(0, 3).map(function (c) { return c[2]; }).join("  ·  "), after: changes.slice(0, 3).map(function (c) { return c[3]; }).join("  ·  "),
+    if (changes.length) push({ kind: "dates", title: "Write every date the same way", why: "One style (\"Jun 2022 – Present\") lets software count your years of experience correctly.", before: changes.slice(0, 3).map(function (c) { return c[2]; }).join("  ·  "), after: changes.slice(0, 3).map(function (c) { return c[3]; }).join("  ·  "),
       apply: function (R) { changes.forEach(function (c) { var x = find(R, c[0]); if (x && x.entries[c[1]]) x.entries[c[1]].dates = c[3]; }); } });
 
     if (m && m.length) {
@@ -251,7 +261,7 @@
         var other = d.names.slice(1).filter(function (n) { return new RegExp("(?:^|[^A-Za-z0-9_+#.])" + n.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&") + "(?![A-Za-z0-9_+#])", "i").test(t); })[0];
         if (!other || other.length > jobName.length + 12) return;
         if (NOT_SAME[jobName.toLowerCase() + "|" + other.toLowerCase()]) return; // related, not the same skill: that's a Yes/No question
-        push({ kind: "spell", title: "Use the job's word: " + jobName, why: "The posting says \"" + jobName + "\", your resume says \"" + other + "\". Some ATS only match the exact word, so write both.", before: other, after: jobName + " (" + other + ")",
+        push({ kind: "spell", title: "Use the job's word: " + jobName, why: "The posting says \"" + jobName + "\", your resume says \"" + other + "\". Some systems only match the exact word, so write both.", before: other, after: jobName + " (" + other + ")",
           apply: function (R) { replaceWord(R, other, jobName + " (" + other + ")"); } });
       });
 
@@ -293,7 +303,7 @@
         var line = "Experienced with " + list(top) + ".";
         if (sum && !top.every(function (t) { return sum.text.toLowerCase().indexOf(t.toLowerCase()) >= 0; })) {
           var next = sum.text.replace(/\s+$/, "") + (/[.!]$/.test(sum.text.trim()) ? " " : ". ") + line;
-          push({ kind: "summary", title: "Name the job's key skills in your summary", why: "Your experience and projects already show " + list(top) + ". Saying it up front helps both the ATS and the recruiter. Only these words are added.", before: sum.text, after: next,
+          push({ kind: "summary", title: "Name the job's key skills in your summary", why: "Your experience and projects already show " + list(top) + ". Saying it up front helps a recruiter who searches or skims. Only these words are added.", before: sum.text, after: next,
             apply: function (R) { var x = find(R, sum.id); if (x) x.text = next; } });
         }
       }

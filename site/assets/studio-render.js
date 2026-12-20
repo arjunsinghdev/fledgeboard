@@ -1,5 +1,5 @@
-// Resume Studio: templates. Every template is one column with real text and
-// plain headings, so an ATS reads it the same way a person does. They differ
+// Resume tools: templates. Every template is one column with real text and
+// plain headings, so software reads it the same way a person does. They differ
 // only in type, spacing and headings.
 (function () {
   "use strict";
@@ -17,7 +17,7 @@
     { id: "fresher", name: "Fresher / campus", note: "Friendly sans, made for students and new grads." },
     { id: "technical", name: "Technical", note: "Uppercase spaced headings, dense skills. For engineers." },
     { id: "elegant", name: "Elegant serif", note: "Georgia with italic headings." },
-    { id: "bold", name: "Bold header", note: "Big name, strong rule. Stands out, still ATS-safe." },
+    { id: "bold", name: "Bold header", note: "Big name, strong rule. Stands out, still one column of plain text." },
     { id: "corporate", name: "Corporate", note: "Calibri-like, the look of a polished Word resume." },
     { id: "timeline", name: "Dates first", note: "Dates on the left of each role, all in one column." },
     { id: "creative", name: "Soft accent", note: "Coloured headings and name, for design and marketing." },
