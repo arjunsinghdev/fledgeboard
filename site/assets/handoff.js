@@ -11,9 +11,10 @@
   var here = location.pathname.replace(/[^/]*$/, ""), root = /\/resume\/$/.test(here) ? here.replace(/resume\/$/, "") : here;
 
   function db() { try { return JSON.parse(localStorage.getItem("fr_local_db")) || {}; } catch (e) { return {}; } }
-  function resume() { try { var d = db()["data/resume"]; return d && d.json ? JSON.parse(d.json).R : null; } catch (e) { return null; } }
-  function buckets() {
-    var d = db(), out = [];
+  function resume(d) { try { d = (d || db())["data/resume"]; return d && d.json ? JSON.parse(d.json).R : null; } catch (e) { return null; } }
+  function buckets(d) {
+    d = d || db();
+    var out = [];
     Object.keys(d).forEach(function (p) {
       if (p.indexOf("versions/") !== 0 || !d[p] || d[p].kind !== "bucket") return;
       try {
@@ -33,20 +34,22 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href^='" + IVO + "']");
     if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    var extra = "from=fb" + (resume() ? "&cv=1" : "") + (buckets().length ? "&bk=1" : "");
+    var d = db(), extra = "from=fb" + (resume(d) ? "&cv=1" : "") + (buckets(d).length ? "&bk=1" : "");
     var u = a.href.indexOf("#/?") >= 0 ? a.href + "&" + extra : a.href.replace(/#.*$/, "").replace(/\/?$/, "/") + "#/?" + extra;
     var w = window.open(u, "_blank");
     if (!w) return; // blocked: the link opens normally
     e.preventDefault();
+    opened = opened.filter(function (x) { return !x.closed; });
     opened.push(w);
   });
 
   function plain(R) {
-    if (window.FRS && FRS.plain) return Promise.resolve(FRS.plain(R));
+    var run = function (ok, no) { try { ok(FRS.plain(R)); } catch (x) { no(); } };
+    if (window.FRS && FRS.plain) return new Promise(run);
     return new Promise(function (ok, no) {
       var s = document.createElement("script");
       s.src = root + "assets/studio-render.js";
-      s.onload = function () { window.FRS && FRS.plain ? ok(FRS.plain(R)) : no(); };
+      s.onload = function () { window.FRS && FRS.plain ? run(ok, no) : no(); };
       s.onerror = no;
       document.head.appendChild(s);
     });
