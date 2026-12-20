@@ -1074,7 +1074,11 @@
       });
       var rm = el("button", "btn btn--sm btn--ghost", "Delete bucket"); rm.type = "button";
       rm.addEventListener("click", function () { if (rm.dataset.sure !== "1") { rm.dataset.sure = "1"; rm.textContent = "Click again to delete"; return; } dropBucket(b).then(function () { drawBuckets(); drawTarget(); }); });
-      row.append(go, rm); c.appendChild(row);
+      // the interview site asks for the bucket by id (see assets/handoff.js)
+      var iv = el("a", "btn btn--sm btn--ghost", "Practise an interview for these");
+      iv.href = "https://fledgeboard-interview.web.app/#/?bucket=" + encodeURIComponent(b.id); iv.target = "_blank"; iv.rel = "noopener";
+      iv.title = "An interviewer asks what these jobs have in common, from your resume";
+      row.append(go, iv, rm); c.appendChild(row);
       box.appendChild(c);
     });
   }

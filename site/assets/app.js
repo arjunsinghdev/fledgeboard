@@ -597,7 +597,6 @@
       var iv = el("a", "job__tailor job__tailor--iv", "Practise the interview");
       iv.href = IV + "#/?job=" + encodeURIComponent(j.key.replace("#", "/"));
       iv.target = "_blank"; iv.rel = "noopener";
-      iv.addEventListener("click", interview);
       iv.title = "Pip interviews you out loud for this job, free, in your browser";
       tags.append(tl, iv);
     }
@@ -704,40 +703,8 @@
     });
   }
 
-  // ---------- interview practice, optionally with the saved resume ----------
-  // The interview site is another origin, so it can't read the resume kept in
-  // this browser. A plain click opens it as a window we keep a handle on, and
-  // says whether a resume is saved here (cv=1). If the person chooses "use it"
-  // there, that window asks for it and gets the text by postMessage: tab to
-  // tab on this computer, never through a server, and only for windows opened
-  // from here. Ctrl/middle-click opens a plain tab with just the job.
-  var IV = "https://fledgeboard-interview.web.app/", IVO = "https://fledgeboard-interview.web.app", opened = [];
-  function savedResume() {
-    try { var d = JSON.parse(localStorage.getItem("fr_local_db"))["data/resume"]; return d && d.json ? JSON.parse(d.json).R : null; } catch (e) { return null; }
-  }
-  function interview(e) {
-    if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    var url = this.href + (savedResume() ? "&from=fb&cv=1" : "&from=fb");
-    var w = window.open(url, "_blank");
-    if (!w) return; // blocked: the link opens normally
-    e.preventDefault();
-    opened.push(w);
-  }
-  function plainResume(R) {
-    if (window.FRS && FRS.plain) return Promise.resolve(FRS.plain(R));
-    return new Promise(function (ok, no) {
-      var s = document.createElement("script");
-      s.src = "assets/studio-render.js"; s.onload = function () { window.FRS && FRS.plain ? ok(FRS.plain(R)) : no(); }; s.onerror = no;
-      document.head.appendChild(s);
-    });
-  }
-  window.addEventListener("message", function (e) {
-    if (e.origin !== IVO || opened.indexOf(e.source) < 0 || !e.data || e.data.type !== "fbi:want-resume") return;
-    var R = savedResume(), src = e.source;
-    var reply = function (text) { try { src.postMessage({ type: "fbi:resume", text: text, name: "Your Fledgeboard resume" }, IVO); } catch (x) {} };
-    if (!R) return reply("");
-    plainResume(R).then(reply, function () { reply(""); });
-  });
+  // interview practice links are handled by assets/handoff.js
+  var IV = "https://fledgeboard-interview.web.app/";
 
   // ---------- a feed for a country and a kind of job ----------
   // feeds/index.json lists the feeds the last run wrote: country-<c>[-<kind>].xml
