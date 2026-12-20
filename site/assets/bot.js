@@ -80,7 +80,7 @@
       actions.forEach(function (a) {
         if (!a || typeof a.t !== "string") return;
         var x;
-        if (typeof a.href === "string" && /^(resume\/|https:\/\/)/.test(a.href)) { x = el("a", "hb__act", a.t); x.href = a.href; }
+        if (typeof a.href === "string" && /^(resume\/|https:\/\/)/.test(a.href)) { x = el("a", "hb__act", a.t); x.href = a.href; if (a.href.indexOf("https://") === 0) { x.target = "_blank"; x.rel = "noopener"; } }
         else if (typeof a.hash === "string" && a.hash.charAt(0) === "#") {
           x = el("button", "hb__act", a.t); x.type = "button";
           x.addEventListener("click", function () { FR.go(a.hash); if (window.matchMedia("(max-width: 640px)").matches) close(); });
@@ -94,8 +94,12 @@
     log.scrollTop = log.scrollHeight;
   }
   function say(who, text, actions) { draw(who, text, actions); history.push({ who: who, t: text, a: actions || [] }); remember(); }
+  var HELLO = [
+    { t: "Check my resume", href: "resume/" },
+    { t: "Practise an interview", href: "https://fledgeboard-interview.web.app/" }
+  ];
   function hello() {
-    say("bot", "Hi, I'm Pip. Ask me about the jobs here: who's hiring, which skills are in demand, what they pay, startups, remote, visas. I count the answers from today's jobs and I remember what we're talking about, so you can follow up with just \"in India\" or \"remote only\".");
+    say("bot", "Hi, I'm Pip. Ask me about today's jobs: who's hiring, skills in demand, pay, startups, remote, visas. I can also help you check your resume or practise an interview.", HELLO);
   }
 
   // what the conversation is about, shown above the box with a way to drop it
@@ -322,11 +326,12 @@
   function site(l) {
     if (/^ (hi|hello|hey|hii+|namaste|yo)\b/.test(l) && l.length < 16) return { t: "Hi! What are you looking for? Try \"remote data analyst jobs\", \"how many startups are hiring?\" or \"how do I apply?\"" };
     if (/thank|thx|\bgreat\b|awesome|\bnice\b/.test(l) && l.length < 30 && !/\b(jobs?|roles?|in|at)\b/.test(l)) return { t: "Happy to help. Good luck with the applications!" };
+    if (/what (else )?can (you|i) do|what (else )?(do you|does this site) (do|offer)|\bhelp( me)?$|features|services/.test(l)) return { t: "Here's what Fledgeboard does, all free and without an account: find jobs straight from company careers pages, with pay, visa and fresher filters; save a search and see what's new next visit; get new jobs by email through a feed (under \"How it works\"); check how software reads your resume and which skills a job wants that it's missing; and practise an interview out loud for a job, in English, Hinglish or Hindi.", a: [{ t: "Check my resume", href: "resume/", main: true }, { t: "Practise an interview", href: "https://fledgeboard-interview.web.app/" }] };
     if (/who are you|your name|what are you|are you (an? )?(ai|bot|human|real)/.test(l)) return { t: "I'm Pip, Fledgeboard's helper. I'm not an AI: I read your question as filters, count today's jobs and tell you what I found. That also means I can't chat about anything else." };
     if (/\bapply|application|applying/.test(l)) return { t: "Click a job: it opens the company's own application page, and you apply there. Fledgeboard never asks for an account. Before you apply, \"Compare with my resume\" on a job shows which of its skills your resume doesn't mention yet.", a: TOOLS };
     if (/\bats\b|ats score/.test(l)) return { t: "There is no single ATS score: every company's hiring software works differently, and most don't score resumes at all. The resume tools check what all of them need, that software can read your resume's text, sections and dates, and show which of a job's skills it mentions.", a: TOOLS };
     if (/resume|\bcv\b|tailor|cover letter|keyword/.test(l)) return { t: "The resume tools are free and work in your browser with no account. They check that software can read your resume, show the skills a job asks for that yours doesn't mention, and suggest rewording. Nothing is added without your OK.", a: TOOLS };
-    if (/interview|\bprepar(e|ation)\b/.test(l)) return { t: "Practise out loud with Fledgeboard Interview: I ask questions from your resume and the job, listen, dig into vague answers, and then show what to fix (pace, filler words, structure, numbers). Free, no account, in your browser. On a job here, \"Practise the interview\" starts one for that job.", a: [{ t: "Practise an interview", href: "https://fledgeboard-interview.web.app/", main: true }] };
+    if (/interview|\bprepar(e|ation)\b/.test(l)) return { t: "Practise out loud with Fledgeboard Interview: an interviewer asks questions from your resume and the job, in English, Hinglish or Hindi, digs into vague answers, and then shows what to fix (pace, filler words, structure, numbers). Free, no account, in your browser. On a job here, \"Practise the interview\" starts one for that job.", a: [{ t: "Practise an interview", href: "https://fledgeboard-interview.web.app/", main: true }] };
     if (/sign ?up|log ?in|register|my account|an account(?! (exec|manag|direct))|why.*(sign|account)/.test(l)) return { t: "You never need an account: searching, applying and the resume tools all work without one. Signing in is only for keeping your resume on more than one device." };
     if (/(\bold\b|stale|expired|60\+?[- ]day)/.test(l) && /job|listing|posting|day/.test(l)) return { t: "Jobs open for more than 60 days are hidden unless you ask for them: the line above the results says how many, with a link to show them. Saved jobs always show. My counts leave them out too, so they match the page." };
     if (/how (does|do) (this|it|fledgeboard)|how it works|what is (this|fledgeboard)|where.*(jobs|data) come|\bsource|(is|are) (this|it|these|they|the jobs?|fledgeboard) real|real or fake|legit|\bfake|scam/.test(l)) return { t: "Fledgeboard reads each company's own job board every day, through the hiring software the company uses (Greenhouse, Lever, Ashby and others). Every job opens the company's own application page: no reposts and no recruiters. It is free, open source and needs no account." };
