@@ -346,7 +346,10 @@ func TestDescriptionReadOnce(t *testing.T) {
 
 	// day 2: the first is known (no text today), the second is read now; the
 	// crawl hands Build rows, not postings
-	rows := Rows(list(false, true), big.Key(), prev, now.Add(24*time.Hour))
+	day2 := list(false, true)
+	// the list's card is thinner than the posting page that was read on day 1
+	day2[0].Title, day2[0].Locations = "Backend Eng", []string{"Austin"}
+	rows := Rows(day2, big.Key(), prev, now.Add(24*time.Hour))
 	_, jobs = Build([]Result{{Company: big, Rows: rows}}, prev, now.Add(24*time.Hour))
 	for _, j := range jobs {
 		by[j.ID] = j
@@ -354,6 +357,9 @@ func TestDescriptionReadOnce(t *testing.T) {
 	if j := by["7440001"]; j.Flags != first.Flags || j.Pay != first.Pay || j.PayMax != first.PayMax || j.Exp != first.Exp ||
 		len(j.Tags) != len(first.Tags) || j.PostedDay != first.PostedDay {
 		t.Errorf("a known job keeps what its text said:\n got %+v\nwant %+v", j, first)
+	}
+	if j := by["7440001"]; j.Title != first.Title || j.Location != first.Location || len(j.Countries) != len(first.Countries) || j.Level != first.Level {
+		t.Errorf("a known job keeps the title and places its page gave: %+v", j)
 	}
 	if j := by["7440002"]; j.Flags&FlagNoDetail != 0 || j.Exp != 3 || len(j.Tags) != 2 {
 		t.Errorf("a job read a day late: %+v", j)

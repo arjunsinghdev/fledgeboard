@@ -1,0 +1,1116 @@
+# Startups and product companies outside the United States and India, picked by
+# hand, by region. `fledgeboard discover -in companies/world.txt -merge` keeps the
+# ones whose board is on a system the crawler reads (most were listed already;
+# most of the rest hire through systems it does not read, or their own sites).
+# IQM (Finland) and Remote are left out: the boards of those names belong to
+# other companies in the United States.
+
+# United Kingdom
+Monzo
+Revolut
+Wise
+Starling Bank
+Deliveroo
+Cleo
+Octopus Energy
+GoCardless
+Checkout.com
+Onfido
+Snyk
+Tide
+Zopa
+Marshmallow
+Thought Machine
+Paddle
+Motorway
+Cazoo
+Bulb
+Gousto
+Depop
+Zego
+Cuvva
+Wayve
+Synthesia
+ElevenLabs
+PolyAI
+Tractable
+Faculty
+Improbable
+Monese
+OakNorth
+ClearScore
+Trainline
+Skyscanner
+Moonpig
+Bloom & Wild
+What3words
+Unmind
+Multiverse
+Lendable
+Curve
+Freetrade
+Moneybox
+Nutmeg
+PensionBee
+Cera
+Babylon Health
+Huma
+Beamery
+Peak AI
+Quantexa
+Featurespace
+ComplyAdvantage
+Primer
+TrueLayer
+Yapily
+Pleo
+Griffin
+11:FS
+Form3
+Tessian
+Darktrace
+Lyst
+Farfetch
+Bumble
+Hopin
+Juro
+Attest
+Contentsquare
+Permutive
+Stability AI
+Oxa
+Nscale
+Isomorphic Labs
+Cleo AI
+Lottie
+Zilch
+Kroo
+Allica Bank
+Atom Bank
+Cobalt
+Ziglu
+Tembo
+Butternut Box
+Oddbox
+Zappi
+Encord
+Robin AI
+Luminance
+Granola
+Fuse Energy
+Tem
+Lindus Health
+PhysicsX
+Flo Health
+
+# Germany
+N26
+Trade Republic
+Celonis
+Personio
+FlixBus
+GetYourGuide
+Zalando
+Delivery Hero
+HelloFresh
+SumUp
+Raisin
+Mambu
+Contentful
+Sennder
+Forto
+Gorillas
+Flink
+Taxfix
+Wefox
+Clark
+Scalable Capital
+Solaris
+Enpal
+1Komma5°
+DeepL
+Aleph Alpha
+Helsing
+Isar Aerospace
+Lilium
+Volocopter
+Staffbase
+CoachHub
+Babbel
+Blinkist
+Adjust
+AUTO1 Group
+Tier Mobility
+Grover
+Moonfare
+Billie
+Mondu
+Pitch
+Agile Robots
+Black Forest Labs
+Parloa
+Quantum Systems
+Razor Group
+Choco
+Infarm
+Omio
+Tourlane
+SoundCloud
+Idealo
+Ecosia
+Trivago
+LeanIX
+Commercetools
+Usercentrics
+Sunfire
+Marvel Fusion
+Proxima Fusion
+Neura Robotics
+Langfuse
+n8n
+Cognigy
+Flip
+Hive
+Doctolib
+Ada Health
+Kaia Health
+Patient21
+Avi Medical
+Zeotap
+Upvest
+Qonto
+Vivid Money
+Bunch
+Moss
+Pliant
+Finn
+Getsafe
+Ottonova
+Thermondo
+Zolar
+Tado
+
+# France
+BlaBlaCar
+Alan
+Mistral AI
+Hugging Face
+Mirakl
+Back Market
+ManoMano
+Swile
+Payfit
+Spendesk
+Lydia
+Ledger
+Sorare
+Ankorstore
+Malt
+Aircall
+Algolia
+Dataiku
+Criteo
+Deezer
+Vestiaire Collective
+Veepee
+Leboncoin
+Meero
+Ornikar
+Pennylane
+Shift Technology
+Owkin
+Exotec
+Ynsect
+Voodoo
+Agicap
+Yousign
+Lifen
+Luko
+Welcome to the Jungle
+JobTeaser
+Brevo
+Platform.sh
+Scaleway
+OVHcloud
+Front
+Datadog
+Photoroom
+Dust
+Poolside
+H Company
+Nabla
+Pigment
+Swan
+Indy
+Libeo
+Memo Bank
+Shine
+Cityscoot
+Zenly
+Klaxoon
+360Learning
+OpenClassrooms
+Skello
+Side
+Papernest
+Alma
+Younited
+October
+Kard
+Sunday
+Flowdesk
+Kiln
+Morpho
+Zama
+Pasqal
+Alice & Bob
+Mooncard
+Akeneo
+Ivalua
+Talentsoft
+
+# Netherlands
+Adyen
+Mollie
+Booking.com
+Picnic
+Bunq
+MessageBird
+Bird
+Bitvavo
+Catawiki
+Coolblue
+Otrium
+Sendcloud
+Studocu
+Framer
+Miro
+Elastic
+GitLab
+Backbase
+Lightyear
+Fairphone
+VanMoof
+Swapfiets
+Felyx
+Crisp
+Vandebron
+Bux
+Ohpen
+Dott
+Tiqets
+WeTransfer
+TomTom
+Just Eat Takeaway
+Temper
+Channable
+Aidence
+Quin
+Nearfield Instruments
+Weaviate
+Fourthline
+Mews
+Effectory
+Lepaya
+In3
+Carbon Equity
+Cradle
+Nebius
+DataSnipper
+Zivver
+Polarsteps
+Peerby
+
+# Nordics
+Spotify
+Klarna
+Northvolt
+Voi
+Einride
+Kry
+Tink
+Trustly
+Epidemic Sound
+Storytel
+Truecaller
+iZettle
+Lovable
+Legora
+Sana Labs
+Neko Health
+Anyfin
+Juni
+Lunar
+Too Good To Go
+Trustpilot
+Vivino
+Templafy
+Zendesk
+Unity
+Peakon
+Corti
+Veo
+Dixa
+Tradeshift
+Wolt
+Supercell
+Rovio
+Oura
+Aiven
+Swappie
+Smartly.io
+RELEX Solutions
+Varjo
+Silo AI
+Kahoot
+Cognite
+Oda
+Vipps
+Remarkable
+Gelato
+Xeneta
+Spacemaker
+Otovo
+Tibber
+1X Technologies
+Huddly
+Pexip
+Mentimeter
+Hemnet
+Budbee
+Instabee
+Mathem
+Karma
+Soundtrap
+Detectify
+Quinyx
+Funnel
+Planhat
+Lime Technologies
+Hedvig
+Zettle
+Bolt
+Pipedrive
+Veriff
+Glia
+Starship Technologies
+Printify
+Nord Security
+Vinted
+Kilo Health
+
+# Spain, Italy, Portugal
+Glovo
+Cabify
+Wallapop
+Typeform
+Factorial
+TravelPerk
+Jobandtalent
+Fever
+Idealista
+Flywire
+Paack
+Wallbox
+Devo
+Red Points
+Holded
+Clikalia
+Housfy
+Belvo
+Seedtag
+Factorial HR
+Bending Spoons
+Satispay
+Scalapay
+Casavo
+Musixmatch
+Moneyfarm
+Yolo
+Talent Garden
+Feedzai
+OutSystems
+Talkdesk
+Unbabel
+Sword Health
+Anchorage Digital
+Cloudflare Lisbon
+Sensei
+Tekever
+Coverflex
+Rows
+Kitch
+Capchase
+Preply
+Ritmo
+Amenitiz
+Submer
+Sateliot
+Multiverse Computing
+Freepik
+Carto
+Genially
+Domestika
+Lingokids
+Bnext
+Fintonic
+Civitatis
+
+# Rest of Europe
+UiPath
+Bitdefender
+FintechOS
+DocPlanner
+Brainly
+Booksy
+Allegro
+InPost
+Ramp Network
+Netguru
+STX Next
+Productboard
+Rohlik
+Kiwi.com
+Pure Storage Prague
+Bitpanda
+GoStudent
+TTTech
+Runtastic
+Adverity
+Tricentis
+Dynatrace
+Scandit
+Proton
+Nexthink
+SonarSource
+Climeworks
+Frontify
+Beekeeper
+Ledgy
+Yokoy
+Sygnum
+Smallpdf
+On
+Collibra
+Odoo
+Showpad
+Deliverect
+Lighthouse
+Aikido Security
+Robovision
+Intercom
+Stripe Dublin
+Wayflyer
+Tines
+Flipdish
+LetsGetChecked
+Workhuman
+Fenergo
+Viva Wallet
+Blueground
+Workable
+PeopleCert
+Skroutz
+Payhawk
+Gtmhub
+Quantive
+Telerik
+Infobip
+Rimac
+Photomath
+Grammarly
+MacPaw
+Readdle
+Ajax Systems
+People.ai
+Restream
+
+# Canada
+Shopify
+Wealthsimple
+Clio
+Hootsuite
+Lightspeed
+Ada
+Cohere
+1Password
+Wave
+FreshBooks
+Top Hat
+Ritual
+League
+Koho
+Neo Financial
+Clearco
+Faire
+Benevity
+Jobber
+Thinkific
+Unbounce
+Bench
+Trulioo
+Dapper Labs
+ApplyBoard
+Float
+Borrowell
+Properly
+Loopio
+Nuvei
+Hopper
+Element AI
+Coveo
+AlayaCare
+Dialogue
+Workleap
+Mistplay
+Sonder
+Symend
+Neo4j
+D2L
+Vidyard
+Auvik
+Axonify
+Miovision
+Tulip Retail
+Wattpad
+TouchBistro
+PointClickCare
+Xanadu
+Waabi
+Tailscale
+Cyclic Materials
+BenchSci
+Ecobee
+Knak
+Rewind
+Fullscript
+Solace
+Klue
+Visier
+Certn
+Later
+Procurify
+Spellbook
+StackAdapt
+Caseware
+Nudge
+Blue J
+
+# Australia and New Zealand
+Canva
+Atlassian
+Airwallex
+SafetyCulture
+Culture Amp
+Linktree
+Employment Hero
+Afterpay
+Zip
+Xero
+Envato
+Immutable
+Deputy
+GO1
+Octopus Deploy
+Rokt
+Siteminder
+Buildkite
+Eucalyptus
+Mr Yum
+Lorikeet
+Harrison.ai
+Heidi Health
+Leonardo.ai
+Relevance AI
+Vow
+Up Bank
+Athena Home Loans
+Brighte
+Judo Bank
+Prospa
+Finder
+Koala
+Who Gives A Crap
+Hnry
+Sharesies
+Rocket Lab
+Halter
+Tracksuit
+Pushpay
+Vend
+Timely
+Kami
+Auror
+Crimson Education
+Partly
+Dawn Aerospace
+Morse Micro
+Q-CTRL
+Advanced Navigation
+Fleet Space
+Gilmour Space
+Baraja
+Propeller Aero
+HappyCo
+Pet Circle
+Milkrun
+Carma
+Sendle
+Montu
+Mable
+Fivecast
+Dovetail
+Marqo
+Kinde
+Fingermark
+
+# Singapore and Southeast Asia
+Grab
+Sea
+Shopee
+Carousell
+PatSnap
+Ninja Van
+Carro
+Advance Intelligence Group
+Nium
+Thunes
+Endowus
+StashAway
+Syfe
+Aspire
+Funding Societies
+Glints
+ShopBack
+Circles.Life
+Trax
+Biofourmis
+Coda Payments
+Xendit
+GoTo
+Gojek
+Tokopedia
+Traveloka
+Bukalapak
+Kredivo
+Akulaku
+Ajaib
+Pintu
+eFishery
+Halodoc
+Ruangguru
+Sirclo
+Kopi Kenangan
+J&T Express
+Lazada
+Zalora
+Tiket.com
+Stockbit
+DANA
+Mekari
+PayMongo
+Mynt
+Kumu
+GrowSari
+VNG
+MoMo
+Tiki
+Sky Mavis
+VNPay
+Be Group
+Bitkub
+Ascend Money
+Flash Express
+LINE MAN Wongnai
+Opn
+Omise
+Carsome
+Aerodyne
+StoreHub
+Bolttech
+Zilingo
+Hmlet
+Homage
+Doctor Anywhere
+Horizon Quantum
+Transcelestial
+Sleek
+Osome
+Spenmo
+Volopay
+Atome
+MoneySmart
+ADVANCE.AI
+Silent Eight
+Hypotenuse AI
+WIZ.AI
+Manus
+Airalo
+
+# Japan and Korea
+Mercari
+SmartNews
+Preferred Networks
+Sakana AI
+freee
+Money Forward
+SmartHR
+LayerX
+Sansan
+Raksul
+PayPay
+Paidy
+Kyash
+Spiber
+Mujin
+Telexistence
+ispace
+Synspective
+Astroscale
+Woven by Toyota
+Rakuten
+LINE
+Cookpad
+Wantedly
+Timee
+Ubie
+Atama Plus
+Josys
+Andpad
+Caddi
+Kakehashi
+Ascent Robotics
+Tier IV
+GITAI
+Exawizards
+Abeja
+Autify
+Shippio
+Coupang
+Toss
+Viva Republica
+Krafton
+Karrot
+Danggeun Market
+Woowa Brothers
+Kurly
+Musinsa
+Yanolja
+Sendbird
+Upstage
+Rebellions
+FuriosaAI
+Moloco
+Riiid
+Channel Corporation
+Dunamu
+Zigbang
+
+# UAE, Middle East and Turkey
+Careem
+Talabat
+Noon
+Tabby
+Tamara
+Kitopi
+Swvl
+Fetchr
+Property Finder
+Dubizzle
+Bayut
+Anghami
+Sarwa
+YAP
+Ziina
+Mamo
+Huspy
+Stake
+Zywa
+Pemo
+Qashio
+Alaan | kula:alaan
+Astra Tech
+Botim
+Yassir
+Foodics
+Salla
+Zid
+Jahez
+Mrsool
+Lean Technologies
+Hala
+Sary
+Nana
+Unifonic
+Tweeq
+Rewaa
+Lucidya
+Mozn
+Calo
+Eyewa
+Pure Harvest
+Okadoc
+Vezeeta
+Instabug
+Paymob
+MNT-Halan
+Fawry
+Breadfast
+Trella
+MaxAB
+Thndr
+Khazna
+Getir
+Insider
+Trendyol
+Hepsiburada
+Peak Games
+Dream Games
+Spyke Games
+Papara
+Midas
+Param
+Iyzico
+Wiz
+Monday.com
+Wix
+Fiverr
+Payoneer
+Lemonade
+Gong
+Rapyd
+Melio
+Deel
+Papaya Global
+Riskified
+AppsFlyer
+Lightricks
+Mobileye
+Cato Networks
+Armis
+JFrog
+Taboola
+Outbrain
+SimilarWeb
+Tipalti
+Fireblocks
+StarkWare
+Pagaya
+Next Insurance
+Hibob
+Lusha
+Walkme
+Varonis
+SentinelOne
+Cyera
+Island
+Pentera
+Aqua Security
+Orca Security
+Coralogix
+Run:ai
+AI21 Labs
+Tabnine
+Vast Data
+Redis
+Honeybook
+eToro
+Via
+Moovit
+Gett
+Yotpo
+Bringg
+Sisense
+
+# Africa
+Flutterwave
+Paystack
+Andela
+Chipper Cash
+Kuda
+Moniepoint
+PiggyVest
+Cowrywise
+Interswitch
+OPay
+PalmPay
+Carbon
+FairMoney
+Mono
+Okra
+TeamApt
+Bamboo
+Risevest
+Paga
+Kobo360
+Lori Systems
+Sendy
+Twiga Foods
+M-KOPA
+Cellulant
+Sun King
+Wasoko
+MarketForce
+Copia
+Apollo Agriculture
+Pula
+Wave Mobile Money
+Yoco
+TymeBank
+Jumo
+Ozow
+Stitch
+Peach Payments
+SweepSouth
+Takealot
+Luno
+VALR
+Aerobotics
+DataProphet
+Planet42
+LifeQ
+Naked Insurance
+Root
+Pineapple
+Kandua
+Zipline
+mPharma
+Helium Health
+54gene
+Reliance Health
+LemFi
+Moove
+MAX
+Jumia
+InstaDeep
+Expensya
+Djamo
+Julaya
+Nala
+Nomba
+Termii
+Smile ID
+Brass
+Sudo
+Grey
+Raenest
+Eden Life
+Autochek
+Carry1st
+Kuda Bank
+Lidya
+Duplo
+Shuttlers
+Treepz
+Vendease
+Omnibiz
+TradeDepot
+Sabi
+
+# Latin America
+Nubank
+Mercado Libre
+Rappi
+Kavak
+Clip
+Konfio
+Bitso
+Clara
+Jeeves
+Stori
+Kueski
+Albo
+Fondeadora
+Minu
+Runa
+Nowports
+Merama
+Justo
+Jüsto
+Cornershop
+NotCo
+Betterfly
+Fintual
+Buk
+Xepelin
+Global66
+Tenpo
+Houm
+Platzi
+Addi
+Habi
+La Haus
+Truora
+Bold
+Tul
+Frubana
+Chiper
+Simetrik
+Ualá
+Pomelo
+Tiendanube
+Nuvemshop
+Auth0
+Globant
+Satellogic
+Ripio
+Lemon Cash
+Belo
+Henry
+Mural
+Digital House
+QuintoAndar
+Loft
+Creditas
+C6 Bank
+Neon
+Ebanx
+Stone
+PagSeguro
+PicPay
+iFood
+Loggi
+Gympass
+Wellhub
+VTEX
+Olist
+Hotmart
+RD Station
+CloudWalk
+Dock
+Pismo
+Unico
+MadeiraMadeira
+Nuvini
+Cora
+Conta Simples
+Caju
+Flash
+Alice
+Sami
+Zenvia
+Take Blip
+Stark Bank
+Warren
+Méliuz
+Petlove
+Zé Delivery
+Daki
+Facily
+Trybe
+Descomplica
+Isaac
+Solfácil
+Tractian
+Kovi
+Buser
+dLocal
+PedidosYa
+Yape
+Crehana
+Kushki
+Tpaga
+Mercado Bitcoin
+Hashdex
+Wildlife Studios
+Arco Educação

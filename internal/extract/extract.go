@@ -26,8 +26,11 @@ const (
 var LevelNames = []string{"", "Intern", "Entry level / new grad", "Mid level", "Senior", "Staff / principal", "Manager / exec"}
 
 var (
-	reIntern  = regexp.MustCompile(`(?i)\bintern(ship)?s?\b|\bco-?op\b|\bsummer (analyst|associate)\b`)
-	reEntry   = regexp.MustCompile(`(?i)new ?grad|\bgraduate\b|entry[- ]level|\bjunior\b|\bjr\.?\s|early[- ]career|\buniversity\b|\bcampus\b|apprentice|\bresidency\b|\b(engineer|developer|analyst|scientist) (I|1)\b\s*$|\bassociate (software|engineer|developer|data|product|designer|analyst)`)
+	reIntern = regexp.MustCompile(`(?i)\bintern(ship)?s?\b|\bco-?op\b|\bsummer (analyst|associate)\b` +
+		// the same in German, French, Dutch, Spanish, Portuguese and Italian titles
+		`|\bpraktik(um|ant|antin)\b|\bwerkstudent(in)?\b|\bstagiaire?s?\b|\b(afstudeer|meeloop)stage\b|\balternance\b|\bbecari[oa]\b|\bpasant[ei]|\btirocinio\b|\bestagi`)
+	reEntry = regexp.MustCompile(`(?i)new ?grad|\bgraduate\b|entry[- ]level|\bjunior\b|\bjr\.?\s|early[- ]career|\buniversity\b|\bcampus\b|apprentice|\bresidency\b|\b(engineer|developer|analyst|scientist) (I|1)\b\s*$|\bassociate (software|engineer|developer|data|product|designer|analyst)` +
+		`|\bausbildung\b|\bauszubildende[rn]?\b|\bazubi\b|\btrainee\b|\bberufseinsteiger|\bduales studium\b|\bapprenti(e|ssage)?\b|\bleerling\b`)
 	reStaff   = regexp.MustCompile(`(?i)\bstaff\b|\bprincipal\b|\bdistinguished\b|\bfellow\b`)
 	reSenior  = regexp.MustCompile(`(?i)\bsenior\b|\bsr\.?\s|\bIII\b|\blead\b`)
 	reManager = regexp.MustCompile(`(?i)\bhead of\b|\bdirector\b|\bvp\b|\bvice president\b|\bchief\b|\bc[teofi]o\b|\b(engineering|software|people|general) manager\b|\bmanager, (engineering|software)|\bmanager of\b`)

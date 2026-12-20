@@ -1,23 +1,26 @@
 # Indian startups and product companies (Bengaluru, Delhi NCR, Mumbai, Pune,
 # Hyderabad, Chennai), picked by hand. `fledgeboard discover -in companies/india.txt -merge`
-# keeps the ones whose board is on a system the crawler reads. Most of these
-# hire through systems it does not read yet (Kula, Keka, Darwinbox, Zoho
-# Recruit, MyNextHire, Freshteam) or their own sites, so few are found.
-# Porter and Zolo are left out: the boards of those names belong to a Seattle
-# and a Toronto company.
+# keeps the ones whose board is on a system the crawler reads. A board named
+# after a company ("keka:jupiter") was checked by hand: it is that company's
+# own, with its postings in India. Many of the rest hire through systems the
+# crawler does not read (Darwinbox, Zoho Recruit, MyNextHire, Freshteam,
+# Workday) or their own sites, so they are not found.
+# Left out as namesakes, whose boards belong to other companies: Porter
+# (Seattle), Zolo (Toronto), and the boards "gramophone" (SmartRecruiters),
+# "jar" and "zepto" (BambooHR), "lava" (Breezy), "josh" and "pando" (Personio).
 Rubrik | rubrik
 SuperApp | superapp
 Aspora | aspora
 Apna | workable:apna
 Fi Money | epifi
 Razorpay
-Cashfree Payments
-Acko
-Plum
-Digantara
-AppsForBharat
-CleverTap
-Rocketlane
+Cashfree Payments | kula:cashfree
+Acko | kula:acko
+Plum | kula:plumhq
+Digantara | kula:digantara
+AppsForBharat | kula:appsforbharat
+CleverTap | kula:clevertap
+Rocketlane | kula:rocketlane
 Agnikul
 Appsmith
 Ather Energy
@@ -40,7 +43,7 @@ Cult.fit
 Wakefit
 Shadowfax
 Ninjacart
-Jupiter
+Jupiter | keka:jupiter
 Jar
 Navi
 Juspay
@@ -53,18 +56,18 @@ Dezerv
 Hasura
 BrowserStack
 Chargebee
-MoEngage
-Whatfix
+MoEngage | kula:moengage
+Whatfix | recruiterbox:whatfix101
 Amagi
 Capillary Technologies
 LeadSquared
 Locus
 Yellow.ai
-Exotel
+Exotel | recruiterbox:exotel
 Krutrim
 Ultrahuman
 Swiggy
-Zomato
+Zomato | smartrecruiters:zomato1
 Blinkit
 Meesho
 CRED
@@ -81,7 +84,7 @@ Simplilearn
 Great Learning
 Eruditus
 Cuemath
-Lenskart
+Lenskart | recruitee:lenskartcareers
 Nykaa
 Mamaearth
 boAt
@@ -89,17 +92,17 @@ Sugar Cosmetics
 Purplle
 FirstCry
 Urban Company
-NoBroker
+NoBroker | smartrecruiters:NoBroker
 Housing.com
 Square Yards
 MagicBricks
 OYO
 Treebo
 MakeMyTrip
-ixigo
+ixigo | smartrecruiters:ixigo
 Cleartrip
 EaseMyTrip
-RedBus
+RedBus | smartrecruiters:RedBus1
 Paytm
 MobiKwik
 BharatPe
@@ -108,8 +111,7 @@ PayU
 Slice
 Uni Cards
 OneCard
-Kreditbee
-Lendingkart
+Lendingkart | smartrecruiters:Lendingkart
 Money View
 CASHe
 EarlySalary
@@ -117,16 +119,15 @@ Fibe
 INDmoney
 Upstox
 Angel One
-Smallcase
 Scripbox
 Kuvera
 Policybazaar
 Paisabazaar
 Digit Insurance
-Turtlemint
+Turtlemint | smartrecruiters:Turtlemint
 InsuranceDekho
 CarDekho
-Cars24
+Cars24 | keka:cars24
 Spinny
 Droom
 CarTrade
@@ -145,34 +146,27 @@ OfBusiness
 Infra.Market
 Bizongo
 IndiaMART
-Udaan
 DealShare
 Country Delight
 Milkbasket
-Zetwerk
 Freshworks
 Zoho
 Druva
 Icertis
 Mindtickle
 Innovaccer
-Postman
-BrowserStack
 Darwinbox
 Keka
 Zenoti
 HighRadius
 Uniphore
 Kissflow
-Chargebee
-CleverTap
-WebEngage
+WebEngage | keka:webklipper
 Netcore Cloud
 Haptik
 Gupshup
-Yellow.ai
 Observe.AI
-Sprinklr
+Sprinklr | smartrecruiters:Sprinklr1
 Hevo Data
 Atlan
 Sigmoid
@@ -181,39 +175,33 @@ Fractal Analytics
 Mu Sigma
 LatentView
 Quantiphi
-Tiger Analytics
+Tiger Analytics | workable:tiger-analytics
 Gramener
 SigNoz
-Hasura
-Appsmith
 ToolJet
 Plane
 Chatwoot
 Rocket.Chat
 Dozee
-Zluri
+Zluri | keka:zluri
 Rattle
 Spendflo
 Fyle
 Clear
 ClearTax
-Khatabook
 OkCredit
 Vyapar
-Zoho
 RazorpayX
 Open Financial
 Zeta
 M2P Fintech
 Perfios
-Signzy
+Signzy | keka:signzy
 IDfy
 HyperVerge
 Karza
 Decentro
-Setu
 Sarvam AI
-Krutrim
 CoRover
 Qure.ai
 Niramai
@@ -224,27 +212,21 @@ Bellatrix Aerospace
 Dhruva Space
 ideaForge
 Garuda Aerospace
-Ather Energy
-Ola Electric
 Bounce
-Yulu
 Euler Motors
 River
 Ultraviolette
 Log9 Materials
-Exponent Energy
+Exponent Energy | workable:exponent-energy
 Battery Smart
 Chargeup
 BluSmart
-Rapido
-Dunzo
 Magicpin
 Swiggy Instamart
 EatFit
 Rebel Foods
-Box8
+Box8 | recruitee:box8
 FreshToHome
-Licious
 Chaayos
 Blue Tokai
 Third Wave Coffee
@@ -258,23 +240,21 @@ HealthifyMe
 Cure.fit
 MFine
 Pristyn Care
-Innovaccer
-Eka Care
+Eka Care | keka:ekacare
 Even Healthcare
-Plum
 Onsurity
 Nova Benefits
 Loop Health
-Truemeds
+Truemeds | keka:truemeds
 Medibuddy
-Zypp Electric
+Zypp Electric | keka:zypp
 Classplus
-Teachmint
+Teachmint | keka:teachmint
 LEAD School
 Doubtnut
 Toppr
 Masai School
-Newton School
+Newton School | smartrecruiters:NewtonSchool
 AlmaBetter
 Coding Ninjas
 Crio.do
@@ -283,7 +263,6 @@ HackerEarth
 HackerRank
 Unstop
 Internshala
-Apna
 WorkIndia
 Springworks
 Instahyre
@@ -298,11 +277,10 @@ InMobi
 Dailyhunt
 VerSe Innovation
 Josh
-ShareChat
 Moj
 Koo
 Pocket FM
-Kuku FM
+Kuku FM | keka:kukufm
 Pratilipi
 STAGE
 Hotstar
@@ -317,16 +295,15 @@ Zupee
 Nazara Technologies
 Junglee Games
 PlaySimple
-Moonfrog Labs
-Lokal
+Moonfrog Labs | teamtailor:moonfroglabsbystillfront
+Lokal | smartrecruiters:Lokal
 Trell
-Meesho
 GlobalBees
 Mensa Brands
 The Good Glamm Group
 Bewakoof
 The Souled Store
-Snitch
+Snitch | keka:snitch
 Bombay Shaving Company
 Pepperfry
 Urban Ladder
@@ -346,11 +323,9 @@ Ajio
 Nykaa Fashion
 Zivame
 Clovia
-Licious
 Captain Fresh
 DeHaat
 AgroStar
-Ninjacart
 WayCool
 BharatAgri
 Gramophone
@@ -362,15 +337,14 @@ Absolute
 Arya.ag
 Oxyzo
 Vayana
-KredX
+KredX | smartrecruiters:kredx
 Cashflo
 Progcap
 Jai Kisan
 Rupifi
-Khatabook
 Dukaan
 Shopflo
-GoKwik
+GoKwik | keka:gokwik
 Simpl
 LazyPay
 ZestMoney
@@ -378,8 +352,7 @@ Snapmint
 Kissht
 Stashfin
 Freo
-Niyo
-Jupiter Money
+Niyo | keka:niyo
 Fampay
 Akudo
 Junio
@@ -392,7 +365,7 @@ Zebpay
 Hike
 Rooter
 Loco
-Eloelo
+Eloelo | keka:eloelo
 FRND
 Leap Scholar
 Yocket
@@ -400,15 +373,13 @@ GyanDhan
 Propelld
 Jodo
 LEAP
-Skill-Lync
-Vedantu
-Cuemath
+Skill-Lync | smartrecruiters:Skill-lync
 BrightChamps
 PlanetSpark
 Whitehat Jr
 Scaler Academy
 Relevel
-Zuddl
+Zuddl | keka:zuddl
 Airmeet
 Hubilo
 Rephrase.ai
@@ -420,26 +391,24 @@ Adda247
 Testbook
 Oliveboard
 Embibe
-Exotel
 Knowlarity
 Ozonetel
 MyOperator
 Servify
-OnsiteGo
+OnsiteGo | keka:onsitego
 Cashify
 Yaantra
-Spyne
+Spyne | keka:spyneai
 Vymo
 Leena AI
-Leadsquared
 SalesHandy
 Sell.Do
 NoPaperForms
 Meritto
-LogiNext
+LogiNext | recruiterbox:loginext
 FarEye
-Locus.sh
-Shipsy
+Locus.sh | smartrecruiters:LocusSh1
+Shipsy | smartrecruiters:Shipsy
 Pando
 Fretron
 Blowhorn
@@ -450,7 +419,6 @@ Zyod
 Geniemode
 Bira 91
 Epigamia
-Licious
 Open Secret
 The Whole Truth
 Slurrp Farm
@@ -474,30 +442,29 @@ Morphing Machines
 Agnit Semiconductors
 Netradyne
 Detect Technologies
-Zetwerk
 Ati Motors
 Addverb
 GreyOrange
 Systemantics
 CynLr
-Miko
+Miko | keka:rnc
 Emotix
 Tonbo Imaging
 Staqu
 Uncanny Vision
-Awiros
+Awiros | keka:awiros
 Wobot
 Vernacular.ai
-Skit.ai
+Skit.ai | keka:skit
 Reverie
 Gnani.ai
 Avaamo
-Entropik
+Entropik | keka:entropik
 Locobuzz
 Simplify360
 Germin8
 Tracxn
-Inc42
+Inc42 | keka:inc42
 YourStory
 Zinnov
 Razorpay Capital
@@ -508,7 +475,7 @@ Volopay
 Kodo
 Karbon Card
 OPEN
-Refyne
+Refyne | smartrecruiters:Refyne
 Jify
 KarmaLife
 Multipl
@@ -538,7 +505,7 @@ PayNearby
 Spice Money
 Fino
 Airpay
-Easebuzz
+Easebuzz | recruiterbox:easebuzz
 Instamojo
 CCAvenue
 BillDesk
@@ -546,7 +513,7 @@ Innoviti
 Mswipe
 Ezetap
 Pagarbook
-BukuWarung
+BukuWarung | kula:bukuwarung
 Bijnis
 Udaan Capital
 Zoomcar
@@ -555,11 +522,11 @@ Drivezy
 Vogo
 Chalo
 Shuttl
-Cityflo
+Cityflo | keka:cityflo
 MoveInSync
 Routematic
 IntrCity
-AbhiBus
+AbhiBus | smartrecruiters:AbhiBus
 Confirmtkt
 RailYatri
 Trainman
