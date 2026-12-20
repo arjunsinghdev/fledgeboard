@@ -105,30 +105,38 @@ type Client struct {
 	// provider that throttles all day would hold every one of its boards
 	// through every retry, and the run would never end.
 	GiveUp int
+	// GiveUpAfter is how long those refusals must also have gone on. A site
+	// that throttles for a minute is waited out; one refusing for longer is
+	// left alone.
+	GiveUpAfter time.Duration
 
 	mu      sync.Mutex
-	next    map[string]time.Time // per host: when the next request may start
-	refused map[string]int       // per site: refusals since its last answer
+	next    map[string]time.Time     // per host: when the next request may start
+	refused map[string]int           // per site: refusals since its last answer
+	since   map[string]time.Time     // per site: when those refusals began
+	gap     map[string]time.Duration // per host: its own, wider gap after it throttled us
+	last    map[string]string        // per site: what its latest refusal said
 }
 
 // NewClient returns a client with production URLs.
 func NewClient() *Client {
 	return &Client{
-		HTTP:       &http.Client{Timeout: 60 * time.Second},
-		UserAgent:  "fledgeboard/1.0 (+https://github.com/arjunsinghdev/fledgeboard)",
-		Greenhouse: "https://boards-api.greenhouse.io",
-		Lever:      "https://api.lever.co",
-		Ashby:      "https://api.ashbyhq.com",
-		Workable:   "https://apply.workable.com",
-		Recruitee:  "https://{board}.recruitee.com",
-		SmartRecr:  "https://api.smartrecruiters.com",
-		Personio:   "https://{board}.jobs.personio.de",
-		Pinpoint:   "https://{board}.pinpointhq.com",
-		DetailCap:  2000,
-		Retries:    3,
-		RetryWait:  5 * time.Second,
-		Gap:        60 * time.Millisecond,
-		GiveUp:     40,
+		HTTP:        &http.Client{Timeout: 60 * time.Second},
+		UserAgent:   "fledgeboard/1.0 (+https://github.com/arjunsinghdev/fledgeboard)",
+		Greenhouse:  "https://boards-api.greenhouse.io",
+		Lever:       "https://api.lever.co",
+		Ashby:       "https://api.ashbyhq.com",
+		Workable:    "https://apply.workable.com",
+		Recruitee:   "https://{board}.recruitee.com",
+		SmartRecr:   "https://api.smartrecruiters.com",
+		Personio:    "https://{board}.jobs.personio.de",
+		Pinpoint:    "https://{board}.pinpointhq.com",
+		DetailCap:   2000,
+		Retries:     4,
+		RetryWait:   5 * time.Second,
+		Gap:         100 * time.Millisecond,
+		GiveUp:      40,
+		GiveUpAfter: 5 * time.Minute,
 	}
 }
 
@@ -174,6 +182,7 @@ func (c *Client) get(ctx context.Context, url, accept string, decode func(io.Rea
 		if wait == 0 || attempt >= c.Retries || errors.Is(err, ErrHostDown) {
 			return err
 		}
+		wait <<= min(attempt, 4) // still throttled: wait longer each time
 		select {
 		case <-ctx.Done():
 			return ctx.Err()
@@ -194,7 +203,11 @@ func (c *Client) pace(ctx context.Context, host string) error {
 	if at.Before(now) {
 		at = now
 	}
-	c.next[host] = at.Add(c.Gap)
+	gap := c.Gap
+	if g := c.gap[host]; g > gap {
+		gap = g
+	}
+	c.next[host] = at.Add(gap)
 	c.mu.Unlock()
 	if d := at.Sub(now); d > 0 {
 		select {
@@ -211,7 +224,17 @@ func (c *Client) pace(ctx context.Context, host string) error {
 func (c *Client) down(site string) bool {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	return c.GiveUp > 0 && c.refused[site] >= c.GiveUp
+	return c.GiveUp > 0 && c.refused[site] >= c.GiveUp && time.Since(c.since[site]) >= c.GiveUpAfter
+}
+
+// why is what a site that is down last answered, for the log.
+func (c *Client) why(site string) string {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.last[site] == "" {
+		return ""
+	}
+	return " (last answer: " + c.last[site] + ")"
 }
 
 // site is the part of a host name its boards share: "acme.recruitee.com" and
@@ -226,17 +249,21 @@ func site(host string) string {
 }
 
 // answered records whether a site gave a real answer, for down.
-func (c *Client) answered(site string, ok bool) {
+func (c *Client) answered(site string, ok bool, what string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.refused == nil {
-		c.refused = map[string]int{}
+		c.refused, c.since, c.last = map[string]int{}, map[string]time.Time{}, map[string]string{}
 	}
 	if ok {
 		c.refused[site] = 0
-	} else {
-		c.refused[site]++
+		return
 	}
+	if c.refused[site] == 0 {
+		c.since[site] = time.Now()
+	}
+	c.refused[site]++
+	c.last[site] = what
 }
 
 // getOnce makes one request. A non-zero wait means the server asked us to
@@ -250,18 +277,18 @@ func (c *Client) getOnce(ctx context.Context, url, accept string, decode func(io
 	req.Header.Set("User-Agent", c.UserAgent)
 	host, site := req.URL.Host, site(req.URL.Hostname())
 	if c.down(site) {
-		return 0, fmt.Errorf("GET %s: %w", url, ErrHostDown)
+		return 0, fmt.Errorf("GET %s: %w%s", url, ErrHostDown, c.why(site))
 	}
 	if err := c.pace(ctx, host); err != nil {
 		return 0, err
 	}
 	if c.down(site) { // it went down while this request waited its turn
-		return 0, fmt.Errorf("GET %s: %w", url, ErrHostDown)
+		return 0, fmt.Errorf("GET %s: %w%s", url, ErrHostDown, c.why(site))
 	}
 	resp, err := c.HTTP.Do(req)
 	if err != nil {
 		if ctx.Err() == nil {
-			c.answered(site, false) // no answer at all: a site that is down often just hangs
+			c.answered(site, false, "no answer") // a site that is down often just hangs
 		}
 		return 0, err
 	}
@@ -269,7 +296,7 @@ func (c *Client) getOnce(ctx context.Context, url, accept string, decode func(io
 	throttled := resp.StatusCode == http.StatusTooManyRequests || resp.StatusCode == http.StatusServiceUnavailable
 	// only a real answer (the board, or "no such board") shows the site is
 	// up: a run of 500s or 502s is an outage as much as a run of 429s
-	c.answered(site, resp.StatusCode == http.StatusOK || resp.StatusCode == http.StatusNotFound)
+	c.answered(site, resp.StatusCode == http.StatusOK || resp.StatusCode == http.StatusNotFound, resp.Status)
 	if resp.StatusCode == http.StatusNotFound {
 		return 0, ErrBoardNotFound
 	}
@@ -279,16 +306,26 @@ func (c *Client) getOnce(ctx context.Context, url, accept string, decode func(io
 		if throttled {
 			wait = c.RetryWait
 			if s, e := strconv.Atoi(resp.Header.Get("Retry-After")); e == nil && s > 0 {
-				wait = time.Duration(min(s, 20)) * time.Second
+				wait = time.Duration(min(s, 90)) * time.Second
 			}
 			if wait <= 0 {
 				wait = time.Millisecond
 			}
 			// the whole host is asking for a pause, not just this board:
-			// every worker's next request to it waits too
+			// every worker's next request to it waits too, and from here on
+			// requests to it are spaced twice as far apart (up to 400ms: the
+			// biggest provider's boards must still fit in one run)
 			c.mu.Lock()
 			if until := time.Now().Add(wait); c.next[host].Before(until) {
 				c.next[host] = until
+			}
+			if c.gap == nil {
+				c.gap = map[string]time.Duration{}
+			}
+			if g := max(c.gap[host], c.Gap) * 2; g <= 400*time.Millisecond {
+				c.gap[host] = g
+			} else if c.Gap < 400*time.Millisecond {
+				c.gap[host] = 400 * time.Millisecond
 			}
 			c.mu.Unlock()
 		}

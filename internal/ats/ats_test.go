@@ -375,6 +375,7 @@ func TestHostDown(t *testing.T) {
 	t.Cleanup(srv.Close)
 	c := NewClient()
 	c.Greenhouse, c.RetryWait, c.Gap, c.Retries, c.GiveUp = srv.URL, time.Millisecond, 0, 1, 4
+	c.GiveUpAfter = 0
 	gh, _ := c.Provider("greenhouse")
 	ctx := context.Background()
 
@@ -391,6 +392,7 @@ func TestHostDown(t *testing.T) {
 	// an answer in between starts the count again
 	c2 := NewClient()
 	c2.Greenhouse, c2.RetryWait, c2.Gap, c2.Retries, c2.GiveUp = srv.URL, time.Millisecond, 0, 1, 4
+	c2.GiveUpAfter = 0
 	gh2, _ := c2.Provider("greenhouse")
 	gh2.Fetch(ctx, "a")
 	ok.Store(true)
@@ -416,6 +418,7 @@ func TestHostDownOnErrors(t *testing.T) {
 	t.Cleanup(srv.Close)
 	c := NewClient()
 	c.Greenhouse, c.RetryWait, c.Gap, c.Retries, c.GiveUp = srv.URL, time.Millisecond, 0, 1, 3
+	c.GiveUpAfter = 0
 	gh, _ := c.Provider("greenhouse")
 	ctx := context.Background()
 	for _, b := range []string{"a", "b", "c"} {
@@ -433,10 +436,49 @@ func TestHostDownOnErrors(t *testing.T) {
 	dead.Close()
 	c2 := NewClient()
 	c2.Greenhouse, c2.RetryWait, c2.Gap, c2.Retries, c2.GiveUp = dead.URL, time.Millisecond, 0, 1, 2
+	c2.GiveUpAfter = 0
 	gh2, _ := c2.Provider("greenhouse")
 	gh2.Fetch(ctx, "a")
 	gh2.Fetch(ctx, "b")
 	if _, err := gh2.Fetch(ctx, "c"); !errors.Is(err, ErrHostDown) {
 		t.Fatalf("an unreachable host is left alone: %v", err)
+	}
+}
+
+// A burst of refusals is not an outage: the host is only given up on once
+// it has refused for GiveUpAfter. (The first live crawl of 5,900 Greenhouse
+// boards lost the provider to a minute of throttling.)
+func TestThrottleIsWaitedOut(t *testing.T) {
+	var hits atomic.Int64
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if hits.Add(1) <= 6 {
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.Write([]byte(`{"jobs":[]}`))
+	}))
+	t.Cleanup(srv.Close)
+	c := NewClient()
+	c.Greenhouse, c.RetryWait, c.Gap, c.Retries, c.GiveUp = srv.URL, time.Millisecond, time.Millisecond, 1, 2
+	c.GiveUpAfter = time.Hour
+	gh, _ := c.Provider("greenhouse")
+	ctx := context.Background()
+	for _, b := range []string{"a", "b", "c"} { // six refusals, far past GiveUp
+		if _, err := gh.Fetch(ctx, b); err == nil || errors.Is(err, ErrHostDown) {
+			t.Fatalf("board %s: %v", b, err)
+		}
+	}
+	if _, err := gh.Fetch(ctx, "d"); err != nil {
+		t.Fatalf("the host answers again and is read: %v", err)
+	}
+	// and it is asked more slowly from then on
+	c.mu.Lock()
+	var g time.Duration
+	for _, v := range c.gap {
+		g = v
+	}
+	c.mu.Unlock()
+	if g <= c.Gap {
+		t.Errorf("gap after throttling is %v, want wider than %v", g, c.Gap)
 	}
 }
