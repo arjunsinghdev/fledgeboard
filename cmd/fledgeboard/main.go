@@ -63,7 +63,7 @@ func crawl(ctx context.Context, args []string) error {
 	siteURL := fs.String("url", "https://arjunsinghdev.github.io/fledgeboard", "public URL of the site, for feeds")
 	workers := fs.Int("workers", 8, "boards read at once")
 	verbose := fs.Bool("v", false, "log every board")
-	details := fs.Int("details", 12000, "most job descriptions to read one request at a time in this run (boards that list jobs without text); the rest are read on later runs")
+	details := fs.Int("details", 6000, "most job descriptions each hiring system may read one request at a time in this run (boards that list jobs without text); the rest are read on later runs")
 	offline := fs.Bool("offline", false, "read no board: rebuild the data from the previous dataset for the companies still listed (drops a company removed from the list at once)")
 	maxFailPct := fs.Int("max-fail-pct", 20, "fail (and publish nothing) if more boards than this percent fail")
 	fs.Parse(args)
@@ -124,7 +124,7 @@ func crawl(ctx context.Context, args []string) error {
 	results := make([]build.Result, len(companies))
 	var wg sync.WaitGroup
 	sem := make(chan struct{}, *workers)
-	slow := make(chan struct{}, 4)
+	slow := make(chan struct{}, 8)
 	start := time.Now()
 	now := start.UTC()
 	for i, c := range companies {

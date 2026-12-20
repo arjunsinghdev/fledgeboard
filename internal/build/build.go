@@ -9,10 +9,12 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	"html"
 	"os"
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -452,7 +454,7 @@ func Build(results []Result, prev Previous, now time.Time) (*Dataset, []Job) {
 func makeJob(j ats.Job, ci int, companyKey string, prev Previous, today int, tagIndex map[string]int) Job {
 	text := j.Title + "\n" + j.Description
 	job := Job{
-		ID: j.ID, Company: ci, Title: j.Title,
+		ID: j.ID, Company: ci, Title: cleanTitle(j.Title),
 		Location:  strings.Join(limit(distinct(j.Locations), 3), " · "),
 		Regions:   extract.Regions(j.Locations),
 		Countries: extract.JobCountries(j.Locations),
@@ -476,7 +478,13 @@ func makeJob(j ats.Job, ci int, companyKey string, prev Previous, today int, tag
 		// said then still stands
 		job.Exp, job.Tags = old.Exp, append([]int{}, old.Tags...)
 		job.PayMin, job.PayMax, job.Pay = old.PayMin, old.PayMax, old.Pay
-		job.Flags |= old.Flags & (FlagVisaYes | FlagVisaNo | FlagFresher)
+		job.Flags |= old.Flags & (FlagVisaYes | FlagVisaNo | FlagFresher | FlagRemote)
+		// so did what the posting page added to the list's card: its full
+		// title, places, and employment type (which sets the level)
+		job.Title, job.Category, job.Level = old.Title, old.Category, old.Level
+		if old.Location != "" {
+			job.Location, job.Regions, job.Countries = old.Location, old.Regions, append([]int{}, old.Countries...)
+		}
 		return dated(job, j, prev.Days[key], today)
 	case j.NoDetail:
 		job.Flags |= FlagNoDetail
@@ -682,18 +690,108 @@ func Write(dir, siteURL string, d *Dataset, jobs []Job) error {
 	if err := os.WriteFile(filepath.Join(dir, "data", "stats.json"), stats, 0o644); err != nil {
 		return err
 	}
-	for _, f := range Feeds {
-		if err := writeFeed(filepath.Join(dir, "feeds", f.File), siteURL, f, d, jobs); err != nil {
+	all := append(append([]Feed{}, Feeds...), MoreFeeds()...)
+	type entry struct{ File, Title, Hash string }
+	var index []entry
+	for _, f := range all {
+		// every feed is written, even empty: a reader subscribed to a quiet
+		// one must not get a 404 and give up on it; the picker offers only
+		// the ones with jobs in them
+		n, err := writeFeed(filepath.Join(dir, "feeds", f.File), siteURL, f, d, jobs)
+		if err != nil {
 			return err
 		}
+		if n > 0 || f.max() == 1000 {
+			index = append(index, entry{f.File, f.Title, f.Hash})
+		}
 	}
-	return nil
+	// the page builds its "send me new jobs" picker from this list
+	b, err = json.Marshal(index)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(dir, "feeds", "index.json"), b, 0o644)
+}
+
+// slug turns "United Kingdom" or "Customer success & support" into a file name part.
+func slug(s string) string {
+	var b strings.Builder
+	dash := false
+	for _, r := range strings.ToLower(s) {
+		if r >= 'a' && r <= 'z' || r >= '0' && r <= '9' {
+			b.WriteRune(r)
+			dash = false
+		} else if !dash && b.Len() > 0 {
+			b.WriteByte('-')
+			dash = true
+		}
+	}
+	return strings.TrimSuffix(b.String(), "-")
+}
+
+// inCountry is the site's country filter: jobs there, and remote jobs open to
+// the whole world or, when they name no country, to the country's region.
+func inCountry(j Job, ci int) bool {
+	for _, c := range j.Countries {
+		if c == ci {
+			return true
+		}
+	}
+	if j.Flags&FlagRemote == 0 {
+		return false
+	}
+	if j.Regions&extract.RegionAnywhere != 0 {
+		return true
+	}
+	return len(j.Countries) == 0 && ci < len(extract.CountryRegions) && j.Regions&extract.CountryRegions[ci] != 0
+}
+
+// MoreFeeds are a feed per country (all jobs, freshers, remote), per role, and
+// per role in each country, so most searches someone wants by email have one.
+func MoreFeeds() []Feed {
+	var out []Feed
+	for ci, name := range extract.CountryNames {
+		ci, name, s := ci, name, slug(name)
+		h := "#region=c%3A" + strings.ReplaceAll(name, " ", "+")
+		out = append(out,
+			Feed{"country-" + s + ".xml", "New jobs in " + name, h, func(j Job) bool { return inCountry(j, ci) }},
+			Feed{"country-" + s + "-freshers.xml", "New fresher jobs in " + name, h + "&fresher=1", func(j Job) bool { return j.Flags&FlagFresher != 0 && inCountry(j, ci) }},
+			Feed{"country-" + s + "-remote.xml", "New remote jobs open to " + name, h + "&mode=remote", func(j Job) bool { return j.Flags&FlagRemote != 0 && inCountry(j, ci) }},
+		)
+		for cat, cn := range extract.CategoryNames {
+			if cat == 0 {
+				continue
+			}
+			cat := cat
+			out = append(out, Feed{"country-" + s + "-" + slug(cn) + ".xml", "New " + cn + " jobs in " + name, h + "&cat=" + strconv.Itoa(cat),
+				func(j Job) bool { return j.Category == cat && inCountry(j, ci) }})
+		}
+	}
+	for cat, cn := range extract.CategoryNames {
+		if cat == 0 {
+			continue
+		}
+		cat := cat
+		out = append(out,
+			Feed{"role-" + slug(cn) + ".xml", "New " + cn + " jobs", "#cat=" + strconv.Itoa(cat), func(j Job) bool { return j.Category == cat }},
+			Feed{"role-" + slug(cn) + "-remote.xml", "New remote " + cn + " jobs", "#cat=" + strconv.Itoa(cat) + "&mode=remote", func(j Job) bool { return j.Category == cat && j.Flags&FlagRemote != 0 }},
+		)
+	}
+	return out
 }
 
 // Feed is a saved search published as RSS.
 type Feed struct {
 	File, Title, Hash string
 	Match             func(Job) bool
+}
+
+// max is a feed's most items: the hundreds of country and role feeds stay small.
+func (f Feed) max() int {
+	if strings.HasPrefix(f.File, "country-") || strings.HasPrefix(f.File, "role-") {
+		return 300
+	}
+	return 1000
 }
 
 // Feeds are the searches people subscribe to most.
@@ -730,7 +828,8 @@ type rssItem struct {
 	Description string `xml:"description"`
 }
 
-func writeFeed(path, siteURL string, f Feed, d *Dataset, jobs []Job) error {
+// writeFeed writes one feed and returns how many items it holds.
+func writeFeed(path, siteURL string, f Feed, d *Dataset, jobs []Job) (int, error) {
 	var r rss
 	r.Version = "2.0"
 	r.Channel.Title = "Fledgeboard: " + f.Title
@@ -739,9 +838,13 @@ func writeFeed(path, siteURL string, f Feed, d *Dataset, jobs []Job) error {
 	newest := int(d.Generated / 86400)
 	for _, j := range jobs {
 		// everything from the last two days (so a daily reader misses
-		// nothing), and at least 100 items so quiet feeds are not empty
-		n := len(r.Channel.Items)
-		if n >= 1000 || (n >= 100 && j.PostedDay < newest-1) {
+		// nothing), and at least 100 items (50 in the small feeds) so quiet
+		// feeds are not empty
+		n, least := len(r.Channel.Items), 100
+		if f.max() < 1000 {
+			least = 50
+		}
+		if n >= f.max() || (n >= least && j.PostedDay < newest-1) {
 			break
 		}
 		if !f.Match(j) {
@@ -761,7 +864,13 @@ func writeFeed(path, siteURL string, f Feed, d *Dataset, jobs []Job) error {
 	}
 	b, err := xml.MarshalIndent(r, "", " ")
 	if err != nil {
-		return err
+		return 0, err
 	}
-	return os.WriteFile(path, append([]byte(xml.Header), b...), 0o644)
+	return len(r.Channel.Items), os.WriteFile(path, append([]byte(xml.Header), b...), 0o644)
+}
+
+// cleanTitle undoes HTML entities some boards leave in titles ("React.js,&nbsp;Angular")
+// and squeezes the spaces.
+func cleanTitle(t string) string {
+	return strings.Join(strings.Fields(strings.ReplaceAll(html.UnescapeString(t), "\u00a0", " ")), " ")
 }

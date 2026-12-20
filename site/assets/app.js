@@ -195,6 +195,7 @@
       var li = document.createElement("li"), a = document.createElement("a");
       a.href = "feeds/" + f[0]; a.textContent = f[1]; li.appendChild(a); $("feeds").appendChild(li);
     });
+    feedPicker();
 
     if (location.hash.indexOf("=") >= 0) readHash();
     else geo();
@@ -360,50 +361,59 @@
   }
 
   // ---------- filtering ----------
+  // A search, read from the controls or from a link, as a test on one job.
+  function searchFrom(get, on) {
+    var u = understand(get("q")), rv = get("region"), country = u.country || (rv.indexOf("c:") === 0 ? rv.slice(2) : "");
+    var ci = country && data.countries ? data.countries.indexOf(country) : -1;
+    return {
+      u: u, words: u.words, country: country, region: country ? 0 : +rv || 0, ci: ci, cr: (data.country_regions || [])[ci] || 0,
+      posted: +get("posted") || 0, level: get("level"), cat: get("cat"), pay: +get("pay") || 0,
+      mode: u.remote ? "remote" : get("mode"), visa: on("visa") || !!u.visa, onlySaved: on("saved"),
+      fresher: on("fresher") || !!u.fresher, small: on("small"), yc: on("yc") || !!u.yc, tag: get("tag"), co: get("co"),
+      type: u.intern ? "intern" : get("type"), exp: +get("exp") || 0, old: on("old")
+    };
+  }
+  function fromControls() { return searchFrom(function (k) { return $(k).value; }, function (k) { return $(k).checked; }); }
+  function fromQuery(q) { var p = new URLSearchParams(q); return searchFrom(function (k) { return p.get(k) || ""; }, function (k) { return k !== "saved" && p.get(k) === "1"; }); }
+  // everything but the 60-day rule, which the caller decides
+  function fits(s, j) {
+    if (s.mode === "remote" && !(j.flags & 1)) return false;
+    if (s.mode === "onsite" && (j.flags & 1)) return false;
+    if (s.fresher && !(j.flags & 8)) return false;
+    if (s.co && j.company !== s.co) return false;
+    if (s.tag && j.tags.indexOf(s.tag) < 0) return false;
+    if (s.small && !j.small) return false;
+    if (s.yc && !j.yc) return false;
+    if (s.visa && !(j.flags & 2)) return false;
+    // "remote, open worldwide" (128) is for remote jobs; under another region it adds them
+    if (s.region === 128 && !((j.regions & 128) && (j.flags & 1))) return false;
+    if (s.region && s.region !== 128 && !(j.regions & s.region) && !((j.regions & 128) && (j.flags & 1))) return false;
+    if (s.country && !inCountry(j, s.ci, s.cr)) return false;
+    if (s.posted && j.day < today - s.posted) return false;
+    if (s.level !== "" && j.level !== +s.level) return false;
+    if (s.cat !== "" && j.cat !== +s.cat) return false;
+    if (s.type && j.type !== s.type) return false;
+    if (s.exp && !expOk(j, s.exp)) return false;
+    if (s.pay === 1 && !j.payMax) return false;
+    if (s.pay > 1 && j.payMax < s.pay) return false;
+    if (s.onlySaved && !saved[j.key]) return false;
+    for (var w = 0; w < s.words.length; w++) if (j.hay.indexOf(s.words[w]) < 0) return false;
+    return true;
+  }
+
   // keepList: more jobs arrived but the filters did not change, so the rows on
   // screen stay as they are and the new matches join the end
   function run(keepList) {
     if (!data) return;
-    var u = understand($("q").value), words = u.words;
-    var rv = $("region").value, country = u.country || (rv.indexOf("c:") === 0 ? rv.slice(2) : "");
-    var region = country ? 0 : +rv || 0;
-    var ci = country && data.countries ? data.countries.indexOf(country) : -1, cr = (data.country_regions || [])[ci] || 0;
-    var posted = +$("posted").value || 0;
-    var level = $("level").value, cat = $("cat").value;
-    var pay = +$("pay").value || 0;
-    var mode = u.remote ? "remote" : $("mode").value, visa = $("visa").checked || !!u.visa, onlySaved = $("saved").checked;
-    var fresher = $("fresher").checked || !!u.fresher, small = $("small").checked, yc = $("yc").checked || !!u.yc, tag = $("tag").value, co = $("co").value;
-    var type = u.intern ? "intern" : $("type").value, exp = +$("exp").value || 0;
-    // old postings stay out unless asked for; saved ones and a chosen date range always show
-    var withOld = $("old").checked || onlySaved, older = 0;
+    var s = fromControls(), u = s.u, words = s.words, tag = s.tag, co = s.co;
+    // old postings stay out unless asked for; saved ones always show
+    var withOld = s.old || s.onlySaved, older = 0;
     if (withOld && !allIn) loadRest();
 
     var out = [];
     for (var k = 0; k < jobs.length; k++) {
       var j = jobs[k];
-      if (mode === "remote" && !(j.flags & 1)) continue;
-      if (mode === "onsite" && (j.flags & 1)) continue;
-      if (fresher && !(j.flags & 8)) continue;
-      if (co && j.company !== co) continue;
-      if (tag && j.tags.indexOf(tag) < 0) continue;
-      if (small && !j.small) continue;
-      if (yc && !j.yc) continue;
-      if (visa && !(j.flags & 2)) continue;
-      // "remote, open worldwide" (128) is for remote jobs; under another region it adds them
-      if (region === 128 && !((j.regions & 128) && (j.flags & 1))) continue;
-      if (region && region !== 128 && !(j.regions & region) && !((j.regions & 128) && (j.flags & 1))) continue;
-      if (country && !inCountry(j, ci, cr)) continue;
-      if (posted && j.day < today - posted) continue;
-      if (level !== "" && j.level !== +level) continue;
-      if (cat !== "" && j.cat !== +cat) continue;
-      if (type && j.type !== type) continue;
-      if (exp && !expOk(j, exp)) continue;
-      if (pay === 1 && !j.payMax) continue;
-      if (pay > 1 && j.payMax < pay) continue;
-      if (onlySaved && !saved[j.key]) continue;
-      var ok = true;
-      for (var w = 0; w < words.length; w++) if (j.hay.indexOf(words[w]) < 0) { ok = false; break; }
-      if (!ok) continue;
+      if (!fits(s, j)) continue;
       if (j.day < today - OLD) { older++; if (!withOld) continue; }
       out.push(j);
     }
@@ -426,6 +436,7 @@
     count(older, withOld);
     skills();
     hiring();
+    alertsSeen();
 
     writeHash();
     var key = location.hash + "|" + $("q").value + "|" + $("saved").checked + "|" + byPay;
@@ -583,7 +594,11 @@
     if (/^(greenhouse|lever|ashby)\//.test(j.key)) {
       var tl = el("a", "job__tailor", "Compare with my resume");
       tl.href = "resume/#job=" + encodeURIComponent(j.key);
-      tags.appendChild(tl);
+      var iv = el("a", "job__tailor job__tailor--iv", "Practise the interview");
+      iv.href = "https://fledgeboard-interview.web.app/#/?job=" + encodeURIComponent(j.key.replace("#", "/"));
+      iv.target = "_blank"; iv.rel = "noopener";
+      iv.title = "Pip interviews you out loud for this job, free, in your browser";
+      tags.append(tl, iv);
     }
 
     var side = el("div", "job__side");
@@ -687,6 +702,173 @@
       li.appendChild(b); list.appendChild(li);
     });
   }
+
+  // ---------- a feed for a country and a kind of job ----------
+  // feeds/index.json lists the feeds the last run wrote: country-<c>[-<kind>].xml
+  // and role-<kind>[-remote].xml; only ones with jobs in them are listed.
+  function feedPicker() {
+    getJSON("feeds/index.json").then(function (list) {
+      if (!Array.isArray(list) || !list.length) return;
+      var have = {}, where = {}, what = { "": "All new jobs", freshers: "Freshers (intern, new grad, 0–1 yrs)", remote: "Remote" };
+      list.forEach(function (f) { if (f && typeof f.File === "string") have[f.File] = f; });
+      var slug = function (s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); };
+      (data.countries || []).forEach(function (c) { if (have["country-" + slug(c) + ".xml"]) where[slug(c)] = c; });
+      (data.categories || []).slice(1).forEach(function (c) { what[slug(c)] = c; });
+      var W = $("fp-where"), K = $("fp-what");
+      W.textContent = ""; K.textContent = "";
+      W.appendChild(new Option("Anywhere", ""));
+      Object.keys(where).sort(function (a, b) { return where[a] < where[b] ? -1 : 1; }).forEach(function (s) { W.appendChild(new Option(where[s], s)); });
+      Object.keys(what).forEach(function (s) { K.appendChild(new Option(what[s], s)); });
+      // start from the country the page picked for this visitor
+      var rv = $("region").value; if (rv.indexOf("c:") === 0 && where[slug(rv.slice(2))]) W.value = slug(rv.slice(2));
+      function file() {
+        var w = W.value, k = K.value;
+        if (!w) return k === "" ? "all.xml" : k === "freshers" ? "entry-level.xml" : k === "remote" ? "remote.xml" : "role-" + k + ".xml";
+        return "country-" + w + (k ? "-" + k : "") + ".xml";
+      }
+      function show() {
+        var f = file(), ok = !!have[f], url = new URL("feeds/" + f, location.href).href;
+        $("fp-link").textContent = ok ? have[f].Title.replace(/^New /, "Feed: new ") + " →" : "No feed yet: nothing new of that kind lately";
+        // with no feed it is plain text: no link to follow or tab to
+        if (ok) $("fp-link").href = url; else $("fp-link").removeAttribute("href");
+        $("fp-copy").hidden = !ok;
+        $("fp-copy").onclick = function () {
+          (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast("Feed link copied. Paste it into Blogtrottr or an RSS reader."); }).catch(function () { prompt("Copy this link:", url); });
+        };
+      }
+      W.onchange = show; K.onchange = show;
+      show();
+      $("feedpick").hidden = false;
+    }).catch(function () {});
+  }
+
+  // ---------- alerts: saved searches that say what's new ----------
+  // Kept on this browser. An alert remembers which day's data it was last
+  // opened on (gen); "new" is every matching job that was not in that data.
+  // What that data held is kept once per day (fr_alert_days: short hashes of
+  // every job posted on or after that day), not per alert, so a broad alert
+  // is exact and thirty alerts cost no more than one.
+  var MAXALERTS = 30;
+  var alerts = load("fr_alerts", []);
+  if (!Array.isArray(alerts)) alerts = [];
+  alerts = alerts.filter(function (a) { return a && typeof a.q === "string" && typeof a.t === "string"; }).slice(0, MAXALERTS)
+    .map(function (a) { return { q: a.q, t: a.t, gen: typeof a.gen === "number" ? a.gen : 0, pending: !!a.pending }; });
+  var alertDays = load("fr_alert_days", {});
+  if (!alertDays || typeof alertDays !== "object" || Array.isArray(alertDays)) alertDays = {};
+  function h36(k) { var h = 2166136261; for (var i = 0; i < k.length; i++) { h ^= k.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
+  function saveAlerts() {
+    // keep only the days some alert still points to
+    var used = {}; alerts.forEach(function (a) { used[a.gen] = 1; });
+    Object.keys(alertDays).forEach(function (g) { if (!used[g]) delete alertDays[g]; });
+    try {
+      localStorage.setItem("fr_alerts", JSON.stringify(alerts));
+      localStorage.setItem("fr_alert_days", JSON.stringify(alertDays));
+      return true;
+    } catch (e) { return false; }
+  }
+  // the current search as it would go in a link, without the sort order
+  function query() {
+    var p = new URLSearchParams();
+    controls.forEach(function (k) { var v = $(k).value; if (v && k !== "sort") p.set(k, v); });
+    toggles.forEach(function (k) { if ($(k).checked && k !== "saved") p.set(k, "1"); });
+    return p.toString();
+  }
+  var TOGGLE = { fresher: "Open to freshers", small: "Small teams", visa: "Sponsors visas", yc: "YC startups", old: "incl. 60+ days" };
+  function label() {
+    var w = [], q = $("q").value.trim();
+    if (q) w.push("“" + q + "”");
+    if ($("co").value) w.push($("co").value);
+    if ($("tag").value) w.push($("tag").value);
+    ["region", "posted", "level", "cat", "type", "exp", "pay", "mode"].forEach(function (k) {
+      var e = $(k); if (e.value && e.selectedOptions[0]) w.push(e.selectedOptions[0].textContent.replace(/\s*\([\d,]+\)$/, ""));
+    });
+    Object.keys(TOGGLE).forEach(function (k) { if ($(k).checked) w.push(TOGGLE[k]); });
+    return w.join(" · ") || "All jobs";
+  }
+  // the jobs a saved search matches that are new since it was last opened;
+  // counting goes over the recent jobs, so it runs once per alert per day of data
+  var freshCache = {}, dayCache = {};
+  function fresh(a) {
+    if (!done || broken || a.pending || a.gen === data.generated) return [];
+    var ck = a.q + "|" + a.gen;
+    return freshCache[ck] || (freshCache[ck] = freshNow(a));
+  }
+  function freshNow(a) {
+    var s = fromQuery(a.q), d = Math.floor(a.gen / DAY), out = [];
+    var had = dayCache[a.gen];
+    if (!had && typeof alertDays[a.gen] === "string") {
+      had = dayCache[a.gen] = {};
+      alertDays[a.gen].split(",").forEach(function (k) { had[k] = 1; });
+    }
+    for (var i = 0; i < jobs.length; i++) {
+      var j = jobs[i];
+      // without a record of that day, only later days count (never too many)
+      if (j.day < d || j.day < today - OLD || (j.day === d && (!had || had[h36(j.key)])) || !fits(s, j)) continue;
+      out.push(j);
+    }
+    return out;
+  }
+  // mark a saved search as seen on today's data
+  function seenNow(a) {
+    var g = data.generated, d = Math.floor(g / DAY);
+    if (typeof alertDays[g] !== "string") {
+      var hs = [];
+      for (var i = 0; i < jobs.length; i++) if (jobs[i].day >= d) hs.push(h36(jobs[i].key));
+      alertDays[g] = hs.join(",");
+    }
+    a.gen = g; a.pending = false;
+  }
+  function alertsSeen() {
+    var q = query(), a = alerts.filter(function (x) { return x.q === q; })[0];
+    $("alert").hidden = !q;
+    $("alert").setAttribute("aria-pressed", a ? "true" : "false");
+    $("alert-t").textContent = a ? "Alert on" : "Get alerts";
+    // one saved before the jobs finished loading records them now
+    var changed = false;
+    if (done && !broken) alerts.forEach(function (x) { if (x.pending) { seenNow(x); changed = true; } });
+    if (changed) saveAlerts();
+    drawAlerts();
+  }
+  function drawAlerts(focus) {
+    var box = $("alerts"), list = $("alerts-list"), total = 0;
+    box.hidden = !alerts.length;
+    list.textContent = "";
+    alerts.forEach(function (a, i) {
+      var n = fresh(a).length, li = el("li"), go = el("button", "alerts__go"), x = el("button", "alerts__x", "×");
+      total += n;
+      go.type = "button"; x.type = "button";
+      go.append(el("span", "alerts__t", a.t), el("span", n ? "alerts__n" : "alerts__n is-zero", !done ? "…" : n ? fmt(n) + " new" : "nothing new"));
+      // opening an alert is what counts as having seen what's new in it
+      go.addEventListener("click", function () {
+        if (done && !broken) { seenNow(a); saveAlerts(); }
+        FR.go("#" + a.q);
+      });
+      x.setAttribute("aria-label", "Stop the alert for " + a.t);
+      x.addEventListener("click", function () { alerts.splice(i, 1); saveAlerts(); alertsSeen(); drawAlerts(i); });
+      li.append(go, x); list.appendChild(li);
+    });
+    // after a removal keep the keyboard where it was: the next alert, or the button
+    if (typeof focus === "number") {
+      var gos = list.querySelectorAll(".alerts__go");
+      (gos[Math.min(focus, gos.length - 1)] || $("alert")).focus();
+    }
+    document.title = (total ? "(" + total + ") " : "") + document.title.replace(/^\(\d+\) /, "");
+  }
+  $("alert").addEventListener("click", function () {
+    var q = query(); if (!q || !data) return;
+    var i = -1; alerts.forEach(function (x, k) { if (x.q === q) i = k; });
+    var msg;
+    if (i >= 0) { alerts.splice(i, 1); msg = "Alert stopped."; }
+    else {
+      if (alerts.length >= MAXALERTS) { toast("You have " + MAXALERTS + " alerts. Stop one to add another."); return; }
+      var a = { q: q, t: label(), gen: data.generated, pending: true };
+      if (done && !broken) seenNow(a);
+      alerts.unshift(a);
+      msg = "Saved. Next time you visit, it shows how many new jobs match.";
+    }
+    if (!saveAlerts()) msg = "This browser's storage is full, so the alert can't be kept after you leave.";
+    toast(msg); alertsSeen();
+  });
 
   // ---------- events ----------
   var timer;

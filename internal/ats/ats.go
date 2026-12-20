@@ -18,7 +18,6 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-	"sync/atomic"
 	"time"
 )
 
@@ -73,24 +72,32 @@ var ErrHostDown = errors.New("host keeps refusing requests; left alone for this 
 
 // Client holds the HTTP client and base URLs; tests point the URLs at a fake server.
 type Client struct {
-	HTTP       *http.Client
-	UserAgent  string
-	Greenhouse string
-	Lever      string
-	Ashby      string
-	Workable   string
-	Recruitee  string // "{board}" is replaced by the board: each company has its own host
-	SmartRecr  string
-	Personio   string // "{board}" as in Recruitee
-	Pinpoint   string // "{board}" as in Recruitee
+	HTTP         *http.Client
+	UserAgent    string
+	Greenhouse   string
+	Lever        string
+	Ashby        string
+	Workable     string
+	Recruitee    string // "{board}" is replaced by the board: each company has its own host
+	SmartRecr    string
+	Personio     string // "{board}" as in Recruitee
+	Pinpoint     string // "{board}" as in Recruitee
+	Keka         string // "{board}" as in Recruitee
+	Kula         string
+	Teamtailor   string // "{board}" as in Recruitee
+	Gem          string
+	Recruiterbox string
+	Breezy       string // "{board}" as in Recruitee
+	Rippling     string
+	BambooHR     string // "{board}" as in Recruitee
 
 	// DetailCap is how many descriptions one board may have read in one run
-	// on a DetailProvider, and DetailBudget how many all boards together may
+	// on a DetailProvider, and DetailBudget how many all boards of one provider together may
 	// (0: no limit; below 0: none at all). Jobs past either come back with NoDetail set and are
 	// read on a later run, so a first crawl of a huge board stays bounded.
 	DetailCap    int
 	DetailBudget int
-	details      atomic.Int64 // descriptions read so far
+	spent        map[string]int // per provider: descriptions read so far
 
 	// Retries is how often a request refused with 429 or 503 is tried again;
 	// RetryWait is the pause when the server names none.
@@ -121,27 +128,36 @@ type Client struct {
 // NewClient returns a client with production URLs.
 func NewClient() *Client {
 	return &Client{
-		HTTP:        &http.Client{Timeout: 60 * time.Second},
-		UserAgent:   "fledgeboard/1.0 (+https://github.com/arjunsinghdev/fledgeboard)",
-		Greenhouse:  "https://boards-api.greenhouse.io",
-		Lever:       "https://api.lever.co",
-		Ashby:       "https://api.ashbyhq.com",
-		Workable:    "https://apply.workable.com",
-		Recruitee:   "https://{board}.recruitee.com",
-		SmartRecr:   "https://api.smartrecruiters.com",
-		Personio:    "https://{board}.jobs.personio.de",
-		Pinpoint:    "https://{board}.pinpointhq.com",
-		DetailCap:   2000,
-		Retries:     4,
-		RetryWait:   5 * time.Second,
-		Gap:         100 * time.Millisecond,
-		GiveUp:      40,
-		GiveUpAfter: 5 * time.Minute,
+		HTTP:         &http.Client{Timeout: 60 * time.Second},
+		UserAgent:    "fledgeboard/1.0 (+https://github.com/arjunsinghdev/fledgeboard)",
+		Greenhouse:   "https://boards-api.greenhouse.io",
+		Lever:        "https://api.lever.co",
+		Ashby:        "https://api.ashbyhq.com",
+		Workable:     "https://apply.workable.com",
+		Recruitee:    "https://{board}.recruitee.com",
+		SmartRecr:    "https://api.smartrecruiters.com",
+		Personio:     "https://{board}.jobs.personio.de",
+		Pinpoint:     "https://{board}.pinpointhq.com",
+		Keka:         "https://{board}.keka.com",
+		Kula:         "https://careers.kula.ai",
+		Teamtailor:   "https://{board}.teamtailor.com",
+		Gem:          "https://api.gem.com",
+		Recruiterbox: "https://jsapi.recruiterbox.com",
+		Breezy:       "https://{board}.breezy.hr",
+		Rippling:     "https://api.rippling.com",
+		BambooHR:     "https://{board}.bamboohr.com",
+		DetailCap:    2000,
+		Retries:      4,
+		RetryWait:    5 * time.Second,
+		Gap:          100 * time.Millisecond,
+		GiveUp:       40,
+		GiveUpAfter:  5 * time.Minute,
 	}
 }
 
 // Supported lists the provider names Provider accepts.
-var Supported = []string{"greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters", "personio", "pinpoint"}
+var Supported = []string{"greenhouse", "lever", "ashby", "workable", "recruitee", "smartrecruiters", "personio", "pinpoint",
+	"keka", "kula", "teamtailor", "gem", "recruiterbox", "breezy", "rippling", "bamboohr"}
 
 // Provider returns the provider with that name.
 func (c *Client) Provider(name string) (Provider, error) {
@@ -162,6 +178,22 @@ func (c *Client) Provider(name string) (Provider, error) {
 		return personio{c}, nil
 	case "pinpoint":
 		return pinpoint{c}, nil
+	case "keka":
+		return keka{c}, nil
+	case "kula":
+		return kula{c}, nil
+	case "teamtailor":
+		return teamtailor{c}, nil
+	case "gem":
+		return gem{c}, nil
+	case "recruiterbox":
+		return recruiterbox{c}, nil
+	case "breezy":
+		return breezy{c}, nil
+	case "rippling":
+		return rippling{c}, nil
+	case "bamboohr":
+		return bambooHR{c}, nil
 	}
 	return nil, fmt.Errorf("unknown ATS %q (supported: %s)", name, strings.Join(Supported, ", "))
 }
@@ -174,6 +206,69 @@ func (c *Client) getJSON(ctx context.Context, url string, into any) error {
 
 func (c *Client) getXML(ctx context.Context, url string, into any) error {
 	return c.get(ctx, url, "application/xml, text/xml", func(r io.Reader) error { return xml.NewDecoder(r).Decode(into) })
+}
+
+// getText reads a page as text: a careers page whose data sits in its HTML.
+func (c *Client) getText(ctx context.Context, url string) (string, error) {
+	var b []byte
+	err := c.get(ctx, url, "text/html, */*", func(r io.Reader) (e error) { b, e = io.ReadAll(r); return })
+	return string(b), err
+}
+
+// spend takes one description request from a provider's allowance for this
+// run and says whether there was one left.
+func (c *Client) spend(provider string) bool {
+	if c.DetailBudget < 0 {
+		return false
+	}
+	if c.DetailBudget == 0 {
+		return true
+	}
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.spent == nil {
+		c.spent = map[string]int{}
+	}
+	c.spent[provider]++
+	return c.spent[provider] <= c.DetailBudget
+}
+
+// readDetails reads the description of each job not known yet, a few at a
+// time, within the board's cap and the provider's allowance for the run.
+// read fills in job i; a job it fails on stays listed and is read on a later run.
+func (c *Client) readDetails(ctx context.Context, provider string, jobs []Job, known func(id string) bool, parallel int, read func(i int) error) error {
+	var todo []int
+	for i := range jobs {
+		if !jobs[i].NoDetail || known != nil && known(jobs[i].ID) {
+			continue
+		}
+		if c.DetailCap > 0 && len(todo) >= c.DetailCap {
+			break
+		}
+		todo = append(todo, i)
+	}
+	var wg sync.WaitGroup
+	next := make(chan int)
+	for w := 0; w < min(parallel, len(todo)); w++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			for i := range next {
+				if ctx.Err() != nil || !c.spend(provider) {
+					continue
+				}
+				if err := read(i); err == nil {
+					jobs[i].NoDetail = false
+				}
+			}
+		}()
+	}
+	for _, i := range todo {
+		next <- i
+	}
+	close(next)
+	wg.Wait()
+	return ctx.Err()
 }
 
 func (c *Client) get(ctx context.Context, url, accept string, decode func(io.Reader) error) error {
@@ -191,8 +286,7 @@ func (c *Client) get(ctx context.Context, url, accept string, decode func(io.Rea
 	}
 }
 
-// pace waits for this host's turn. Recruitee gives every company its own
-// host, so its boards never queue behind each other.
+// pace waits for this host's turn.
 func (c *Client) pace(ctx context.Context, host string) error {
 	c.mu.Lock()
 	if c.next == nil {
@@ -275,7 +369,10 @@ func (c *Client) getOnce(ctx context.Context, url, accept string, decode func(io
 	}
 	req.Header.Set("Accept", accept)
 	req.Header.Set("User-Agent", c.UserAgent)
-	host, site := req.URL.Host, site(req.URL.Hostname())
+	// one provider's boards share its servers, whatever their host names:
+	// they take turns as one host ("acme.bamboohr.com", "initech.bamboohr.com")
+	site := site(req.URL.Hostname())
+	host := site
 	if c.down(site) {
 		return 0, fmt.Errorf("GET %s: %w%s", url, ErrHostDown, c.why(site))
 	}
@@ -761,57 +858,29 @@ func (s smartRecruiters) FetchNew(ctx context.Context, board string, known func(
 		}
 	}
 
-	var todo []int
-	for i := range jobs {
-		if known != nil && known(jobs[i].ID) {
-			continue
+	err := s.c.readDetails(ctx, "smartrecruiters", jobs, known, srParallel, func(i int) error {
+		var out struct {
+			JobAd struct {
+				Sections map[string]struct {
+					Text string `json:"text"`
+				} `json:"sections"`
+			} `json:"jobAd"`
 		}
-		if s.c.DetailCap > 0 && len(todo) >= s.c.DetailCap {
-			break
+		url := fmt.Sprintf("%s/v1/companies/%s/postings/%s", s.c.SmartRecr, pathEscape(board), pathEscape(jobs[i].ID))
+		if err := s.c.getJSON(ctx, url, &out); err != nil {
+			return err
 		}
-		todo = append(todo, i)
-	}
-	var wg sync.WaitGroup
-	next := make(chan int)
-	for w := 0; w < min(srParallel, len(todo)); w++ {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for i := range next {
-				if ctx.Err() != nil {
-					continue
-				}
-				if s.c.DetailBudget < 0 || s.c.DetailBudget > 0 && s.c.details.Add(1) > int64(s.c.DetailBudget) {
-					continue
-				}
-				var out struct {
-					JobAd struct {
-						Sections map[string]struct {
-							Text string `json:"text"`
-						} `json:"sections"`
-					} `json:"jobAd"`
-				}
-				url := fmt.Sprintf("%s/v1/companies/%s/postings/%s", s.c.SmartRecr, pathEscape(board), pathEscape(jobs[i].ID))
-				if err := s.c.getJSON(ctx, url, &out); err != nil {
-					continue // the job stays listed; its text is read on a later run
-				}
-				var text []string
-				for _, k := range []string{"jobDescription", "qualifications", "additionalInformation"} {
-					if t := HTMLToText(out.JobAd.Sections[k].Text); t != "" {
-						text = append(text, t)
-					}
-				}
-				jobs[i].Description, jobs[i].NoDetail = strings.Join(text, "\n"), false
+		var text []string
+		for _, k := range []string{"jobDescription", "qualifications", "additionalInformation"} {
+			if t := HTMLToText(out.JobAd.Sections[k].Text); t != "" {
+				text = append(text, t)
 			}
-		}()
-	}
-	for _, i := range todo {
-		next <- i
-	}
-	close(next)
-	wg.Wait()
-	if ctx.Err() != nil {
-		return nil, ctx.Err()
+		}
+		jobs[i].Description = strings.Join(text, "\n")
+		return nil
+	})
+	if err != nil {
+		return nil, err
 	}
 	return jobs, nil
 }
@@ -1065,7 +1134,7 @@ func HTMLToText(s string) string {
 }
 
 func parseTime(s string) time.Time {
-	for _, layout := range []string{time.RFC3339Nano, time.RFC3339, "2006-01-02T15:04:05.999-07:00"} {
+	for _, layout := range []string{time.RFC3339Nano, time.RFC3339, "2006-01-02T15:04:05.999-07:00", time.RFC1123Z, time.RFC1123, "Mon, 2 Jan 2006 15:04:05 -0700", "Mon, 2 Jan 2006 15:04:05 MST", "2006-01-02"} {
 		if t, err := time.Parse(layout, s); err == nil {
 			return t.UTC()
 		}

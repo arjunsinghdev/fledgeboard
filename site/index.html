@@ -26,7 +26,7 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/fledgeboard/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/fledgeboard/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=32">
+  <link rel="stylesheet" href="assets/style.css?v=36">
 </head>
 <body>
   <a class="skip" href="#results" data-scroll>Skip to the jobs</a>
@@ -36,6 +36,7 @@
       <nav class="top__nav">
         <a href="#how" data-scroll class="top__wide">How it works</a>
         <a href="resume/" id="nav-studio">Resume tools</a>
+        <a href="https://fledgeboard-interview.web.app/" class="top__wide" target="_blank" rel="noopener">Interview practice</a>
         <a class="tip tip--small" id="tip-top" href="#support" hidden><span class="tip__label">Support</span></a>
         <a href="resume/" class="me" id="me" hidden aria-label="Your saved resume"></a>
         <a class="iconbtn" href="https://github.com/arjunsinghdev/fledgeboard" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Open source on GitHub">
@@ -162,6 +163,7 @@
               <option value="new">Newest first</option>
               <option value="pay">Highest pay first</option>
             </select>
+            <button class="chip chip--plain alertbtn" id="alert" type="button" aria-pressed="false" hidden title="Save this search on this browser. Each visit shows how many new jobs match."><svg class="ic ic--bell" viewBox="0 0 24 24" aria-hidden="true"><path class="ic__a" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path class="ic__b" d="M10 20.5a2 2 0 0 0 4 0"/></svg> <span id="alert-t">Get alerts</span></button>
             <button class="chip chip--plain" id="share" type="button" title="Copies a link that opens this exact search, with every filter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/></svg> Copy link</button>
           </div>
         </div>
@@ -178,6 +180,11 @@
       </section>
 
       <aside class="side">
+        <section class="panel alerts" id="alerts" aria-labelledby="alerts-h" hidden>
+          <h2 id="alerts-h"><svg class="ic ic--bell" viewBox="0 0 24 24" aria-hidden="true"><path class="ic__a" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15Z"/><path class="ic__b" d="M10 20.5a2 2 0 0 0 4 0"/></svg> Your alerts</h2>
+          <ul class="alerts__list" id="alerts-list"></ul>
+          <p class="panel__fine">Saved on this browser, as many as 30, no account. New means posted since you last opened that search.</p>
+        </section>
         <section class="panel skills" id="skills" aria-labelledby="skills-h" hidden>
           <h2 id="skills-h"><svg class="ic ic--bars" viewBox="0 0 24 24" aria-hidden="true"><path class="ic__a" d="M5 20v-6"/><path class="ic__b" d="M12 20V8"/><path class="ic__c" d="M19 20V4"/></svg> What these jobs ask for</h2>
           <p class="panel__lede" id="skills-lede"></p>
@@ -212,7 +219,12 @@
         <div>
           <svg class="ic ic--bell" viewBox="0 0 24 24" aria-hidden="true"><g class="ic__a"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.5 1.500h-15Z"/></g><path class="ic__b" d="M10 20.500a2.2 2.2 0 0 0 4 0"/></svg>
           <h3>New jobs, sent to you</h3>
-          <p>Subscribe in any RSS reader, or turn a feed into email with a free service like Blogtrottr:</p>
+          <p>Pick a country and a kind of job. Every day's new ones go to an RSS reader, or to your inbox through a free service such as <a href="https://blogtrottr.com/" target="_blank" rel="noopener">Blogtrottr</a> (paste the link there).</p>
+          <div class="feedpick" id="feedpick" hidden>
+            <select id="fp-where" class="chip" aria-label="Country"></select>
+            <select id="fp-what" class="chip" aria-label="Kind of job"></select>
+            <div class="feedpick__out"><a id="fp-link" href="#" target="_blank" rel="noopener">Open feed</a><button type="button" class="chip chip--plain" id="fp-copy">Copy link</button></div>
+          </div>
           <ul class="feeds" id="feeds"></ul>
         </div>
       </div>
@@ -261,7 +273,7 @@
 
   <script src="config.js?v=9"></script>
   <script src="logos/logos.js?v=2"></script>
-  <script src="assets/app.js?v=32"></script>
-  <script src="assets/bot.js?v=4"></script>
+  <script src="assets/app.js?v=36"></script>
+  <script src="assets/bot.js?v=6"></script>
 </body>
 </html>
