@@ -147,6 +147,22 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 
   .find input { flex-basis: 60%; }
 }
 
+/* the resume tools, in plain view under the quick filters */
+.rstrip { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(100deg, var(--tint), transparent 55%), var(--panel); box-shadow: var(--shadow); text-decoration: none; transition: border-color .2s, transform .25s var(--ease); animation: rise .5s var(--ease) .24s backwards; }
+.rstrip:hover { border-color: var(--accent); transform: translateY(-1px); }
+.rstrip .ic { width: 38px; height: 38px; padding: 8px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); }
+.rstrip__t { flex: 1; min-width: 0; color: var(--muted); font-size: .93rem; }
+.rstrip__t b { color: var(--text); }
+.rstrip__go { flex: none; color: var(--accent); font-weight: 650; font-size: .93rem; white-space: nowrap; }
+.rstrip__go span { display: inline-block; transition: transform .25s var(--ease); }
+.rstrip:hover .rstrip__go span { transform: translateX(3px); }
+.rstrip:hover .ic--doc .ic__a { animation: scan .9s var(--ease); }
+.rstrip:hover .ic--doc .ic__b { animation: scan .9s var(--ease) .12s; }
+.rstrip:hover .ic--doc .ic__c { animation: scan .9s var(--ease) .24s; }
+@keyframes scan { 0% { opacity: .2; transform: scaleX(.2); } 100% { opacity: 1; transform: none; } }
+.ic--doc .ic__a, .ic--doc .ic__b, .ic--doc .ic__c { transform-origin: left; }
+@media (max-width: 640px) { .rstrip { flex-wrap: wrap; gap: 8px 12px; padding: 12px; } .rstrip__t { flex-basis: calc(100% - 52px); } .rstrip__go { margin-left: 50px; } }
+
 /* ---------- the board: filters and jobs on the left, signals on the right ---------- */
 .board { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "filters side" "list side"; gap: 0 28px; align-items: start; margin-top: 8px; }
 .filters { grid-area: filters; padding: 12px 0 10px; }
@@ -248,7 +264,6 @@ select.chip { padding-right: 8px; max-width: 100%; }
 .hiring__list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: 8px; background: none; text-align: left; font-size: .9rem; cursor: pointer; }
 .hiring__list button:hover { background: var(--panel2); color: var(--accent); }
 .hiring__list span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
-.rcard { background: linear-gradient(160deg, var(--tint), transparent 60%), var(--panel); }
 .cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: .93rem; text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s; }
 .cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--glow); }
 .cta span { transition: transform .25s var(--ease); }
@@ -258,8 +273,8 @@ select.chip { padding-right: 8px; max-width: 100%; }
   .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
   .filters, .list, .side { grid-area: auto; }
   .side { display: contents; }
-  .filters { order: 1; } .skills { order: 2; } .list { order: 3; } .hiring { order: 4; } .rcard { order: 5; }
-  .skills, .hiring, .rcard { margin-top: 12px; }
+  .filters { order: 1; } .skills { order: 2; } .list { order: 3; } .hiring { order: 4; }
+  .skills, .hiring { margin-top: 12px; }
   .skills { padding: 14px; }
   .skills .panel__lede, .skills .panel__fine { display: none; }
   .skills h2 { margin-bottom: 10px; font-size: .93rem; }

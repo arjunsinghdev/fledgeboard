@@ -16,7 +16,9 @@
       if (m) m.content = t === "light" ? "#fbfaf7" : "#131210";
     })();
   </script>
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Fledgeboard: every new job" href="feeds/all.xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Fledgeboard · jobs straight from company careers pages">
@@ -24,7 +26,7 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/fledgeboard/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/fledgeboard/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=30">
+  <link rel="stylesheet" href="assets/style.css?v=31">
 </head>
 <body>
   <a class="skip" href="#results" data-scroll>Skip to the jobs</a>
@@ -88,6 +90,12 @@
           <span class="start__t">YC startups</span><b class="start__n" id="s-yc">–</b>
         </button>
       </div>
+
+      <a class="rstrip" href="resume/">
+        <svg class="ic ic--doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h7l4 4V19a1.5 1.5 0 0 1-1.5 1.500h-9.500A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.500Z"/><path d="M14 3.500V8h4"/><path class="ic__a" d="M8.5 12h7"/><path class="ic__b" d="M8.5 15h7"/><path class="ic__c" d="M8.5 18h4"/></svg>
+        <span class="rstrip__t"><b>Have a resume?</b> See if software can read it, and which of a job's skills it's missing. Free, in your browser, no account.</span>
+        <span class="rstrip__go">Check my resume <span aria-hidden="true">→</span></span>
+      </a>
     </section>
 
     <div class="board" id="finder-top">
@@ -179,11 +187,6 @@
         <section class="panel hiring" id="hiring" aria-labelledby="hiring-h" hidden>
           <h2 id="hiring-h">Hiring the most</h2>
           <ol class="hiring__list" id="hiring-list"></ol>
-        </section>
-        <section class="panel rcard" id="promo" aria-labelledby="promo-h">
-          <h2 id="promo-h">Free resume tools</h2>
-          <p class="panel__lede">See whether software can read your resume, and which of a job's skills it doesn't show yet. Works in your browser, with no account.</p>
-          <a class="cta" id="promo-cta" href="resume/">Check my resume <span aria-hidden="true">→</span></a>
         </section>
       </aside>
     </div>
