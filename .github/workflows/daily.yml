@@ -5,7 +5,7 @@ name: Daily crawl and deploy
 # 3,000 Actions minutes a private repo gets on the Pro plan.
 on:
   schedule:
-    - cron: "17 6,18 * * *" # 06:17 and 18:17 UTC: morning in the US and in India
+    - cron: "17 6,18 * * *" # 06:17 and 18:17 UTC (11:47 and 23:47 in India)
   workflow_dispatch:
   push:
     branches: [main]
