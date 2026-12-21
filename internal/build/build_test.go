@@ -57,6 +57,33 @@ func TestBuildAndPrevious(t *testing.T) {
 	if err := json.Unmarshal(b, &check); err != nil {
 		t.Fatal(err)
 	}
+	// a location stored by an older build is tidied when it is read back
+	loc := -1
+	for i, f := range check["fields"].([]any) {
+		if f == "location" {
+			loc = i
+		}
+	}
+	check["jobs"].([]any)[0].([]any)[loc] = "bengaluru, , India · Pune,India,"
+	messy, _ := json.Marshal(check)
+	mp := filepath.Join(dir, "messy.json")
+	if err := os.WriteFile(mp, messy, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	tidy, err := LoadPrevious(mp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, j := range tidy.Rows {
+		if j.Location == "bengaluru, India · Pune, India" {
+			found = true
+		}
+	}
+	if !found {
+		t.Errorf("stored location not tidied: %+v", tidy.Rows)
+	}
+
 	// tomorrow the board fails: its jobs stay, from the previous dataset
 	res[0].Err, res[0].Jobs = errors.New("503"), nil
 	d2, jobs2 := Build(res, again, now.Add(24*time.Hour))
