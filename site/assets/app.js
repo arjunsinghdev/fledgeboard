@@ -132,6 +132,8 @@
   }
   getJSON("data/stats.json").then(function (s) { if (!data) showStats(s, s.generated); }).catch(function () {});
 
+  // the first piece has a fixed name: ask for it alongside meta.json rather than after it
+  var first0 = getJSON("data/jobs-0.json"); first0.catch(function () {});
   getJSON("data/meta.json")
     .then(function (m) {
       setup(m);
@@ -142,7 +144,7 @@
       if (nw && nw.length === n) for (first = 1; first < n && nw[first] >= today - OLD; first++);
       var upTo = first, resting = false;
       total = 0; for (var k = 0; k < first; k++) total += m.chunks[k]; // what the progress line counts towards
-      function ask(i) { return (got[i] = got[i] || getJSON("data/jobs-" + i + ".json")); }
+      function ask(i) { return (got[i] = got[i] || (i === 0 ? first0 : getJSON("data/jobs-" + i + ".json"))); }
       function fail() { broken = true; allIn = true; resting = false; finish(); }
       function next() {
         if (at >= upTo) { allIn = upTo >= n; resting = false; finish(); return; }
@@ -311,6 +313,8 @@
   // no "america" or "england": "Latin America", "Bank of America" and "New England" are not those countries
   var ALIAS = { "usa": "United States", "us": "United States", "uk": "United Kingdom", "uae": "United Arab Emirates" };
   var FILLER = /^(jobs?|roles?|openings?|positions?|in|for|at|the|a|an|with|and|that|which|to)$/;
+  // cities postings name two ways: either one finds both
+  var SAME = { bengaluru: "bangalore", bangalore: "bengaluru", gurugram: "gurgaon", gurgaon: "gurugram", mumbai: "bombay", bombay: "mumbai", kolkata: "calcutta", calcutta: "kolkata", kochi: "cochin", cochin: "kochi" };
   function understand(q) {
     var u = { words: [], said: [] }, l = " " + q.toLowerCase().replace(/\s+/g, " ").trim() + " ";
     function take(re) { if (!re.test(l)) return false; l = l.replace(re, " "); return true; }
@@ -397,7 +401,7 @@
     if (s.pay === 1 && !j.payMax) return false;
     if (s.pay > 1 && j.payMax < s.pay) return false;
     if (s.onlySaved && !saved[j.key]) return false;
-    for (var w = 0; w < s.words.length; w++) if (j.hay.indexOf(s.words[w]) < 0) return false;
+    for (var w = 0; w < s.words.length; w++) if (j.hay.indexOf(s.words[w]) < 0 && !(SAME.hasOwnProperty(s.words[w]) && j.hay.indexOf(SAME[s.words[w]]) >= 0)) return false;
     return true;
   }
 

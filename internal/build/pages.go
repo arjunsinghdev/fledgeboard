@@ -36,6 +36,7 @@ type pageLink struct {
 
 type page struct {
 	Title, Heading, Description, Canonical, Root, Search, Updated, Image string
+	Home, Browse                                                         string // absolute URLs, for the breadcrumb data
 	N, Companies                                                         int
 	Jobs                                                                 []pageJob
 	Related, Countries, Roles, Popular                                   []pageLink
@@ -135,6 +136,7 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 			Root:        "../../",
 			Search:      "../../" + b.f.Hash,
 			Updated:     updated, Image: siteURL + "/assets/og.png",
+			Home: siteURL + "/", Browse: siteURL + "/jobs/",
 			N: b.n, Companies: b.cos,
 			Jobs: b.list,
 		}
@@ -165,7 +167,7 @@ func writePages(dir, siteURL string, feeds []Feed, d *Dataset, jobs []Job) error
 		Canonical:   siteURL + "/jobs/",
 		Root:        "../",
 		Search:      "../",
-		Updated:     updated, Image: siteURL + "/assets/og.png",
+		Updated:     updated, Image: siteURL + "/assets/og.png", Home: siteURL + "/",
 		N: d.Stats.Jobs, Companies: d.Stats.Companies,
 		Countries: countries, Roles: roles, Popular: popular,
 	}
@@ -298,6 +300,8 @@ var pageTpl = template.Must(template.New("page").Funcs(template.FuncMap{"comma":
 <meta property="og:description" content="{{.Description}}">
 <meta property="og:url" content="{{.Canonical}}">
 <meta property="og:image" content="{{.Image}}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fledgeboard","item":{{.Home}}},{{if .Browse}}{"@type":"ListItem","position":2,"name":"Browse jobs","item":{{.Browse}}},{"@type":"ListItem","position":3,"name":{{.Heading}},"item":{{.Canonical}}}{{else}}{"@type":"ListItem","position":2,"name":"Browse jobs","item":{{.Canonical}}}{{end}}]}</script>
 <link rel="icon" href="{{.Root}}assets/favicon.svg" type="image/svg+xml">
 <style>
 :root { --bg: #faf7f2; --text: #1f1b16; --muted: #6b6259; --line: #e6dfd4; --accent: #c2410c; --panel: #fff; }

@@ -84,6 +84,14 @@ func TestDistinct(t *testing.T) {
 	}
 }
 
+func TestDistinctTidiesEmptyParts(t *testing.T) {
+	got := distinct([]string{"bengaluru, , India", " , ", "Bengaluru, India", "Pune,India,"})
+	want := []string{"bengaluru, India", "Pune, India"}
+	if strings.Join(got, "|") != strings.Join(want, "|") {
+		t.Errorf("got %q, want %q", got, want)
+	}
+}
+
 func TestBareDollarOutsideUS(t *testing.T) {
 	now := time.Date(2026, 12, 18, 12, 0, 0, 0, time.UTC)
 	res := []Result{{Company: Company{Name: "X", ATS: "lever", Board: "x"}, Jobs: []ats.Job{

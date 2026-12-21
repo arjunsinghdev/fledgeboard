@@ -542,10 +542,14 @@ func dated(job Job, j ats.Job, firstSeen, today int) Job {
 }
 
 // distinct drops locations already named inside an earlier one, e.g.
-// "Menlo Park, CA" after "Menlo Park, CA; New York, NY".
+// "Menlo Park, CA" after "Menlo Park, CA; New York, NY", and the empty
+// parts some boards leave in a location ("bengaluru, , India").
 func distinct(locs []string) []string {
 	var out []string
 	for _, l := range locs {
+		if l = tidyPlace(l); l == "" {
+			continue
+		}
 		dup := false
 		for _, o := range out {
 			if strings.Contains(strings.ToLower(o), strings.ToLower(l)) {
@@ -558,6 +562,20 @@ func distinct(locs []string) []string {
 		}
 	}
 	return out
+}
+
+// tidyPlace drops the empty parts of a comma-separated location.
+func tidyPlace(l string) string {
+	if !strings.Contains(l, ",") {
+		return strings.TrimSpace(l)
+	}
+	var parts []string
+	for _, p := range strings.Split(l, ",") {
+		if p = strings.TrimSpace(p); p != "" {
+			parts = append(parts, p)
+		}
+	}
+	return strings.Join(parts, ", ")
 }
 
 func limit(s []string, n int) []string {

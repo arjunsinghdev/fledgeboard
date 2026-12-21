@@ -79,7 +79,7 @@
           </div>
           <details class="pastebox">
             <summary>Or paste your resume as text</summary>
-            <textarea class="field field--area" id="paste" rows="8" placeholder="Paste the whole resume here"></textarea>
+            <textarea class="field field--area" id="paste" rows="8" placeholder="Paste the whole resume here" aria-label="Your resume as text"></textarea>
             <button class="btn btn--solid" id="paste-go" type="button">Use this text</button>
           </details>
         </div>
@@ -173,7 +173,7 @@
 
   <button class="bot-btn" id="bot-btn" type="button" aria-label="Help" aria-expanded="false" aria-controls="bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path class="bot-btn__q" d="M9.8 9.2a2.3 2.3 0 1 1 3.3 2.1c-.7.4-1.1.8-1.1 1.6M12 15.3v.1"/></svg></button>
   <div class="bot" id="bot" hidden role="dialog" aria-label="Help">
-    <div class="bot__head"><b>Help</b><span class="muted">simple helper · not an AI</span><button class="bot__x" id="bot-x" type="button" aria-label="Close">×</button></div>
+    <div class="bot__head"><b>Help</b><span class="muted">Resume and applying basics</span><button class="bot__x" id="bot-x" type="button" aria-label="Close">×</button></div>
     <div class="bot__log" id="bot-log" aria-live="polite"></div>
     <div class="bot__chips" id="bot-chips"></div>
     <form class="bot__form" id="bot-form"><input class="field" id="bot-q" placeholder="Ask about length, formats, applying…" aria-label="Your question" autocomplete="off"><button class="btn btn--solid" type="submit">Ask</button></form>
@@ -186,7 +186,7 @@
   <script src="../assets/studio-ats.js?v=6"></script>
   <script src="../assets/studio-render.js?v=3"></script>
   <script src="../assets/studio-learn.js?v=4"></script>
-  <script src="../assets/studio-ui.js?v=11"></script>
+  <script src="../assets/studio-ui.js?v=12"></script>
   <script src="../assets/handoff.js?v=2"></script>
 </body>
 </html>
