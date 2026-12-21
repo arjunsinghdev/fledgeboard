@@ -591,15 +591,20 @@
     if (today - j.day > OLD) tags.appendChild(el("span", "tag tag--stale", "Open " + OLD + "+ days"));
     j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
     if (j.flags & 16) { var nd = el("span", "tag tag--stale", "Details not read yet"); nd.title = "This posting's salary, skills and experience haven't been read yet. They appear within a few days."; tags.appendChild(nd); }
-    if (/^(greenhouse|lever|ashby)\//.test(j.key)) {
+    // every job can be practised: the interview site reads these three boards itself,
+    // and for the rest it gets what the card knows (title, company, skills, link)
+    var readable = /^(greenhouse|lever|ashby)\//.test(j.key);
+    if (readable) {
       var tl = el("a", "job__tailor", "Compare with my resume");
       tl.href = "resume/#job=" + encodeURIComponent(j.key);
-      var iv = el("a", "job__tailor job__tailor--iv", "Practise the interview");
-      iv.href = IV + "#/?job=" + encodeURIComponent(j.key.replace("#", "/"));
-      iv.target = "_blank"; iv.rel = "noopener";
-      iv.title = "Pip interviews you out loud for this job, free, in your browser";
-      tags.append(tl, iv);
+      tags.appendChild(tl);
     }
+    var iv = el("a", "job__tailor job__tailor--iv", "Practise the interview");
+    iv.href = IV + "#/?" + (readable ? "job=" + encodeURIComponent(j.key.replace("#", "/"))
+      : "jt=" + encodeURIComponent(j.title.slice(0, 160)) + "&jc=" + encodeURIComponent(j.company.slice(0, 120)) + (j.tags.length ? "&js=" + encodeURIComponent(j.tags.slice(0, 12).join("|")) : "") + (/^https:\/\//.test(j.url || "") ? "&ju=" + encodeURIComponent(j.url) : ""));
+    iv.target = "_blank"; iv.rel = "noopener";
+    iv.title = "Pip interviews you out loud for this job, free, in your browser";
+    tags.appendChild(iv);
 
     var side = el("div", "job__side");
     side.appendChild(el("span", "job__age", age(j.day)));
