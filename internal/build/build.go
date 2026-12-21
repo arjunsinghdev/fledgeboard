@@ -269,6 +269,8 @@ func LoadPrevious(path string) (Previous, error) {
 			PayMin: num(r, "pay_min"), PayMax: num(r, "pay_max"), Pay: str(r, "pay"),
 			PostedDay: num(r, "posted_day"), URL: str(r, "url"), Tags: []int{}, Exp: -1,
 		}
+		// jobs whose details were read on an earlier day keep this location, so tidy it too
+		j.Location = strings.Join(distinct(strings.Split(j.Location, " · ")), " · ")
 		if j.URL == "" && ci < len(d.URLs) && d.URLs[ci] != "" {
 			j.URL = expandURL(d.URLs[ci], j.ID)
 		}
