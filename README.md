@@ -1,51 +1,151 @@
+<div align="center">
+
+<img src="site/assets/favicon.svg" width="72" alt="">
+
 # Fledgeboard
 
-**Jobs straight from the company. Nothing in between.** Fledgeboard reads the careers pages of more than a thousand companies every day and puts every open role in one fast, free search. No reposts, no recruiters, no account.
+**Jobs straight from the company. Nothing in between.**
 
-**→ [arjunsinghdev.github.io/fledgeboard](https://arjunsinghdev.github.io/fledgeboard/)**
+Fledgeboard reads the careers pages of thousands of companies twice a day and puts every open role in one fast, free search. No reposts, no recruiters, no account.
 
-![Fledgeboard](site/assets/og.png)
+[![Open jobs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Farjunsinghdev.github.io%2Ffledgeboard%2Fdata%2Fstats.json&query=%24.jobs&label=open%20jobs&color=2f7d5b)](https://arjunsinghdev.github.io/fledgeboard/)
+[![Companies](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Farjunsinghdev.github.io%2Ffledgeboard%2Fdata%2Fstats.json&query=%24.companies&label=companies&color=2f7d5b)](https://arjunsinghdev.github.io/fledgeboard/)
+[![New since yesterday](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Farjunsinghdev.github.io%2Ffledgeboard%2Fdata%2Fstats.json&query=%24.new_24h&label=new%20since%20yesterday&color=c2410c)](https://arjunsinghdev.github.io/fledgeboard/)
+![Updated twice a day](https://img.shields.io/badge/updated-twice%20a%20day-555)
+![Go, no dependencies](https://img.shields.io/badge/Go-no%20dependencies-00ADD8?logo=go&logoColor=white)
+
+### [→ arjunsinghdev.github.io/fledgeboard](https://arjunsinghdev.github.io/fledgeboard/)
+
+</div>
+
+<p align="center"><img src="docs/screenshot.png" alt="The Fledgeboard job search: a search box, one-tap filters and a list of jobs with pay and visa details" width="860"></p>
 
 Fledgeboard was called Freshroles until December 2026. It was renamed because an unrelated job site already uses that name.
 
 ## Why
 
-Job boards are full of reposts, expired listings and recruiter spam, and most hide the two things people filter on first: **pay** and **visa sponsorship**. But most companies hire through software such as Greenhouse, Lever, Ashby, Teamtailor or Keka, which publishes each company's openings as public data. Fledgeboard reads that data directly, every day.
+Job boards are full of reposts, expired listings and recruiter spam, and most hide the two things people filter on first: **pay** and **visa sponsorship**. But most companies hire through software such as Greenhouse, Lever, Ashby, Teamtailor or Keka, which publishes each company's openings as public data. Fledgeboard reads that data directly, so every listing is real, current and one click from the company's own application page.
 
-- **Straight from the company.** Every listing opens the company's own application page.
-- **What the jobs ask for.** For any search, the page shows the skills those jobs name most, so you know what to learn and what to put on your resume.
-- **Salary.** Read from the job board's salary field or from the posting text (`$150,000 – $190,000`, `$45/hr`, `£70k–£90k`), and shown as written.
-- **Visa sponsorship.** Marked when the posting says the company sponsors, and also when it says it *can't*.
-- **Fresh by default.** Sorted by posting date. Roles open for more than 60 days are hidden unless you ask for them.
-- **Freshers, remote, YC startups, small teams.** One tap each.
-- **Plain-words search.** "remote python intern india" is read as a search for python with remote, internship and India as filters.
-- **Shareable searches.** Every filter is in the URL.
-- **Alerts without an account.** Save a search and the site shows what's new in it on your next visit. For email, there is an RSS feed for every country, every kind of job and both together (`site/feeds/index.json` lists them); a free service such as Blogtrottr turns one into a daily email.
-- **Pip, the helper.** Ask "how many startups are hiring?" and then just "in India": it counts today's jobs and remembers what the conversation is about. It is rules and counting, not an AI, and nothing leaves the browser.
+## Features
+
+| | |
+|---|---|
+| **Straight from the company** | Every listing opens the company's own application page. No agencies, no aggregators. |
+| **Salary, as written** | Read from the job board's salary field or the posting text (`$150,000 – $190,000`, `$45/hr`, `£70k–£90k`). |
+| **Visa sponsorship** | Marked when the posting says the company sponsors, and also when it says it *can't*. |
+| **Fresh by default** | Sorted by posting date. Roles open for more than 60 days are hidden unless you ask. |
+| **One-tap filters** | Freshers, remote, YC startups, small teams, pay, level, role, job type, country. |
+| **Plain-words search** | "remote python intern india" becomes a search for python with remote, internship and India as filters. |
+| **What the jobs ask for** | For any search, the skills those jobs name most, so you know what to learn and what to put on your resume. |
+| **Alerts without an account** | Save a search and the site shows what's new in it on your next visit. Every country and kind of job also has an RSS feed for daily email. |
+| **Pip, the helper** | Ask "who's hiring freshers in Bangalore?", then "what do they pay?" or "show me". Pip counts today's jobs in the browser and remembers the conversation. |
+| **Resume tools** | Check that hiring software can read your resume, see which skills a job asks for that it doesn't mention, and group jobs into buckets with a resume version each. |
+| **Interview practice** | Every Greenhouse, Lever and Ashby job links to a free mock interview built from that job. |
+| **Browse pages** | A plain page for every country and kind of job, plus a sitemap, so search engines can find the jobs. |
+| **Shareable** | Every filter is in the URL. |
 
 ## How it works
 
-```
-companies/companies.json ──► crawl (Go, 12 boards at a time) ──► extract ──► site/data ──► GitHub Pages
-        ▲                    Greenhouse · Lever · Ashby           level, role, region,     site/feeds/*.xml
-   discover (finds each       SmartRecruiters · Pinpoint           remote, visa, salary, tech
-   company's job board)       Workable · Recruitee · Personio
-                              Teamtailor · Keka · Kula · Gem
-                              Breezy · Rippling · Recruiterbox
-                              BambooHR
+```mermaid
+flowchart TB
+    cron(["GitHub Actions: 06:17 and 18:17 UTC, and every push to main"])
+    boards[["Company job boards<br/>Greenhouse · Lever · Ashby · Workable · Recruitee · SmartRecruiters<br/>Personio · Pinpoint · Keka · Kula · Teamtailor · Gem<br/>Recruiterbox · Breezy · Rippling · BambooHR"]]
+
+    subgraph crawler ["Go crawler: cmd/fledgeboard"]
+        direction LR
+        companylist[("companies.json")] --> readers["16 hiring-system readers<br/>internal/ats"]
+        readers --> build["extract and build<br/>internal/build"]
+        prev[("yesterday's jobs.json")] --> build
+    end
+
+    subgraph out ["Published files"]
+        direction LR
+        chunks["data/meta.json<br/>data/jobs-0..n.json<br/>data/stats.json"]
+        feeds["feeds/*.xml<br/>RSS per country and kind"]
+        pages["jobs/ browse pages<br/>sitemap.xml"]
+        chunks ~~~ feeds ~~~ pages
+    end
+
+    subgraph app ["Browser app: site/"]
+        direction LR
+        search["Search and filters"]
+        alerts["Alerts and NEW badges"]
+        pip["Pip, the helper"]
+        resume["Resume tools<br/>and job buckets"]
+        search ~~~ alerts ~~~ pip ~~~ resume
+    end
+
+    cron --> crawler
+    boards -.-> readers
+    build --> out
+    out --> gh{{"GitHub Pages"}}
+    gh --> app
+    app -- "handoff.js, postMessage" --> iv(["Fledgeboard Interview<br/>fledgeboard-interview.web.app"])
 ```
 
-- **Go, no dependencies.** One command crawls every board, extracts the fields with tested rules, and writes a compact dataset and RSS feeds.
+- **Go, no dependencies.** One command reads every board, extracts level, role, region, remote, visa, salary and skills with tested rules, and writes a compact dataset, RSS feeds and browse pages.
 - **Static site.** The browser downloads the dataset and filters it locally, so searches are instant and hosting is free. The data comes in pieces, newest first: `meta.json` describes the dataset, `jobs-0.json` holds the newest 2,000 jobs and each later file 10,000 more, so results show before everything has arrived. Pieces that hold only jobs open for more than 60 days are fetched when someone asks for those jobs. `jobs.json` is the whole dataset in one file.
-- **GitHub Actions** runs the tests, the crawl and the deploy every day. Yesterday's published `jobs.json` is the only state. It keeps the first-seen date of jobs whose board gives none, so no database is needed.
-- **SmartRecruiters, Kula, Breezy, Rippling and BambooHR** list jobs without their text, so each posting is read once (up to 6,000 a run for each system) and remembered; until then a job shows without salary or skills, marked "Details not read yet".
-- A board that fails for a day keeps yesterday's jobs on the site. If more than 20% of boards fail, or the job count drops below 70% of yesterday's, nothing is published and the old data stays up.
+- **No database.** Yesterday's published `jobs.json` is the only state. It keeps the first-seen date of jobs whose board gives none.
+- **Details read once.** SmartRecruiters, Kula, Breezy, Rippling and BambooHR list jobs without their text, so each posting is read once (up to 6,000 a run for each system) and remembered; until then a job shows without salary or skills, marked "Details not read yet".
+
+### The daily run and its publish guards
+
+A bad crawl never replaces good data. A board that fails keeps yesterday's jobs, and three guards decide whether anything is published at all.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as GitHub Actions
+    participant C as Go crawler
+    participant B as Company job boards
+    participant P as GitHub Pages
+
+    A->>A: gofmt, go vet, go test -race
+    A->>P: fetch yesterday's jobs.json
+    P-->>A: jobs.json
+    A->>C: crawl -workers 12
+    loop every company, 12 at a time
+        C->>B: read the board
+        B-->>C: jobs, or an error
+    end
+    Note over C: A board that failed keeps yesterday's jobs.<br/>One provider down is set aside.
+    alt more than 20% of the other boards failed
+        C-->>A: error: keep the old data
+    else total jobs below 70% of yesterday's
+        C-->>A: error: keep the old data
+    else a provider with 1,000+ jobs lost more than half
+        C-->>A: error: keep the old data
+    else all guards pass
+        C->>C: write data chunks, feeds, browse pages, sitemap
+        A->>P: upload and deploy site/
+    end
+```
+
+### Handing off to interview practice
+
+The interview site is another origin, so it can't read what this browser keeps for Fledgeboard. Nothing goes through a server: the resume and buckets pass tab to tab, only to a window opened from here, and only when the person asks for them there.
+
+```mermaid
+sequenceDiagram
+    participant U as You
+    participant F as Fledgeboard tab
+    participant I as Interview tab
+
+    U->>F: click "Practise the interview"
+    F->>I: window.open with from=fb, cv=1 if a resume is saved, bk=1 if buckets exist
+    U->>I: choose "use my Fledgeboard resume"
+    I->>F: postMessage fbi:want-resume
+    F->>F: check the origin and that this tab opened it
+    F-->>I: postMessage fbi:resume as plain text
+    I->>F: postMessage fbi:want-buckets
+    F-->>I: postMessage fbi:buckets, up to 50 jobs each
+```
 
 ## Interview practice
 
-[Fledgeboard Interview](https://fledgeboard-interview.web.app) is a separate, free site where Pip interviews you out loud, from your resume and a job, and then shows what to fix. Each Greenhouse, Lever and Ashby job here links to it with "Practise the interview". It is not part of this repository.
+[Fledgeboard Interview](https://fledgeboard-interview.web.app) is a separate, free site where you practise an interview out loud, from your resume and a job, and then see what to fix. Each Greenhouse, Lever and Ashby job here links to it with "Practise the interview". It is not part of this repository.
 
-## Resume tools
+## Resume tools in detail
 
 `site/resume/` is a free resume tool that needs no account. The resume is read in the browser and kept in the browser.
 
@@ -84,4 +184,6 @@ Fledgeboard is free and stays free. If it helped you, you can tip me with [PayPa
 
 ## License
 
-All rights reserved: this code is private and may not be copied, changed or redistributed without permission. Job data belongs to the companies that posted it; Fledgeboard links back to every original posting. Fledgeboard is not affiliated with any company listed, and the extracted details (salary, visa, level) can be wrong, so check the original posting. Companies can ask for removal at https://github.com/arjunsinghdev/fledgeboard-feedback/issues.
+All rights reserved: this code is private and may not be copied, changed or redistributed without permission. Job data belongs to the companies that posted it; Fledgeboard links back to every original posting. Fledgeboard is not affiliated with any company listed, and the extracted details (salary, visa, level) can be wrong, so check the original posting.
+
+Feedback, bug reports and removal requests: [github.com/arjunsinghdev/fledgeboard-feedback](https://github.com/arjunsinghdev/fledgeboard-feedback/issues).

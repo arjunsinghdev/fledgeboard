@@ -1,6 +1,7 @@
 package build
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -35,6 +36,20 @@ func TestBrowsePages(t *testing.T) {
 	}
 	if !strings.Contains(s, `<link rel="canonical" href="https://example.test/jobs/role-data/">`) {
 		t.Error("canonical")
+	}
+	// the breadcrumb data is valid JSON with the page's own name and address
+	for _, c := range []struct{ file, last string }{{"role-data", "https://example.test/jobs/role-data/"}, {"", "https://example.test/jobs/"}} {
+		b, _ := os.ReadFile(filepath.Join(dir, "jobs", c.file, "index.html"))
+		_, ld, ok := strings.Cut(string(b), `<script type="application/ld+json">`)
+		ld, _, _ = strings.Cut(ld, "</script>")
+		var crumbs struct {
+			Items []struct {
+				Name, Item string
+			} `json:"itemListElement"`
+		}
+		if err := json.Unmarshal([]byte(ld), &crumbs); !ok || err != nil || len(crumbs.Items) < 2 || crumbs.Items[0].Item != "https://example.test/" || crumbs.Items[len(crumbs.Items)-1].Item != c.last {
+			t.Errorf("breadcrumbs on %q: %v %+v\n%s", c.file, err, crumbs, ld)
+		}
 	}
 	if _, err := os.Stat(filepath.Join(dir, "jobs", "role-design")); err == nil {
 		t.Error("a page with too few jobs must not be written")

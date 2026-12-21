@@ -1243,12 +1243,12 @@
     }
     var best = null;
     KB.forEach(function (k) { if (!best && k[0].test(l)) best = k[1]; });
-    return best || "I'm a simple helper, not an AI, so I only know resume and application basics. Try asking: \"what's missing?\", \"how long should my resume be?\", \"do I need an account for Greenhouse?\"";
+    return best || "I know resume and application basics. Try asking: \"what's missing?\", \"how long should my resume be?\", \"do I need an account for Greenhouse?\"";
   }
   $("bot-btn").addEventListener("click", function () {
     var b = $("bot"), open = b.hidden;
     b.hidden = !open; $("bot-btn").setAttribute("aria-expanded", open ? "true" : "false");
-    if (open && !$("bot-log").children.length) say("bot", "Hi! I'm a simple helper, not an AI. Ask me about your resume or about applying.");
+    if (open && !$("bot-log").children.length) say("bot", "Hi! Ask me about your resume or about applying.");
     if (open) $("bot-q").focus();
   });
   $("bot-x").addEventListener("click", function () { $("bot").hidden = true; $("bot-btn").setAttribute("aria-expanded", "false"); });
