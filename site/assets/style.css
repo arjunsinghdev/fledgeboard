@@ -61,7 +61,10 @@ button, select, input { font: inherit; color: inherit; }
 .tip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; font-weight: 600; font-size: .88rem; }
 .tip:hover { border-color: var(--accent); }
 .me { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; }
-@media (max-width: 560px) { .top__wide, .top .tip--small { display: none; } }
+.top__short { display: none; }
+@media (max-width: 560px) { .top__wide, .top .tip--small { display: none; } .top__long { display: none; } .top__short { display: inline; } }
+/* phones: the mark alone, so Resume and Interview both fit */
+@media (max-width: 400px) { .logo__word { display: none; } }
 @media (max-width: 360px) { .top .iconbtn { display: none; } }
 .results:focus { outline: none; }
 
