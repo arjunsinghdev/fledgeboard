@@ -17,7 +17,8 @@
   var loadRest = function () {}; // asks for them
   var broken = false;    // a piece failed to load
   var shown = [];        // current filtered + sorted list
-  var rendered = 0;
+  var cards = [];        // shown, with repeats of one title at one company folded into one card
+  var rendered = 0;      // cards on screen
   var levelNames = [];
   var today = Math.floor(Date.now() / 1000 / DAY);
   var saved = load("fr_saved", {});
@@ -200,7 +201,7 @@
     feedPicker();
 
     if (location.hash.indexOf("=") >= 0) readHash();
-    else geo();
+    else { geo(); firstTime(); }
   }
 
   // a piece of rows arrived
@@ -297,6 +298,29 @@
     $("geo-text").textContent = "Showing jobs in " + c + ", and remote jobs open to it.";
     $("geo").hidden = false;
   }
+  // Someone new starts with the jobs open to freshers, with one tap to see them
+  // all. The choice is kept, so it's the same on the next visit; people who
+  // were here before this existed keep the list they know.
+  var autoFresher = false;
+  function firstTime() {
+    var c = rawGet("fr_fresher");
+    if (c === "0" || (c == null && lastVisit)) return;
+    if (c == null) keep("fr_fresher", "1");
+    $("fresher").checked = autoFresher = true;
+    $("fresh-note").hidden = false;
+  }
+  function fresherChosen() { // the filter was switched by hand
+    autoFresher = false; $("fresh-note").hidden = true;
+    if (rawGet("fr_fresher") != null) keep("fr_fresher", $("fresher").checked ? "1" : "0");
+  }
+  // asking for senior jobs must not come back empty because of a filter we set
+  function notFresher() {
+    if (!autoFresher || !$("fresher").checked) return;
+    if (+$("level").value >= 3 || +$("exp").value >= 3 || /\b(senior|sr|staff|principal|lead|manager|director|head of|vp)\b/i.test($("q").value)) {
+      $("fresher").checked = autoFresher = false; $("fresh-note").hidden = true;
+    }
+  }
+  $("fresh-no").addEventListener("click", function () { $("fresher").checked = false; fresherChosen(); run(); });
   $("geo-no").addEventListener("click", function () { keep("fr_country", "none"); $("region").value = ""; $("geo").hidden = true; run(); });
   // the last place picked is remembered: a country next visit, or nothing
   $("region").addEventListener("change", function () { var v = $("region").value; keep("fr_country", v.indexOf("c:") === 0 ? v.slice(2) : "none"); $("geo").hidden = true; });
@@ -409,6 +433,7 @@
   // screen stay as they are and the new matches join the end
   function run(keepList) {
     if (!data) return;
+    notFresher();
     var s = fromControls(), u = s.u, words = s.words, tag = s.tag, co = s.co;
     // old postings stay out unless asked for; saved ones always show
     var withOld = s.old || s.onlySaved, older = 0;
@@ -424,6 +449,8 @@
     var byPay = $("sort").value === "pay";
     if (byPay) out.sort(function (a, b) { return b.payMax - a.payMax || b.day - a.day; });
     shown = out;
+    var before = cards;
+    cards = fold(out, s, byPay);
 
     // what the page is showing, in the controls and under the search box
     $("understood").hidden = !u.said.length;
@@ -444,8 +471,8 @@
 
     writeHash();
     var key = location.hash + "|" + $("q").value + "|" + $("saved").checked + "|" + byPay;
-    if (keepList && !byPay && key === lastKey && rendered > 0) {
-      if (rendered < PAGE && shown.length > rendered) renderMore(PAGE); else moreButton(); // top the first page up, no further
+    if (keepList && !byPay && key === lastKey && rendered > 0 && keepCards(before)) {
+      if (rendered < PAGE && cards.length > rendered) renderMore(PAGE); else moreButton(); // top the first page up, no further
     } else {
       var had = keepList ? rendered : 0; // sorted by pay, new pieces reshuffle the list: keep its length
       $("results").textContent = "";
@@ -487,15 +514,63 @@
     else if (!done) c.append(" · loading the rest (" + Math.min(99, Math.round(100 * jobs.length / Math.max(1, total))) + "%)");
   }
 
+  // One company can post hundreds of jobs in a day, often one title in many
+  // places. Repeats of a title become one card, and the first page takes at most
+  // PERCO cards from a company: the rest follow right after it, still in order.
+  // Jobs only ever join the end of the list while it loads, so a full first page
+  // stays as it is.
+  var PERCO = 3;
+  function fold(list, s, byPay) {
+    if (s.onlySaved) return list.map(function (j) { return { j: j, more: [] }; });
+    var by = new Map(), all = [];
+    list.forEach(function (j) {
+      var k = j.ckey + "|" + j.title.trim().toLowerCase(), c = by.get(k);
+      if (c) c.more.push(j); else { c = { j: j, more: [] }; by.set(k, c); all.push(c); }
+    });
+    if (s.co) return all;
+    var top = [], rest = [], n = {}, i = 0;
+    for (; i < all.length && top.length < PAGE; i++) {
+      var co = all[i].j.company;
+      n[co] = (n[co] || 0) + 1;
+      (n[co] <= PERCO ? top : rest).push(all[i]);
+    }
+    return top.concat(rest, all.slice(i));
+  }
+  // the cards on screen carry on if they are still the first ones, with any new repeats added
+  function keepCards(before) {
+    for (var i = 0; i < rendered; i++) if (!cards[i] || !before[i] || cards[i].j !== before[i].j) return false;
+    for (i = 0; i < rendered; i++) { var o = before[i], c = cards[i]; c.li = o.li; c.btn = o.btn; c.extra = o.extra; repeats(c); }
+    return true;
+  }
+  // "+ 7 more like this" on a card, which lists them under it
+  function repeats(c) {
+    if (!c.more.length) return;
+    if (!c.btn) {
+      c.btn = el("button", "job__more"); c.btn.type = "button";
+      c.li.querySelector(".job__tags").appendChild(c.btn);
+    }
+    c.btn.onclick = function () {
+      if (c.extra) { c.extra.forEach(function (li) { li.remove(); }); c.extra = null; } else c.extra = [];
+      repeats(c);
+    };
+    if (c.extra) for (var i = c.extra.length; i < c.more.length; i++) {
+      var li = row(c.more[i]); li.classList.add("job--same");
+      (c.extra[i - 1] || c.li).after(li); c.extra.push(li);
+    }
+    c.btn.setAttribute("aria-expanded", c.extra ? "true" : "false");
+    c.btn.textContent = c.extra ? "Hide the other " + fmt(c.more.length) : "+ " + fmt(c.more.length) + " more with this title";
+  }
+
   function moreButton() {
-    var left = shown.length - rendered;
+    var left = 0;
+    for (var i = rendered; i < cards.length; i++) left += 1 + cards[i].more.length;
     $("more").hidden = left <= 0;
     $("more").textContent = "Show more jobs (" + fmt(left) + " left)";
   }
   function renderMore(upTo) {
     var frag = document.createDocumentFragment();
-    var end = Math.min(shown.length, typeof upTo === "number" ? upTo : rendered + PAGE);
-    for (var i = rendered; i < end; i++) { var li = row(shown[i]); li.style.setProperty("--i", Math.min(i - rendered, 12)); frag.appendChild(li); }
+    var end = Math.min(cards.length, typeof upTo === "number" ? upTo : rendered + PAGE);
+    for (var i = rendered; i < end; i++) { var c = cards[i], li = c.li = row(c.j); c.btn = c.extra = null; repeats(c); li.style.setProperty("--i", Math.min(i - rendered, 12)); frag.appendChild(li); }
     $("results").appendChild(frag);
     rendered = end;
     moreButton();
@@ -512,6 +587,7 @@
     b.addEventListener("click", function () {
       var s = b.getAttribute("data-set").split("="), on = startOn(b);
       if (s.length > 1) $(s[0]).value = on ? "" : s[1]; else $(s[0]).checked = !on;
+      if (s[0] === "fresher") fresherChosen();
       run();
     });
   });
@@ -890,7 +966,7 @@
   // only search links change the search; "#how" is just a jump on the page
   window.addEventListener("hashchange", function () {
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
-    $("geo").hidden = true;
+    $("geo").hidden = true; $("fresh-note").hidden = true; autoFresher = false;
     if (data) { readHash(); run(); }
   });
   // in-page links scroll without touching the hash, which holds the search
@@ -919,6 +995,7 @@
     keep("fr_country", "none");
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
     toggles.forEach(function (k) { $(k).checked = false; });
+    fresherChosen();
     $("geo").hidden = true;
     run();
   }

@@ -278,6 +278,25 @@ func TestFresher(t *testing.T) {
 	}
 }
 
+func TestNeedsCredential(t *testing.T) {
+	for _, s := range []string{"Psychiatrist (MD/DO) – Oregon | Remote | Contract", "Endodontist", "General Dentist", "Telepsychiatrist", "Early-Career Physician Apprentice Program",
+		"New Grad Veterinarian", "Graduate Veterinary Surgeon", "Care Coordinator, RN (MSHO)", "Nurse Practitioner / Physician Assistant", "Remote GI APP (NP/PA)", "Licensed Practical Nurse",
+		"Associate Attorney", "Legal Counsel", "Speech-Language Pathologist (SLP)", "Physical Therapist", "Obstetrician/Gynecologist (OB/GYN)", "Postdoctoral AI Scientist", "Clinical Pharmacist"} {
+		if !NeedsCredential(LevelMid, s) {
+			t.Errorf("%q needs a licence or doctorate", s)
+		}
+	}
+	for _, s := range []string{"Software Engineer", "Data Analyst", "Nursery Practitioner Qualified L2/L3", "Veterinary Receptionist", "Physician Recruiter", "Trainee Solicitor", "Junior Attorney / Paralegal, Sales Contracts",
+		"Entry-Level Geologist", "Territory Account Executive, SMB - Annapolis, MD", "7pm Equipment Operator-NP", "Academic Counsellor", "Machine Learning Engineer (MS/PhD)", "Pharmacy Technician"} {
+		if NeedsCredential(LevelMid, s) {
+			t.Errorf("%q is open without a licence", s)
+		}
+	}
+	if !NeedsCredential(LevelIntern, "PhD Research Intern") || NeedsCredential(LevelIntern, "2027 Summer Intern, MS/PhD") || NeedsCredential(LevelIntern, "Legal Intern, General Counsel") {
+		t.Error("internships: only the ones for doctorate students are out")
+	}
+}
+
 func TestAnalystSkills(t *testing.T) {
 	got := strings.Join(TechTags("Strong Excel, Power BI and PowerPoint skills. SQL, Python or R. Experience with A/B testing."), ",")
 	for _, want := range []string{"Excel", "Power BI", "PowerPoint", "SQL", "Python", "R", "A/B testing"} {
