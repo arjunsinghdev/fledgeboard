@@ -106,6 +106,11 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 
 .hero h1 { margin: 0; max-width: 17em; font-size: clamp(2rem, 5.4vw, 3.5rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 780; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero__sub { margin: 16px 0 0; max-width: 44em; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.13rem); }
+.steps { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; font-size: .95rem; font-weight: 600; }
+.steps li { counter-increment: step; display: flex; align-items: center; gap: 8px; }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--tint); color: var(--accent); font-size: .78rem; font-weight: 700; }
+.steps a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.steps a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .hero__sub b { color: var(--text); font-variant-numeric: tabular-nums; }
 
 .find {
