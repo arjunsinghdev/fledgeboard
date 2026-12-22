@@ -238,6 +238,9 @@ select.chip { padding-right: 8px; max-width: 100%; }
 .tag--stale { color: var(--warn); }
 .job__tailor { position: relative; z-index: 1; margin-left: auto; padding: 2px 4px; color: var(--muted); font-size: .8rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: color .2s; }
 .job__tailor--iv { margin-left: 4px; }
+.job__more { position: relative; z-index: 1; flex-basis: 100%; padding: 4px 0 0; border: 0; background: none; color: var(--accent); font-size: .85rem; font-weight: 600; text-align: left; cursor: pointer; }
+.job__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.job--same { margin-left: 24px; }
 .job__tailor:hover { color: var(--accent); text-decoration-color: currentColor; }
 .job__age2 { display: none; }
 @media (hover: none) { .job__go { display: none; } }
