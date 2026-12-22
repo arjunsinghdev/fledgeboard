@@ -558,6 +558,31 @@ func Experience(text string) int {
 	return most
 }
 
+var (
+	// jobs that need a professional licence, whatever experience they ask for
+	reLicensed     = regexp.MustCompile(`(?i)\blicen[cs]ed\b|\bmd ?/ ?do\b|\bregistered nurse\b|\bnurse practitioner\b|\bphysicians? assistant\b`)
+	reLicensedAbbr = regexp.MustCompile(`\b(?:RN|LPN|LVN|CRNA|NP ?/ ?PA|PA ?/ ?NP)\b`)
+	reProfession   = regexp.MustCompile(`(?i)\b(?:physician|doctor|nurse|midwife|veterinarian|pharmacist|psychologist|optometrist|podiatrist|attorney|lawyer|solicitor|counsel|\w*(?:psychiatrist|dentist|dontist|surgeon)|(?:gynecolog|dermatolog|cardiolog|radiolog|neurolog|oncolog|immunolog|urolog|an(?:a)?esthesiolog)ist|dental hygienist|(?:physical|occupational|speech)[ /-](?:language[ /-])?(?:therapist|pathologist))\b`)
+	// "Physician Recruiter", "Trainee Solicitor": near the profession, or the way into it
+	reNearProfession = regexp.MustCompile(`(?i)\b(?:trainee|paralegal|recruiter|scribe|receptionist|secretary|liaison|scheduler|sales|account|software|engineer|marketing)\b`)
+	reDoctorate      = regexp.MustCompile(`(?i)\bph\.? ?d\b|\bpost-?doc|\bdoctoral\b|\bdoctorat\b`)
+	reLesserDegree   = regexp.MustCompile(`(?i)\b(?:b\.?s|m\.?s|msc|bsc)\b|\b(?:master|bachelor)`)
+)
+
+// NeedsCredential reports whether a job title names work that takes a
+// professional licence or a doctorate. "No experience needed" on such a job
+// is said to people who already hold one, not to freshers in general.
+func NeedsCredential(level int, title string) bool {
+	if reDoctorate.MatchString(title) && !reLesserDegree.MatchString(title) {
+		return true
+	}
+	if level == LevelIntern { // "Legal Intern, General Counsel"
+		return false
+	}
+	return reLicensed.MatchString(title) || reLicensedAbbr.MatchString(title) ||
+		reProfession.MatchString(title) && !reNearProfession.MatchString(title)
+}
+
 // Fresher reports whether someone with no full-time experience can apply:
 // an intern or entry-level title, a posting that asks for at most one year,
 // or one that says freshers or new grads are welcome without asking for more.

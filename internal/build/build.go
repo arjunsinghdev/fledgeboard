@@ -484,6 +484,9 @@ func makeJob(j ats.Job, ci int, companyKey string, prev Previous, today int, tag
 		// so did what the posting page added to the list's card: its full
 		// title, places, and employment type (which sets the level)
 		job.Title, job.Category, job.Level = old.Title, old.Category, old.Level
+		if extract.NeedsCredential(job.Level, job.Title) { // the flag may be from before this rule
+			job.Flags &^= FlagFresher
+		}
 		if old.Location != "" {
 			job.Location, job.Regions, job.Countries = old.Location, old.Regions, append([]int{}, old.Countries...)
 		}
@@ -492,7 +495,7 @@ func makeJob(j ats.Job, ci int, companyKey string, prev Previous, today int, tag
 		job.Flags |= FlagNoDetail
 	}
 	job.Exp = extract.Experience(j.Description)
-	if extract.Fresher(job.Level, job.Exp, j.Title+"\n"+j.Description) {
+	if !extract.NeedsCredential(job.Level, j.Title) && extract.Fresher(job.Level, job.Exp, j.Title+"\n"+j.Description) {
 		job.Flags |= FlagFresher
 	}
 	switch extract.Visa(j.Description) {
