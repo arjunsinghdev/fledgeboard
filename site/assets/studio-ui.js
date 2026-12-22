@@ -9,7 +9,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   var here = document.currentScript.src;
 
-  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null, blocked: true }; }
+  function blank() { return { user: null, R: null, base: null, src: null, tpl: "mit", baseTpl: "mit", paper: "letter", buckets: [], target: "", jobs: {}, answers: {}, skipped: {}, history: [], editing: false, kws: null, match: null, level: null, jobsRead: 0, asked: false, srcId: null, blocked: true, forJob: null }; }
   var st = blank();
   var A = null; // the auth module: accounts, and where the resume is stored
   var epoch = 0; // goes up whenever the resume on screen is replaced by another copy
@@ -120,13 +120,13 @@
         var safe = A.synced();
         if (!safe && wipe.dataset.sure !== "1") { wipe.dataset.sure = "1"; wipe.textContent = "Your account doesn't have your latest resume. Click again to remove it from this browser anyway."; return; }
         leaving(); onUser.quiet = true;
-        busy(wipe, A.signOut()).then(function () { A.clearLocal(); closeModal(); reload(); toast(safe ? "Logged out. Nothing is left in this browser; your account still has your resume." : "Logged out. Nothing is left in this browser."); }, function (e) { onUser.quiet = false; wipe.textContent = e.message; });
+        busy(wipe, A.signOut()).then(function () { A.clearLocal(); dropFor(); closeModal(); reload(); toast(safe ? "Logged out. Nothing is left in this browser; your account still has your resume." : "Logged out. Nothing is left in this browser."); }, function (e) { onUser.quiet = false; wipe.textContent = e.message; });
       });
       var del = el("button", "btn btn--wide btn--danger", "Delete my account and data"); del.type = "button";
       del.addEventListener("click", function () {
         if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Click again to delete everything, here and in your account. This can't be undone."; return; }
         pending = null; clearTimeout(saveSoon.t); st.blocked = true; onUser.quiet = true;
-        busy(del, A.deleteAll()).then(function () { closeModal(); reload(); toast("Your account and data are deleted."); }, function (e) {
+        busy(del, A.deleteAll()).then(function () { dropFor(); closeModal(); reload(); toast("Your account and data are deleted."); }, function (e) {
           st.blocked = false; onUser.quiet = false; del.textContent = e.message;
           if (!A.hasLocal()) reload(); // the data did go; only the account is left to delete
         });
@@ -139,7 +139,7 @@
     if (w.dataset.sure !== "1") { w.dataset.sure = "1"; w.textContent = "Click again to remove it. This can't be undone."; setTimeout(function () { w.dataset.sure = ""; w.textContent = "Remove my resume from this browser"; }, 6000); return; }
     w.dataset.sure = ""; w.textContent = "Remove my resume from this browser";
     pending = null; clearTimeout(saveSoon.t);
-    A.clearLocal(); reload(); toast("Removed. Nothing is stored in this browser now.");
+    A.clearLocal(); dropFor(); reload(); toast("Removed. Nothing is stored in this browser now.");
   });
 
   // ---------- start ----------
@@ -283,26 +283,53 @@
     });
   }
 
-  // a job sent from the job list (#job=greenhouse/acme/123)
+  // A job sent from the job list (#job=greenhouse/acme/123). It is named at the
+  // top of the page, and kept for this tab so a refresh doesn't lose it.
+  var FOR = "fr_for_job", forNow = null;
+  try { forNow = sessionStorage.getItem(FOR); } catch (e) {}
+  function forKey(k) { // works for this visit even where the browser blocks storage
+    if (k === undefined) return forNow;
+    forNow = k;
+    try { if (k) sessionStorage.setItem(FOR, k); else sessionStorage.removeItem(FOR); } catch (e) {}
+  }
+  function dropFor() { forKey(null); st.forJob = null; $("for-job").hidden = true; }
   function pickupHash() {
-    var m = location.hash.match(/job=([^&]+)/);
-    if (!m) return;
-    history.replaceState(null, "", location.pathname);
-    var key; try { key = decodeURIComponent(m[1]).replace("#", "/"); } catch (e) { return; } // a mangled link
+    var m = location.hash.match(/job=([^&]+)/), key;
+    if (m) {
+      history.replaceState(null, "", location.pathname);
+      try { key = decodeURIComponent(m[1]).replace("#", "/"); } catch (e) { return; } // a mangled link
+      forKey(key);
+    } else key = forKey();
+    if (!key) return;
     var e0 = epoch;
+    forNote("Reading the job you picked…");
     fetchJob(key).then(function (j) {
-      if (e0 !== epoch) return;
+      if (e0 !== epoch || forKey() !== key) return; // cleared meanwhile
       var b = st.buckets.filter(function (b) { return b.jobs.some(function (x) { return x.key === key; }); })[0];
       if (!b) {
         b = st.buckets.filter(function (b) { return b.name === guessBucket(j.title); })[0];
         if (!b) { b = newBucket(guessBucket(j.title)); }
         b.jobs.push(slim(j)); saveBucket(b);
       }
-      st.target = b.id; drawBuckets(); drawTarget();
-      if (st.R) { tab("resume"); retarget(); toast("Comparing your resume with \"" + j.title + "\""); }
-      else toast("Add your resume and it's compared with \"" + j.title + "\" straight away.");
-    }, function (e) { toast("Couldn't read that job: " + e.message); });
+      st.forJob = j; st.target = b.id; drawBuckets(); drawTarget();
+      if (st.R) { tab("resume"); retarget(); }
+    }, function (e) { if (e0 !== epoch || forKey() !== key) return; forKey(null); forNote("Couldn't read the job you picked: " + e.message + "."); });
   }
+  function forNote(text) { $("for-job-t").textContent = text; $("for-job").hidden = false; }
+  // which job this is about, for as long as its bucket is the one picked
+  function drawFor() {
+    var j = st.forJob; if (!j) return;
+    var b = bucket(st.target);
+    if (!b || !b.jobs.some(function (x) { return x.key === j.key; })) { dropFor(); return; }
+    var p = $("for-job-t"), more = b.jobs.length - 1; p.textContent = "";
+    p.append(st.R ? "Comparing your resume with " : "Add or create your resume to compare it with ", el("b", null, j.title), " at " + j.company);
+    p.append(st.R && more ? ", along with " + more + " other job" + (more === 1 ? "" : "s") + " in your " + b.name + " bucket." : ".");
+    $("for-job").hidden = false;
+  }
+  $("for-job-x").addEventListener("click", function () {
+    var was = st.forJob; dropFor();
+    if (was) { st.target = ""; drawTarget(); if (st.R) retarget(); }
+  });
 
   // ---------- tabs ----------
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (t) {
@@ -531,8 +558,9 @@
     var o = el("option", null, "No job yet: general check"); o.value = ""; sel.appendChild(o);
     st.buckets.forEach(function (b) { var x = el("option", null, b.name + " (" + b.jobs.length + " job" + (b.jobs.length === 1 ? "" : "s") + ")"); x.value = b.id; sel.appendChild(x); });
     sel.value = st.target;
+    drawFor();
   }
-  $("target").addEventListener("change", function () { st.target = $("target").value; retarget(); });
+  $("target").addEventListener("change", function () { st.target = $("target").value; drawFor(); retarget(); });
   $("add-job").addEventListener("click", function () { tab("buckets"); $("job-link").focus(); });
 
   var retargetN = 0;
