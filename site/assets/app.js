@@ -201,7 +201,7 @@
     feedPicker();
 
     if (location.hash.indexOf("=") >= 0) readHash();
-    else geo();
+    else { geo(); firstTime(); }
   }
 
   // a piece of rows arrived
@@ -298,6 +298,29 @@
     $("geo-text").textContent = "Showing jobs in " + c + ", and remote jobs open to it.";
     $("geo").hidden = false;
   }
+  // Someone new starts with the jobs open to freshers, with one tap to see them
+  // all. The choice is kept, so it's the same on the next visit; people who
+  // were here before this existed keep the list they know.
+  var autoFresher = false;
+  function firstTime() {
+    var c = rawGet("fr_fresher");
+    if (c === "0" || (c == null && lastVisit)) return;
+    if (c == null) keep("fr_fresher", "1");
+    $("fresher").checked = autoFresher = true;
+    $("fresh-note").hidden = false;
+  }
+  function fresherChosen() { // the filter was switched by hand
+    autoFresher = false; $("fresh-note").hidden = true;
+    if (rawGet("fr_fresher") != null) keep("fr_fresher", $("fresher").checked ? "1" : "0");
+  }
+  // asking for senior jobs must not come back empty because of a filter we set
+  function notFresher() {
+    if (!autoFresher || !$("fresher").checked) return;
+    if (+$("level").value >= 3 || +$("exp").value >= 3 || /\b(senior|sr|staff|principal|lead|manager|director|head of|vp)\b/i.test($("q").value)) {
+      $("fresher").checked = autoFresher = false; $("fresh-note").hidden = true;
+    }
+  }
+  $("fresh-no").addEventListener("click", function () { $("fresher").checked = false; fresherChosen(); run(); });
   $("geo-no").addEventListener("click", function () { keep("fr_country", "none"); $("region").value = ""; $("geo").hidden = true; run(); });
   // the last place picked is remembered: a country next visit, or nothing
   $("region").addEventListener("change", function () { var v = $("region").value; keep("fr_country", v.indexOf("c:") === 0 ? v.slice(2) : "none"); $("geo").hidden = true; });
@@ -410,6 +433,7 @@
   // screen stay as they are and the new matches join the end
   function run(keepList) {
     if (!data) return;
+    notFresher();
     var s = fromControls(), u = s.u, words = s.words, tag = s.tag, co = s.co;
     // old postings stay out unless asked for; saved ones always show
     var withOld = s.old || s.onlySaved, older = 0;
@@ -563,6 +587,7 @@
     b.addEventListener("click", function () {
       var s = b.getAttribute("data-set").split("="), on = startOn(b);
       if (s.length > 1) $(s[0]).value = on ? "" : s[1]; else $(s[0]).checked = !on;
+      if (s[0] === "fresher") fresherChosen();
       run();
     });
   });
@@ -941,7 +966,7 @@
   // only search links change the search; "#how" is just a jump on the page
   window.addEventListener("hashchange", function () {
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
-    $("geo").hidden = true;
+    $("geo").hidden = true; $("fresh-note").hidden = true; autoFresher = false;
     if (data) { readHash(); run(); }
   });
   // in-page links scroll without touching the hash, which holds the search
@@ -970,6 +995,7 @@
     keep("fr_country", "none");
     controls.forEach(function (k) { $(k).value = k === "sort" ? "new" : ""; });
     toggles.forEach(function (k) { $(k).checked = false; });
+    fresherChosen();
     $("geo").hidden = true;
     run();
   }
