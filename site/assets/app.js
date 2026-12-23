@@ -559,7 +559,6 @@
     wall();
     count(older, withOld);
     skills();
-    hiring();
     alertsSeen();
 
     writeHash();
@@ -863,24 +862,12 @@
     });
   }
 
-  // ---------- "hiring the most" ----------
-  function hiring() {
-    var box = $("hiring"), c = {};
-    shown.forEach(function (j) { c[j.company] = (c[j.company] || 0) + 1; });
-    var names = Object.keys(c);
-    if (shown.length < 10 || names.length < 3) { box.hidden = true; return; }
-    box.hidden = false;
-    var list = $("hiring-list");
-    list.textContent = "";
-    names.sort(function (a, b) { return c[b] - c[a] || (a < b ? -1 : 1); }).slice(0, 6).forEach(function (n) {
-      var li = el("li"), b = el("button");
-      b.type = "button";
-      b.title = "Show only " + n;
-      b.append(el("span", null, n), el("span", null, fmt(c[n])));
-      b.addEventListener("click", function () { onlyCompany(n); });
-      li.appendChild(b); list.appendChild(li);
-    });
-  }
+  // the less used filters open on request; one that is set always shows
+  $("more-f").addEventListener("click", function () {
+    var open = this.parentNode.classList.toggle("is-open");
+    this.setAttribute("aria-expanded", open ? "true" : "false");
+    this.textContent = open ? "Fewer filters" : "More filters";
+  });
 
   // interview practice links are handled by assets/handoff.js
   var IV = "https://fledgeboard-interview.web.app/";

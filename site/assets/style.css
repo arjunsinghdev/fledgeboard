@@ -181,31 +181,6 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 
   .find input { flex-basis: 60%; }
 }
 
-/* what the site does, as one path: find a job, fix the resume, practise */
-.path { display: grid; grid-template-columns: repeat(3, 1fr); margin: 10px 0 0; padding: 0; list-style: none; background: linear-gradient(100deg, var(--tint), transparent 70%), var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); animation: rise .5s var(--ease) .24s backwards; }
-.path li { position: relative; }
-.path a { display: grid; grid-template-columns: 36px 1fr; gap: 0 12px; height: 100%; padding: 13px 22px 13px 16px; align-content: center; border-radius: var(--radius); text-decoration: none; }
-.path .ic { grid-row: 1 / 3; align-self: center; width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); transition: transform .25s var(--ease); }
-.path b { font-size: .98rem; font-weight: 680; line-height: 1.3; letter-spacing: -.01em; }
-.path span { color: var(--muted); font-size: .84rem; line-height: 1.4; }
-/* an arrow from one step to the next */
-.path li:not(:last-child)::after { content: ""; position: absolute; top: calc(50% - 4px); right: 4px; width: 8px; height: 8px; border: solid var(--accent); border-width: 2px 2px 0 0; transform: rotate(45deg); opacity: .55; pointer-events: none; }
-.path a:hover .ic { transform: scale(1.08); }
-.path a:hover b { color: var(--accent); }
-.path a:hover .ic--doc .ic__a { animation: scan .9s var(--ease); }
-.path a:hover .ic--doc .ic__b { animation: scan .9s var(--ease) .12s; }
-.path a:hover .ic--doc .ic__c { animation: scan .9s var(--ease) .24s; }
-@keyframes scan { 0% { opacity: .2; transform: scaleX(.2); } 100% { opacity: 1; transform: none; } }
-.ic--doc .ic__a, .ic--doc .ic__b, .ic--doc .ic__c { transform-origin: left; }
-/* phones: icon over title, so the jobs start sooner */
-@media (max-width: 700px) {
-  .path a { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 7px; padding: 12px 8px; text-align: center; }
-  .path .ic { grid-row: auto; }
-  .path b { font-size: .82rem; }
-  .path span { display: none; }
-  .path li:not(:last-child)::after { top: 26px; right: -4px; }
-}
-
 /* ---------- the board: filters and jobs on the left, signals on the right ---------- */
 .board { display: grid; grid-template-columns: minmax(0, 1fr) 320px; grid-template-areas: "filters side" "list side"; gap: 0 28px; align-items: start; margin-top: 8px; }
 .filters { grid-area: filters; padding: 12px 0 10px; }
@@ -230,6 +205,7 @@ select option, select optgroup { background-color: var(--panel); color: var(--te
 .chip--toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 @media (forced-colors: active) { .chip--toggle input { position: static; width: auto; height: auto; opacity: 1; } }
 .chip--toggle:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips:not(.is-open) .chip--more:not(.is-set):not(:has(input:checked)):not(:focus-within) { display: none; }
 .chip--ghost { border-color: transparent; background: none; color: var(--muted); }
 .chip--ghost:hover { color: var(--text); border-color: var(--line); }
 .chip--plain { border-color: transparent; background-color: transparent; color: var(--muted); padding: 0 8px; }
@@ -328,10 +304,6 @@ select option, select optgroup { background-color: var(--panel); color: var(--te
 .alertbtn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .alertbtn .ic { width: 16px; height: 16px; vertical-align: -3px; stroke-width: 2.2; }
 .alertbtn:hover .ic--bell .ic__a { transform-origin: top; animation: ring .7s ease-in-out; }
-.hiring__list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
-.hiring__list button { display: flex; justify-content: space-between; gap: 10px; width: 100%; padding: 6px 8px; margin: 0 -8px; width: calc(100% + 16px); border: 0; border-radius: 8px; background: none; text-align: left; font-size: .9rem; cursor: pointer; }
-.hiring__list button:hover { background: var(--panel2); color: var(--accent); }
-.hiring__list span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
 .cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 11px; background: var(--accent); color: var(--accent-ink); font-weight: 650; font-size: .93rem; text-decoration: none; transition: transform .25s var(--ease), box-shadow .25s; }
 .cta:hover { transform: translateY(-1px); box-shadow: 0 6px 18px var(--glow); }
 .cta span { transition: transform .25s var(--ease); }
@@ -341,8 +313,8 @@ select option, select optgroup { background-color: var(--panel); color: var(--te
   .board { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
   .filters, .list, .side { grid-area: auto; }
   .side { display: contents; }
-  .filters { order: 1; } .alerts { order: 2; } .skills { order: 3; } .list { order: 4; } .hiring { order: 5; }
-  .alerts, .skills, .hiring { margin-top: 12px; }
+  .filters { order: 1; } .alerts { order: 2; } .skills { order: 3; } .list { order: 4; }
+  .alerts, .skills { margin-top: 12px; }
   .skills { padding: 14px; }
   .skills .panel__lede, .skills .panel__fine { display: none; }
   .skills h2 { margin-bottom: 10px; font-size: .93rem; }

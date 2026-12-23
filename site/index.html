@@ -27,7 +27,7 @@
   <meta property="og:url" content="https://arjunsinghdev.github.io/fledgeboard/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=40">
+  <link rel="stylesheet" href="assets/style.css?v=41">
 </head>
 <body>
   <a class="skip" href="#results" data-scroll>Skip to the jobs</a>
@@ -100,24 +100,6 @@
           <span class="start__t">YC startups</span><b class="start__n" id="s-yc">–</b>
         </button>
       </div>
-
-      <ol class="path" aria-label="From finding a job to the interview">
-        <li><a href="#finder-top" data-scroll>
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-          <b>Find a job</b>
-          <span>Pick one from the list. Every link goes to the company's own page.</span>
-        </a></li>
-        <li><a href="resume/">
-          <svg class="ic ic--doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500h7l4 4V19a1.5 1.5 0 0 1-1.5 1.500h-9.500A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.500Z"/><path d="M14 3.500V8h4"/><path class="ic__a" d="M8.5 12h7"/><path class="ic__b" d="M8.5 15h7"/><path class="ic__c" d="M8.5 18h4"/></svg>
-          <b>See what your resume is missing</b>
-          <span>Check that software can read it, and which of the job's skills it doesn't show.</span>
-        </a></li>
-        <li><a href="https://fledgeboard-interview.web.app/" target="_blank" rel="noopener">
-          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v2.500M9 20.500h6"/></svg>
-          <b>Practise the interview</b>
-          <span>Pip asks you questions out loud and follows up on your answers.</span>
-        </a></li>
-      </ol>
     </section>
 
     <div class="board" id="finder-top">
@@ -132,12 +114,14 @@
           </select>
           <select id="level" class="chip" aria-label="Level"><option value="">Any level</option></select>
           <select id="cat" class="chip" aria-label="Role"><option value="">Any role</option></select>
-          <select id="mode" class="chip" aria-label="Workplace">
+          <label class="chip chip--toggle"><input type="checkbox" id="saved"> ★ Saved</label>
+          <button type="button" class="chip" id="more-f" aria-expanded="false">More filters</button>
+          <select id="mode" class="chip chip--more" aria-label="Workplace">
             <option value="">Any workplace</option>
             <option value="remote">Remote</option>
             <option value="onsite">On-site or hybrid</option>
           </select>
-          <select id="exp" class="chip" aria-label="Experience asked">
+          <select id="exp" class="chip chip--more" aria-label="Experience asked">
             <option value="">Any experience</option>
             <option value="1">0–1 years</option>
             <option value="2">Up to 2 years</option>
@@ -145,14 +129,14 @@
             <option value="5">Up to 5 years</option>
             <option value="6">5+ years</option>
           </select>
-          <select id="type" class="chip" aria-label="Job type">
+          <select id="type" class="chip chip--more" aria-label="Job type">
             <option value="">Any job type</option>
             <option value="full">Full-time</option>
             <option value="intern">Internship</option>
             <option value="contract">Contract / temporary</option>
             <option value="part">Part-time</option>
           </select>
-          <select id="pay" class="chip" aria-label="Salary">
+          <select id="pay" class="chip chip--more" aria-label="Salary">
             <option value="">Any salary</option>
             <option value="1">Salary shown</option>
             <option value="60000">$60k+</option>
@@ -161,8 +145,7 @@
             <option value="200000">$200k+</option>
             <option value="250000">$250k+</option>
           </select>
-          <label class="chip chip--toggle" title="Young startups and small teams: fewer applicants per role, and founders often read every application"><input type="checkbox" id="small"> Small teams</label>
-          <label class="chip chip--toggle"><input type="checkbox" id="saved"> ★ Saved</label>
+          <label class="chip chip--toggle chip--more" title="Young startups and small teams: fewer applicants per role, and founders often read every application"><input type="checkbox" id="small"> Small teams</label>
           <input type="checkbox" id="fresher" hidden>
           <input type="checkbox" id="visa" hidden>
           <input type="checkbox" id="yc" hidden>
@@ -217,10 +200,6 @@
           <p class="panel__lede" id="skills-lede"></p>
           <div class="skills__list" id="skills-list"></div>
           <p class="panel__fine">Read from the job descriptions. Tap a skill to see only the jobs that ask for it.</p>
-        </section>
-        <section class="panel hiring" id="hiring" aria-labelledby="hiring-h" hidden>
-          <h2 id="hiring-h">Hiring the most</h2>
-          <ol class="hiring__list" id="hiring-list"></ol>
         </section>
       </aside>
     </div>
@@ -300,7 +279,7 @@
 
   <script src="config.js?v=9"></script>
   <script src="logos/logos.js?v=2"></script>
-  <script src="assets/app.js?v=43"></script>
+  <script src="assets/app.js?v=44"></script>
   <script src="assets/bot.js?v=12"></script>
   <script src="assets/handoff.js?v=2"></script>
 </body>
