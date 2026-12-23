@@ -713,6 +713,9 @@ func Write(dir, siteURL string, d *Dataset, jobs []Job) error {
 	if err := os.WriteFile(filepath.Join(dir, "data", "stats.json"), stats, 0o644); err != nil {
 		return err
 	}
+	if err := writeNow(dir, d, jobs); err != nil {
+		return err
+	}
 	all := append(append([]Feed{}, Feeds...), MoreFeeds()...)
 	if err := writePages(dir, siteURL, all, d, jobs); err != nil {
 		return err

@@ -61,7 +61,7 @@ flowchart TB
 
     subgraph out ["Published files"]
         direction LR
-        chunks["data/meta.json<br/>data/jobs-0..n.json<br/>data/stats.json"]
+        chunks["data/meta.json<br/>data/jobs-0..n.json<br/>data/stats.json<br/>data/now.json"]
         feeds["feeds/*.xml<br/>RSS per country and kind"]
         pages["jobs/ browse pages<br/>sitemap.xml"]
         chunks ~~~ feeds ~~~ pages

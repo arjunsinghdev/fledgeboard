@@ -132,8 +132,21 @@
   ];
   var recentIn = false; // every job of the last 60 days has arrived
   function tiles(s, withOld) {
-    // until then a count would be too low: a dash says "not yet"
-    if (!recentIn) { TILES.forEach(function (t) { delete counted["s-" + t[0]]; $("s-" + t[0]).textContent = "–"; }); return; }
+    if (!recentIn) {
+      // until then a count here would be too low: use the crawl's own, which
+      // cover a place with or without freshers, or a dash for "not yet"
+      var pre = ready && ready[$("region").value], q = new URLSearchParams(query());
+      q.delete("region"); q.delete("fresher");
+      if (q.toString() || $("saved").checked) pre = null;
+      var late = today - readyDay; // days since the crawl, by this visitor's clock
+      TILES.forEach(function (t, i) {
+        var n = pre && pre[s.fresher ? "fresher" : "all"][i];
+        if (pre && i === 0 && late) n = late === 1 ? pre.new_next[s.fresher ? 1 : 0] : null;
+        if (n != null) countTo("s-" + t[0], n);
+        else { delete counted["s-" + t[0]]; $("s-" + t[0]).textContent = "–"; }
+      });
+      return;
+    }
     var base = Object.assign({}, s, { posted: 0, fresher: false, mode: "", pay: 0, visa: false, yc: false });
     var n = TILES.map(function () { return 0; });
     jobs.forEach(function (j) {
@@ -146,11 +159,21 @@
   }
 
   // the companies with the most open jobs in the place picked; a tap shows them
-  var WALL = 12, wallKey = null;
-  for (var w = 0; w < WALL; w++) $("now-list").appendChild(el("li", "now__wait"));
+  var WALL = 12, wallKey = null, wallShown = "";
+  var ready = null, readyDay = 0; // data/now.json: the wall and the filter numbers for every place, from the crawl
+  function wallWait() { $("now-list").textContent = ""; for (var w = 0; w < WALL; w++) $("now-list").appendChild(el("li", "now__wait")); }
+  wallWait();
   function wall() {
     var rv = $("region").value;
-    if (!recentIn) { if (broken) $("now").hidden = true; return; } // the empty tiles hold its place
+    if (!recentIn) {
+      var pre = ready && ready[rv];
+      if (pre) drawWall(rv, pre.companies.map(function (c) { return { name: c.name, logo: (window.FR_LOGOS || {})[c.key], n: c.n }; }).filter(function (c) { return c.logo; }));
+      else {
+        if (wallShown) { wallShown = ""; $("now-h").textContent = "Hiring now"; wallWait(); }
+        $("now").hidden = broken; // the empty tiles hold its place while jobs load
+      }
+      return;
+    }
     if (rv === wallKey) return;
     wallKey = rv;
     var s = fromQuery(new URLSearchParams({ region: rv }).toString()), by = {};
@@ -159,10 +182,15 @@
       if (!logo || j.day < today - OLD || !fits(s, j)) return;
       (by[j.ckey] || (by[j.ckey] = { name: j.company, logo: logo, n: 0 })).n++;
     });
+    drawWall(rv, Object.keys(by).map(function (k) { return by[k]; })
+      .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); }).slice(0, WALL));
+  }
+  function drawWall(rv, top) {
+    var key = rv + JSON.stringify(top);
+    if (key === wallShown) return; // the full count agrees with the crawl's: leave it be
+    wallShown = key;
     var place = rv ? $("region").selectedOptions[0].textContent.replace(/\s*\([\d,]+\)$/, "") : "";
     $("now-h").textContent = rv.indexOf("c:") === 0 ? "Hiring now in " + place : "Hiring now";
-    var top = Object.keys(by).map(function (k) { return by[k]; })
-      .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); }).slice(0, WALL);
     $("now").hidden = top.length < 4; // a wall of two logos is not a wall
     var list = $("now-list"); list.textContent = "";
     top.forEach(function (c, i) {
@@ -188,6 +216,10 @@
     return fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   getJSON("data/stats.json").then(function (s) { if (!data) showStats(s, s.generated); }).catch(function () {});
+
+  // the top of the page needs only this and meta.json, whichever comes last
+  function early() { if (data && ready && !recentIn) { tiles(fromControls(), $("old").checked); wall(); } }
+  getJSON("data/now.json").then(function (n) { ready = n.places; readyDay = Math.floor(n.generated / DAY); early(); }).catch(function () {});
 
   // the first piece has a fixed name: ask for it alongside meta.json rather than after it
   var first0 = getJSON("data/jobs-0.json"); first0.catch(function () {});
@@ -259,6 +291,7 @@
 
     if (location.hash.indexOf("=") >= 0) readHash();
     else { geo(); firstTime(); }
+    early();
   }
 
   // a piece of rows arrived
