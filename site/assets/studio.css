@@ -61,10 +61,10 @@
 @keyframes fadein { from { opacity: 0; transform: translateY(6px); } }
 
 .rstart { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.start__intro { grid-column: 1 / -1; max-width: 640px; margin-bottom: 8px; }
-.start__intro h2 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -.03em; }
-.start__intro h2 em { font-style: normal; color: var(--accent); }
-.start__intro p { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
+.rstart__intro { grid-column: 1 / -1; max-width: 640px; margin-bottom: 8px; }
+.rstart__intro h2 { margin: 0; font-family: var(--head); font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -.03em; }
+.rstart__intro h2 em { font-style: normal; color: var(--accent); }
+.rstart__intro p { margin: 12px 0 0; color: var(--muted); font-size: 16px; }
 .startcard { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted); cursor: pointer; transition: border-color .2s, transform .2s; }
 .startcard:hover { border-color: var(--accent); transform: translateY(-2px); }
 .startcard:hover .startcard__ic svg { transform: translateY(-2px); }
