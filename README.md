@@ -35,6 +35,7 @@ Job boards are full of reposts, expired listings and recruiter spam, and most hi
 | **Visa sponsorship** | Marked when the posting says the company sponsors, and also when it says it *can't*. |
 | **Fresh by default** | Sorted by posting date. Roles open for more than 60 days are hidden unless you ask. |
 | **One-tap filters** | Freshers, remote, YC startups, small teams, pay, level, role, job type, country. |
+| **Who is hiring** | The companies with the most open jobs in the country you pick, one tap from their list. |
 | **Plain-words search** | "remote python intern india" becomes a search for python with remote, internship and India as filters. |
 | **What the jobs ask for** | For any search, the skills those jobs name most, so you know what to learn and what to put on your resume. |
 | **Alerts without an account** | Save a search and the site shows what's new in it on your next visit. Every country and kind of job also has an RSS feed for daily email. |
