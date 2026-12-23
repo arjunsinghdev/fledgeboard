@@ -26,7 +26,8 @@
   <meta property="og:image" content="https://arjunsinghdev.github.io/fledgeboard/assets/og.png">
   <meta property="og:url" content="https://arjunsinghdev.github.io/fledgeboard/">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=39">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=40">
 </head>
 <body>
   <a class="skip" href="#results" data-scroll>Skip to the jobs</a>
@@ -37,6 +38,7 @@
         <a href="#how" data-scroll class="top__wide">How it works</a>
         <a href="resume/" id="nav-studio"><span class="top__long">Resume tools</span><span class="top__short">Resume</span></a>
         <a href="https://fledgeboard-interview.web.app/" class="top__iv" target="_blank" rel="noopener"><span class="top__long">Interview practice</span><span class="top__short">Interview</span></a>
+        <button class="iconbtn" id="top-find" type="button" aria-label="Back to the search box" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg></button>
         <a class="tip tip--small" id="tip-top" href="#support" hidden><span class="tip__label">Support</span></a>
         <a href="resume/" class="me" id="me" hidden aria-label="Your saved resume"></a>
         <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
@@ -49,13 +51,23 @@
 
   <main>
     <section class="hero">
-      <p class="hero__eyebrow"><span class="live" aria-hidden="true"></span><span id="updated">Read fresh every morning</span></p>
-      <h1>Jobs straight from the company. <em>Nothing in between.</em></h1>
-      <p class="hero__sub"><b id="s-jobs">–</b> open roles at <b id="h-companies">–</b> companies, read twice a day from each company's own careers page. No reposts, no recruiters, no account.</p>
+      <div class="hero__top">
+        <div class="hero__say">
+          <p class="hero__eyebrow"><span class="live" aria-hidden="true"></span><span id="updated">Read fresh every morning</span></p>
+          <h1>Jobs straight from the company. <em>Nothing in between.</em></h1>
+          <p class="hero__sub"><b id="s-jobs">–</b> open roles at <b id="h-companies">–</b> companies, read twice a day from each company's own careers page. No reposts, no recruiters, no account.</p>
+        </div>
+        <section class="now" id="now" aria-labelledby="now-h">
+          <span class="pip now__pip" aria-hidden="true"></span>
+          <h2 id="now-h">Hiring now</h2>
+          <ul class="now__grid" id="now-list"></ul>
+        </section>
+      </div>
 
       <div class="find" role="search">
         <svg class="find__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-        <input id="q" type="search" placeholder="Try “remote data analyst”, “python intern india” or a company" autocomplete="off" aria-label="Search jobs" enterkeyhint="search">
+        <input id="q" type="search" placeholder="Try “remote data analyst”, “python intern india” or a company" autocomplete="off" aria-label="Search jobs" aria-keyshortcuts="/" enterkeyhint="search">
+        <kbd class="find__key" aria-hidden="true">/</kbd>
         <select id="region" aria-label="Location">
           <option value="">Any location</option>
         </select>
@@ -63,23 +75,23 @@
       <p class="understood" id="understood" hidden></p>
 
       <div class="starts" role="group" aria-label="Quick filters">
-        <button class="start" type="button" data-set="posted=1" aria-pressed="false">
+        <button class="start start--new" type="button" data-set="posted=1" aria-pressed="false" title="Posted since yesterday">
           <svg class="ic ic--spark" viewBox="0 0 24 24" aria-hidden="true"><path class="ic__a" d="M12 3.5 13.8 9l5.7 1.8-5.7 1.8L12 18l-1.8-5.4-5.7-1.8L10.2 9Z"/><path class="ic__b" d="M18.5 3.5v3M17 5h3"/></svg>
-          <span class="start__t">New since yesterday</span><b class="start__n" id="s-new">–</b>
+          <span class="start__t">Just posted</span><b class="start__n" id="s-new">–</b>
         </button>
         <button class="start" type="button" data-set="fresher" aria-pressed="false">
           <svg class="ic ic--cap" viewBox="0 0 24 24" aria-hidden="true"><path class="ic__a" d="M2.5 9.5 12 5l9.5 4.5L12 14Z"/><path d="M6.5 11.700v4c1.5 1.5 3.3 2.3 5.5 2.300s4-.8 5.5-2.300v-4"/><path class="ic__b" d="M21.5 9.500v5"/></svg>
           <span class="start__t">Open to freshers</span><b class="start__n" id="s-fresher">–</b>
         </button>
-        <button class="start" type="button" data-set="mode=remote" aria-pressed="false">
+        <button class="start start--remote" type="button" data-set="mode=remote" aria-pressed="false">
           <svg class="ic ic--home" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path class="ic__a" d="M9.5 15.500a3.5 3.5 0 0 1 5 0"/><path class="ic__b" d="M11.990 18h.02"/></svg>
           <span class="start__t">Remote</span><b class="start__n" id="s-remote">–</b>
         </button>
-        <button class="start" type="button" data-set="pay=1" aria-pressed="false">
+        <button class="start start--pay" type="button" data-set="pay=1" aria-pressed="false">
           <svg class="ic ic--coin" viewBox="0 0 24 24" aria-hidden="true"><g class="ic__a"><circle cx="12" cy="12" r="8"/><path d="M14.5 9.300c-.5-.8-1.4-1.3-2.5-1.3-1.5 0-2.6.8-2.6 2s1 1.7 2.6 2 2.7.8 2.7 2-1.2 2-2.7 2c-1.2 0-2.2-.5-2.7-1.400M12 6.500V8m0 8v1.5"/></g></svg>
           <span class="start__t">Shows the salary</span><b class="start__n" id="s-pay">–</b>
         </button>
-        <button class="start" type="button" data-set="visa" aria-pressed="false">
+        <button class="start start--visa" type="button" data-set="visa" aria-pressed="false">
           <svg class="ic ic--plane" viewBox="0 0 24 24" aria-hidden="true"><path class="ic__a" d="m3 11.5 17.5-7-6 16-3.2-6.300Z"/><path class="ic__a" d="m11.3 14.2 4-4.2"/></svg>
           <span class="start__t">Sponsors visas</span><b class="start__n" id="s-visa">–</b>
         </button>
@@ -161,13 +173,15 @@
           <button type="button" class="chip chip--on" id="tag-chip" hidden title="Clear the skill filter"></button>
           <button class="chip chip--ghost" id="reset" type="button" hidden>Clear all</button>
         </div>
+        <div class="notes">
         <div class="geo" id="geo" hidden>
           <p class="geo__text" id="geo-text"></p>
           <button class="textbtn" id="geo-no" type="button">Show every country</button>
         </div>
         <div class="geo" id="fresh-note" hidden>
-          <p class="geo__text">Showing jobs open to freshers.</p>
+          <p class="geo__text">Only jobs open to freshers.</p>
           <button class="textbtn" id="fresh-no" type="button">Show every level</button>
+        </div>
         </div>
         <div class="bar">
           <p id="count" class="bar__count" aria-live="polite">Loading jobs…</p>
@@ -286,7 +300,7 @@
 
   <script src="config.js?v=9"></script>
   <script src="logos/logos.js?v=2"></script>
-  <script src="assets/app.js?v=41"></script>
+  <script src="assets/app.js?v=42"></script>
   <script src="assets/bot.js?v=12"></script>
   <script src="assets/handoff.js?v=2"></script>
 </body>

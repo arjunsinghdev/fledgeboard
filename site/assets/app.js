@@ -112,16 +112,72 @@
   function showStats(s, generated) {
     countTo("s-jobs", s.jobs);
     countTo("h-companies", s.companies);
-    countTo("s-new", s.new_24h);
-    countTo("s-pay", s.with_pay);
-    countTo("s-visa", s.visa_yes);
-    countTo("s-remote", s.remote);
-    if (s.fresher != null) countTo("s-fresher", s.fresher);
-    if (s.yc > 0) { $("start-yc").hidden = false; countTo("s-yc", s.yc); }
+    if (s.yc > 0) $("start-yc").hidden = false;
     if (generated) {
       var hours = Math.max(0, Math.round((Date.now() / 1000 - generated) / 3600));
       $("updated").textContent = "Updated " + (hours < 1 ? "less than an hour" : hours + (hours === 1 ? " hour" : " hours")) + " ago";
     }
+  }
+
+  // The number on each quick filter is what the list holds once it is on, with
+  // every other filter left as it is. One pass: a job counts for a filter if it
+  // passes that filter and everything else that is set.
+  var TILES = [
+    ["new", function (j) { return j.day >= today - 1; }, function (s, j) { return !s.posted || j.day >= today - s.posted; }],
+    ["fresher", function (j) { return !!(j.flags & 8); }, function (s, j) { return !s.fresher || !!(j.flags & 8); }],
+    ["remote", function (j) { return !!(j.flags & 1); }, function (s, j) { return !s.mode || (s.mode === "remote") === !!(j.flags & 1); }],
+    ["pay", function (j) { return !!j.payMax; }, function (s, j) { return !s.pay || (s.pay === 1 ? !!j.payMax : j.payMax >= s.pay); }],
+    ["visa", function (j) { return !!(j.flags & 2); }, function (s, j) { return !s.visa || !!(j.flags & 2); }],
+    ["yc", function (j) { return j.yc; }, function (s, j) { return !s.yc || j.yc; }]
+  ];
+  var recentIn = false; // every job of the last 60 days has arrived
+  function tiles(s, withOld) {
+    // until then a count would be too low: a dash says "not yet"
+    if (!recentIn) { TILES.forEach(function (t) { delete counted["s-" + t[0]]; $("s-" + t[0]).textContent = "–"; }); return; }
+    var base = Object.assign({}, s, { posted: 0, fresher: false, mode: "", pay: 0, visa: false, yc: false });
+    var n = TILES.map(function () { return 0; });
+    jobs.forEach(function (j) {
+      if ((!withOld && j.day < today - OLD) || !fits(base, j)) return;
+      var miss = -1;
+      for (var i = 0; i < TILES.length; i++) if (!TILES[i][2](s, j)) { if (miss >= 0) return; miss = i; }
+      for (i = 0; i < TILES.length; i++) if ((miss < 0 || miss === i) && TILES[i][1](j)) n[i]++;
+    });
+    TILES.forEach(function (t, i) { countTo("s-" + t[0], n[i]); });
+  }
+
+  // the companies with the most open jobs in the place picked; a tap shows them
+  var WALL = 12, wallKey = null;
+  for (var w = 0; w < WALL; w++) $("now-list").appendChild(el("li", "now__wait"));
+  function wall() {
+    var rv = $("region").value;
+    if (!recentIn) { if (broken) $("now").hidden = true; return; } // the empty tiles hold its place
+    if (rv === wallKey) return;
+    wallKey = rv;
+    var s = fromQuery(new URLSearchParams({ region: rv }).toString()), by = {};
+    jobs.forEach(function (j) {
+      var logo = (window.FR_LOGOS || {})[j.ckey];
+      if (!logo || j.day < today - OLD || !fits(s, j)) return;
+      (by[j.ckey] || (by[j.ckey] = { name: j.company, logo: logo, n: 0 })).n++;
+    });
+    var place = rv ? $("region").selectedOptions[0].textContent.replace(/\s*\([\d,]+\)$/, "") : "";
+    $("now-h").textContent = rv.indexOf("c:") === 0 ? "Hiring now in " + place : "Hiring now";
+    var top = Object.keys(by).map(function (k) { return by[k]; })
+      .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); }).slice(0, WALL);
+    $("now").hidden = top.length < 4; // a wall of two logos is not a wall
+    var list = $("now-list"); list.textContent = "";
+    top.forEach(function (c, i) {
+      var li = el("li"), b = el("button", "now__co"), img = document.createElement("img"), many = fmt(c.n) + (c.n === 1 ? " job" : " jobs");
+      b.type = "button"; b.title = c.name + ": " + many;
+      li.style.setProperty("--i", i);
+      img.loading = "lazy"; img.alt = ""; img.width = 32; img.height = 32; img.src = "logos/" + c.logo;
+      img.onerror = function () { img.replaceWith(el("span", "now__in", initials(c.name))); };
+      b.append(img, el("span", "now__name", c.name), el("span", "now__n", many));
+      b.addEventListener("click", function () {
+        var p = new URLSearchParams(); if (rv) p.set("region", rv); p.set("co", c.name);
+        FR.go("#" + p.toString());
+      });
+      li.appendChild(b); list.appendChild(li);
+    });
   }
 
   // ---------- loading ----------
@@ -176,6 +232,7 @@
     })
     .catch(function (e) {
       broken = true;
+      $("now").hidden = true;
       $("results").textContent = "";
       $("count").textContent = "Could not load jobs (" + e.message + "). Refresh to try again.";
     });
@@ -228,6 +285,7 @@
   var wantRest = false, loading = function () { return false; };
   function finish() {
     done = true;
+    if (!broken) recentIn = true;
     if (wantRest) { wantRest = false; loadRest(); }
     countryOptions(true);
     run(true);
@@ -295,7 +353,7 @@
     if (!c || !hasOption("region", "c:" + c)) return;
     $("region").value = "c:" + c;
     if (!guessed) return;
-    $("geo-text").textContent = "Showing jobs in " + c + ", and remote jobs open to it.";
+    $("geo-text").textContent = "Jobs in " + c + ", plus remote ones open to it.";
     $("geo").hidden = false;
   }
   // Someone new starts with the jobs open to freshers, with one tap to see them
@@ -464,6 +522,8 @@
     var any = controls.some(function (id) { return id !== "sort" && $(id).value; }) || toggles.some(function (id) { return $(id).checked; });
     $("reset").hidden = !any;
 
+    tiles(s, withOld);
+    wall();
     count(older, withOld);
     skills();
     hiring();
@@ -696,6 +756,7 @@
       if (saved[j.key]) delete saved[j.key]; else saved[j.key] = 1;
       store("fr_saved", saved);
       star.setAttribute("aria-pressed", saved[j.key] ? "true" : "false");
+      toast(saved[j.key] ? "Saved on this browser. Find it under ★ Saved." : "Removed from your saved jobs.");
     });
     side.append(star, arrow());
 
@@ -963,6 +1024,17 @@
   $("q").addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 140); });
   $("q").addEventListener("keydown", function (e) { if (e.key === "Enter") { clearTimeout(timer); run(); $("q").blur(); } });
   controls.concat(toggles).forEach(function (k) { if (k !== "q") $(k).addEventListener("change", function () { run(); }); });
+  // "/" goes to the search box from anywhere, unless something is being typed
+  function toSearch() { $("q").focus({ preventScroll: true }); $("q").select(); document.querySelector(".find").scrollIntoView({ behavior: smooth(), block: "center" }); }
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== "checkbox") || e.target.isContentEditable) return;
+    e.preventDefault(); toSearch();
+  });
+  // and a button in the header does the same once the box has scrolled away
+  $("top-find").addEventListener("click", toSearch);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+    var x = es[es.length - 1]; $("top-find").hidden = x.isIntersecting || x.boundingClientRect.top > 0;
+  }, { rootMargin: "-58px 0px 0px 0px" }).observe(document.querySelector(".find"));
   // only search links change the search; "#how" is just a jump on the page
   window.addEventListener("hashchange", function () {
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
