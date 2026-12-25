@@ -12,7 +12,7 @@
   --head: "Bricolage Grotesque", var(--sans);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
-/* light theme: the default; dark is one click on the header button */
+/* light theme: one click on the header button; dark is the default */
 :root[data-theme="light"] {
   --bg: #fbfaf7; --panel: #ffffff; --panel2: #f4f1ea; --line: #e7e2d7;
   --text: #1b1915; --muted: #655f54; --accent: #c2410c; --accent-ink: #ffffff;
