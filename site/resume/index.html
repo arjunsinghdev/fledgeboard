@@ -9,7 +9,7 @@
   <script>
     (function () {
       var t; try { t = localStorage.getItem("fr_theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = "light";
+      if (t !== "light" && t !== "dark") t = "dark"; // first visit: dark
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>

@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fledgeboard · jobs straight from company careers pages</title>
   <meta name="description" content="Open jobs read twice a day from each company's own careers page. See the salary, visa sponsorship, remote and fresher roles, and the skills those jobs ask for. Free, no account.">
-  <meta name="theme-color" content="#fbfaf7">
+  <meta name="theme-color" content="#131210">
   <script>
     // pick the theme before the first paint, so the page never flashes the wrong colours
     (function () {
       var t; try { t = localStorage.getItem("fr_theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = "light";
+      if (t !== "light" && t !== "dark") t = "dark"; // first visit: dark
       document.documentElement.setAttribute("data-theme", t);
       var m = document.querySelector('meta[name="theme-color"]');
       if (m) m.content = t === "light" ? "#fbfaf7" : "#131210";
@@ -41,7 +41,7 @@
         <button class="iconbtn" id="top-find" type="button" aria-label="Back to the search box" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg></button>
         <a class="tip tip--small" id="tip-top" href="#support" hidden><span class="tip__label">Support</span></a>
         <a href="resume/" class="me" id="me" hidden aria-label="Your saved resume"></a>
-        <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+        <button class="theme" id="theme" type="button" aria-label="Switch to light mode">
           <svg class="theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
           <svg class="theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
         </button>

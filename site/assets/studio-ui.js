@@ -23,7 +23,7 @@
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
     if (remember) try { localStorage.setItem("fr_theme", t); } catch (e) {}
   }
-  setTheme(document.documentElement.getAttribute("data-theme") || "light");
+  setTheme(document.documentElement.getAttribute("data-theme") || "dark");
   $("theme").addEventListener("click", function () { setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light", true); });
 
   function toast(msg) {

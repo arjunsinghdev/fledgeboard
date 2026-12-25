@@ -288,7 +288,7 @@ func renderPage(path string, p page) error {
 }
 
 var pageTpl = template.Must(template.New("page").Funcs(template.FuncMap{"comma": comma}).Parse(`<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -303,7 +303,7 @@ var pageTpl = template.Must(template.New("page").Funcs(template.FuncMap{"comma":
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Fledgeboard","item":{{.Home}}},{{if .Browse}}{"@type":"ListItem","position":2,"name":"Browse jobs","item":{{.Browse}}},{"@type":"ListItem","position":3,"name":{{.Heading}},"item":{{.Canonical}}}{{else}}{"@type":"ListItem","position":2,"name":"Browse jobs","item":{{.Canonical}}}{{end}}]}</script>
 <link rel="icon" href="{{.Root}}assets/favicon.svg" type="image/svg+xml">
-<script>try { if (localStorage.getItem("fr_theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
+<script>try { if (localStorage.getItem("fr_theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
 <style>
 @font-face { font-family: "Bricolage Grotesque"; src: url("{{.Root}}assets/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
 :root { --bg: #fbfaf7; --panel: #fff; --panel2: #f4f1ea; --line: #e7e2d7; --text: #1b1915; --muted: #655f54; --accent: #c2410c; --accent-ink: #fff; --pay: #0b6e5f; --pay-bg: #edf4f2; --glow: rgba(194, 65, 12, .12); --shadow: 0 1px 2px rgba(27, 25, 21, .04), 0 6px 20px rgba(27, 25, 21, .05); --head: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color-scheme: light; }
