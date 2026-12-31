@@ -20,24 +20,23 @@
   <meta property="og:description" content="What software can read in your resume, and the skills your target jobs ask for. No score, no account. Free.">
   <meta property="og:image" content="https://arjunsinghdev.github.io/fledgeboard/assets/og.png">
   <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=40">
-  <link rel="stylesheet" href="../assets/studio.css?v=7">
+  <link rel="stylesheet" href="../assets/style.css?v=42">
+  <link rel="stylesheet" href="../assets/studio.css?v=8">
   <style id="print-page"></style>
 </head>
 <body class="studio-page">
   <header class="top">
     <div class="top__in">
-      <a class="logo" href="../" aria-label="Fledgeboard home"><span class="logo__dot"></span>fledgeboard</a>
-      <nav class="top__nav">
-        <a href="../">Jobs</a>
-        <a href="./" class="is-here" aria-current="page">Resume tools</a>
+      <a class="logo" href="../" aria-label="Fledgeboard home"><span class="logo__dot"></span><span class="logo__word">fledgeboard</span></a>
+      <nav class="hop" aria-label="Fledgeboard"><a href="../">Jobs</a><a href="./" class="is-here" aria-current="page">Resume</a><a href="https://fledgeboard-interview.web.app/">Interview</a></nav>
+      <div class="top__nav">
         <button class="saveacct" id="save-acct" type="button" title="Optional: keep a copy in an account so you can open it on another device" hidden>Save to account</button>
         <button class="acct" id="acct" type="button" aria-label="Your account" hidden>?</button>
         <button class="theme" id="theme" type="button" aria-label="Switch to light mode">
           <svg class="theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
           <svg class="theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 
@@ -69,7 +68,8 @@
             <h2>Make your resume fit the job. <em>Honestly.</em></h2>
             <p>See what software can read in your resume and which skills your target jobs ask for. Every change waits for your OK, and nothing is made up. Free, with no account.</p>
           </div>
-          <label class="startcard drop" id="drop">
+          <label class="startcard startcard--main drop" id="drop">
+            <span class="pip startcard__pip" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true"><g class="pip__legs"><path class="pip__leg pip__leg--a" d="M20 37v6.5m0 0h-3m3 0h2.5"/><path class="pip__leg pip__leg--b" d="M28 37v6.5m0 0h-3m3 0h2.5"/></g><g class="pip__body"><path class="pip__tail" d="M9 27 3.5 22.5 10 23Z"/><ellipse class="pip__fill" cx="24" cy="25" rx="14.5" ry="13.5"/><ellipse class="pip__belly" cx="27" cy="29.5" rx="8.5" ry="7.5"/><path class="pip__wing" d="M12.5 23c5-2.5 9.5-1 11 3.5-2 4.5-7 6-11.5 3.5Z"/><path class="pip__tuft" d="M23 11.5c-.5-3 1-5 3.5-6-.5 2 0 3.5 1.5 5.5"/><g class="pip__eye"><circle cx="31" cy="20.5" r="2.4"/><circle class="pip__glint" cx="31.8" cy="19.7" r=".8"/></g><path class="pip__beak" d="M37.5 22.5 44 25l-6.5 2.5Z"/></g></svg></span>
             <input type="file" id="file" class="vh" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
             <span class="startcard__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg></span>
             <b>Upload your resume</b>
@@ -77,10 +77,9 @@
             <span class="startcard__btn">Choose a file</span>
             <span class="drop__msg" id="drop-msg" role="status"></span>
           </label>
-          <div class="startcard">
-            <span class="startcard__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-            <b>Create one</b>
-            <span>Pick your role, level and skills, fill in the basics, and we lay it out for you.</span>
+          <div class="startcard startcard--alt">
+            <b>No resume yet?</b>
+            <span>Pick your role and skills, fill in the basics, and we lay it out for you.</span>
             <button class="startcard__btn" id="create-go" type="button">Start building</button>
           </div>
           <details class="pastebox">

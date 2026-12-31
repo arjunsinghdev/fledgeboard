@@ -306,36 +306,42 @@ var pageTpl = template.Must(template.New("page").Funcs(template.FuncMap{"comma":
 <script>try { if (localStorage.getItem("fr_theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}</script>
 <style>
 @font-face { font-family: "Bricolage Grotesque"; src: url("{{.Root}}assets/fonts/bricolage-grotesque.woff2") format("woff2"); font-weight: 500 800; font-display: swap; }
-:root { --bg: #fbfaf7; --panel: #fff; --panel2: #f4f1ea; --line: #e7e2d7; --text: #1b1915; --muted: #655f54; --accent: #c2410c; --accent-ink: #fff; --pay: #0b6e5f; --pay-bg: #edf4f2; --glow: rgba(194, 65, 12, .12); --shadow: 0 1px 2px rgba(27, 25, 21, .04), 0 6px 20px rgba(27, 25, 21, .05); --head: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color-scheme: light; }
-:root[data-theme="dark"] { --bg: #131210; --panel: #1c1a17; --panel2: #24221e; --line: #33302a; --text: #f1ede4; --muted: #a8a295; --accent: #ff8a5c; --accent-ink: #2a0f04; --pay: #5fd3bf; --pay-bg: #1f2e29; --shadow: none; color-scheme: dark; }
+:root { --bg: #f8f4ed; --panel: #fff; --panel2: #eee8dd; --line: #e3dccf; --text: #1b1915; --muted: #655f54; --accent: #c2410c; --accent-ink: #fff; --pay: #0b6e5f; --go: #c2410c; --shadow: 0 1px 2px rgba(27, 25, 21, .04), 0 6px 20px rgba(27, 25, 21, .05); --head: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #131110; --panel: #1d1a18; --panel2: #2a2623; --line: #35302b; --text: #f8f1e7; --muted: #b0a798; --accent: #ff8a5c; --accent-ink: #2a0f04; --pay: #5fd3bf; --shadow: none; color-scheme: dark; }
 * { box-sizing: border-box; }
-body { margin: 0; background: radial-gradient(60% 380px at 85% 0, var(--glow), transparent) no-repeat, var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; }
-.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 58px; margin-bottom: clamp(24px, 5vw, 44px); border-bottom: 1px solid var(--line); }
-.brand { display: inline-flex; align-items: center; gap: 9px; font: 750 1.16rem var(--head); letter-spacing: -.02em; color: var(--text); text-decoration: none; }
-.brand img { display: block; border-radius: 8px; }
-.top nav { display: flex; white-space: nowrap; gap: clamp(12px, 3vw, 20px); font-size: .93rem; font-weight: 550; }
-.top nav a { color: var(--muted); text-decoration: none; }
+.top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: 64px; margin-bottom: clamp(24px, 5vw, 52px); }
+.brand { justify-self: start; display: inline-flex; align-items: center; gap: 9px; font: 750 1.2rem var(--head); letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+.brand img { display: block; border-radius: 9px; }
+.top nav { display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--panel2); white-space: nowrap; font-size: .92rem; font-weight: 600; }
+.top nav a { padding: 6px 16px; border-radius: 999px; color: var(--muted); text-decoration: none; }
 .top nav a:hover { color: var(--text); }
-@media (max-width: 380px) { .brand { font-size: 1rem; gap: 6px; } .top nav { gap: 9px; font-size: .85rem; } }
-h1 { font: 750 clamp(1.8rem, 5vw, 2.8rem)/1.08 var(--head); letter-spacing: -.03em; margin: 0 0 10px; overflow-wrap: anywhere; text-wrap: balance; }
+.top nav a.is-here { background: var(--text); color: var(--bg); }
+.browse { justify-self: end; color: var(--muted); font-size: .92rem; font-weight: 550; text-decoration: none; }
+.browse:hover { color: var(--text); }
+@media (max-width: 640px) { .top { grid-template-columns: auto 1fr auto; gap: 8px; } .brand span { display: none; } .top nav { justify-self: center; } .top nav a { padding: 6px 10px; } }
+h1 { font: 750 clamp(2.1rem, 5.6vw, 3.6rem)/1 var(--head); letter-spacing: -.045em; margin: 0 0 16px; overflow-wrap: anywhere; text-wrap: balance; }
 .lede { color: var(--muted); margin: 0 0 20px; max-width: 44em; }
-.cta { display: inline-block; background: var(--accent); color: var(--accent-ink); padding: 11px 18px; border-radius: 12px; font-weight: 650; text-decoration: none; }
-.cta:hover { box-shadow: 0 0 0 5px var(--glow); }
+.cta { display: inline-block; background: var(--go); color: #fff; padding: 14px 22px; border-radius: 16px; font-weight: 700; text-decoration: none; }
+.cta:hover { filter: brightness(1.1); }
 h2 { font: 700 1.25rem var(--head); letter-spacing: -.02em; margin: 36px 0 12px; }
-ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
-li.job { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); transition: border-color .2s; }
-li.job:hover { border-color: var(--accent); }
-li.job a { font-weight: 650; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
-li.job a::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
-.meta { grid-column: 1; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+ol { list-style: none; padding: 0; margin: 0; border-radius: 22px; background: var(--panel); box-shadow: var(--shadow); overflow: hidden; }
+li.job { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 20px; padding: 17px 20px; }
+li.job + li.job::before { content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 1px; background: var(--line); }
+li.job:hover { background: color-mix(in srgb, var(--panel2) 55%, transparent); }
+li.job a { grid-area: 1 / 1; font-size: 1.06rem; font-weight: 650; letter-spacing: -.01em; color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+li.job:hover a { color: var(--accent); }
+li.job a::after { content: ""; position: absolute; inset: 0; }
+.meta { grid-area: 2 / 1; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
 .meta b { color: var(--text); font-weight: 600; }
-.age { grid-area: 1 / 2; color: var(--muted); font-size: .82rem; line-height: 1.9; white-space: nowrap; }
-.pay { grid-column: 1 / -1; justify-self: start; margin-top: 6px; padding: 2px 9px; border-radius: 7px; background: var(--pay-bg); color: var(--pay); font-size: .86rem; font-weight: 700; }
+.age { grid-column: 2; justify-self: end; color: var(--muted); font-size: .86rem; line-height: 1.8; white-space: nowrap; }
+.pay { grid-area: 1 / 2; justify-self: end; max-width: 340px; color: var(--pay); font-weight: 700; text-align: right; }
+@media (max-width: 560px) { .pay { grid-area: 3 / 1 / auto / span 2; justify-self: start; max-width: none; margin-top: 4px; text-align: left; } .age { grid-area: 1 / 2; } }
 .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
-.links a { display: inline-block; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 13px; font-size: .9rem; font-weight: 550; text-decoration: none; color: var(--text); transition: border-color .2s; }
+.links a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: .9rem; font-weight: 550; text-decoration: none; color: var(--text); transition: border-color .2s; }
 .links a::first-letter { text-transform: uppercase; }
 .links a:hover { border-color: var(--accent); color: var(--accent); }
 .links span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -344,7 +350,7 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
 </head>
 <body>
 <div class="wrap">
-<header class="top"><a class="brand" href="{{.Root}}"><img src="{{.Root}}assets/favicon.svg" alt="" width="26" height="26">fledgeboard</a><nav><a href="{{.Root}}">Search</a><a href="{{.Root}}jobs/">Browse</a><a href="{{.Root}}resume/">Resume</a></nav></header>
+<header class="top"><a class="brand" href="{{.Root}}"><img src="{{.Root}}assets/favicon.svg" alt="" width="28" height="28"><span>fledgeboard</span></a><nav aria-label="Fledgeboard"><a href="{{.Root}}" class="is-here">Jobs</a><a href="{{.Root}}resume/">Resume</a><a href="https://fledgeboard-interview.web.app/">Interview</a></nav><a class="browse" href="{{.Root}}jobs/">Browse</a></header>
 <h1>{{.Heading}}</h1>
 <p class="lede">{{comma .N}} open at {{comma .Companies}} companies, read on {{.Updated}} from each company's own careers page. Every job links to the company's own application page.</p>
 <a class="cta" href="{{.Search}}">Search and filter these on Fledgeboard &rarr;</a>

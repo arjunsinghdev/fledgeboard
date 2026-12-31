@@ -83,7 +83,7 @@
     root.setAttribute("data-theme", t);
     $("theme").setAttribute("aria-label", t === "light" ? "Switch to dark mode" : "Switch to light mode");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t === "light" ? "#fbfaf7" : "#131210";
+    if (meta) meta.content = t === "light" ? "#f8f4ed" : "#131110";
     if (remember) keep("fr_theme", t);
   }
   setTheme(root.getAttribute("data-theme") === "light" ? "light" : "dark", false);
@@ -159,7 +159,7 @@
   }
 
   // the companies with the most open jobs in the place picked; a tap shows them
-  var WALL = 12, wallKey = null, wallShown = "";
+  var WALL = 8, wallKey = null, wallShown = "";
   var ready = null, readyDay = 0; // data/now.json: the wall and the filter numbers for every place, from the crawl
   function wallWait() { $("now-list").textContent = ""; for (var w = 0; w < WALL; w++) $("now-list").appendChild(el("li", "now__wait")); }
   wallWait();
@@ -183,9 +183,10 @@
       (by[j.ckey] || (by[j.ckey] = { name: j.company, logo: logo, n: 0 })).n++;
     });
     drawWall(rv, Object.keys(by).map(function (k) { return by[k]; })
-      .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); }).slice(0, WALL));
+      .sort(function (a, b) { return b.n - a.n || (a.name < b.name ? -1 : 1); }));
   }
   function drawWall(rv, top) {
+    top = top.slice(0, WALL);
     var key = rv + JSON.stringify(top);
     if (key === wallShown) return; // the full count agrees with the crawl's: leave it be
     wallShown = key;
@@ -716,7 +717,7 @@
     var li = el("li", "job");
     var logo = el("div", "job__logo", initials(j.company));
     var h = hue(j.company);
-    logo.style.background = "linear-gradient(135deg, hsl(" + h + " 55% 48%), hsl(" + ((h + 40) % 360) + " 52% 34%))";
+    logo.style.setProperty("--h", h); // the stylesheet picks a quiet shade of it for each theme
     var lf = window.FR_LOGOS && window.FR_LOGOS[j.ckey];
     if (lf) {
       var img = document.createElement("img");
@@ -761,25 +762,30 @@
     else if (j.exp > 1) tags.appendChild(el("span", "tag", j.exp + "+ yrs experience"));
     if (j.small) tags.appendChild(el("span", "tag", "Small team"));
     if (today - j.day > OLD) tags.appendChild(el("span", "tag tag--stale", "Open " + OLD + "+ days"));
-    j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag", t)); });
+    j.tags.slice(0, 4).forEach(function (t) { tags.appendChild(el("span", "tag tag--skill", t)); });
     if (j.flags & 16) { var nd = el("span", "tag tag--stale", "Details not read yet"); nd.title = "This posting's salary, skills and experience haven't been read yet. They appear within a few days."; tags.appendChild(nd); }
     // every job can be practised: the interview site reads these three boards itself,
     // and for the rest it gets what the card knows (title, company, skills, link)
     var readable = /^(greenhouse|lever|ashby)\//.test(j.key);
+    var acts = el("div", "job__acts");
     if (readable) {
-      var tl = el("a", "job__tailor", "Compare with my resume");
+      var tl = el("a", "job__tailor", "Match my resume");
       tl.href = "resume/#job=" + encodeURIComponent(j.key);
-      tags.appendChild(tl);
+      acts.appendChild(tl);
     }
-    var iv = el("a", "job__tailor job__tailor--iv", "Practise the interview");
+    var iv = el("a", "job__tailor job__tailor--iv", "Practise interview");
     iv.href = IV + "#/?" + (readable ? "job=" + encodeURIComponent(j.key.replace("#", "/"))
       : "jt=" + encodeURIComponent(j.title.slice(0, 160)) + "&jc=" + encodeURIComponent(j.company.slice(0, 120)) + (j.tags.length ? "&js=" + encodeURIComponent(j.tags.slice(0, 12).join("|")) : "") + (/^https:\/\//.test(j.url || "") ? "&ju=" + encodeURIComponent(j.url) : ""));
     iv.target = "_blank"; iv.rel = "noopener";
     iv.title = "Pip interviews you out loud for this job, free, in your browser";
-    tags.appendChild(iv);
+    acts.appendChild(iv);
+    tags.appendChild(acts);
 
     var side = el("div", "job__side");
-    side.appendChild(el("span", "job__age", age(j.day)));
+    var facts = el("div", "job__facts"); // wide screens: pay and age line up down the right edge
+    if (j.pay) facts.appendChild(el("span", "job__pay", j.pay));
+    facts.appendChild(el("span", "job__age", age(j.day)));
+    side.appendChild(facts);
     var star = el("button", "star", "★");
     star.type = "button";
     star.setAttribute("aria-pressed", saved[j.key] ? "true" : "false");
@@ -1045,6 +1051,7 @@
   $("q").addEventListener("keydown", function (e) { if (e.key === "Enter") { clearTimeout(timer); run(); $("q").blur(); } });
   controls.concat(toggles).forEach(function (k) { if (k !== "q") $(k).addEventListener("change", function () { run(); }); });
   // "/" goes to the search box from anywhere, unless something is being typed
+  $("find-go").addEventListener("click", function () { clearTimeout(timer); run(); $("finder-top").scrollIntoView({ behavior: smooth(), block: "start" }); });
   function toSearch() { $("q").focus({ preventScroll: true }); $("q").select(); document.querySelector(".find").scrollIntoView({ behavior: smooth(), block: "center" }); }
   document.addEventListener("keydown", function (e) {
     if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== "checkbox") || e.target.isContentEditable) return;
@@ -1054,7 +1061,7 @@
   $("top-find").addEventListener("click", toSearch);
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
     var x = es[es.length - 1]; $("top-find").hidden = x.isIntersecting || x.boundingClientRect.top > 0;
-  }, { rootMargin: "-58px 0px 0px 0px" }).observe(document.querySelector(".find"));
+  }, { rootMargin: "-64px 0px 0px 0px" }).observe(document.querySelector(".find"));
   // only search links change the search; "#how" is just a jump on the page
   window.addEventListener("hashchange", function () {
     if (location.hash.indexOf("=") < 0 && location.hash.length > 1) return;
