@@ -132,7 +132,7 @@ sequenceDiagram
     participant F as Fledgeboard tab
     participant I as Interview tab
 
-    U->>F: click "Practise the interview"
+    U->>F: click "Practise interview"
     F->>I: window.open with from=fb, cv=1 if a resume is saved, bk=1 if buckets exist
     U->>I: choose "use my Fledgeboard resume"
     I->>F: postMessage fbi:want-resume
@@ -144,7 +144,7 @@ sequenceDiagram
 
 ## Interview practice
 
-[Fledgeboard Interview](https://fledgeboard-interview.web.app) is a separate, free site where you practise an interview out loud, from your resume and a job, and then see what to fix. Each Greenhouse, Lever and Ashby job here links to it with "Practise the interview". It is not part of this repository.
+[Fledgeboard Interview](https://fledgeboard-interview.web.app) is a separate, free site where you practise an interview out loud, from your resume and a job, and then see what to fix. Each Greenhouse, Lever and Ashby job here links to it with "Practise interview". It is not part of this repository.
 
 ## Resume tools in detail
 
