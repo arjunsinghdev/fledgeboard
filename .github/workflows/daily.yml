@@ -1,8 +1,7 @@
 name: Daily crawl and deploy
 
 # Reads every company's job board twice a day and publishes the site to
-# GitHub Pages. Each run takes about 35 minutes, so two a day stay inside the
-# 3,000 Actions minutes a private repo gets on the Pro plan.
+# GitHub Pages. Each run takes about 35 minutes.
 on:
   schedule:
     - cron: "17 6,18 * * *" # 06:17 and 18:17 UTC (11:47 and 23:47 in India)
