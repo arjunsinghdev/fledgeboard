@@ -20,7 +20,7 @@
   <meta property="og:description" content="What software can read in your resume, and the skills your target jobs ask for. No score, no account. Free.">
   <meta property="og:image" content="https://arjunsinghdev.github.io/fledgeboard/assets/og.png">
   <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=42">
+  <link rel="stylesheet" href="../assets/style.css?v=43">
   <link rel="stylesheet" href="../assets/studio.css?v=8">
   <style id="print-page"></style>
 </head>
@@ -32,6 +32,7 @@
       <div class="top__nav">
         <button class="saveacct" id="save-acct" type="button" title="Optional: keep a copy in an account so you can open it on another device" hidden>Save to account</button>
         <button class="acct" id="acct" type="button" aria-label="Your account" hidden>?</button>
+        <a class="iconbtn iconbtn--gh" href="https://github.com/arjunsinghdev/fledgeboard" target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 2a10 10 0 0 0-3.160 19.490c.5.090.680-.220.680-.480v-1.700c-2.780.600-3.370-1.340-3.370-1.340-.450-1.160-1.110-1.470-1.110-1.470-.910-.620.070-.610.070-.610 1 .070 1.530 1.030 1.530 1.030.890 1.530 2.340 1.090 2.910.830.090-.650.350-1.090.630-1.340-2.220-.250-4.550-1.110-4.550-4.940 0-1.090.390-1.980 1.030-2.680-.100-.250-.450-1.270.100-2.650 0 0 .840-.270 2.750 1.020a9.560 9.560 0 0 1 5 0c1.910-1.290 2.750-1.020 2.750-1.020.550 1.380.200 2.400.100 2.650.640.700 1.030 1.590 1.030 2.680 0 3.840-2.340 4.690-4.570 4.930.360.310.680.920.680 1.850V21c0 .270.180.580.690.480A10 10 0 0 0 12 2Z"/></svg></a>
         <button class="theme" id="theme" type="button" aria-label="Switch to light mode">
           <svg class="theme__sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.5"/><path d="M10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6 16 16M4 16l1.4-1.4M14.6 5.4 16 4"/></svg>
           <svg class="theme__moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z"/></svg>
@@ -173,6 +174,30 @@
       </div>
     </section>
   </main>
+
+  <footer class="foot">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <a class="logo" href="../" aria-label="Fledgeboard home"><span class="logo__dot"></span><span>fledgeboard</span></a>
+        <p>Jobs straight from the company. Free, no account.</p>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
+        <ul aria-label="Find work">
+          <li><a href="../jobs/">Jobs by country</a></li>
+          <li><a href="./">Resume tools</a></li>
+          <li><a href="https://fledgeboard-interview.web.app/">Mock interview</a></li>
+        </ul>
+        <ul aria-label="About Fledgeboard">
+          <li><a href="../#how">How it works</a></li>
+          <li><a href="https://github.com/arjunsinghdev/fledgeboard" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/arjunsinghdev/fledgeboard-feedback/issues" target="_blank" rel="noopener">Send feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="foot__end">
+      <p>Built by <a href="https://arjunsinghdev.github.io" target="_blank" rel="noopener">Arjun Singh</a></p>
+    </div>
+  </footer>
 
   <div class="modal" id="modal" hidden><div class="modal__box" role="dialog" aria-modal="true"><button class="modal__x" type="button" aria-label="Close">×</button><div id="modal-body"></div></div></div>
 

@@ -66,7 +66,7 @@ button, select, input { font: inherit; color: inherit; }
 :root[data-theme="light"] .theme__sun { display: none; }
 :root[data-theme="light"] .theme__moon { display: block; }
 .me { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; text-decoration: none; }
-@media (max-width: 760px) { .top__quiet { display: none; } }
+@media (max-width: 760px) { .top__quiet, .top .iconbtn--gh { display: none; } }
 /* phones: the mark alone, so all three places fit */
 @media (max-width: 640px) { .top__in { grid-template-columns: auto 1fr auto; gap: 8px; } .hop { justify-self: center; } .hop a { padding: 6px 12px; } .top__nav { gap: 0; } .logo__word { display: none; } }
 @media (max-width: 400px) { .top .iconbtn { display: none; } .hop { font-size: .84rem; } .hop a { padding: 6px 8px; } }
@@ -108,6 +108,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 
 .hero h1 em { display: block; font-style: normal; color: var(--accent); }
 .hero__sub { margin: clamp(14px, 2vw, 20px) 0 0; max-width: 50em; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.12rem); text-wrap: pretty; }
 .hero__sub b { color: var(--text); font-variant-numeric: tabular-nums; }
+/* Pip stands at the right edge of the search box; keep the text clear of it */
+@media (min-width: 761px) and (max-width: 1120px) { .hero__sub { padding-right: 140px; } }
 
 /* the one bright thing on the page; Pip stands on its edge */
 .find {
@@ -352,10 +354,20 @@ select option, select optgroup { background-color: var(--panel); color: var(--te
 .support__id button { max-width: 100%; overflow-wrap: anywhere; padding: 2px 8px; border: 1px dashed var(--line); border-radius: 6px; background: none; cursor: pointer; font-family: ui-monospace, monospace; font-size: .85rem; }
 .support--flash { animation: flash 1.2s ease-out; }
 @keyframes flash { 0% { box-shadow: 0 0 0 0 var(--glow); } 30% { box-shadow: 0 0 0 14px var(--glow); } 100% { box-shadow: 0 0 0 0 transparent; } }
-.foot { max-width: var(--max); margin: clamp(40px, 7vw, 72px) auto 0; padding: 24px clamp(16px, 4vw, 32px) 96px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-.foot p { margin: 0 0 8px; }
-.foot a { color: var(--text); text-underline-offset: 3px; }
-.foot__note { font-size: .8rem; max-width: 70em; }
+.foot { max-width: var(--max); margin: clamp(40px, 7vw, 72px) auto 0; padding: 0 clamp(16px, 4vw, 32px) 96px; color: var(--muted); font-size: .92rem; }
+.foot p { margin: 0; }
+.foot a { color: inherit; text-decoration: none; transition: color .2s; }
+.foot a:hover, .foot a.logo { color: var(--text); }
+.foot__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px 48px; padding: 36px 0 32px; border-top: 1px solid var(--line); }
+.foot__brand p { margin-top: 10px; }
+.foot__nav { display: flex; gap: clamp(40px, 7vw, 88px); }
+.foot__nav ul { margin: 0; padding: 0; list-style: none; }
+.foot__nav a { display: block; padding: 5px 0; color: var(--text); font-weight: 550; }
+.foot__nav a:hover { color: var(--accent); }
+.foot__end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 48px; font-size: .82rem; }
+.foot__end p a { white-space: nowrap; color: var(--text); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.foot__end p a:hover { text-decoration-color: currentColor; }
+.foot__note { flex: 0 1 62em; max-width: 62em; }
 
 .js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .js-reveal [data-reveal].is-in { opacity: 1; transform: none; }

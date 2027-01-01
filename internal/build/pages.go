@@ -345,7 +345,11 @@ li.job a::after { content: ""; position: absolute; inset: 0; }
 .links a::first-letter { text-transform: uppercase; }
 .links a:hover { border-color: var(--accent); color: var(--accent); }
 .links span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 12px; font-size: .92rem; }
+footer nav a { padding: 5px 0; color: var(--text); font-weight: 550; text-decoration: none; }
+footer nav a:hover { color: var(--accent); }
+footer p { margin: 0; }
 </style>
 </head>
 <body>
@@ -367,7 +371,10 @@ footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
 <ul class="links">{{range .Roles}}<li><a href="{{.Href}}">{{.Text}} <span>{{comma .N}}</span></a></li>{{end}}</ul>{{end}}
 {{if .Countries}}<h2>By country</h2>
 <ul class="links">{{range .Countries}}<li><a href="{{.Href}}">{{.Text}} <span>{{comma .N}}</span></a></li>{{end}}</ul>{{end}}
-<footer>Fledgeboard is free and needs no account. Not affiliated with any company listed; check details on the original posting.</footer>
+<footer>
+<nav aria-label="Footer"><a href="{{.Root}}">Search all jobs</a><a href="{{.Root}}jobs/">Jobs by country</a><a href="https://github.com/arjunsinghdev/fledgeboard" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/arjunsinghdev/fledgeboard-feedback/issues" target="_blank" rel="noopener">Send feedback</a></nav>
+<p>Fledgeboard is free and needs no account. Not affiliated with any company listed; check details on the original posting.</p>
+</footer>
 </div>
 </body>
 </html>
