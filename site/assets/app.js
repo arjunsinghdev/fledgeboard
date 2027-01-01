@@ -198,7 +198,7 @@
       var li = el("li"), b = el("button", "now__co"), img = document.createElement("img"), many = fmt(c.n) + (c.n === 1 ? " job" : " jobs");
       b.type = "button"; b.title = c.name + ": " + many;
       li.style.setProperty("--i", i);
-      img.loading = "lazy"; img.alt = ""; img.width = 32; img.height = 32; img.src = "logos/" + c.logo;
+      img.fetchPriority = "high"; img.alt = ""; img.width = 32; img.height = 32; img.src = "logos/" + c.logo; // ahead of the job pieces
       img.onerror = function () { img.replaceWith(el("span", "now__in", initials(c.name))); };
       b.append(img, el("span", "now__name", c.name), el("span", "now__n", many));
       b.addEventListener("click", function () {
@@ -220,7 +220,21 @@
 
   // the top of the page needs only this and meta.json, whichever comes last
   function early() { if (data && ready && !recentIn) { tiles(fromControls(), $("old").checked); wall(); } }
-  getJSON("data/now.json").then(function (n) { ready = n.places; readyDay = Math.floor(n.generated / DAY); early(); }).catch(function () {});
+  // The wall is drawn once meta.json is in, and by then the big job pieces are
+  // downloading and its small logos would wait behind them: ask for them first.
+  var wallImgs = []; // held so the browser keeps them until the wall uses them
+  function wallLogos() {
+    if (data) return; // the wall is about to ask for them itself
+    var c = rawGet("fr_country"), rv = "";
+    if (location.hash.indexOf("=") >= 0) rv = new URLSearchParams(location.hash.slice(1)).get("region") || "";
+    else if (c !== "none" && (c = c || guessCountry())) rv = "c:" + c;
+    var p = ready[rv] || ready[""];
+    if (!p) return;
+    wallImgs = p.companies.map(function (c) { return (window.FR_LOGOS || {})[c.key]; }).filter(Boolean).slice(0, WALL).map(function (f) {
+      var img = new Image(); img.fetchPriority = "high"; img.src = "logos/" + f; return img;
+    });
+  }
+  getJSON("data/now.json").then(function (n) { ready = n.places; readyDay = Math.floor(n.generated / DAY); wallLogos(); early(); }).catch(function () {});
 
   // the first piece has a fixed name: ask for it alongside meta.json rather than after it
   var first0 = getJSON("data/jobs-0.json"); first0.catch(function () {});
