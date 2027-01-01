@@ -185,6 +185,8 @@ Fledgeboard is free and stays free. If it helped you, you can tip me with [PayPa
 
 ## License
 
-All rights reserved: this code is private and may not be copied, changed or redistributed without permission. Job data belongs to the companies that posted it; Fledgeboard links back to every original posting. Fledgeboard is not affiliated with any company listed, and the extracted details (salary, visa, level) can be wrong, so check the original posting.
+Copyright (c) 2026 Arjun Singh. The code is open source under the [GNU AGPL v3.0](LICENSE): you can use, change and share it, and if you run a changed version as a website you must offer its source to the people who use it. The Bricolage Grotesque font has its own licence, in [`site/assets/fonts/OFL.txt`](site/assets/fonts/OFL.txt). Company names and logos belong to their owners and are not covered by it.
+
+Job data belongs to the companies that posted it; Fledgeboard links back to every original posting. Fledgeboard is not affiliated with any company listed, and the extracted details (salary, visa, level) can be wrong, so check the original posting.
 
 Feedback, bug reports and removal requests: [github.com/arjunsinghdev/fledgeboard-feedback](https://github.com/arjunsinghdev/fledgeboard-feedback/issues).
