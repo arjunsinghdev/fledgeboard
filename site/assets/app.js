@@ -843,6 +843,8 @@
     data: function () { return data; },
     jobs: function () { return jobs; },
     inCountry: inCountry,
+    expOk: expOk,
+    opened: function (key) { if (!opened[key]) { opened[key] = Date.now(); trim(opened, 600); store("fr_applied", opened); } },
     old: function (j) { return j.day < today - OLD; }, // hidden on the page unless asked for
     signedIn: function () { return me() != null; },
     go: function (hash) {

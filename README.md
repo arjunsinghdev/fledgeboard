@@ -39,7 +39,7 @@ Job boards are full of reposts, expired listings and recruiter spam, and most hi
 | **Plain-words search** | "remote python intern india" becomes a search for python with remote, internship and India as filters. |
 | **What the jobs ask for** | For any search, the skills those jobs name most, so you know what to learn and what to put on your resume. |
 | **Alerts without an account** | Save a search and the site shows what's new in it on your next visit. Every country and kind of job also has an RSS feed for daily email. |
-| **Pip, the helper** | Ask "who's hiring freshers in Bangalore?", then "what do they pay?" or "show me". Pip counts today's jobs in the browser and remembers the conversation. |
+| **Pip, the helper** | Ask "who's hiring freshers in Bangalore?", then "what do they pay?" or "not senior". Pip understands "not", "or", levels, years of experience, LPA and typos, shows the newest matches in the chat, compares roles and places, and says so when it can't use part of a question. It counts today's jobs in the browser and remembers the conversation. |
 | **Resume tools** | Check that hiring software can read your resume, see which skills a job asks for that it doesn't mention, and group jobs into buckets with a resume version each. |
 | **Interview practice** | Every Greenhouse, Lever and Ashby job links to a free mock interview built from that job. |
 | **Browse pages** | A plain page for every country and kind of job, plus a sitemap, so search engines can find the jobs. |
@@ -101,7 +101,7 @@ sequenceDiagram
     participant B as Company job boards
     participant P as GitHub Pages
 
-    A->>A: gofmt, go vet, go test -race
+    A->>A: gofmt, go vet, go test -race, node --test
     A->>P: fetch yesterday's jobs.json
     P-->>A: jobs.json
     A->>C: crawl -workers 12
@@ -174,6 +174,7 @@ Fork it, then in **Settings → Pages** set **Source: GitHub Actions**. The work
 go run ./cmd/fledgeboard crawl        # read every board, write site/data and site/feeds
 go run ./cmd/fledgeboard serve        # http://127.0.0.1:8000
 go test ./...
+node --test tests/*.test.js   # Pip's questions
 go run ./cmd/fledgeboard crawl -offline   # rebuild site/data from jobs.json for the companies still listed, without reading any board
 ```
 
